@@ -32,13 +32,14 @@ PLAN = {
 _dj = os.path.join(DIR, "durations.json")
 if os.path.exists(_dj):
     import json
-    for _n, _d in json.load(open(_dj)).items():
+    _data = json.load(open(_dj))
+    for _n, _d in _data.get("durations", _data).items():
         _, _k, _p = PLAN[int(_n)]
-        PLAN[int(_n)] = (int(_d), _k, _p)
+        PLAN[int(_n)] = (float(_d), _k, _p)
 
 
 def vf_for(n, dur, kind, p):
-    N = dur * FPS
+    N = int(round(dur * FPS))
     if kind == "zoom":
         z0, z1, fx, fy = p
         z = f"{z0}+({z1}-{z0})*on/{N - 1}"

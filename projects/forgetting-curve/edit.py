@@ -91,7 +91,16 @@ def main():
             f.write(f"file 'scene_{n:02d}.mp4'\n")
     out = os.path.join(DIR, "final.mp4")
     voices = [os.path.join(DIR, "audio", f"voice_{n:02d}.mp3") for n in PLAN]
-    if all(os.path.exists(v) for v in voices):
+    narration = os.path.join(DIR, "audio", "narration.wav")
+    if os.path.exists(narration):
+        # تعليق صوتي متصل في ملف واحد؛ مدد المشاهد مضبوطة عليه في durations.json
+        import json
+        lead = int(json.load(open(os.path.join(DIR, "durations.json"))).get("lead", 0) * 1000)
+        fc = (f"[1:a]aresample=48000,aformat=channel_layouts=stereo,adelay={lead}|{lead},"
+              f"apad=whole_dur={total},atrim=0:{total},loudnorm=I=-16:TP=-1.5:LRA=11[aout]")
+        audio_args = ["-i", narration, "-filter_complex", fc]
+        amap = "[aout]"
+    elif all(os.path.exists(v) for v in voices):
         # التعليق الصوتي: كل جملة تبدأ مع مشهدها بعد 0.2 ث، وتُكمَّل بالصمت حتى نهايته
         ins, parts = [], []
         for i, (v, n) in enumerate(zip(voices, PLAN)):

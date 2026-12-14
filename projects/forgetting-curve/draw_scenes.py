@@ -868,8 +868,44 @@ def scene_11():
     cv.save("scene_11.png")
 
 
+def scene_00():
+    """المقطع الافتتاحي: لقطة قريبة لسامي مصدومًا وأفكاره تتطاير من رأسه."""
+    cv = Canvas()
+    cv.vgrad((0, 0, W, H), (46, 18, 16), (20, 10, 12))
+    # أشعة تنطلق من خلف الرأس
+    cx, cy = 540, 1060
+    for k in range(18):
+        a0 = math.radians(k * 20)
+        a1 = math.radians(k * 20 + 9)
+        cv.poly([(cx, cy), (cx + 2000 * math.cos(a0), cy + 2000 * math.sin(a0)),
+                 (cx + 2000 * math.cos(a1), cy + 2000 * math.sin(a1))], fill=(255, 140, 90, 22), out=None)
+    cv.glow(cx, cy, 520, (255, 120, 70), 120)
+    # رموز الأفكار تتطاير للخارج مع خطوط حركة
+    rnd = random.Random(21)
+    kinds = ["star", "tri", "sq", "circ", "plus"]
+    hx, hy = 540, 1006
+    for k in range(14):
+        a = math.radians(-175 + k * (170 / 13) + rnd.uniform(-4, 4))
+        dist = rnd.uniform(300, 470)
+        x, y = hx + dist * math.cos(a) * 1.05, hy + dist * math.sin(a) * 0.95
+        if y < 690:
+            y = 690 + rnd.uniform(0, 40)
+        d = math.hypot(x - hx, y - hy)
+        ang = math.degrees(math.atan2(y - hy, x - hx))
+        cv.line([pt(hx, hy, ang, d - 160), pt(hx, hy, ang, d - 60)], w=5, c=(255, 230, 200, 120))
+        symbol(cv, kinds[k % 5], x, y, rnd.uniform(28, 42))
+    character(cv, 540, 2050, h=1250, face=0, arms=((-150, -107), (-30, -73)),
+              brows="worried", mouth="o", sweat=True, look=(0, -1))
+    cv.save("scene_00.png", vig=0.75)
+
+
 if __name__ == "__main__":
-    for fn in (scene_01, scene_02, scene_03, scene_04, scene_05, scene_06,
+    import sys
+    if len(sys.argv) > 1:
+        for name in sys.argv[1:]:
+            globals()[f"scene_{int(name):02d}"]()
+        sys.exit()
+    for fn in (scene_00, scene_01, scene_02, scene_03, scene_04, scene_05, scene_06,
                scene_07, scene_08, scene_09, scene_10, scene_11):
         fn()
     print("done")
