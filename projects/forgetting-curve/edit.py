@@ -34,7 +34,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sub,Noto Sans Arabic,72,&H00FFFFFF,&H00FFFFFF,&H00201814,&H96000000,1,0,0,0,100,100,0,0,1,6,3,2,60,60,200,178
+Style: Sub,Noto Sans Arabic,70,&H00FFFFFF,&H00FFFFFF,&H48140E0A,&H00000000,1,0,0,0,100,100,0,0,3,16,0,5,70,70,0,178
 Style: Title,Noto Kufi Arabic,66,&H0078D7FF,&H0078D7FF,&H00201814,&H64140E0A,1,0,0,0,100,100,0,0,3,18,0,8,70,70,120,178
 
 [Events]
