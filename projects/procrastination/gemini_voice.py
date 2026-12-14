@@ -13,16 +13,19 @@ from google import genai
 from google.genai import types
 
 DIR = os.path.dirname(os.path.abspath(__file__))
-VOICE = sys.argv[1] if len(sys.argv) > 1 else "Charon"
+VOICE = sys.argv[1] if len(sys.argv) > 1 else "Algenib"
 MODELS = ["gemini-3.8-flash-tts", "gemini-2.5-flash-preview-tts"]
 
-STYLE = ("اقرأ النص التالي بالعربية الفصحى الواضحة، بصوت راوٍ رجالي عميق هادئ ودافئ، "
-         "بإيقاع بطيء مريح، ونبرة ودودة متفهّمة لا تلوم المستمع، مع وقفة قصيرة نحو ثانية بعد كل جملة:")
+# تعليمات الأداء تُرسَل في speech_metadata لا داخل النص، وإلا قرأها النموذج بصوت مسموع
+STYLE = ("راوٍ رجالي في الأربعينيات، صوت عميق ودافئ وواضح، سرعة متوسطة وإيقاع واثق، "
+         "نبرة تحفيزية هادئة ومطمئنة، فصحى سليمة، ووقفة قصيرة بعد كل جملة")
 
 lines = [l.split("**التعليق الصوتي:**")[1].strip()
          for l in open(os.path.join(DIR, "script.md"), encoding="utf-8")
          if "**التعليق الصوتي:**" in l]
-text = STYLE + "\n\n" + "\n\n".join(lines)
+text = "\n\n".join(lines)
+contents = [types.Content(role="user", parts=[
+    types.Part(text=text, speech_metadata=types.SpeechMetadata(style=STYLE))])]
 
 client = genai.Client(http_options={"api_version": "v1beta"})
 cfg = types.GenerateContentConfig(
@@ -34,7 +37,7 @@ cfg = types.GenerateContentConfig(
 last = None
 for model in MODELS:
     try:
-        resp = client.models.generate_content(model=model, contents=text, config=cfg)
+        resp = client.models.generate_content(model=model, contents=contents, config=cfg)
         part = resp.candidates[0].content.parts[0].inline_data
         data, mime = part.data, part.mime_type or ""
         print("model:", model, "mime:", mime)
