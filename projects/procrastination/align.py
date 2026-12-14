@@ -19,7 +19,7 @@ def main():
     n = len(words)
     total = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", WAV],
                                  capture_output=True, text=True, check=True).stdout)
-    log = subprocess.run(["ffmpeg", "-hide_banner", "-i", WAV, "-af", "silencedetect=n=-35dB:d=0.3", "-f", "null", "-"],
+    log = subprocess.run(["ffmpeg", "-hide_banner", "-i", WAV, "-af", "silencedetect=n=-35dB:d=0.6", "-f", "null", "-"],
                          capture_output=True, text=True).stderr
     st = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", log)]
     en = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", log)]

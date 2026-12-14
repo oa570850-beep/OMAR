@@ -123,8 +123,19 @@ def main():
             idx += 1
         if hook_dur:
             audio_args += ["-i", hook]
-            fc += f";[{idx}:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume=1.0[sfx]"
-            mix_in.append("[sfx]")
+            intro = os.path.join(DIR, "audio", "intro.wav")
+            if os.path.exists(intro):
+                # سؤال المقدمة يُقال فوق المؤثرات الحماسية، فتُخفَّض المؤثرات تحته
+                audio_args += ["-i", intro]
+                fc += (f";[{idx + 1}:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,"
+                       f"loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,volume=1.15,adelay=450|450[intro0]"
+                       ";[intro0]asplit=2[intro][ikey0];[ikey0]apad[ikey]"
+                       f";[{idx}:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume=0.9[sfx0]"
+                       ";[sfx0][ikey]sidechaincompress=threshold=0.02:ratio=8:attack=10:release=250[sfx]")
+                mix_in += ["[sfx]", "[intro]"]
+            else:
+                fc += f";[{idx}:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume=1.0[sfx]"
+                mix_in.append("[sfx]")
         fc += ";" + "".join(mix_in) + f"amix=inputs={len(mix_in)}:duration=longest:normalize=0[mix]"
         fc += f";[mix]aresample=48000:async=1:first_pts=0,apad=whole_dur={total},atrim=0:{total},asetpts=N/SR/TB[aout]"
         audio_args += ["-filter_complex", fc]
