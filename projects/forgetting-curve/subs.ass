@@ -13,7 +13,7 @@ Style: Title,Noto Kufi Arabic,66,&H0078D7FF,&H0078D7FF,&H00201814,&H64140E0A,1,0
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 1,0:00:00.30,0:00:04.85,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏لماذا ننسى؟‏
-Dialogue: 1,0:00:05.30,0:00:10.85,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏إبنغهاوس — 1885‏
+Dialogue: 1,0:00:05.30,0:00:10.85,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏إبنغهاوس — ١٨٨٥‏
 Dialogue: 1,0:00:11.30,0:00:17.85,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏بعد ساعة: ٥٠٪ — بعد يوم: ٦٦٪‏
 Dialogue: 1,0:00:18.30,0:00:22.85,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏منحنى النسيان‏
 Dialogue: 1,0:00:23.30,0:00:29.85,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏المراجعة تعيدك إلى القمة‏

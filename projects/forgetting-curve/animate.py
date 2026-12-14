@@ -28,6 +28,15 @@ PLAN = {
 }
 
 
+# إن وُجد تعليق صوتي، تُمدّ المشاهد لتطابق مدته (يكتبه voice.py)
+_dj = os.path.join(DIR, "durations.json")
+if os.path.exists(_dj):
+    import json
+    for _n, _d in json.load(open(_dj)).items():
+        _, _k, _p = PLAN[int(_n)]
+        PLAN[int(_n)] = (int(_d), _k, _p)
+
+
 def vf_for(n, dur, kind, p):
     N = dur * FPS
     if kind == "zoom":

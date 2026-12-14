@@ -90,10 +90,24 @@ def main():
         for n in PLAN:
             f.write(f"file 'scene_{n:02d}.mp4'\n")
     out = os.path.join(DIR, "final.mp4")
+    voices = [os.path.join(DIR, "audio", f"voice_{n:02d}.mp3") for n in PLAN]
+    if all(os.path.exists(v) for v in voices):
+        # التعليق الصوتي: كل جملة تبدأ مع مشهدها بعد 0.2 ث، وتُكمَّل بالصمت حتى نهايته
+        ins, parts = [], []
+        for i, (v, n) in enumerate(zip(voices, PLAN)):
+            ins += ["-i", v]
+            parts.append(f"[{i + 1}:a]aresample=48000,aformat=channel_layouts=stereo,adelay=200|200,"
+                         f"apad=whole_dur={PLAN[n][0]},atrim=0:{PLAN[n][0]}[a{i}]")
+        fc = ";".join(parts) + ";" + "".join(f"[a{i}]" for i in range(len(voices))) + \
+            f"concat=n={len(voices)}:v=0:a=1,loudnorm=I=-16:TP=-1.5:LRA=11[aout]"
+        audio_args = ins + ["-filter_complex", fc]
+        amap = "[aout]"
+    else:
+        audio_args = ["-f", "lavfi", "-t", str(total), "-i", "anullsrc=r=48000:cl=stereo"]
+        amap = "1:a"
     cmd = ["ffmpeg", "-loglevel", "error", "-y",
-           "-f", "concat", "-safe", "0", "-i", lst,
-           "-f", "lavfi", "-t", str(total), "-i", "anullsrc=r=48000:cl=stereo",
-           "-vf", f"ass={ass}", "-map", "0:v", "-map", "1:a",
+           "-f", "concat", "-safe", "0", "-i", lst] + audio_args + [
+           "-vf", f"ass={ass}", "-map", "0:v", "-map", amap,
            "-c:v", "libx264", "-crf", "18", "-preset", "slow", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out]
     subprocess.run(cmd, check=True, cwd=DIR)
