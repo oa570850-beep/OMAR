@@ -17,7 +17,7 @@ VOICE = sys.argv[1] if len(sys.argv) > 1 else "Algenib"
 MODELS = ["gemini-3.8-flash-tts", "gemini-2.5-flash-preview-tts"]
 
 # تعليمات الأداء تُرسَل في speech_metadata لا داخل النص، وإلا قرأها النموذج بصوت مسموع
-STYLE = ("راوٍ رجالي في الأربعينيات، صوت عميق ودافئ وواضح، سرعة متوسطة وإيقاع واثق، "
+STYLE = ("راوٍ رجالي في الأربعينيات، صوت عميق ودافئ وواضح، سرعة متوسطة مائلة إلى الحيوية وإيقاع واثق، "
          "نبرة تحفيزية هادئة ومطمئنة، فصحى سليمة، ووقفة قصيرة بعد كل جملة")
 
 lines = [l.split("**التعليق الصوتي:**")[1].strip()
@@ -34,19 +34,25 @@ cfg = types.GenerateContentConfig(
         voice_config=types.VoiceConfig(
             prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=VOICE))))
 
-last = None
-for model in MODELS:
+import time
+
+MODEL = "gemini-3.8-flash-tts"
+for attempt in range(5):
     try:
-        resp = client.models.generate_content(model=model, contents=contents, config=cfg)
+        resp = client.models.generate_content(model=MODEL, contents=contents, config=cfg)
         part = resp.candidates[0].content.parts[0].inline_data
         data, mime = part.data, part.mime_type or ""
-        print("model:", model, "mime:", mime)
+        print("model:", MODEL, "mime:", mime)
         break
-    except Exception as e:  # جرّب النموذج التالي
-        last = e
-        print("failed:", model, str(e)[:200])
-else:
-    raise SystemExit(f"تعذّر التوليد: {last}")
+    except Exception as e:
+        msg = str(e)
+        if "429" not in msg or attempt == 4:
+            raise SystemExit(f"تعذّر التوليد: {msg[:400]}")
+        # الحد المجاني: بضعة طلبات في الدقيقة، فننتظر ثم نعيد
+        m = re.search(r"retry in ([0-9.]+)", msg)
+        wait = float(m.group(1)) + 5 if m else 65
+        print(f"429، انتظار {wait:.0f} ثانية…", flush=True)
+        time.sleep(wait)
 
 os.makedirs(os.path.join(DIR, "audio"), exist_ok=True)
 out = os.path.join(DIR, "audio", "narration.wav")
