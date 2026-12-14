@@ -9,6 +9,7 @@ import subprocess
 from animate import PLAN
 
 DIR = os.path.dirname(os.path.abspath(__file__))
+SHOW_SUBTITLES = False  # ترجمة التعليق معطّلة بطلب المستخدم؛ يبقى النص على الشاشة في الأعلى
 
 
 def parse_script():
@@ -70,7 +71,8 @@ def build_ass(narr, onscreen):
     for n, (dur, _, _) in PLAN.items():
         start, end = t, t + dur
         sub = rtl(split_two(narr[n - 1]))
-        lines.append(f"Dialogue: 0,{ts(start + 0.15)},{ts(end - 0.1)},Sub,,0,0,0,,{{\\fad(150,120)}}{sub}\n")
+        if SHOW_SUBTITLES:
+            lines.append(f"Dialogue: 0,{ts(start + 0.15)},{ts(end - 0.1)},Sub,,0,0,0,,{{\\fad(150,120)}}{sub}\n")
         title = rtl(onscreen[n - 1].replace(" | ", r"\N"))
         pop = r"{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}"
         lines.append(f"Dialogue: 1,{ts(start + 0.3)},{ts(end - 0.15)},Title,,0,0,0,,{pop}{title}\n")
