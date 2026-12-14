@@ -65,9 +65,9 @@ def rtl(text):
     return RLM + text.replace(r"\N", RLM + r"\N" + RLM) + RLM
 
 
-def build_ass(narr, onscreen):
+def build_ass(narr, onscreen, offset=0.0):
     lines = [HEADER]
-    t = 0.0
+    t = offset
     for n, (dur, _, _) in PLAN.items():
         start, end = t, t + dur
         sub = rtl(split_two(narr[n - 1]))
@@ -84,9 +84,19 @@ def build_ass(narr, onscreen):
 
 def main():
     narr, onscreen = parse_script()
-    ass, total = build_ass(narr, onscreen)
+    # المقطع الافتتاحي (hook.py) إن وُجد: يسبق المشاهد، وتتأخر العناوين والتعليق بمدته
+    hook = os.path.join(DIR, "hook.mp4")
+    hook_v = os.path.join(DIR, "scenes", "hook_v.mp4")
+    hook_dur = 0.0
+    if os.path.exists(hook):
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", hook, "-an", "-c", "copy", hook_v], check=True)
+        hook_dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", hook_v],
+                                        capture_output=True, text=True, check=True).stdout)
+    ass, total = build_ass(narr, onscreen, offset=hook_dur)
     lst = os.path.join(DIR, "scenes", "list.txt")
     with open(lst, "w") as f:
+        if hook_dur:
+            f.write("file 'hook_v.mp4'\n")
         for n in PLAN:
             f.write(f"file 'scene_{n:02d}.mp4'\n")
     out = os.path.join(DIR, "final.mp4")
@@ -95,10 +105,17 @@ def main():
     if os.path.exists(narration):
         # تعليق صوتي متصل في ملف واحد؛ مدد المشاهد مضبوطة عليه في durations.json
         import json
-        lead = int(json.load(open(os.path.join(DIR, "durations.json"))).get("lead", 0) * 1000)
-        fc = (f"[1:a]aresample=48000,aformat=channel_layouts=stereo,adelay={lead}|{lead},"
-              f"apad=whole_dur={total},atrim=0:{total},loudnorm=I=-16:TP=-1.5:LRA=11[aout]")
-        audio_args = ["-i", narration, "-filter_complex", fc]
+        lead = int((json.load(open(os.path.join(DIR, "durations.json"))).get("lead", 0) + hook_dur) * 1000)
+        fc = (f"[1:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,"
+              f"adelay={lead}|{lead}[nar]")
+        audio_args = ["-i", narration]
+        if hook_dur:
+            audio_args += ["-i", hook]
+            fc += f";[2:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.7[sfx];[nar][sfx]amix=inputs=2:duration=longest:normalize=0[mix]"
+        else:
+            fc += ";[nar]anull[mix]"
+        fc += f";[mix]apad=whole_dur={total},atrim=0:{total}[aout]"
+        audio_args += ["-filter_complex", fc]
         amap = "[aout]"
     elif all(os.path.exists(v) for v in voices):
         # التعليق الصوتي: كل جملة تبدأ مع مشهدها بعد 0.2 ث، وتُكمَّل بالصمت حتى نهايته

@@ -61,7 +61,9 @@ def vf_for(n, dur, kind, p):
               f"crop={W}:{H}:x='{2 * a}+{a}*sin(t*5.5)':y='{(sh - H) // 2}+{a * 0.7}*cos(t*4.3)'")
     fades = []
     if n == 1:
-        fades.append("fade=in:st=0:d=0.6")
+        # بعد المقطع الافتتاحي (ومضة بيضاء) يبدأ المشهد الأول من الأبيض؛ وإلا من السواد
+        hook = os.path.exists(os.path.join(DIR, "images", "scene_00.png"))
+        fades.append("fade=in:st=0:d=0.3:color=white" if hook else "fade=in:st=0:d=0.6")
     if n == max(PLAN):
         fades.append(f"fade=out:st={dur - 0.8}:d=0.8")
     return ",".join([vf] + fades + ["format=yuv420p"])
