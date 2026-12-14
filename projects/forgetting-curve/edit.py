@@ -123,7 +123,7 @@ def main():
             idx += 1
         if hook_dur:
             audio_args += ["-i", hook]
-            fc += f";[{idx}:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.7[sfx]"
+            fc += f";[{idx}:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.0[sfx]"
             mix_in.append("[sfx]")
         fc += ";" + "".join(mix_in) + f"amix=inputs={len(mix_in)}:duration=longest:normalize=0[mix]"
         fc += f";[mix]apad=whole_dur={total},atrim=0:{total}[aout]"

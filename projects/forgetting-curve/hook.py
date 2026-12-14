@@ -1,7 +1,7 @@
 """المقطع الافتتاحي الجاذب (نحو ثانيتين ونصف) قبل التعليق الصوتي.
 - صورة images/scene_00.png بدخول سريع (تكبير مفاجئ) واهتزاز يخفت، ثم ومضة بيضاء.
 - نص كبير: «٦٦٪» ثم «مما تذاكره تنساه خلال يوم!» في الثلث العلوي.
-- مؤثرات صوتية مصنوعة محليًا: ضربة منخفضة عند البداية و«ووش» قبل الانتقال.
+- صوت حماسي من hook_sfx.py: ضربات أوركسترالية وطبول متسارعة تبلغ الذروة مع الومضة.
 الإخراج: hook.mp4 (فيديو 1080x1920 مع صوت ستيريو 48 كيلوهرتز).
 """
 import os
@@ -45,19 +45,15 @@ def main():
     vf = (f"scale={W * UP}:{H * UP}:flags=lanczos,"
           f"zoompan=z='{z}':x='{x}':y='{y}':d={N}:s={W}x{H}:fps={FPS},"
           f"ass={ass},fade=in:st=0:d=0.12,fade=out:st={DUR - 0.18}:d=0.18:color=white,format=yuv420p")
-    # المؤثرات: ضربة منخفضة + دفقة ضوضاء عند 0.08 ث، و«ووش» صاعد قبل الومضة
-    boom = "aevalsrc='0.9*sin(2*PI*(48+90*exp(-t*18))*t)*exp(-t*4.5)':s=48000:d=1.6"
-    fa = ("[1:a]adelay=80|80[b];"
-          "[2:a]highpass=f=300,afade=t=out:st=0:d=0.3,volume=0.5,adelay=80|80[n];"
-          f"[3:a]bandpass=f=1800:w=1500,afade=t=in:st=0:d=0.5,afade=t=out:st=0.5:d=0.12,volume=1.2,adelay={int((DUR - 0.65) * 1000)}|{int((DUR - 0.65) * 1000)}[w];"
-          f"[b][n][w]amix=inputs=3:normalize=0,aformat=channel_layouts=stereo,apad=whole_dur={DUR},atrim=0:{DUR},"
-          "alimiter=limit=0.9[a]")
+    # الصوت الحماسي من hook_sfx.py (يُولَّد إن لم يوجد)
+    sfx = os.path.join(DIR, "audio", "hook_sfx.wav")
+    if not os.path.exists(sfx):
+        subprocess.run(["python3", os.path.join(DIR, "hook_sfx.py")], check=True)
+    fa = f"[1:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur={DUR},atrim=0:{DUR}[a]"
     out = os.path.join(DIR, "hook.mp4")
     cmd = ["ffmpeg", "-loglevel", "error", "-y",
            "-loop", "1", "-framerate", str(FPS), "-i", img,
-           "-f", "lavfi", "-i", boom,
-           "-f", "lavfi", "-i", "anoisesrc=c=pink:a=0.6:d=0.4:r=48000",
-           "-f", "lavfi", "-i", "anoisesrc=c=white:a=0.5:d=0.7:r=48000",
+           "-i", sfx,
            "-filter_complex", f"[0:v]{vf}[v];{fa}", "-map", "[v]", "-map", "[a]",
            "-t", str(DUR), "-r", str(FPS), "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", out]
