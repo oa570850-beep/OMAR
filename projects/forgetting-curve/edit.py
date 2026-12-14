@@ -109,11 +109,23 @@ def main():
         fc = (f"[1:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,"
               f"adelay={lead}|{lead}[nar]")
         audio_args = ["-i", narration]
+        music = os.path.join(DIR, "audio", "music.wav")
+        idx = 2
+        mix_in = ["[nar]"]
+        if os.path.exists(music):
+            # موسيقى هادئة تبدأ بعد المقطع الافتتاحي، وتنخفض تلقائيًا تحت الكلام
+            md = int(hook_dur * 1000)
+            audio_args += ["-i", music]
+            fc = fc.replace("[nar]", "[nar0]") + ";[nar0]asplit=2[nar][key0];[key0]apad[key]"
+            fc += (f";[{idx}:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.22,adelay={md}|{md}[mus0]"
+                   ";[mus0][key]sidechaincompress=threshold=0.03:ratio=6:attack=30:release=600[mus]")
+            mix_in.append("[mus]")
+            idx += 1
         if hook_dur:
             audio_args += ["-i", hook]
-            fc += f";[2:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.7[sfx];[nar][sfx]amix=inputs=2:duration=longest:normalize=0[mix]"
-        else:
-            fc += ";[nar]anull[mix]"
+            fc += f";[{idx}:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.7[sfx]"
+            mix_in.append("[sfx]")
+        fc += ";" + "".join(mix_in) + f"amix=inputs={len(mix_in)}:duration=longest:normalize=0[mix]"
         fc += f";[mix]apad=whole_dur={total},atrim=0:{total}[aout]"
         audio_args += ["-filter_complex", fc]
         amap = "[aout]"
