@@ -106,7 +106,7 @@ def main():
         # تعليق صوتي متصل في ملف واحد؛ مدد المشاهد مضبوطة عليه في durations.json
         import json
         lead = int((json.load(open(os.path.join(DIR, "durations.json"))).get("lead", 0) + hook_dur) * 1000)
-        fc = (f"[1:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,"
+        fc = (f"[1:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,"
               f"adelay={lead}|{lead}[nar]")
         audio_args = ["-i", narration]
         music = os.path.join(DIR, "audio", "music.wav")
@@ -123,10 +123,10 @@ def main():
             idx += 1
         if hook_dur:
             audio_args += ["-i", hook]
-            fc += f";[{idx}:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.0[sfx]"
+            fc += f";[{idx}:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume=1.0[sfx]"
             mix_in.append("[sfx]")
         fc += ";" + "".join(mix_in) + f"amix=inputs={len(mix_in)}:duration=longest:normalize=0[mix]"
-        fc += f";[mix]apad=whole_dur={total},atrim=0:{total}[aout]"
+        fc += f";[mix]aresample=48000:async=1:first_pts=0,apad=whole_dur={total},atrim=0:{total},asetpts=N/SR/TB[aout]"
         audio_args += ["-filter_complex", fc]
         amap = "[aout]"
     elif all(os.path.exists(v) for v in voices):
