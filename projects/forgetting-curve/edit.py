@@ -34,7 +34,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sub,Noto Sans Arabic,54,&H00FFFFFF,&H00FFFFFF,&H00201814,&H96000000,1,0,0,0,100,100,0,0,1,5,3,2,90,90,250,178
+Style: Sub,Noto Sans Arabic,72,&H00FFFFFF,&H00FFFFFF,&H00201814,&H96000000,1,0,0,0,100,100,0,0,1,6,3,2,60,60,200,178
 Style: Title,Noto Kufi Arabic,66,&H0078D7FF,&H0078D7FF,&H00201814,&H64140E0A,1,0,0,0,100,100,0,0,3,18,0,8,70,70,120,178
 
 [Events]
@@ -56,14 +56,22 @@ def split_two(line):
     return line[:i].strip() + r"\N" + line[i:].strip()
 
 
+RLM = "\u200f"
+
+
+def rtl(text):
+    """تثبيت اتجاه الفقرة من اليمين إلى اليسار حتى لا تنتقل علامات الترقيم إلى بداية السطر."""
+    return RLM + text.replace(r"\N", RLM + r"\N" + RLM) + RLM
+
+
 def build_ass(narr, onscreen):
     lines = [HEADER]
     t = 0.0
     for n, (dur, _, _) in PLAN.items():
         start, end = t, t + dur
-        sub = split_two(narr[n - 1])
+        sub = rtl(split_two(narr[n - 1]))
         lines.append(f"Dialogue: 0,{ts(start + 0.15)},{ts(end - 0.1)},Sub,,0,0,0,,{{\\fad(150,120)}}{sub}\n")
-        title = onscreen[n - 1].replace(" | ", r"\N")
+        title = rtl(onscreen[n - 1].replace(" | ", r"\N"))
         pop = r"{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}"
         lines.append(f"Dialogue: 1,{ts(start + 0.3)},{ts(end - 0.15)},Title,,0,0,0,,{pop}{title}\n")
         t = end
