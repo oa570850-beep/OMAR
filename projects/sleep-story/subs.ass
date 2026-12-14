@@ -9,57 +9,57 @@ ScaledBorderAndShadow: yes
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Title,Noto Kufi Arabic,58,&H0078D7FF,&H0078D7FF,&H00201814,&H64140E0A,1,0,0,0,100,100,0,0,3,16,0,8,80,80,50,178
 Style: Chapter,Noto Kufi Arabic,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,178
-Style: ChapterBox,Noto Kufi Arabic,96,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,46,0,5,80,80,0,178
+Style: ChapterBox,Noto Kufi Arabic,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,178
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 1,0:00:00.30,0:00:13.61,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١٩٦٤‏
-Dialogue: 1,0:00:14.11,0:00:22.63,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١١ يومًا بلا نوم‏
-Dialogue: 2,0:01:13.59,0:01:16.59,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل الأول: الرهان‏
-Dialogue: 1,0:01:16.69,0:01:21.53,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏راندي غاردنر‏
-Dialogue: 1,0:01:22.03,0:01:32.60,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏معرض العلوم‏
-Dialogue: 1,0:01:33.10,0:01:41.62,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏ماذا لو لم تنم أبدًا؟‏
-Dialogue: 1,0:01:42.12,0:01:51.32,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٢٦٠ ساعة‏
-Dialogue: 1,0:02:01.53,0:02:11.63,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٢٨ ديسمبر — ٦:٠٠‏
-Dialogue: 2,0:02:12.03,0:02:15.03,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل الثاني: الانهيار البطيء‏
-Dialogue: 1,0:02:15.13,0:02:19.97,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏اليوم ١‏
-Dialogue: 1,0:02:20.47,0:02:33.10,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏اليوم ٢‏
-Dialogue: 1,0:02:33.60,0:02:45.54,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏اليوم ٣‏
-Dialogue: 1,0:02:46.04,0:02:57.30,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏اليوم ٤‏
-Dialogue: 2,0:03:27.03,0:03:30.03,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل الثالث: الأيام الأخيرة‏
-Dialogue: 1,0:03:30.13,0:03:41.12,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏ويليام ديمنت — جامعة ستانفورد‏
-Dialogue: 1,0:03:48.59,0:03:59.85,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏اليوم ٥ … ٩‏
-Dialogue: 1,0:04:24.55,0:04:37.86,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏اليوم ١١‏
-Dialogue: 1,0:04:38.36,0:04:52.36,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١٠٠ ← ٩٣ ← ٨٦ … ٦٥ ؟‏
-Dialogue: 1,0:04:52.86,0:05:04.12,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٢٦٤ ساعة‏
-Dialogue: 1,0:05:04.62,0:05:16.10,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١٤ ساعة و٤٠ دقيقة‏
-Dialogue: 2,0:05:16.50,0:05:19.50,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل الرابع: ماذا يحدث في رأسك؟‏
-Dialogue: 1,0:05:19.60,0:05:25.12,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏لماذا ننام؟‏
-Dialogue: 1,0:05:40.11,0:05:50.00,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١ — التنظيف‏
-Dialogue: 1,0:05:50.50,0:06:07.24,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏نظام التنظيف في الدماغ‏
-Dialogue: 1,0:06:07.74,0:06:15.58,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏بيتا أميلويد‏
-Dialogue: 1,0:06:27.15,0:06:41.15,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٢ — الذاكرة‏
-Dialogue: 1,0:06:51.35,0:07:06.72,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٣ — المشاعر: +٦٠٪‏
-Dialogue: 1,0:07:29.37,0:07:40.63,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏النوم الخاطف‏
-Dialogue: 1,0:07:41.13,0:07:57.40,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏ثانيتان = +٥٠ مترًا‏
-Dialogue: 2,0:07:57.80,0:08:00.80,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل الخامس: هل أنت محروم من النوم؟‏
-Dialogue: 1,0:08:06.23,0:08:12.69,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏تجربة ٢٠٠٣‏
-Dialogue: 1,0:08:13.19,0:08:25.14,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٨ ساعات • ٦ ساعات • ٤ ساعات‏
-Dialogue: 1,0:08:25.64,0:08:38.95,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٦ ساعات × أسبوعين = ليلة بلا نوم‏
-Dialogue: 1,0:08:39.45,0:08:50.03,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏«أنا بخير»‏
-Dialogue: 1,0:09:01.60,0:09:19.71,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١٧ ساعة يقظة‏
-Dialogue: 1,0:09:20.21,0:09:27.36,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏الاختبار‏
-Dialogue: 1,0:09:27.86,0:09:33.64,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١ — المنبّه؟‏
-Dialogue: 1,0:09:34.14,0:09:41.29,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٢ — القهوة؟‏
-Dialogue: 1,0:09:41.79,0:09:51.68,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٣ — أقل من ٥ دقائق؟‏
-Dialogue: 2,0:10:08.16,0:10:11.16,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل السادس: كيف تستعيد نومك؟‏
-Dialogue: 1,0:10:11.26,0:10:20.20,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١ — موعد ثابت للاستيقاظ‏
-Dialogue: 1,0:10:20.70,0:10:34.70,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٢ — شمس الصباح‏
-Dialogue: 1,0:10:35.20,0:10:47.15,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٣ — لا كافيين بعد الظهر‏
-Dialogue: 1,0:10:47.65,0:10:56.16,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٤ — غرفة مظلمة بلا هاتف‏
-Dialogue: 1,0:10:56.66,0:11:13.40,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٥ — قاعدة العشرين دقيقة‏
-Dialogue: 1,0:11:13.90,0:11:30.17,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٧ — ٩ ساعات‏
-Dialogue: 2,0:11:30.57,0:11:33.57,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الخاتمة‏
-Dialogue: 1,0:12:15.65,0:12:22.80,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏النوم = طعام = ماء‏
-Dialogue: 1,0:12:37.80,0:12:46.32,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏كم ساعةً نمتَ البارحة؟‏
-Dialogue: 1,0:12:46.82,0:13:00.48,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏اشترك‏
+Dialogue: 1,0:00:00.30,0:00:11.92,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١٩٦٤‏
+Dialogue: 1,0:00:12.42,0:00:17.56,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١١ يومًا بلا نوم‏
+Dialogue: 2,0:00:59.14,0:01:02.14,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل الأول: الرهان‏
+Dialogue: 1,0:01:02.24,0:01:08.48,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏راندي غاردنر‏
+Dialogue: 1,0:01:08.98,0:01:14.29,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏معرض العلوم‏
+Dialogue: 1,0:01:14.79,0:01:21.90,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏ماذا لو لم تنم أبدًا؟‏
+Dialogue: 1,0:01:22.40,0:01:24.90,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٢٦٠ ساعة‏
+Dialogue: 1,0:01:32.51,0:01:42.87,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٢٨ ديسمبر — ٦:٠٠‏
+Dialogue: 2,0:01:43.27,0:01:46.27,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل الثاني: الانهيار البطيء‏
+Dialogue: 1,0:01:46.37,0:01:50.22,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏اليوم ١‏
+Dialogue: 1,0:01:50.72,0:02:00.13,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏اليوم ٢‏
+Dialogue: 1,0:02:00.63,0:02:09.70,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏اليوم ٣‏
+Dialogue: 1,0:02:10.20,0:02:18.91,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏اليوم ٤‏
+Dialogue: 2,0:02:40.75,0:02:43.75,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل الثالث: الأيام الأخيرة‏
+Dialogue: 1,0:02:43.85,0:02:52.10,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏ويليام ديمنت — جامعة ستانفورد‏
+Dialogue: 1,0:02:56.62,0:03:07.01,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏اليوم ٥ … ٩‏
+Dialogue: 1,0:03:24.62,0:03:35.35,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏اليوم ١١‏
+Dialogue: 1,0:03:35.85,0:03:47.95,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١٠٠ ← ٩٣ ← ٨٦ … ٦٥ ؟‏
+Dialogue: 1,0:03:48.45,0:03:56.29,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٢٦٤ ساعة‏
+Dialogue: 1,0:03:56.79,0:04:05.58,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١٤ ساعة و٤٠ دقيقة‏
+Dialogue: 2,0:04:05.98,0:04:08.98,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل الرابع: ماذا يحدث في رأسك؟‏
+Dialogue: 1,0:04:09.08,0:04:12.29,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏لماذا ننام؟‏
+Dialogue: 1,0:04:24.12,0:04:31.11,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١ — التنظيف‏
+Dialogue: 1,0:04:31.61,0:04:43.33,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏نظام التنظيف في الدماغ‏
+Dialogue: 1,0:04:43.83,0:04:50.02,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏بيتا أميلويد‏
+Dialogue: 1,0:05:00.42,0:05:09.78,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٢ — الذاكرة‏
+Dialogue: 1,0:05:18.16,0:05:28.77,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٣ — المشاعر: +٦٠٪‏
+Dialogue: 1,0:05:48.66,0:05:57.09,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏النوم الخاطف‏
+Dialogue: 1,0:05:57.59,0:06:10.13,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏ثانيتان = +٥٠ مترًا‏
+Dialogue: 2,0:06:10.53,0:06:13.53,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل الخامس: هل أنت محروم من النوم؟‏
+Dialogue: 1,0:06:17.39,0:06:21.95,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏تجربة ٢٠٠٣‏
+Dialogue: 1,0:06:22.45,0:06:31.73,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٨ ساعات • ٦ ساعات • ٤ ساعات‏
+Dialogue: 1,0:06:32.23,0:06:43.52,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٦ ساعات × أسبوعين = ليلة بلا نوم‏
+Dialogue: 1,0:06:44.02,0:06:52.65,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏«أنا بخير»‏
+Dialogue: 1,0:07:02.76,0:07:16.09,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١٧ ساعة يقظة‏
+Dialogue: 1,0:07:16.59,0:07:23.57,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏الاختبار‏
+Dialogue: 1,0:07:24.07,0:07:26.87,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١ — المنبّه؟‏
+Dialogue: 1,0:07:27.37,0:07:34.50,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٢ — القهوة؟‏
+Dialogue: 1,0:07:35.00,0:07:41.17,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٣ — أقل من ٥ دقائق؟‏
+Dialogue: 2,0:07:54.96,0:07:57.96,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل السادس: كيف تستعيد نومك؟‏
+Dialogue: 1,0:07:58.06,0:08:04.66,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١ — موعد ثابت للاستيقاظ‏
+Dialogue: 1,0:08:05.16,0:08:15.91,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٢ — شمس الصباح‏
+Dialogue: 1,0:08:16.41,0:08:24.51,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٣ — لا كافيين بعد الظهر‏
+Dialogue: 1,0:08:25.01,0:08:33.45,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٤ — غرفة مظلمة بلا هاتف‏
+Dialogue: 1,0:08:33.95,0:08:47.61,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٥ — قاعدة العشرين دقيقة‏
+Dialogue: 1,0:08:48.11,0:09:00.40,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٧ — ٩ ساعات‏
+Dialogue: 2,0:09:00.80,0:09:03.80,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الخاتمة‏
+Dialogue: 1,0:09:35.38,0:09:41.42,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏النوم = طعام = ماء‏
+Dialogue: 1,0:09:53.75,0:09:57.65,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏كم ساعةً نمتَ البارحة؟‏
+Dialogue: 1,0:09:58.15,0:10:09.90,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏اشترك‏

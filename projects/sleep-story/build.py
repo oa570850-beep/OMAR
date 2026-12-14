@@ -51,7 +51,7 @@ def split_chapter(wav, words):
     n = len(words)
     if n == 1:
         return [total], total
-    log = subprocess.run(["ffmpeg", "-hide_banner", "-i", wav, "-af", "silencedetect=n=-35dB:d=0.45", "-f", "null", "-"],
+    log = subprocess.run(["ffmpeg", "-hide_banner", "-i", wav, "-af", "silencedetect=n=-35dB:d=0.3", "-f", "null", "-"],
                          capture_output=True, text=True).stderr
     st = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", log)]
     en = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", log)]
@@ -66,8 +66,8 @@ def split_chapter(wav, words):
         b = [0] + target + [total]
         return [b[i + 1] - b[i] for i in range(n)], total
     INF = float("inf")
-    # التكلفة: البعد عن الهدف، مع تفضيل الوقفات الأطول (نهايات الجمل)
-    cost = lambda j, i: (cands[j][0] - target[i]) ** 2 - 4.0 * cands[j][1]
+    # التكلفة: البعد عن الموضع المتوقَّع من نسبة الكلمات (أثبت إيقاعًا في التجربة)
+    cost = lambda j, i: (cands[j][0] - target[i]) ** 2
     dp = [[INF] * m for _ in range(n - 1)]
     bk = [[-1] * m for _ in range(n - 1)]
     for j in range(m):
@@ -152,7 +152,7 @@ ScaledBorderAndShadow: yes
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Title,Noto Kufi Arabic,58,&H0078D7FF,&H0078D7FF,&H00201814,&H64140E0A,1,0,0,0,100,100,0,0,3,16,0,8,80,80,50,178
 Style: Chapter,Noto Kufi Arabic,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,178
-Style: ChapterBox,Noto Kufi Arabic,96,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,46,0,5,80,80,0,178
+Style: ChapterBox,Noto Kufi Arabic,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,178
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
