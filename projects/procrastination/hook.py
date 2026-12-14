@@ -1,6 +1,6 @@
 """المقطع الافتتاحي الجاذب (نحو ثانيتين ونصف) قبل التعليق الصوتي.
 - صورة images/scene_00.png بدخول سريع (تكبير مفاجئ) واهتزاز يخفت، ثم ومضة بيضاء.
-- نص كبير: «ليس كسلًا!» ثم «لماذا تؤجّل إذن؟» في الثلث العلوي.
+- نص كبير: «لماذا نؤجّل» ثم «مهامّنا؟» في الثلث العلوي.
 - صوت حماسي من hook_sfx.py: ضربات أوركسترالية وطبول متسارعة تبلغ الذروة مع الومضة.
 الإخراج: hook.mp4 (فيديو 1080x1920 مع صوت ستيريو 48 كيلوهرتز).
 """
@@ -22,14 +22,14 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Big,Noto Kufi Arabic,190,&H003A3AE6,&H003A3AE6,&H00FFFFFF,&H96000000,1,0,0,0,100,100,0,0,1,14,8,8,40,40,70,178
-Style: Line,Noto Kufi Arabic,86,&H00FFFFFF,&H00FFFFFF,&H30140E0A,&H00000000,1,0,0,0,100,100,0,0,3,18,0,8,50,50,540,178
+Style: Big,Noto Kufi Arabic,150,&H003A3AE6,&H003A3AE6,&H00FFFFFF,&H96000000,1,0,0,0,100,100,0,0,1,14,8,8,40,40,70,178
+Style: Line,Noto Kufi Arabic,150,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,12,8,8,40,40,255,178
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 1,0:00:00.10,0:00:02.60,Big,,0,0,0,,{\\fscx190\\fscy190\\frz-8\\t(0,180,\\fscx100\\fscy100\\frz0)}%s
 Dialogue: 1,0:00:00.55,0:00:02.60,Line,,0,0,0,,{\\fad(120,0)\\fscx120\\fscy120\\t(0,150,\\fscx100\\fscy100)}%s
-""" % (RLM + "ليس كسلًا!" + RLM, RLM + "لماذا تؤجّل إذن؟" + RLM)
+""" % (RLM + "لماذا نؤجّل" + RLM, RLM + "مهامّنا؟" + RLM)
 
 
 def main():
