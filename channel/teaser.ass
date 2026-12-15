@@ -1,0 +1,16 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Top,Noto Kufi Arabic,92,&H0045C8F5,&H00FFFFFF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,7,0,8,40,40,330,1
+Style: Sub,Noto Kufi Arabic,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,6,0,8,40,40,470,1
+Style: Cta,Noto Kufi Arabic,62,&H00FFFFFF,&H00FFFFFF,&H002828C8,&H002828C8,1,0,0,0,100,100,0,0,3,22,0,2,40,40,330,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:58.00,Top,,0,0,0,,‏طالب لم ينم ١١ يومًا‏
+Dialogue: 0,0:00:00.00,0:00:58.00,Sub,,0,0,0,,‏ماذا حدث لدماغه؟‏
+Dialogue: 0,0:00:01.50,0:00:58.00,Cta,,0,0,0,,‏القصة كاملة على يوتيوب‏
