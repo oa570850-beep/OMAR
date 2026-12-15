@@ -1,0 +1,53 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Noto Kufi Arabic,58,&H0078D7FF,&H0078D7FF,&H00201814,&H64140E0A,1,0,0,0,100,100,0,0,3,16,0,8,80,80,50,178
+Style: Chapter,Noto Kufi Arabic,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,178
+Style: ChapterBox,Noto Kufi Arabic,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,178
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:03.30,0:00:14.23,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١٨٤٨‏
+Dialogue: 2,0:00:59.35,0:01:02.35,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل الأول: الانفجار‏
+Dialogue: 1,0:01:02.45,0:01:11.62,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏فينياس غيج‏
+Dialogue: 1,0:01:12.12,0:01:20.55,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏أكفأ رئيس عمّال‏
+Dialogue: 1,0:01:31.22,0:01:39.02,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١١٠ سم - ٦ كغ‏
+Dialogue: 1,0:01:39.52,0:01:50.45,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١٣ سبتمبر - ٤:٣٠‏
+Dialogue: 1,0:02:15.22,0:02:22.05,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٢٥ مترًا‏
+Dialogue: 2,0:02:22.45,0:02:25.45,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل الثاني: الرجل الذي لم يمت‏
+Dialogue: 1,0:02:53.88,0:03:02.93,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏«لديك هنا عملٌ يكفيك»‏
+Dialogue: 1,0:03:11.73,0:03:20.78,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏د. جون هارلو‏
+Dialogue: 1,0:03:21.28,0:03:30.33,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏غيبوبة‏
+Dialogue: 1,0:03:46.18,0:03:57.10,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١٠ أسابيع‏
+Dialogue: 2,0:04:08.58,0:04:11.58,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل الثالث: لم يعد هو‏
+Dialogue: 1,0:04:17.60,0:04:25.40,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏سريع الغضب‏
+Dialogue: 1,0:04:48.93,0:05:01.10,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏«لم يعد غيج هو غيج»‏
+Dialogue: 1,0:05:01.60,0:05:07.53,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏فما الذي ذهب؟‏
+Dialogue: 1,0:05:08.03,0:05:18.33,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏متحف الغرائب‏
+Dialogue: 2,0:05:26.05,0:05:29.05,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل الرابع: ماذا يوجد خلف جبهتك؟‏
+Dialogue: 1,0:05:29.15,0:05:30.83,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏ماذا أصاب القضيب؟‏
+Dialogue: 1,0:05:31.33,0:05:44.75,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏الفصّ الجبهي‏
+Dialogue: 1,0:05:45.25,0:05:53.68,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏المدير التنفيذي‏
+Dialogue: 1,0:06:02.48,0:06:11.53,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏المكابح‏
+Dialogue: 1,0:06:28.63,0:06:37.68,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏أنطونيو داماسيو‏
+Dialogue: 1,0:06:56.03,0:07:06.60,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏المشاعر تساعدنا على الاختيار‏
+Dialogue: 2,0:07:07.00,0:07:10.00,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل الخامس: هل اكتملت مكابحك؟‏
+Dialogue: 1,0:07:23.70,0:07:36.50,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏حتى سنّ ٢٥ تقريبًا‏
+Dialogue: 1,0:07:47.18,0:07:57.48,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏النوم يقوّي المكابح‏
+Dialogue: 1,0:07:57.98,0:08:11.05,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏عُدَّ إلى ١٠‏
+Dialogue: 2,0:08:11.45,0:08:14.45,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل السادس: المفاجأة‏
+Dialogue: 1,0:08:22.35,0:08:33.28,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏تشيلي - ١٨٥٢‏
+Dialogue: 1,0:08:43.95,0:08:53.63,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏تخطيط وصبر وانضباط‏
+Dialogue: 1,0:09:08.68,0:09:18.35,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏اللدونة العصبية‏
+Dialogue: 2,0:09:34.20,0:09:37.20,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الخاتمة‏
+Dialogue: 1,0:09:44.48,0:09:54.15,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١٨٢٣ - ١٨٦٠‏
+Dialogue: 1,0:09:54.65,0:10:03.07,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏جامعة هارفارد‏
+Dialogue: 1,0:10:13.75,0:10:24.05,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏دماغك يتغيّر‏
+Dialogue: 1,0:10:24.55,0:10:33.60,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏ماذا تختار؟‏
+Dialogue: 1,0:10:34.10,0:10:49.30,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏اشترك‏
