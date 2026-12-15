@@ -69,20 +69,27 @@ def split_chapter(wav, words):
         b = [0] + target + [total]
         return [b[i + 1] - b[i] for i in range(n)], total
     INF = float("inf")
-    # التكلفة: البعد عن الموضع المتوقَّع من نسبة الكلمات (أثبت إيقاعًا في التجربة)
+    rate = W_ / total
+    # التكلفة: البعد عن الموضع المتوقَّع من نسبة الكلمات، مع منع مشهد أقصر من ثلثي مدته المتوقعة تقريبًا
     cost = lambda j, i: (cands[j][0] - target[i]) ** 2
+    ok = lambda d, i: d >= 0.65 * words[i] / rate
     dp = [[INF] * m for _ in range(n - 1)]
     bk = [[-1] * m for _ in range(n - 1)]
     for j in range(m):
-        dp[0][j] = cost(j, 0)
+        if ok(cands[j][0], 0):
+            dp[0][j] = cost(j, 0)
     for i in range(1, n - 1):
-        best, bj = INF, -1
         for j in range(m):
-            if j >= 1 and dp[i - 1][j - 1] < best:
-                best, bj = dp[i - 1][j - 1], j - 1
-            if best < INF:
-                dp[i][j], bk[i][j] = best + cost(j, i), bj
-    j = min(range(m), key=lambda k: dp[n - 2][k])
+            for k in range(j):
+                if dp[i - 1][k] < INF and ok(cands[j][0] - cands[k][0], i):
+                    v = dp[i - 1][k] + cost(j, i)
+                    if v < dp[i][j]:
+                        dp[i][j], bk[i][j] = v, k
+    last = [j for j in range(m) if dp[n - 2][j] < INF and ok(total - cands[j][0], n - 1)]
+    if not last:  # لا حلّ بالقيد: قسمة بالكلمات
+        b = [0] + target + [total]
+        return [b[i + 1] - b[i] for i in range(n)], total
+    j = min(last, key=lambda k: dp[n - 2][k])
     cuts = []
     for i in range(n - 2, -1, -1):
         cuts.append(cands[j][0])

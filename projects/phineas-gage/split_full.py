@@ -1,7 +1,7 @@
 """تقسيم التعليق الصوتي الكامل (audio/narration_full.wav) إلى:
 - audio/intro.wav: جملة المقدمة الحماسية (حتى أول وقفة واضحة بعد ثانية واحدة)،
 - audio/ch0.wav … ch7.wav: فصول القصة، عند منتصف الوقفة التي تفصل كل فصل عن الذي يليه.
-الاستعمال: python3 split_full.py [ثانية نهاية المقدمة يدويًا]
+الاستعمال: python3 split_full.py [نهاية المقدمة] [بداية القصة]  (بالثواني، يدويًا)
 """
 import os
 import re
@@ -34,7 +34,9 @@ def intro_end():
 
 
 def main():
-    if len(sys.argv) > 1:
+    if len(sys.argv) > 2:
+        a, b = float(sys.argv[1]), float(sys.argv[2])
+    elif len(sys.argv) > 1:
         a = b = float(sys.argv[1])
     else:
         a, b = intro_end()
