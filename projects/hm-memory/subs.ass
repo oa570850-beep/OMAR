@@ -13,12 +13,12 @@ Style: ChapterBox,Noto Kufi Arabic,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H0000000
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 1,0:00:03.30,0:00:10.27,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏هنري - ١٩٥٣‏
-Dialogue: 1,0:00:10.77,0:00:17.22,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏الحُصين‏
-Dialogue: 1,0:00:23.14,0:00:28.05,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏ينسى بعد دقائق‏
-Dialogue: 1,0:00:33.97,0:00:38.88,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏كلّ لقاء هو الأول‏
-Dialogue: 1,0:00:39.38,0:00:47.89,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏اختبار المرآة‏
-Dialogue: 1,0:00:52.78,0:01:00.26,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏يتحسّن… ولا يتذكّر‏
-Dialogue: 1,0:01:05.66,0:01:13.14,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏نوعان من الذاكرة‏
-Dialogue: 1,0:01:21.11,0:01:27.56,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١٩٢٦ - ٢٠٠٨‏
-Dialogue: 1,0:01:28.06,0:01:36.91,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏ما الذكرى التي لا تنساها؟‏
+Dialogue: 1,0:00:04.93,0:00:12.58,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏هنري - ١٩٥٣‏
+Dialogue: 1,0:00:13.08,0:00:21.84,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏الحُصين‏
+Dialogue: 1,0:00:26.54,0:00:29.53,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏ينسى بعد دقائق‏
+Dialogue: 1,0:00:36.39,0:00:41.26,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏كلّ لقاء هو الأول‏
+Dialogue: 1,0:00:41.76,0:00:52.37,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏اختبار المرآة‏
+Dialogue: 1,0:00:57.26,0:01:03.41,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏يتحسّن… ولا يتذكّر‏
+Dialogue: 1,0:01:08.87,0:01:15.55,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏نوعان من الذاكرة‏
+Dialogue: 1,0:01:24.67,0:01:30.81,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١٩٢٦ - ٢٠٠٨‏
+Dialogue: 1,0:01:31.31,0:01:39.38,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏ما الذكرى التي لا تنساها؟‏
