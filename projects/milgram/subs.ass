@@ -1,0 +1,72 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Noto Kufi Arabic,58,&H0078D7FF,&H0078D7FF,&H00201814,&H64140E0A,1,0,0,0,100,100,0,0,3,16,0,8,80,80,50,178
+Style: Chapter,Noto Kufi Arabic,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,178
+Style: ChapterBox,Noto Kufi Arabic,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,178
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:15.71,0:00:22.07,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏«أرجوك، تابع»‏
+Dialogue: 1,0:00:30.77,0:00:39.82,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٤٥٠ فولت‏
+Dialogue: 2,0:00:51.48,0:00:54.48,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل الأول: سؤالٌ بعد الحرب‏
+Dialogue: 1,0:00:54.58,0:01:00.83,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١٩٦١‏
+Dialogue: 1,0:01:01.33,0:01:10.35,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏محاكمة أيخمان‏
+Dialogue: 1,0:01:10.85,0:01:18.11,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏«كنتُ أنفّذ الأوامر فقط»‏
+Dialogue: 1,0:01:31.17,0:01:38.80,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏ستانلي ميلغرام‏
+Dialogue: 2,0:01:45.25,0:01:48.25,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل الثاني: الإعلان‏
+Dialogue: 1,0:01:48.35,0:01:53.70,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏دراسة عن الذاكرة‏
+Dialogue: 1,0:02:02.14,0:02:11.55,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏جامعة ييل‏
+Dialogue: 1,0:02:12.05,0:02:16.87,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏السيد والاس‏
+Dialogue: 1,0:02:17.37,0:02:24.33,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏معلّم ومتعلّم‏
+Dialogue: 1,0:02:34.38,0:02:43.45,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏قرعة مزوّرة‏
+Dialogue: 1,0:02:50.94,0:03:02.54,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏«قلبي ضعيف»‏
+Dialogue: 2,0:03:02.94,0:03:05.94,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل الثالث: آلة الصدمات‏
+Dialogue: 1,0:03:09.84,0:03:16.73,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١٥ ← ٤٥٠ فولت‏
+Dialogue: 1,0:03:17.23,0:03:27.23,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏XXX‏
+Dialogue: 1,0:03:27.73,0:03:38.57,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٤٥ فولت‏
+Dialogue: 1,0:03:39.07,0:03:47.96,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏آلة مزيّفة‏
+Dialogue: 1,0:03:48.46,0:03:58.78,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏سماءٌ ← زرقاء‏
+Dialogue: 1,0:04:03.91,0:04:10.14,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٧٥ فولت‏
+Dialogue: 1,0:04:10.64,0:04:17.98,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١٥٠ فولت‏
+Dialogue: 1,0:04:18.48,0:04:24.16,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏«هل نتوقّف؟»‏
+Dialogue: 2,0:04:24.56,0:04:27.56,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل الرابع: «أرجوك، تابع»‏
+Dialogue: 1,0:04:27.66,0:04:31.04,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏«أرجوك، تابع»‏
+Dialogue: 1,0:04:31.54,0:04:36.60,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٤ جمل‏
+Dialogue: 1,0:04:49.11,0:04:56.84,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏«أنا المسؤول»‏
+Dialogue: 1,0:04:59.86,0:05:05.58,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٢٧٠ فولت‏
+Dialogue: 1,0:05:06.08,0:05:10.92,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٣٠٠ فولت‏
+Dialogue: 1,0:05:11.42,0:05:17.86,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٣٣٠ فولت‏
+Dialogue: 2,0:05:37.61,0:05:40.61,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل الخامس: النتيجة الصادمة‏
+Dialogue: 1,0:05:40.71,0:05:45.33,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏توقّعات الخبراء‏
+Dialogue: 1,0:05:45.83,0:05:56.46,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١ من كل ١٠٠٠‏
+Dialogue: 1,0:05:59.90,0:06:07.70,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٤٠ من ٤٠‏
+Dialogue: 1,0:06:08.20,0:06:17.93,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٦٥٪‏
+Dialogue: 1,0:06:18.43,0:06:29.29,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏مثلي ومثلك‏
+Dialogue: 1,0:06:35.35,0:06:46.76,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏كيف فعلتُ ذلك؟‏
+Dialogue: 1,0:06:47.26,0:06:56.05,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏الحالة الوكيلة‏
+Dialogue: 1,0:07:05.47,0:07:11.42,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏خطوةٌ صغيرة… ثم أخرى‏
+Dialogue: 2,0:07:11.82,0:07:14.82,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل السادس: متى يعصي الناس؟‏
+Dialogue: 1,0:07:14.92,0:07:23.13,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏أكثر من ٢٠ تجربة‏
+Dialogue: 1,0:07:23.63,0:07:29.28,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٤٠٪‏
+Dialogue: 1,0:07:29.78,0:07:45.66,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٢٠٪‏
+Dialogue: 1,0:07:54.19,0:08:04.80,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١٠٪‏
+Dialogue: 2,0:08:16.56,0:08:19.56,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل السابع: المفاجأة‏
+Dialogue: 1,0:08:19.66,0:08:23.14,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏طاعة عمياء؟‏
+Dialogue: 1,0:08:23.64,0:08:30.31,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏جينا بيري‏
+Dialogue: 1,0:08:40.26,0:08:51.59,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏«ليس لديك خيار»‏
+Dialogue: 1,0:08:52.09,0:08:57.45,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏رفضوا!‏
+Dialogue: 1,0:08:57.95,0:09:07.54,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏يخدمون العلم‏
+Dialogue: 2,0:09:23.10,0:09:26.10,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الخاتمة‏
+Dialogue: 1,0:09:26.20,0:09:35.11,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏لجان الأخلاقيات‏
+Dialogue: 1,0:09:35.61,0:09:42.99,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏«أنا المسؤول»‏
+Dialogue: 1,0:09:43.49,0:09:50.40,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏عند أيّ فولت؟‏
+Dialogue: 1,0:09:50.90,0:10:02.50,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏اشترك في القناة‏
+Dialogue: 1,0:10:03.00,0:10:06.37,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏فعّل الجرس‏
+Dialogue: 1,0:10:06.87,0:10:13.58,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏ضع إعجابًا‏
