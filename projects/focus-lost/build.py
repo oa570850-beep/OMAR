@@ -106,7 +106,13 @@ def timeline(ch, narr):
     for c in chapters:
         idx = [i for i, x in enumerate(ch) if x == c]
         words = [len(narr[i].split()) for i in idx]
-        if have_audio:
+        cuts_f = os.path.join(DIR, "audio", f"cuts{c}.json")
+        if have_audio and os.path.exists(cuts_f):  # قطع يدوية
+            import json as _j
+            tot = duration(os.path.join(DIR, "audio", f"ch{c}.wav"))
+            bb = [0.0] + _j.load(open(cuts_f)) + [tot]
+            d = [bb[i + 1] - bb[i] for i in range(len(words))]
+        elif have_audio:
             d, _ = split_chapter(os.path.join(DIR, "audio", f"ch{c}.wav"), words)
         else:
             d = [w / RATE + 0.8 for w in words]
