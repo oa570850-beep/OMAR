@@ -188,3 +188,77 @@ def write_script(DIR, TITLE, HOOK_BIG, HOOK_VOICE, HOOK_DESC, CHAPTERS, S):
     open(os.path.join(DIR, "voiceover_prompt.md"), "w", encoding="utf-8").write("".join(p))
     print(len(S), "scenes,", words, "words")
 desk_lamp, armchair = E.desk_lamp, E.armchair
+
+
+# ---------- عناصر قصص الجريمة ----------
+POLICE_BLUE = (40, 60, 110)
+ROBBER = dict(glasses=False, scarf=False, coat=(70, 70, 80))
+COP = dict(glasses=False, scarf=False, coat=POLICE_BLUE)
+
+
+def police(cv, x, gy, h=900, face=0, **kw):
+    """شرطي: معطف أزرق وقبّعة."""
+    kw.setdefault("mouth", "flat")
+    o, head, r = character(cv, x, gy, h=h, face=face, **dict(COP, **kw))
+    hx, hy = head
+    cv.rrect(hx - 1.05 * r, hy - 1.25 * r, hx + 1.05 * r, hy - 0.55 * r, 0.3 * r, fill=POLICE_BLUE, w=5)
+    cv.rect(hx - 1.25 * r, hy - 0.7 * r, hx + 1.25 * r, hy - 0.5 * r, fill=(25, 30, 50), w=4)
+    cv.circle(hx, hy - 0.92 * r, 0.18 * r, fill=GOLD, w=3)
+    cv.circle(x - 0.06 * h if face == 0 else x, gy - 0.5 * h, 0.03 * h, fill=GOLD, w=3)
+    return o, head, r
+
+
+def lemon(cv, x, y, s=1.0):
+    cv.ell(x, y, 110 * s, 80 * s, fill=(250, 220, 60), w=6 * s)
+    cv.ell(x + 108 * s, y, 18 * s, 14 * s, fill=(240, 205, 50), w=4 * s)
+    cv.ell(x - 30 * s, y - 30 * s, 30 * s, 14 * s, fill=(255, 245, 170), out=None)
+    cv.poly([(x - 100 * s, y - 40 * s), (x - 150 * s, y - 90 * s), (x - 70 * s, y - 70 * s)], fill=(110, 180, 80), w=4 * s)
+
+
+def cctv(cv, x, y, s=1.0, face=1):
+    cv.rect(x - 10 * s, y - 80 * s, x + 10 * s, y, fill=(120, 120, 130), w=4 * s)
+    cv.rot_rect(x + face * 80 * s, y + 26 * s, 170 * s, 70 * s, 20 * face, fill=(230, 230, 236), lw=5 * s)
+    cv.circle(x + face * 150 * s, y + 46 * s, 22 * s, fill=(30, 30, 40), w=4 * s)
+    cv.circle(x + face * 20 * s, y + 8 * s, 9 * s, fill=RED, out=None)
+
+
+def bank(cv, x0, x1, top, gy, label="BANK"):
+    cv.poly([(x0 - 40, top + 160), ((x0 + x1) / 2, top), (x1 + 40, top + 160)], fill=(220, 214, 200), w=6)
+    cv.rect(x0 - 40, top + 160, x1 + 40, top + 220, fill=(210, 204, 190), w=6)
+    n = 5
+    for k in range(n):
+        cx = x0 + 40 + k * (x1 - x0 - 80) / (n - 1)
+        cv.rect(cx - 26, top + 220, cx + 26, gy - 40, fill=(236, 232, 220), w=5)
+    cv.rect(x0 - 60, gy - 40, x1 + 60, gy, fill=(200, 194, 180), w=6)
+    text(cv, (x0 + x1) / 2, top + 105, label, 64)
+
+
+def money_bag(cv, x, y, s=1.0):
+    cv.circle(x, y, 90 * s, fill=(200, 170, 110), w=6 * s)
+    cv.poly([(x - 40 * s, y - 80 * s), (x + 40 * s, y - 80 * s), (x + 20 * s, y - 120 * s), (x - 20 * s, y - 120 * s)], fill=(200, 170, 110), w=5 * s)
+    text(cv, x, y + 10 * s, "$", 100 * s, color=(90, 130, 60))
+
+
+def bars(cv, x0, y0, x1, y1, n=6, c=(70, 74, 84)):
+    for k in range(n + 1):
+        x = x0 + k * (x1 - x0) / n
+        cv.rect(x - 10, y0, x + 10, y1, fill=c, w=3)
+    cv.rect(x0 - 10, y0, x1 + 10, y0 + 24, fill=c, w=3)
+    cv.rect(x0 - 10, y1 - 24, x1 + 10, y1, fill=c, w=3)
+
+
+def painting(cv, cx, cy, w=300, h=420, frame=GOLD, lisa=True):
+    cv.rect(cx - w / 2 - 30, cy - h / 2 - 30, cx + w / 2 + 30, cy + h / 2 + 30, fill=frame, w=6)
+    cv.vgrad((cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), (110, 130, 90), (70, 60, 40))
+    cv.rect(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, w=4)
+    if lisa:
+        cv.poly([(cx - w * 0.42, cy + h / 2), (cx - w * 0.25, cy + h * 0.05), (cx + w * 0.25, cy + h * 0.05), (cx + w * 0.42, cy + h / 2)], fill=(60, 40, 30), out=None)
+        cv.ell(cx, cy - h * 0.12, w * 0.24, h * 0.2, fill=(70, 46, 30), out=None)
+        cv.ell(cx, cy - h * 0.1, w * 0.15, h * 0.15, fill=(220, 180, 130), out=None)
+        cv.arc(cx, cy - h * 0.06, w * 0.05, 20, 160, w=3, c=(120, 70, 50))
+
+
+def empty_wall(cv, cx, cy, w=300, h=420):
+    for dx, dy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
+        cv.circle(cx + dx * w / 2, cy + dy * h / 2, 12, fill=(90, 90, 96), w=3)
+    cv.rect(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, fill=(0, 0, 0, 30), out=None)
