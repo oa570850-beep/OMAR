@@ -45,7 +45,13 @@ def s00():  # الخطّاف: خزنة وماس وساندويتش
     cv.save("scene_00.png", vig=0.6)
 
 
-def s01():  # المبنى وتحته الخزنة
+def s01():  # تابعونا بعد المقدمة
+    cv = Canvas()
+    follow_end(cv, seed=4)
+    cv.save("scene_01.png", vig=0.45)
+
+
+def s02():  # المبنى وتحته الخزنة
     cv = Canvas()
     day_sky(cv, ground=900, sun=(880, 220))
     bank(cv, 160, 920, 300, 900, label="DIAMOND")
@@ -53,10 +59,10 @@ def s01():  # المبنى وتحته الخزنة
     cv.rect(140, 1180, 940, 1800, fill=(50, 54, 64), w=6)
     vault_door(cv, 540, 1490, 220)
     cv.arrow(540, 940, 540, 1150, c=GOLD, w=12, head=34)
-    cv.save("scene_01.png")
+    cv.save("scene_02.png")
 
 
-def s02():  # طبقات الحماية
+def s03():  # طبقات الحماية
     cv = Canvas()
     basement(cv, 2)
     vault_door(cv, 540, 1000, 300)
@@ -72,20 +78,20 @@ def s02():  # طبقات الحماية
     cv.arc(930, 1340, 26, 180, 360, w=8, c=OUT)
     cv.rrect(300, 1500, 780, 1680, 40, fill=GOLD, w=6)
     text(cv, 540, 1590, "١٠ طبقات", 90)
-    cv.save("scene_02.png", vig=0.5)
+    cv.save("scene_03.png", vig=0.5)
 
 
-def s03():  # التاجر المزيف
+def s04():  # التاجر المزيف
     cv = Canvas()
     room(cv, floor_y=FLOOR, seed=3, wall0=(150, 140, 120), wall1=(210, 200, 180))
     character(cv, 380, 1780, h=1000, face=1, arms=((60, 90), (110, 85)), mouth="grin", **LEO)
     cv.rrect(500, 1250, 680, 1380, 14, fill=(90, 60, 40), w=5)
     o, head, r = character(cv, 860, 1780, h=900, face=-1, arms=((100, 95), (80, 85)), mouth="smile", glasses=False, scarf=False, coat=(60, 60, 70))
     cap(cv, head, r, face=0, color=(40, 40, 50))
-    cv.save("scene_03.png")
+    cv.save("scene_04.png")
 
 
-def s04():  # يدرس المخطط
+def s05():  # يدرس المخطط
     cv = Canvas()
     room(cv, floor_y=FLOOR, seed=4, wall0=(60, 64, 80), wall1=(100, 104, 120))
     cv.rect(120, 340, 960, 980, fill=(240, 236, 220), w=6)
@@ -96,10 +102,10 @@ def s04():  # يدرس المخطط
     for x, y in ((260, 860), (480, 880), (880, 380)):
         cv.circle(x, y, 14, fill=RED, w=3)
     character(cv, 540, 1800, h=860, face=0, arms=((100, 95), (-150, -170)), mouth="smile", brows="raised", **LEO)
-    cv.save("scene_04.png")
+    cv.save("scene_05.png")
 
 
-def s05():  # ينزلون إلى القبو
+def s06():  # ينزلون إلى القبو
     cv = Canvas()
     basement(cv, 5)
     stairs_down(cv, 0, 500, n=8, dx=130, dy=110, c0=(90, 90, 100))
@@ -108,10 +114,10 @@ def s05():  # ينزلون إلى القبو
         x, gy = idx * 130 + 80, 500 + idx * 110
         o, head, r = character(cv, x, gy, h=560, face=1, arms=((-20, -40), (100, 85)), legs=((60, 100), (100, 80)), mouth="flat", **THIEF)
         cv.poly([(x + 70, gy - 360), (x + 340, gy - 440), (x + 340, gy - 260)], fill=(255, 240, 170, 80), out=None)
-    cv.save("scene_05.png", vig=0.65)
+    cv.save("scene_06.png", vig=0.65)
 
 
-def s06():  # صناديق مفتوحة وماس
+def s07():  # صناديق مفتوحة وماس
     cv = Canvas()
     basement(cv, 6)
     for k in range(20):
@@ -124,10 +130,10 @@ def s06():  # صناديق مفتوحة وماس
     for x, y in ((340, 1290), (480, 1270), (640, 1290), (760, 1280), (560, 1240)):
         diamond(cv, x, y, s=1.0)
     text(cv, 540, 1540, "$100M", 120, color=GOLD, stroke=5)
-    cv.save("scene_06.png", vig=0.55)
+    cv.save("scene_07.png", vig=0.55)
 
 
-def s07():  # يرمون الكيس في الغابة
+def s08():  # يرمون الكيس في الغابة
     cv = Canvas()
     cv.vgrad((0, 0, W, H), (14, 18, 40), (30, 40, 60))
     cv.circle(860, 260, 60, fill=(240, 236, 210), out=None)
@@ -139,10 +145,10 @@ def s07():  # يرمون الكيس في الغابة
     car(cv, 700, 1600, s=1.6, color=(60, 60, 70), face=-1)
     trash_bag(cv, 300, 1440, s=1.4)
     motion_lines(cv, 460, 1400, n=3, dx=60)
-    cv.save("scene_07.png", vig=0.6)
+    cv.save("scene_08.png", vig=0.6)
 
 
-def s08():  # صاحب الأرض يجد الكيس
+def s09():  # صاحب الأرض يجد الكيس
     cv = Canvas()
     day_sky(cv, ground=FLOOR, sun=(900, 240))
     for k in range(4):
@@ -154,23 +160,23 @@ def s08():  # صاحب الأرض يجد الكيس
     cv.glow(760, 1200, 200, (255, 240, 170), 200)
     sandwich(cv, 760, 1200, s=0.9)
     folder(cv, 620, 1300, 760, 1400, label=None)
-    cv.save("scene_08.png")
+    cv.save("scene_09.png")
 
 
-def s09():  # السجن والماس المفقود
+def s10():  # السجن والماس المفقود
     cv = Canvas()
     dark_bg(cv, (40, 40, 46), (20, 20, 24))
     character(cv, 540, 1800, h=1000, face=0, arms=((-150, -170), (-30, -10)), mouth="wavy", brows="worried", **LEO)
     bars(cv, 100, 760, 980, 1840, n=7)
     diamond(cv, 540, 460, s=2.2)
     question(cv, 760, 360, 200, c=GOLD)
-    cv.save("scene_09.png", vig=0.55)
+    cv.save("scene_10.png", vig=0.55)
 
 
-def s10():  # تابعني
+def s11():  # تابعني
     cv = Canvas()
     follow_end(cv, seed=10)
-    cv.save("scene_10.png", vig=0.45)
+    cv.save("scene_11.png", vig=0.45)
 
 
-ALL = [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10]
+ALL = [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11]
