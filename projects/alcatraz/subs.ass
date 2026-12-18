@@ -1,0 +1,71 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Noto Kufi Arabic,62,&H0078D7FF,&H0078D7FF,&H00201814,&H64140E0A,1,0,0,0,100,100,0,0,3,16,0,8,60,60,230,178
+Style: Chapter,Noto Kufi Arabic,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,178
+Style: ChapterBox,Noto Kufi Arabic,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,178
+Style: Cap,Noto Kufi Arabic,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,9,5,2,60,60,560,178
+Style: CapC,Noto Kufi Arabic,92,&H0045C8FF,&H0045C8FF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,9,5,2,60,60,560,178
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:02.30,0:00:11.61,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏ألكاتراز - ١٩٦٢‏
+Dialogue: 1,0:00:12.11,0:00:18.82,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏ثلاثة سجناء‏
+Dialogue: 1,0:00:19.32,0:00:29.26,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏ملاعق مشحوذة‏
+Dialogue: 1,0:00:29.76,0:00:37.33,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏رؤوس مزيّفة‏
+Dialogue: 1,0:00:37.83,0:00:45.17,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏ليلة الهروب‏
+Dialogue: 1,0:00:45.67,0:00:50.14,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏قارب من المعاطف‏
+Dialogue: 1,0:00:50.64,0:00:57.60,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏الزنازين فارغة‏
+Dialogue: 1,0:00:58.10,0:01:05.47,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏لم يُعثر عليهم‏
+Dialogue: 1,0:01:05.97,0:01:11.87,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏هل نجوا؟‏
+Dialogue: 1,0:01:12.37,0:01:17.47,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏تابعونا‏
+Dialogue: 3,0:00:02.00,0:00:03.62,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏عام ألف وتسعمئة‏
+Dialogue: 3,0:00:03.62,0:00:04.91,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏واثنين وستين‏
+Dialogue: 3,0:00:04.91,0:00:06.64,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏كان سجن ألكاتراز‏
+Dialogue: 3,0:00:06.64,0:00:08.15,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏جزيرة وسط مياه‏
+Dialogue: 3,0:00:08.15,0:00:09.87,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏باردة، يقولون إن‏
+Dialogue: 3,0:00:09.87,0:00:11.17,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أحدا لا يهرب‏
+Dialogue: 3,0:00:11.17,0:00:11.60,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏منها‏
+Dialogue: 3,0:00:12.02,0:00:13.64,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لكن ثلاثة سجناء‏
+Dialogue: 3,0:00:13.64,0:00:15.16,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏قرروا المحاولة‏
+Dialogue: 3,0:00:15.46,0:00:16.95,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏سنخرج من هنا‏
+Dialogue: 3,0:00:16.95,0:00:18.81,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏مهما كلف الأمر!‏
+Dialogue: 3,0:00:19.23,0:00:21.84,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏فحفروا جدران زنازينهم‏
+Dialogue: 3,0:00:21.84,0:00:23.45,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏بملاعق مشحوذة‏
+Dialogue: 3,0:00:23.45,0:00:24.82,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏شهورا طويلة‏
+Dialogue: 3,0:00:24.82,0:00:25.69,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏كل ليلة‏
+Dialogue: 3,0:00:25.99,0:00:29.25,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏بهدوء الحارس قريب‏
+Dialogue: 3,0:00:29.67,0:00:31.38,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏وصنعوا رؤوسا مزيفة‏
+Dialogue: 3,0:00:31.38,0:00:32.99,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏من الورق والصابون‏
+Dialogue: 3,0:00:32.99,0:00:34.32,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏ليخدعوا الحراس‏
+Dialogue: 3,0:00:34.62,0:00:36.04,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏كلهم نائمون‏
+Dialogue: 3,0:00:36.04,0:00:37.32,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏ليلة هادئة‏
+Dialogue: 3,0:00:37.74,0:00:39.27,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏وفي ليلة الهروب‏
+Dialogue: 3,0:00:39.27,0:00:40.90,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏تسلقوا إلى السطح‏
+Dialogue: 3,0:00:40.90,0:00:42.64,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏ونزلوا إلى الشاطئ‏
+Dialogue: 3,0:00:42.94,0:00:43.59,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أسرعوا!‏
+Dialogue: 3,0:00:43.59,0:00:44.61,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏قبل أن يدور‏
+Dialogue: 3,0:00:44.61,0:00:45.16,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏الضوء!‏
+Dialogue: 3,0:00:45.59,0:00:46.95,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏ومن خمسين معطفا‏
+Dialogue: 3,0:00:46.95,0:00:48.58,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏مطريا، صنعوا قاربا‏
+Dialogue: 3,0:00:48.58,0:00:50.13,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏وأبحروا في الظلام‏
+Dialogue: 3,0:00:50.55,0:00:51.47,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏وفي الصباح‏
+Dialogue: 3,0:00:51.47,0:00:53.51,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏اقترب الحارس من السرير‏
+Dialogue: 3,0:00:53.80,0:00:55.56,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏هذا رأس مزيف!‏
+Dialogue: 3,0:00:55.56,0:00:57.59,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏الزنازين فارغة!‏
+Dialogue: 3,0:00:58.01,0:00:59.79,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏بحثت الشرطة سنوات‏
+Dialogue: 3,0:00:59.79,0:01:01.45,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏طويلة، ولم تجدهم‏
+Dialogue: 3,0:01:01.45,0:01:02.39,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏حتى اليوم‏
+Dialogue: 3,0:01:02.69,0:01:03.72,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لا أثر لهم‏
+Dialogue: 3,0:01:03.72,0:01:05.46,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏كأن البحر ابتلعهم‏
+Dialogue: 3,0:01:05.88,0:01:08.52,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏برأيك، هل نجوا؟‏
+Dialogue: 3,0:01:08.52,0:01:10.28,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏اكتب لي في‏
+Dialogue: 3,0:01:10.28,0:01:11.86,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏التعليقات‏
+Dialogue: 3,0:01:12.28,0:01:13.81,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لا تنسوا متابعة‏
+Dialogue: 3,0:01:13.81,0:01:16.17,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏القناة، لتدعمونا ونستمر‏

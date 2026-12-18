@@ -118,7 +118,7 @@ def timeline(ch, narr):
             d = [w / RATE + 0.8 for w in words]
         d[-1] += GAP  # فاصل بعد الفصل
         if c == chapters[-1]:
-            d[-1] += 1.5  # ذيل للنهاية
+            d[-1] += 0.3  # ذيل للنهاية
         starts[c] = t
         durs += d
         t += sum(d)
@@ -148,6 +148,46 @@ ANIM_PY = os.path.join(DIR, "..", "daily-common", "anim.py")
 FPS_A = 12
 
 
+LINES = os.path.join(DIR, "audio", "lines.json")
+
+
+def load_lines():
+    return json.load(open(LINES, encoding="utf-8")) if os.path.exists(LINES) else None
+
+
+_ENV = {}
+
+
+def envelope():
+    """شدة صوت ch0.wav لكل إطار تحريك (12 إطارًا في الثانية)."""
+    if "e" not in _ENV:
+        with wave.open(os.path.join(DIR, "audio", "ch0.wav")) as w:
+            sr, nch = w.getframerate(), w.getnchannels()
+            x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32)
+        x = x.reshape(-1, nch).mean(1) / 32768
+        hop = sr // FPS_A
+        n = len(x) // hop
+        _ENV["e"] = np.sqrt((x[:n * hop].reshape(n, hop) ** 2).mean(1))
+    return _ENV["e"]
+
+
+def talk_spec(n, dur):
+    """ملف حوار المشهد n: من يتكلّم ومتى (بالنسبة لبداية المشهد)، وشدة الصوت لكل إطار."""
+    L = load_lines()
+    if not L:
+        return None
+    tl = json.load(open(os.path.join(DIR, "timeline.json")))
+    s0 = sum(tl["durations"][:n - 1])
+    segs = [[l["t0"] - s0, l["t1"] - s0, l["char"]] for l in L if l["scene"] == n and l["char"] is not None]
+    e = envelope()
+    i0 = int(round(s0 * FPS_A))
+    seg = e[i0:i0 + int(round(dur * FPS_A)) + 1]
+    pk = float(np.percentile(e[e > 0.005], 95)) if (e > 0.005).any() else 1.0
+    path = os.path.join(DIR, "scenes", f"talk_{n:02d}.json")
+    json.dump({"segs": segs, "env": [round(float(v / pk), 3) for v in seg]}, open(path, "w"))
+    return path
+
+
 def animate(n, dur, fade_in=False, fade_out=False):
     src = os.path.join(DIR, "images", f"scene_{n:02d}.png")
     dst = os.path.join(DIR, "scenes", f"scene_{n:02d}.mp4")
@@ -155,7 +195,11 @@ def animate(n, dur, fade_in=False, fade_out=False):
         cfg = json.load(open(ANIM_CFG))
         fr = os.path.join(DIR, "scenes", f"frames_{n:02d}")
         subprocess.run(["rm", "-rf", fr])
-        sh(["python3", ANIM_PY, DIR, str(n), f"{dur:.3f}", fr] + (["walk"] if n in cfg.get("walk", []) else []))
+        env = dict(os.environ)
+        tk = talk_spec(n, dur)
+        if tk:
+            env["ANIM_TALK"] = tk
+        sh(["python3", ANIM_PY, DIR, str(n), f"{dur:.3f}", fr] + (["walk"] if n in cfg.get("walk", []) else []), env=env)
         if not os.path.exists(os.path.join(fr, "static")):
             vf = motion(n, dur).replace(f"d={int(round(dur * FPS))}:", "d=1:").replace(f":fps={FPS}", f":fps={FPS_A}")
             vf = vf.replace(f"on/{int(round(dur * FPS)) - 1}", f"on/{max(1, int(round(dur * FPS_A)) - 1)}")
@@ -239,6 +283,7 @@ Style: Title,Noto Kufi Arabic,62,&H0078D7FF,&H0078D7FF,&H00201814,&H64140E0A,1,0
 Style: Chapter,Noto Kufi Arabic,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,178
 Style: ChapterBox,Noto Kufi Arabic,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,178
 Style: Cap,Noto Kufi Arabic,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,9,5,2,60,60,560,178
+Style: CapC,Noto Kufi Arabic,92,&H0045C8FF,&H0045C8FF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,9,5,2,60,60,560,178
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -314,6 +359,23 @@ def chunks(words, n=3):
 
 
 def captions(ch, durs, offset):
+    L = load_lines()
+    if L:  # توقيت دقيق لكل جملة من ملف الحوار؛ كلام الشخصيات بالذهبي
+        out = []
+        for l in L:
+            groups = chunks(l["text"].split())
+            texts = [TASHKEEL.sub("", " ".join(g)).replace("…", "").strip().rstrip(".،,") for g in groups]
+            wts = [max(1, len(x)) for x in texts]
+            acc, W_ = 0, sum(wts)
+            span = l["t1"] - l["t0"]
+            st = "Cap" if l["narrator"] else "CapC"
+            for txt, w in zip(texts, wts):
+                g0 = offset + l["t0"] + span * acc / W_
+                acc += w
+                g1 = offset + l["t0"] + span * acc / W_
+                pop = r"{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}"
+                out.append(f"Dialogue: 3,{ts(g0)},{ts(max(g1, g0 + 0.25))},{st},,0,0,0,,{pop}{rtl(txt)}\n")
+        return out
     _, narr, _, _ = parse()
     lines, t = [], offset
     starts = {}

@@ -2,6 +2,7 @@
 
 يعيد رسم المشهد لكل إطار، ويغلّف دالة character فيحرّك الشخصيات:
 - الشخصية الأولى في المشهد (الرئيسية) تتكلّم: فمها ينفتح وينغلق مع الإيقاع.
+  وإن مُرِّر ملف حوار (ANIM_TALK) تتكلّم الشخصية صاحبة الجملة فقط، وفمها يتبع شدة صوتها.
 - كل الشخصيات تتنفّس (اهتزاز خفيف)، وترمش كل بضع ثوانٍ، وتتمايل أذرعها قليلًا.
 - الذراع المرفوعة تلوّح.
 - اختياريًّا (walk): تدخل الشخصية الرئيسية ماشيةً من يسار الشاشة ثم تقف.
@@ -19,8 +20,10 @@ WALK_T = 1.4
 
 class Ctl:
     t = 0.0
+    i = 0
     idx = 0
     walk = False
+    talk = None  # {"segs": [[t0, t1, رقم الشخصية]], "env": [شدة الصوت لكل إطار]} من حوار المشروع
 
 
 def wrap(orig, closed_eye):
@@ -50,7 +53,13 @@ def wrap(orig, closed_eye):
                 else:
                     a[0] += 3 * math.sin(2 * math.pi * t / 2.0 + ph + j)
                     a[1] += 5 * math.sin(2 * math.pi * t / 2.0 + ph + j + 0.6)
-        if main and not walking:  # الكلام: الفم ينفتح وينغلق
+        if Ctl.talk is not None:  # الحوار: تتكلّم الشخصية صاحبة الجملة فقط، وفمها يتبع شدة صوتها
+            if not walking and any(a <= t < b and c == k for a, b, c in Ctl.talk["segs"]):
+                env = Ctl.talk["env"]
+                if Ctl.i < len(env) and env[Ctl.i] > 0.28:
+                    m = kw.get("mouth", "smile")
+                    kw["mouth"] = "flat" if m == "o" else "o"
+        elif main and not walking:  # الكلام: الفم ينفتح وينغلق
             m = kw.get("mouth", "smile")
             beat = math.sin(2 * math.pi * 4.2 * t) + 0.6 * math.sin(2 * math.pi * 2.3 * t + 1.1)
             if beat > 0.35:
@@ -78,9 +87,13 @@ def render(proj, n, dur, outdir, walk=False):
     lib._C.setup(outdir)
     name = os.path.join(outdir, f"scene_{n:02d}.png")
     Ctl.walk = walk
+    tp = os.environ.get("ANIM_TALK")
+    if tp and os.path.exists(tp):
+        import json
+        Ctl.talk = json.load(open(tp))
     nfr = max(1, int(round(dur * FPS_A)))
     for i in range(nfr):
-        Ctl.t, Ctl.idx = i / FPS_A, 0
+        Ctl.t, Ctl.i, Ctl.idx = i / FPS_A, i, 0
         fn()
         if i == 0 and Ctl.idx == 0:  # لا شخصيات: مشهد ثابت
             os.remove(name)
