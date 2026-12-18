@@ -15,6 +15,12 @@ from PIL import Image, ImageDraw  # noqa: E402
 import draw_all  # noqa: E402,F401  (English label on the follow button)
 import scenes as SC  # noqa: E402
 from lib import *  # noqa: E402,F401,F403
+import lib as LIBM  # noqa: E402
+
+sys.path.insert(0, os.path.join(DIR, "..", "en-common"))
+import en  # noqa: E402
+
+en.use(LIBM)
 
 FPS = 30
 L, P, D = SC.LUSTIG, SC.POISSON, SC.DEALER
@@ -259,12 +265,12 @@ def act10(cv, t, d):
 
 
 SCENES = {
-    1: (lambda cv: follow_bg(cv, 6), follow_act),
+    1: (en.follow_bg, en.follow_act),
     2: (bg02, act02), 3: (bg03, act03), 4: (bg04, act04), 5: (bg05, act05), 6: (bg06, act06),
     7: (bg07, act07), 8: (bg08, act08), 9: (bg09, act09), 10: (bg10, act10),
-    11: (lambda cv: follow_bg(cv, 8), follow_act),
+    11: (en.follow_bg, en.follow_act),
 }
-VIG = {7: 0.5, 8: 0.5, 10: 0.5, 1: 0.45, 11: 0.45}
+VIG = {7: 0.5, 8: 0.5, 10: 0.5, 1: 0.4, 11: 0.4}
 
 
 def render(n, dur, out, fade_in=False, fade_out=False):

@@ -16,6 +16,11 @@ def text_en(cv, x, y, s, size, **kw):  # the shared follow button says "تابع
 
 
 lib._C.text = text_en
+sys.path.insert(0, os.path.join(DIR, "..", "en-common"))
+import en  # noqa: E402
+
+en.use(lib)
+scenes.follow_end = en.follow_end  # the English channel's own subscribe scene
 
 from PIL import Image  # noqa: E402
 
