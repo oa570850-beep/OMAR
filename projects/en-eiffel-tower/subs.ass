@@ -14,69 +14,69 @@ Style: ChapterBox,Noto Sans,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 1,0:00:06.03,0:00:09.61,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}FOLLOW US
-Dialogue: 3,0:00:05.78,0:00:06.94,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BEFORE WE START,
-Dialogue: 3,0:00:06.96,0:00:08.30,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FOLLOW THE CHANNEL.
-Dialogue: 3,0:00:08.32,0:00:09.42,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IT REALLY HELPS
-Dialogue: 3,0:00:09.44,0:00:09.84,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}US.
-Dialogue: 1,0:00:10.11,0:00:17.95,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}PARIS, 1925
-Dialogue: 3,0:00:09.86,0:00:11.40,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PARIS, 1925. THE
-Dialogue: 3,0:00:11.42,0:00:12.95,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}EIFFEL TOWER WAS
-Dialogue: 3,0:00:12.97,0:00:14.75,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}RUSTING, AND FIXING
-Dialogue: 3,0:00:14.77,0:00:16.15,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IT WAS COSTING
-Dialogue: 3,0:00:16.17,0:00:17.24,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE CITY A
-Dialogue: 3,0:00:17.26,0:00:18.18,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FORTUNE.
-Dialogue: 1,0:00:18.45,0:00:23.54,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE CON MAN
-Dialogue: 3,0:00:18.20,0:00:19.06,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A CON MAN
-Dialogue: 3,0:00:19.08,0:00:20.63,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NAMED VICTOR LUSTIG
-Dialogue: 3,0:00:20.65,0:00:21.86,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}READ ABOUT IT…
-Dialogue: 3,0:00:21.88,0:00:22.74,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND HAD A
-Dialogue: 3,0:00:22.76,0:00:23.77,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CRAZY IDEA.
-Dialogue: 1,0:00:24.04,0:00:29.94,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}FAKE PAPERS
-Dialogue: 3,0:00:23.79,0:00:25.33,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HE FORGED GOVERNMENT
-Dialogue: 3,0:00:25.35,0:00:26.84,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PAPERS, AND INVITED
-Dialogue: 3,0:00:26.86,0:00:28.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SIX SCRAP METAL
-Dialogue: 3,0:00:28.10,0:00:29.12,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DEALERS TO A
-Dialogue: 3,0:00:29.14,0:00:30.17,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FANCY HOTEL.
-Dialogue: 1,0:00:30.44,0:00:36.81,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}TOP SECRET
-Dialogue: 3,0:00:30.19,0:00:31.17,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THERE, HE TOLD
-Dialogue: 3,0:00:31.19,0:00:32.16,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEM A SECRET:
-Dialogue: 3,0:00:32.18,0:00:33.16,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE CITY WOULD
-Dialogue: 3,0:00:33.18,0:00:34.16,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SELL THE TOWER
-Dialogue: 3,0:00:34.18,0:00:35.15,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FOR SCRAP… AND
-Dialogue: 3,0:00:35.17,0:00:35.98,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ONLY ONE OF
-Dialogue: 3,0:00:36.00,0:00:37.04,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEM WOULD WIN.
-Dialogue: 1,0:00:37.31,0:00:43.12,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE DEAL
-Dialogue: 3,0:00:37.06,0:00:38.42,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ONE DEALER, ANDRÉ
-Dialogue: 3,0:00:38.44,0:00:39.87,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}POISSON, WANTED IT
-Dialogue: 3,0:00:39.89,0:00:41.05,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BADLY. HE PAID
-Dialogue: 3,0:00:41.07,0:00:42.23,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FOR THE TOWER…
-Dialogue: 3,0:00:42.25,0:00:43.35,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PLUS A BRIBE.
-Dialogue: 1,0:00:43.62,0:00:46.90,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}GONE!
-Dialogue: 3,0:00:43.37,0:00:44.65,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEN LUSTIG TOOK
-Dialogue: 3,0:00:44.67,0:00:45.82,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE MONEY, AND
-Dialogue: 3,0:00:45.84,0:00:47.13,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FLED TO AUSTRIA.
-Dialogue: 1,0:00:47.40,0:00:51.01,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}TOO EMBARRASSED
-Dialogue: 3,0:00:47.15,0:00:48.24,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BUT POISSON WAS
-Dialogue: 3,0:00:48.26,0:00:49.54,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SO EMBARRASSED, HE
-Dialogue: 3,0:00:49.56,0:00:50.60,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NEVER TOLD THE
-Dialogue: 3,0:00:50.62,0:00:51.24,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}POLICE.
-Dialogue: 1,0:00:51.51,0:00:56.81,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}AGAIN?!
-Dialogue: 3,0:00:51.26,0:00:52.41,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SO LUSTIG CAME
-Dialogue: 3,0:00:52.43,0:00:53.59,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BACK TO PARIS…
-Dialogue: 3,0:00:53.61,0:00:54.63,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND TRIED TO
-Dialogue: 3,0:00:54.65,0:00:55.80,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SELL THE TOWER
-Dialogue: 3,0:00:55.82,0:00:57.04,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ALL OVER AGAIN!
-Dialogue: 1,0:00:57.31,0:01:02.32,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}ESCAPED AGAIN
-Dialogue: 3,0:00:57.06,0:00:58.05,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THIS TIME, A
-Dialogue: 3,0:00:58.07,0:00:59.19,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DEALER WENT TO
-Dialogue: 3,0:00:59.21,0:01:00.40,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE POLICE. BUT
-Dialogue: 3,0:01:00.42,0:01:01.92,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}LUSTIG ESCAPED… ONCE
-Dialogue: 3,0:01:01.94,0:01:02.55,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AGAIN.
-Dialogue: 1,0:01:02.82,0:01:10.80,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}FOLLOW FOR MORE
-Dialogue: 3,0:01:02.57,0:01:03.83,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WOULD YOU HAVE
-Dialogue: 3,0:01:03.85,0:01:05.10,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FALLEN FOR IT?
-Dialogue: 3,0:01:05.12,0:01:06.10,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TELL ME IN
-Dialogue: 3,0:01:06.12,0:01:07.58,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE COMMENTS, AND
-Dialogue: 3,0:01:07.60,0:01:08.93,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FOLLOW FOR MORE
-Dialogue: 3,0:01:08.95,0:01:10.13,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TRUE STORIES.
+Dialogue: 1,0:00:02.30,0:00:05.88,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}FOLLOW US
+Dialogue: 3,0:00:02.05,0:00:03.21,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BEFORE WE START,
+Dialogue: 3,0:00:03.23,0:00:04.57,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FOLLOW THE CHANNEL.
+Dialogue: 3,0:00:04.59,0:00:05.69,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IT REALLY HELPS
+Dialogue: 3,0:00:05.71,0:00:06.11,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}US.
+Dialogue: 1,0:00:06.38,0:00:14.22,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}PARIS, 1925
+Dialogue: 3,0:00:06.13,0:00:07.67,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PARIS, 1925. THE
+Dialogue: 3,0:00:07.69,0:00:09.22,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}EIFFEL TOWER WAS
+Dialogue: 3,0:00:09.24,0:00:11.02,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}RUSTING, AND FIXING
+Dialogue: 3,0:00:11.04,0:00:12.42,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IT WAS COSTING
+Dialogue: 3,0:00:12.44,0:00:13.51,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE CITY A
+Dialogue: 3,0:00:13.53,0:00:14.45,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FORTUNE.
+Dialogue: 1,0:00:14.72,0:00:19.80,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE CON MAN
+Dialogue: 3,0:00:14.47,0:00:15.33,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A CON MAN
+Dialogue: 3,0:00:15.35,0:00:16.90,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NAMED VICTOR LUSTIG
+Dialogue: 3,0:00:16.92,0:00:18.13,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}READ ABOUT IT…
+Dialogue: 3,0:00:18.15,0:00:19.01,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND HAD A
+Dialogue: 3,0:00:19.03,0:00:20.04,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CRAZY IDEA.
+Dialogue: 1,0:00:20.30,0:00:26.21,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}FAKE PAPERS
+Dialogue: 3,0:00:20.05,0:00:21.60,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HE FORGED GOVERNMENT
+Dialogue: 3,0:00:21.62,0:00:23.11,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PAPERS, AND INVITED
+Dialogue: 3,0:00:23.13,0:00:24.35,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SIX SCRAP METAL
+Dialogue: 3,0:00:24.37,0:00:25.39,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DEALERS TO A
+Dialogue: 3,0:00:25.41,0:00:26.44,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FANCY HOTEL.
+Dialogue: 1,0:00:26.71,0:00:33.08,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}TOP SECRET
+Dialogue: 3,0:00:26.46,0:00:27.44,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THERE, HE TOLD
+Dialogue: 3,0:00:27.46,0:00:28.43,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEM A SECRET:
+Dialogue: 3,0:00:28.45,0:00:29.43,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE CITY WOULD
+Dialogue: 3,0:00:29.45,0:00:30.43,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SELL THE TOWER
+Dialogue: 3,0:00:30.45,0:00:31.42,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FOR SCRAP… AND
+Dialogue: 3,0:00:31.44,0:00:32.25,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ONLY ONE OF
+Dialogue: 3,0:00:32.27,0:00:33.31,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEM WOULD WIN.
+Dialogue: 1,0:00:33.58,0:00:39.39,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE DEAL
+Dialogue: 3,0:00:33.33,0:00:34.69,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ONE DEALER, ANDRÉ
+Dialogue: 3,0:00:34.71,0:00:36.14,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}POISSON, WANTED IT
+Dialogue: 3,0:00:36.16,0:00:37.32,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BADLY. HE PAID
+Dialogue: 3,0:00:37.34,0:00:38.50,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FOR THE TOWER…
+Dialogue: 3,0:00:38.52,0:00:39.62,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PLUS A BRIBE.
+Dialogue: 1,0:00:39.89,0:00:43.17,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}GONE!
+Dialogue: 3,0:00:39.64,0:00:40.92,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEN LUSTIG TOOK
+Dialogue: 3,0:00:40.94,0:00:42.09,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE MONEY, AND
+Dialogue: 3,0:00:42.11,0:00:43.40,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FLED TO AUSTRIA.
+Dialogue: 1,0:00:43.67,0:00:47.28,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}TOO EMBARRASSED
+Dialogue: 3,0:00:43.42,0:00:44.51,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BUT POISSON WAS
+Dialogue: 3,0:00:44.53,0:00:45.81,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SO EMBARRASSED, HE
+Dialogue: 3,0:00:45.83,0:00:46.87,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NEVER TOLD THE
+Dialogue: 3,0:00:46.89,0:00:47.51,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}POLICE.
+Dialogue: 1,0:00:47.78,0:00:53.08,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}AGAIN?!
+Dialogue: 3,0:00:47.53,0:00:48.68,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SO LUSTIG CAME
+Dialogue: 3,0:00:48.70,0:00:49.86,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BACK TO PARIS…
+Dialogue: 3,0:00:49.88,0:00:50.90,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND TRIED TO
+Dialogue: 3,0:00:50.92,0:00:52.07,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SELL THE TOWER
+Dialogue: 3,0:00:52.09,0:00:53.31,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ALL OVER AGAIN!
+Dialogue: 1,0:00:53.58,0:00:58.59,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}ESCAPED AGAIN
+Dialogue: 3,0:00:53.33,0:00:54.32,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THIS TIME, A
+Dialogue: 3,0:00:54.34,0:00:55.46,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DEALER WENT TO
+Dialogue: 3,0:00:55.48,0:00:56.67,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE POLICE. BUT
+Dialogue: 3,0:00:56.69,0:00:58.19,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}LUSTIG ESCAPED… ONCE
+Dialogue: 3,0:00:58.21,0:00:58.82,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AGAIN.
+Dialogue: 1,0:00:59.09,0:01:07.07,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}FOLLOW FOR MORE
+Dialogue: 3,0:00:58.84,0:01:00.10,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WOULD YOU HAVE
+Dialogue: 3,0:01:00.12,0:01:01.37,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FALLEN FOR IT?
+Dialogue: 3,0:01:01.39,0:01:02.37,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TELL ME IN
+Dialogue: 3,0:01:02.39,0:01:03.85,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE COMMENTS, AND
+Dialogue: 3,0:01:03.87,0:01:05.20,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FOLLOW FOR MORE
+Dialogue: 3,0:01:05.22,0:01:06.40,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TRUE STORIES.

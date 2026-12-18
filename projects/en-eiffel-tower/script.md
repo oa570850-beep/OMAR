@@ -2,11 +2,11 @@
 
 - **Format:** YouTube Shorts / TikTok / Reels, vertical 9:16 (1080x1920)
 - **Scenes:** 11 + hook
-- **Words:** 168 (about 65 s)
+- **Words:** 159 (about 61 s)
 
 ## Hook
 - **Big text:** HE SOLD THE | EIFFEL TOWER!
-- **Voice:** This man sold the Eiffel Tower… and then, he tried to sell it again.
+- **Voice:** He sold the Eiffel Tower!
 - **Scene:** The Eiffel Tower glowing at night, a grinning con man in a top hat in front of it, holding a money bag.
 
 ## Scene 1

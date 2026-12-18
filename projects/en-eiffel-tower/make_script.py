@@ -7,7 +7,7 @@ DIR = os.path.dirname(os.path.abspath(__file__))
 
 TITLE = "He Sold the Eiffel Tower… Then Tried to Sell It Again"
 HOOK_BIG = ("HE SOLD THE", "EIFFEL TOWER!")
-HOOK_VOICE = "This man sold the Eiffel Tower… and then, he tried to sell it again."
+HOOK_VOICE = "He sold the Eiffel Tower!"
 HOOK_DESC = "The Eiffel Tower glowing at night, a grinning con man in a top hat in front of it, holding a money bag."
 
 S = [

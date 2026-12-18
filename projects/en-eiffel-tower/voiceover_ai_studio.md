@@ -8,12 +8,12 @@
 
 ## Style
 ```
-Read like a warm, curious storyteller telling a true story to a friend. Calm, slightly slow pace, clear American English. Excited on the first line, friendly on the follow line, slow down and lower your voice a little at each "…", and smile on the last line.
+Read like a warm, curious storyteller telling a true story to a friend. Calm, slightly slow pace, clear American English. Say the first line fast and punchy (under 2 seconds), friendly on the follow line, slow down and lower your voice a little at each "…", and smile on the last line.
 ```
 
 ## Script
 ```
-This man sold the Eiffel Tower… and then, he tried to sell it again.
+He sold the Eiffel Tower!
 
 Before we start, follow the channel. It really helps us.
 Paris, 1925. The Eiffel Tower was rusting, and fixing it was costing the city a fortune.

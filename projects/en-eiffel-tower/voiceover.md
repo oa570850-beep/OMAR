@@ -3,7 +3,7 @@
 Warm, curious male storyteller, US English, slightly fast (Shorts pace). Excited on the hook, friendly on the follow line, slower and lower on each reveal (…), smiling on the last line.
 
 ```
-This man sold the Eiffel Tower… and then, he tried to sell it again.
+He sold the Eiffel Tower!
 
 Before we start, follow the channel. It really helps us.
 Paris, 1925. The Eiffel Tower was rusting, and fixing it was costing the city a fortune.
