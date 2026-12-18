@@ -48,7 +48,7 @@
 ```
 🧭 Welcome to Tales & Adventures!
 
-A con man who sold the Eiffel Tower. A hijacker who jumped out of a plane and vanished forever. A sailor who survived 438 days lost at sea.
+A con man who sold the Eiffel Tower. A $100 million diamond heist ruined by half a sandwich. A hijacker who jumped out of a plane and vanished forever.
 
 Here, Sketch the storyteller takes you on the wildest TRUE adventures in history: daring escapes, epic survivals, genius con men, impossible heists and mysteries that were never solved. All animated, short, fun, and 100% real.
 
