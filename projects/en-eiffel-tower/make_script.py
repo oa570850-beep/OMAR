@@ -11,8 +11,6 @@ HOOK_VOICE = "He sold the Eiffel Tower!"
 HOOK_DESC = "The Eiffel Tower glowing at night, a grinning con man in a top hat in front of it, holding a money bag."
 
 S = [
-    ("Before we start, follow the channel. It really helps us.",
-     "FOLLOW US", "Sami waves at the viewer and points to the follow button."),
     ("Paris, 1925. The Eiffel Tower was rusting, and fixing it was costing the city a fortune.",
      "PARIS, 1925", "The Eiffel Tower with rust patches, coins falling away from it."),
     ("A con man named Victor Lustig read about it… and had a crazy idea.",
@@ -23,6 +21,8 @@ S = [
      "TOP SECRET", "Lustig whispering to dealers around a hotel table, a TOP SECRET folder."),
     ("One dealer, André Poisson, wanted it badly. He paid for the tower… plus a bribe.",
      "THE DEAL", "Poisson handing Lustig a money bag; Lustig smiling."),
+    ("But before we see what happened next, follow the channel. It really helps us.",
+     "FOLLOW US", "Sketch tips his hat and points to the subscribe button."),
     ("Then Lustig took the money, and fled to Austria.",
      "GONE!", "A car speeding away at night with money bags."),
     ("But Poisson was so embarrassed, he never told the police.",

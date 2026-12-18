@@ -6,7 +6,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Big,Noto Sans,120,&H0000D4FF,&H0045C8FF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,12,8,8,40,40,250,1
+Style: Big,Noto Sans,120,&H0028C4FF,&H0045C8FF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,12,8,8,40,40,250,1
 Style: Line,Noto Sans,120,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,12,8,8,40,40,420,1
 
 [Events]

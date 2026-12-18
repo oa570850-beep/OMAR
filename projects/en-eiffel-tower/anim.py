@@ -273,7 +273,12 @@ SCENES = {
 VIG = {7: 0.5, 8: 0.5, 10: 0.5, 1: 0.4, 11: 0.4}
 
 
+# video position -> scene id: the follow scene (1) sits mid-reel, right after the deal (6)
+ORDER = [2, 3, 4, 5, 6, 1, 7, 8, 9, 10, 11]
+
+
 def render(n, dur, out, fade_in=False, fade_out=False):
+    n = ORDER[n - 1]
     bgf, act = SCENES[n]
     cv = Canvas()
     bgf(cv)
