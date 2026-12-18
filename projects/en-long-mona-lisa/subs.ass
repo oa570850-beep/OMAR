@@ -1,0 +1,230 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Noto Sans,44,&H00181414,&H00181414,&H0028C4FF,&H64000000,1,0,0,0,100,100,0,0,3,12,0,8,60,60,34,1
+Style: Chapter,Noto Sans,92,&H00181414,&H00181414,&H0028C4FF,&H64000000,1,0,0,0,100,100,0,0,3,26,0,5,80,80,0,1
+Style: Cap,Noto Sans,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,1,7,4,2,80,80,64,1
+Style: Dlg,Noto Sans,54,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,1,6,3,2,140,140,48,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:02.30,0:00:10.56,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}PARIS, AUGUST 22, 1911
+Dialogue: 3,0:00:02.00,0:00:04.76,Dlg,,0,0,0,,{\c&H8EE08E&}BÉROUD:{\c&HFFFFFF&} Guard! Where is the Mona Lisa?
+Dialogue: 3,0:00:04.91,0:00:08.03,Dlg,,0,0,0,,{\c&HE0C080&}GUARD:{\c&HFFFFFF&} The photographers took her, monsieur. She'll be back soon.
+Dialogue: 3,0:00:08.18,0:00:10.68,Dlg,,0,0,0,,{\c&H8EE08E&}BÉROUD:{\c&HFFFFFF&} Then go and check. Now!
+Dialogue: 1,0:00:11.06,0:00:17.80,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE LOUVRE MUSEUM
+Dialogue: 3,0:00:11.08,0:00:14.34,Dlg,,0,0,0,,{\c&HE0C080&}GUARD:{\c&HFFFFFF&} Chief! She's not with the photographers! She's not anywhere!
+Dialogue: 3,0:00:14.49,0:00:17.93,Dlg,,0,0,0,,{\c&H6060FF&}CHIEF LÉPINE:{\c&HFFFFFF&} Close every door. Nobody leaves the Louvre!
+Dialogue: 1,0:00:18.30,0:00:31.59,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}VINCENZO PERUGGIA
+Dialogue: 3,0:00:18.33,0:00:20.51,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} They searched the whole world for her. But
+Dialogue: 3,0:00:20.53,0:00:22.37,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} she was with me, in my little room,
+Dialogue: 3,0:00:22.39,0:00:24.65,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} under my bed, for more than two years.
+Dialogue: 3,0:00:24.80,0:00:27.59,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} My name is Vincenzo Peruggia. And this is how
+Dialogue: 3,0:00:27.61,0:00:30.49,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} I stole the most famous painting on Earth.
+Dialogue: 2,0:00:31.94,0:00:34.79,Chapter,,0,0,0,,{\fad(250,300)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}{\fs46}CHAPTER 1\N{\fs92}THE GLASS MAN
+Dialogue: 1,0:00:34.89,0:00:38.20,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE LOUVRE, 1910
+Dialogue: 3,0:00:31.79,0:00:35.16,Dlg,,0,0,0,,{\c&HE0C080&}GUARD:{\c&HFFFFFF&} Careful with that glass, Italian! That's the Mona Lisa!
+Dialogue: 3,0:00:35.31,0:00:38.33,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} Don't worry. I built this box for her myself.
+Dialogue: 1,0:00:38.70,0:00:53.41,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}AN ITALIAN IN PARIS
+Dialogue: 3,0:00:38.73,0:00:40.44,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} I came to Paris from a small
+Dialogue: 3,0:00:40.46,0:00:42.63,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} village in the north of Italy. Paris
+Dialogue: 3,0:00:42.65,0:00:45.42,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} was beautiful... but not kind to Italians.
+Dialogue: 3,0:00:45.57,0:00:48.10,Dlg,,0,0,0,,{\c&HC0E0A0&}MAN:{\c&HFFFFFF&} Hey, macaroni! Go back to your country!
+Dialogue: 3,0:00:48.25,0:00:50.08,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} They laughed at me. They called me
+Dialogue: 3,0:00:50.10,0:00:51.82,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} names. But one day, all of Paris
+Dialogue: 3,0:00:51.84,0:00:53.54,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} would be talking about me.
+Dialogue: 1,0:00:53.91,0:01:02.98,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}A GLASS FITTER
+Dialogue: 3,0:00:53.94,0:00:56.19,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} In 1910, the Louvre hired me to put
+Dialogue: 3,0:00:56.21,0:00:59.30,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} its most famous paintings behind glass. I learned
+Dialogue: 3,0:00:59.32,0:01:03.10,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} every door, every staircase... and every guard's habits.
+Dialogue: 1,0:01:03.48,0:01:16.72,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}"NAPOLEON STOLE THEM"
+Dialogue: 3,0:01:03.50,0:01:07.42,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} Look at this place. Raphael, Titian, Leonardo! Italian paintings,
+Dialogue: 3,0:01:07.44,0:01:10.40,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} all of them. Napoleon stole them from Italy!
+Dialogue: 3,0:01:10.55,0:01:11.84,Dlg,,0,0,0,,{\c&HC0C0C0&}WORKER:{\c&HFFFFFF&} Vincenzo, that was a hundred
+Dialogue: 3,0:01:11.86,0:01:13.46,Dlg,,0,0,0,,{\c&HC0C0C0&}WORKER:{\c&HFFFFFF&} years ago. Drink your coffee.
+Dialogue: 3,0:01:13.61,0:01:15.20,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} One day, my friend, I will
+Dialogue: 3,0:01:15.22,0:01:16.85,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} take one of them home.
+Dialogue: 1,0:01:17.22,0:01:28.57,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}MONDAY: MUSEUM CLOSED
+Dialogue: 3,0:01:17.25,0:01:21.16,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} Monday, August 21st, 1911. On Mondays the Louvre is
+Dialogue: 3,0:01:21.18,0:01:25.58,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} closed for cleaning. No visitors. Only workers inside.
+Dialogue: 3,0:01:25.73,0:01:27.47,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} Workers... like me.
+Dialogue: 2,0:01:28.92,0:01:31.77,Chapter,,0,0,0,,{\fad(250,300)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}{\fs46}CHAPTER 2\N{\fs92}THE THEFT
+Dialogue: 1,0:01:31.87,0:01:37.33,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}7:00 AM
+Dialogue: 3,0:01:28.77,0:01:30.77,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} A white smock. Every worker in the
+Dialogue: 3,0:01:30.79,0:01:33.06,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} museum wears one. Nobody looks twice at
+Dialogue: 3,0:01:33.08,0:01:34.75,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} a man in a white smock.
+Dialogue: 3,0:01:34.90,0:01:36.02,Dlg,,0,0,0,,{\c&HC0C0C0&}WORKER:{\c&HFFFFFF&} Morning!
+Dialogue: 3,0:01:36.17,0:01:37.46,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} Good morning!
+Dialogue: 1,0:01:37.83,0:01:45.54,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE SALON CARRÉ
+Dialogue: 3,0:01:37.86,0:01:40.84,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} The Salon Carré. Empty. And there she is.
+Dialogue: 3,0:01:40.99,0:01:43.03,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} Four iron hooks. That's all that holds
+Dialogue: 3,0:01:43.05,0:01:45.67,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} her. Easy... easy... Mamma mia, she's heavy!
+Dialogue: 1,0:01:46.04,0:01:57.02,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}FOOTSTEPS
+Dialogue: 3,0:01:46.07,0:01:47.51,Dlg,,0,0,0,,{\c&HC0C0C0&}WORKER:{\c&HFFFFFF&} Hey! Have you seen the foreman?
+Dialogue: 3,0:01:47.53,0:01:49.23,Dlg,,0,0,0,,{\c&HC0C0C0&}WORKER:{\c&HFFFFFF&} I'm looking for him everywhere.
+Dialogue: 3,0:01:49.38,0:01:52.17,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} The foreman? No, no. Maybe downstairs.
+Dialogue: 3,0:01:52.32,0:01:53.97,Dlg,,0,0,0,,{\c&HC0C0C0&}WORKER:{\c&HFFFFFF&} Thanks. What a morning!
+Dialogue: 3,0:01:54.12,0:01:57.15,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} Mamma mia... my heart is beating like a drum.
+Dialogue: 1,0:01:57.52,0:02:07.24,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE SERVICE STAIRS
+Dialogue: 3,0:01:57.55,0:01:59.59,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} The frame and the glass stay here, on
+Dialogue: 3,0:01:59.61,0:02:02.12,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} the stairs. I only need the wooden panel.
+Dialogue: 3,0:02:02.27,0:02:05.62,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} Seventy-seven centimeters by fifty-three. Small enough
+Dialogue: 3,0:02:05.64,0:02:07.36,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} to hide under a smock.
+Dialogue: 1,0:02:07.74,0:02:21.31,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}A LOCKED DOOR
+Dialogue: 3,0:02:07.76,0:02:09.14,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} No, no, no! The door is
+Dialogue: 3,0:02:09.16,0:02:11.23,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} locked! And the handle is gone!
+Dialogue: 3,0:02:11.38,0:02:13.10,Dlg,,0,0,0,,{\c&H60B0FF&}PLUMBER:{\c&HFFFFFF&} Hey, you! What's the problem?
+Dialogue: 3,0:02:13.25,0:02:16.19,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} The door is stuck, and somebody took the handle.
+Dialogue: 3,0:02:16.34,0:02:17.86,Dlg,,0,0,0,,{\c&H60B0FF&}PLUMBER:{\c&HFFFFFF&} Again? Those idiots! Here, let
+Dialogue: 3,0:02:17.88,0:02:19.16,Dlg,,0,0,0,,{\c&H60B0FF&}PLUMBER:{\c&HFFFFFF&} me open it for you.
+Dialogue: 3,0:02:19.31,0:02:21.44,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} Thank you, my friend! Thank you!
+Dialogue: 1,0:02:21.81,0:02:31.30,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}OUT INTO THE STREET
+Dialogue: 3,0:02:21.84,0:02:23.95,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} And just like that, I walked out of the
+Dialogue: 3,0:02:23.97,0:02:26.35,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} Louvre with the Mona Lisa under my arm.
+Dialogue: 3,0:02:26.50,0:02:28.47,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} Nobody noticed she was missing. Not
+Dialogue: 3,0:02:28.49,0:02:30.20,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} that day. Not that night.
+Dialogue: 2,0:02:31.65,0:02:34.50,Chapter,,0,0,0,,{\fad(250,300)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}{\fs46}CHAPTER 3\N{\fs92}THE EMPTY WALL
+Dialogue: 1,0:02:34.60,0:02:43.42,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}TUESDAY MORNING
+Dialogue: 3,0:02:31.50,0:02:33.61,Dlg,,0,0,0,,{\c&H8EE08E&}BÉROUD:{\c&HFFFFFF&} Good morning! I've come to paint
+Dialogue: 3,0:02:33.63,0:02:35.52,Dlg,,0,0,0,,{\c&H8EE08E&}BÉROUD:{\c&HFFFFFF&} a copy of the Mona Lisa.
+Dialogue: 3,0:02:35.67,0:02:37.45,Dlg,,0,0,0,,{\c&H8EE08E&}BÉROUD:{\c&HFFFFFF&} But... where is she? There are
+Dialogue: 3,0:02:37.47,0:02:39.42,Dlg,,0,0,0,,{\c&H8EE08E&}BÉROUD:{\c&HFFFFFF&} only four hooks on the wall!
+Dialogue: 3,0:02:39.57,0:02:43.55,Dlg,,0,0,0,,{\c&HE0C080&}GUARD:{\c&HFFFFFF&} Relax, monsieur. The photographers borrow paintings all the time.
+Dialogue: 1,0:02:43.92,0:02:50.75,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE PHOTO STUDIO
+Dialogue: 3,0:02:43.95,0:02:46.31,Dlg,,0,0,0,,{\c&HE0C080&}GUARD:{\c&HFFFFFF&} Excuse me, do you have the Mona Lisa?
+Dialogue: 3,0:02:46.46,0:02:48.96,Dlg,,0,0,0,,{\c&HC0E0A0&}MAN:{\c&HFFFFFF&} The Mona Lisa? No. We haven't touched her.
+Dialogue: 3,0:02:49.11,0:02:50.88,Dlg,,0,0,0,,{\c&HE0C080&}GUARD:{\c&HFFFFFF&} Oh no. Oh, no, no, no!
+Dialogue: 1,0:02:51.25,0:03:04.32,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}60 POLICE OFFICERS
+Dialogue: 3,0:02:51.28,0:02:53.59,Dlg,,0,0,0,,{\c&H6060FF&}CHIEF LÉPINE:{\c&HFFFFFF&} Close the museum! Search every
+Dialogue: 3,0:02:53.61,0:02:56.26,Dlg,,0,0,0,,{\c&H6060FF&}CHIEF LÉPINE:{\c&HFFFFFF&} room, every closet, every roof!
+Dialogue: 3,0:02:56.41,0:02:58.10,Dlg,,0,0,0,,{\c&HFFB070&}POLICEMAN:{\c&HFFFFFF&} Chief! We found the frame and
+Dialogue: 3,0:02:58.12,0:03:00.30,Dlg,,0,0,0,,{\c&HFFB070&}POLICEMAN:{\c&HFFFFFF&} the glass, on the service stairs!
+Dialogue: 3,0:03:00.45,0:03:02.12,Dlg,,0,0,0,,{\c&H6060FF&}CHIEF LÉPINE:{\c&HFFFFFF&} Then the thief took only
+Dialogue: 3,0:03:02.14,0:03:04.44,Dlg,,0,0,0,,{\c&H6060FF&}CHIEF LÉPINE:{\c&HFFFFFF&} the painting. He planned this.
+Dialogue: 1,0:03:04.82,0:03:17.36,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}WHO IS RESPONSIBLE?
+Dialogue: 3,0:03:04.84,0:03:07.76,Dlg,,0,0,0,,{\c&H6060FF&}CHIEF LÉPINE:{\c&HFFFFFF&} And where is the director of the Louvre?
+Dialogue: 3,0:03:07.91,0:03:10.87,Dlg,,0,0,0,,{\c&HFFB070&}POLICEMAN:{\c&HFFFFFF&} On vacation, Chief. At the seaside.
+Dialogue: 3,0:03:11.02,0:03:13.98,Dlg,,0,0,0,,{\c&H6060FF&}CHIEF LÉPINE:{\c&HFFFFFF&} A painting this famous, stolen in the middle of
+Dialogue: 3,0:03:14.00,0:03:17.48,Dlg,,0,0,0,,{\c&H6060FF&}CHIEF LÉPINE:{\c&HFFFFFF&} the morning... Somebody will lose his job for this.
+Dialogue: 1,0:03:17.86,0:03:30.98,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE FINGERPRINT
+Dialogue: 3,0:03:17.88,0:03:19.45,Dlg,,0,0,0,,{\c&HD0A0FF&}BERTILLON:{\c&HFFFFFF&} There's a fingerprint on the
+Dialogue: 3,0:03:19.47,0:03:21.26,Dlg,,0,0,0,,{\c&HD0A0FF&}BERTILLON:{\c&HFFFFFF&} glass. A thumb. Very clear.
+Dialogue: 3,0:03:21.41,0:03:23.18,Dlg,,0,0,0,,{\c&H6060FF&}CHIEF LÉPINE:{\c&HFFFFFF&} Then find the man! You have
+Dialogue: 3,0:03:23.20,0:03:26.02,Dlg,,0,0,0,,{\c&H6060FF&}CHIEF LÉPINE:{\c&HFFFFFF&} thousands of fingerprints in your files!
+Dialogue: 3,0:03:26.17,0:03:28.76,Dlg,,0,0,0,,{\c&HD0A0FF&}BERTILLON:{\c&HFFFFFF&} Yes, but my cards are sorted by measurements,
+Dialogue: 3,0:03:28.78,0:03:31.10,Dlg,,0,0,0,,{\c&HD0A0FF&}BERTILLON:{\c&HFFFFFF&} not by prints. It could take years.
+Dialogue: 1,0:03:31.48,0:03:41.32,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE WHOLE WORLD IS TALKING
+Dialogue: 3,0:03:31.50,0:03:34.58,Dlg,,0,0,0,,{\c&HA0FFFF&}NEWSBOY:{\c&HFFFFFF&} Extra! Extra! The Mona Lisa stolen from the Louvre!
+Dialogue: 3,0:03:34.73,0:03:36.15,Dlg,,0,0,0,,{\c&HD0A0FF&}WOMAN:{\c&HFFFFFF&} Who would steal a painting?
+Dialogue: 3,0:03:36.17,0:03:37.67,Dlg,,0,0,0,,{\c&HD0A0FF&}WOMAN:{\c&HFFFFFF&} You can't even sell it!
+Dialogue: 3,0:03:37.82,0:03:41.45,Dlg,,0,0,0,,{\c&HC0E0A0&}MAN:{\c&HFFFFFF&} Maybe the Germans. Maybe a crazy millionaire in America!
+Dialogue: 1,0:03:41.82,0:03:49.94,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE EMPTY SPACE
+Dialogue: 3,0:03:41.85,0:03:44.25,Dlg,,0,0,0,,{\c&HD0A0FF&}WOMAN:{\c&HFFFFFF&} The museum is open again. Look, everyone
+Dialogue: 3,0:03:44.27,0:03:46.32,Dlg,,0,0,0,,{\c&HD0A0FF&}WOMAN:{\c&HFFFFFF&} is staring at the empty wall.
+Dialogue: 3,0:03:46.47,0:03:48.14,Dlg,,0,0,0,,{\c&HC0E0A0&}MAN:{\c&HFFFFFF&} Ha! More people come to see the hole
+Dialogue: 3,0:03:48.16,0:03:50.06,Dlg,,0,0,0,,{\c&HC0E0A0&}MAN:{\c&HFFFFFF&} than ever came to see the painting!
+Dialogue: 1,0:03:50.44,0:04:01.99,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}A MASTER CRIMINAL?
+Dialogue: 3,0:03:50.46,0:03:51.90,Dlg,,0,0,0,,{\c&HC0E0A0&}MAN:{\c&HFFFFFF&} They say it was a gang of
+Dialogue: 3,0:03:51.92,0:03:55.03,Dlg,,0,0,0,,{\c&HC0E0A0&}MAN:{\c&HFFFFFF&} master criminals. Professionals, with a secret plan!
+Dialogue: 3,0:03:55.18,0:03:57.64,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} A gang of master criminals? Ha! It was one
+Dialogue: 3,0:03:57.66,0:04:00.89,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} glass fitter, with a white smock and a screwdriver.
+Dialogue: 2,0:04:02.34,0:04:05.19,Chapter,,0,0,0,,{\fad(250,300)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}{\fs46}CHAPTER 4\N{\fs92}THE WRONG SUSPECTS
+Dialogue: 1,0:04:05.29,0:04:15.39,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}SEPTEMBER 1911: ARRESTED
+Dialogue: 3,0:04:02.19,0:04:05.22,Dlg,,0,0,0,,{\c&H6060FF&}CHIEF LÉPINE:{\c&HFFFFFF&} Guillaume Apollinaire. Poet. You once wrote that
+Dialogue: 3,0:04:05.24,0:04:07.64,Dlg,,0,0,0,,{\c&H6060FF&}CHIEF LÉPINE:{\c&HFFFFFF&} the Louvre should be burned down.
+Dialogue: 3,0:04:07.79,0:04:10.06,Dlg,,0,0,0,,{\c&H80D8FF&}APOLLINAIRE:{\c&HFFFFFF&} It was poetry, Chief! Just words!
+Dialogue: 3,0:04:10.21,0:04:12.97,Dlg,,0,0,0,,{\c&H6060FF&}CHIEF LÉPINE:{\c&HFFFFFF&} And your friend stole little statues from
+Dialogue: 3,0:04:12.99,0:04:15.52,Dlg,,0,0,0,,{\c&H6060FF&}CHIEF LÉPINE:{\c&HFFFFFF&} this very museum. Where are they?
+Dialogue: 1,0:04:15.89,0:04:26.77,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}PABLO PICASSO
+Dialogue: 3,0:04:15.92,0:04:19.01,Dlg,,0,0,0,,{\c&H6060FF&}CHIEF LÉPINE:{\c&HFFFFFF&} Pablo Picasso. Do you know this man?
+Dialogue: 3,0:04:19.16,0:04:20.25,Dlg,,0,0,0,,{\c&H8080FF&}PICASSO:{\c&HFFFFFF&} Him? No. I have never
+Dialogue: 3,0:04:20.27,0:04:21.58,Dlg,,0,0,0,,{\c&H8080FF&}PICASSO:{\c&HFFFFFF&} seen him in my life.
+Dialogue: 3,0:04:21.73,0:04:23.29,Dlg,,0,0,0,,{\c&H80D8FF&}APOLLINAIRE:{\c&HFFFFFF&} Pablo! We're best friends!
+Dialogue: 3,0:04:23.44,0:04:26.89,Dlg,,0,0,0,,{\c&H6060FF&}CHIEF LÉPINE:{\c&HFFFFFF&} Hm. Release them both. They don't have her.
+Dialogue: 1,0:04:27.27,0:04:42.36,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}A VISIT FROM THE POLICE
+Dialogue: 3,0:04:27.29,0:04:30.84,Dlg,,0,0,0,,{\c&HFFB070&}POLICEMAN:{\c&HFFFFFF&} Vincenzo Peruggia? You worked at the Louvre last year.
+Dialogue: 3,0:04:30.99,0:04:33.71,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} Yes, sir. I put glass on the paintings.
+Dialogue: 3,0:04:33.86,0:04:37.05,Dlg,,0,0,0,,{\c&HFFB070&}POLICEMAN:{\c&HFFFFFF&} And where were you on Monday, August 21st?
+Dialogue: 3,0:04:37.20,0:04:39.92,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} At work, in another place. Ask anyone.
+Dialogue: 3,0:04:40.07,0:04:42.49,Dlg,,0,0,0,,{\c&HFFB070&}POLICEMAN:{\c&HFFFFFF&} Fine. Thank you for your time.
+Dialogue: 1,0:04:42.86,0:04:54.49,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}SUBSCRIBE
+Dialogue: 3,0:04:42.89,0:04:44.92,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} The policeman stood one meter from
+Dialogue: 3,0:04:44.94,0:04:47.19,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} the Mona Lisa... and walked away.
+Dialogue: 3,0:04:47.34,0:04:49.29,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} So, did I keep her forever? Before
+Dialogue: 3,0:04:49.31,0:04:51.52,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} you find out, subscribe to the channel.
+Dialogue: 3,0:04:51.54,0:04:53.39,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} It really helps us. Grazie!
+Dialogue: 2,0:04:54.84,0:04:57.69,Chapter,,0,0,0,,{\fad(250,300)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}{\fs46}CHAPTER 5\N{\fs92}TWO YEARS IN A TRUNK
+Dialogue: 1,0:04:57.79,0:05:03.00,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}1911 - 1913
+Dialogue: 3,0:04:54.69,0:04:56.91,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} Twenty-eight months. Every night I locked the
+Dialogue: 3,0:04:56.93,0:04:58.92,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} door, opened the trunk, lifted the false
+Dialogue: 3,0:04:58.94,0:05:00.63,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} bottom... and looked at her.
+Dialogue: 3,0:05:00.78,0:05:03.12,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} And every night, she smiled at me.
+Dialogue: 1,0:05:03.50,0:05:15.15,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}NERVOUS
+Dialogue: 3,0:05:03.52,0:05:06.10,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} But I had no money. Paris was expensive, and
+Dialogue: 3,0:05:06.12,0:05:09.13,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} I was getting nervous. Every time someone knocked on
+Dialogue: 3,0:05:09.15,0:05:11.28,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} my door, I thought: this is it.
+Dialogue: 3,0:05:11.43,0:05:13.32,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} I had to finish what I started.
+Dialogue: 3,0:05:13.34,0:05:15.28,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} I had to take her to Italy.
+Dialogue: 1,0:05:15.65,0:05:25.29,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE LETTER
+Dialogue: 3,0:05:15.68,0:05:18.40,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} November 1913. Dear Mister Geri. I have
+Dialogue: 3,0:05:18.42,0:05:20.55,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} the Mona Lisa. I want to bring
+Dialogue: 3,0:05:20.57,0:05:23.43,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} her home to Italy, where she belongs.
+Dialogue: 3,0:05:23.58,0:05:25.42,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} Signed... Leonardo.
+Dialogue: 1,0:05:25.79,0:05:36.14,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}FLORENCE, ITALY
+Dialogue: 3,0:05:25.82,0:05:28.14,Dlg,,0,0,0,,{\c&HA0E0FF&}GERI:{\c&HFFFFFF&} Another madman, Poggi. Every week,
+Dialogue: 3,0:05:28.16,0:05:30.25,Dlg,,0,0,0,,{\c&HA0E0FF&}GERI:{\c&HFFFFFF&} someone has the Mona Lisa.
+Dialogue: 3,0:05:30.40,0:05:32.66,Dlg,,0,0,0,,{\c&HE0E070&}POGGI:{\c&HFFFFFF&} Maybe. But what if this one is real?
+Dialogue: 3,0:05:32.68,0:05:35.04,Dlg,,0,0,0,,{\c&HE0E070&}POGGI:{\c&HFFFFFF&} Tell him to bring it to Florence.
+Dialogue: 2,0:05:36.49,0:05:39.34,Chapter,,0,0,0,,{\fad(250,300)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}{\fs46}CHAPTER 6\N{\fs92}FLORENCE
+Dialogue: 1,0:05:39.44,0:05:45.78,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE TRAIN TO FLORENCE
+Dialogue: 3,0:05:36.34,0:05:39.06,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} December 1913. I took her home on the
+Dialogue: 3,0:05:39.08,0:05:42.01,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} train, in my trunk, under my shirts.
+Dialogue: 3,0:05:42.16,0:05:44.26,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} Five hundred thousand lire... and the
+Dialogue: 3,0:05:44.28,0:05:45.90,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} thanks of all of Italy.
+Dialogue: 1,0:05:46.28,0:05:54.90,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE HOTEL ROOM
+Dialogue: 3,0:05:46.30,0:05:49.09,Dlg,,0,0,0,,{\c&HA0E0FF&}GERI:{\c&HFFFFFF&} So, Signor Leonardo. Where is she?
+Dialogue: 3,0:05:49.24,0:05:51.08,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} In the trunk. Under the shoes, under
+Dialogue: 3,0:05:51.10,0:05:53.45,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} the shirts, under the false bottom. Here.
+Dialogue: 3,0:05:53.60,0:05:55.03,Dlg,,0,0,0,,{\c&HE0E070&}POGGI:{\c&HFFFFFF&} Mother of God...
+Dialogue: 1,0:05:55.40,0:06:08.31,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}IS IT REAL?
+Dialogue: 3,0:05:55.43,0:05:58.09,Dlg,,0,0,0,,{\c&HE0E070&}POGGI:{\c&HFFFFFF&} The Louvre stamp on the back. The old crack
+Dialogue: 3,0:05:58.11,0:06:00.80,Dlg,,0,0,0,,{\c&HE0E070&}POGGI:{\c&HFFFFFF&} in the wood. It's her. It's really her.
+Dialogue: 3,0:06:00.95,0:06:03.09,Dlg,,0,0,0,,{\c&HA0E0FF&}GERI:{\c&HFFFFFF&} We must take her to the museum, to
+Dialogue: 3,0:06:03.11,0:06:06.33,Dlg,,0,0,0,,{\c&HA0E0FF&}GERI:{\c&HFFFFFF&} compare her with photographs. Just for one hour.
+Dialogue: 3,0:06:06.48,0:06:08.43,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} Of course. I'll wait here.
+Dialogue: 1,0:06:08.81,0:06:15.08,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}ARRESTED
+Dialogue: 3,0:06:08.83,0:06:11.80,Dlg,,0,0,0,,{\c&HFFB070&}POLICEMAN:{\c&HFFFFFF&} Vincenzo Peruggia? You're under arrest!
+Dialogue: 3,0:06:11.95,0:06:13.41,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} Arrest? Me? I'm a hero! I
+Dialogue: 3,0:06:13.43,0:06:15.21,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} brought her back to Italy!
+Dialogue: 1,0:06:15.58,0:06:26.27,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE UFFIZI GALLERY
+Dialogue: 3,0:06:15.61,0:06:17.71,Dlg,,0,0,0,,{\c&HD0A0FF&}WOMAN:{\c&HFFFFFF&} Look at this line! Thousands of people
+Dialogue: 3,0:06:17.73,0:06:19.69,Dlg,,0,0,0,,{\c&HD0A0FF&}WOMAN:{\c&HFFFFFF&} came to the Uffizi to see her!
+Dialogue: 3,0:06:19.84,0:06:22.80,Dlg,,0,0,0,,{\c&HC0E0A0&}MAN:{\c&HFFFFFF&} The Mona Lisa, home in Florence, where Leonardo painted
+Dialogue: 3,0:06:22.82,0:06:25.17,Dlg,,0,0,0,,{\c&HC0E0A0&}MAN:{\c&HFFFFFF&} her. I never thought I'd see this day.
+Dialogue: 2,0:06:26.62,0:06:29.47,Chapter,,0,0,0,,{\fad(250,300)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}{\fs46}CHAPTER 7\N{\fs92}THIEF OR HERO?
+Dialogue: 1,0:06:29.57,0:06:37.11,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE TRUTH
+Dialogue: 3,0:06:26.47,0:06:29.75,Dlg,,0,0,0,,{\c&HE0E070&}POGGI:{\c&HFFFFFF&} You think Napoleon stole her? No. Leonardo himself
+Dialogue: 3,0:06:29.77,0:06:32.62,Dlg,,0,0,0,,{\c&HE0E070&}POGGI:{\c&HFFFFFF&} took her to France, four hundred years ago.
+Dialogue: 3,0:06:32.64,0:06:34.94,Dlg,,0,0,0,,{\c&HE0E070&}POGGI:{\c&HFFFFFF&} The King of France bought her.
+Dialogue: 3,0:06:35.09,0:06:37.24,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} What? Nobody told me that...
+Dialogue: 1,0:06:37.61,0:06:46.84,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE TRIAL, 1914
+Dialogue: 3,0:06:37.64,0:06:41.54,Dlg,,0,0,0,,{\c&HB0B0E0&}JUDGE:{\c&HFFFFFF&} Vincenzo Peruggia. You stole the Mona Lisa.
+Dialogue: 3,0:06:41.69,0:06:43.45,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} I did it for Italy!
+Dialogue: 3,0:06:43.60,0:06:46.97,Dlg,,0,0,0,,{\c&HB0B0E0&}JUDGE:{\c&HFFFFFF&} One year and fifteen days in prison.
+Dialogue: 1,0:06:47.34,0:06:55.99,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}JANUARY 1914
+Dialogue: 3,0:06:47.37,0:06:50.10,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} In the end, I spent only about seven months
+Dialogue: 3,0:06:50.12,0:06:53.07,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} in prison. Many Italians called me a hero.
+Dialogue: 3,0:06:53.22,0:06:56.12,Dlg,,0,0,0,,{\c&HD0A0FF&}WOMAN:{\c&HFFFFFF&} She's back! The Mona Lisa is back in Paris!
+Dialogue: 1,0:06:56.49,0:07:12.41,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THIEF OR HERO?
+Dialogue: 3,0:06:56.52,0:06:58.65,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} Before me, she was just one beautiful
+Dialogue: 3,0:06:58.67,0:07:01.01,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} painting among many. After me, she became
+Dialogue: 3,0:07:01.03,0:07:03.48,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} the most famous painting in the world.
+Dialogue: 3,0:07:03.63,0:07:05.30,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} So tell me. Was I a thief...
+Dialogue: 3,0:07:05.32,0:07:06.88,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} or a hero? Write it in the
+Dialogue: 3,0:07:06.90,0:07:09.81,Dlg,,0,0,0,,{\c&H28C4FF&}VINCENZO:{\c&HFFFFFF&} comments, and subscribe for more true stories.

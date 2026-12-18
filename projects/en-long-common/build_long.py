@@ -28,6 +28,11 @@ def duration(path):
     return float(sh(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path]).stdout)
 
 
+def words(narr):
+    """Narration text of a scene: a string, or a list of (speaker, line) for dialogue-only videos."""
+    return narr if isinstance(narr, str) else " ".join(x[1] for x in narr)
+
+
 def timeline(D, M):
     ch = [x[0] for x in M.S]
     chapters = sorted(set(ch))
@@ -40,7 +45,7 @@ def timeline(D, M):
             bb = [0.0] + json.load(open(os.path.join(D, "audio", f"cuts{c}.json"))) + [tot]
             d = [bb[i + 1] - bb[i] for i in range(len(items))]
         else:
-            d = [len(x[1].split()) / RATE + 0.6 for x in items]
+            d = [len(words(x[1]).split()) / RATE + 0.6 for x in items]
         d[-1] += GAP
         if c == chapters[-1]:
             d[-1] += 1.5
@@ -79,6 +84,7 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: Title,Noto Sans,44,&H00181414,&H00181414,&H0028C4FF,&H64000000,1,0,0,0,100,100,0,0,3,12,0,8,60,60,34,1
 Style: Chapter,Noto Sans,92,&H00181414,&H00181414,&H0028C4FF,&H64000000,1,0,0,0,100,100,0,0,3,26,0,5,80,80,0,1
 Style: Cap,Noto Sans,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,1,7,4,2,80,80,64,1
+Style: Dlg,Noto Sans,54,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,1,6,3,2,140,140,48,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -104,8 +110,30 @@ def captions(text, start, dur, n=3):
     return out
 
 
+def dialogue_caps(M, sl, start, n=9):
+    """Dialogue captions: the speaker's name in their color, then the line (long lines split in chunks of ~n words)."""
+    out = []
+    for ln in sl:
+        words_ = ln["text"].split()
+        k = max(1, -(-len(words_) // n))
+        per = -(-len(words_) // k)
+        chunks = [" ".join(words_[j:j + per]) for j in range(0, len(words_), per)]
+        tot = sum(len(c) + 3 for c in chunks)
+        t, d = start + ln["start"], ln["end"] - ln["start"]
+        name = M.NAMES.get(ln["who"], ln["who"])
+        for j, c in enumerate(chunks):
+            dd = d * (len(c) + 3) / tot
+            end = t + dd + (0.25 if j == len(chunks) - 1 else -0.02)
+            out.append(f"Dialogue: 3,{ts(t)},{ts(end)},Dlg,,0,0,0,,{{\\c&H{M.COLORS[ln['who']]}&}}{name}:"
+                       f"{{\\c&HFFFFFF&}} {c}\n")
+            t += dd
+    return out
+
+
 def build_ass(D, M, durs, offset):
     lines, t, prev = [ASS_HEAD], offset, None
+    lp = os.path.join(D, "audio", "lines.json")
+    DL = json.load(open(lp)) if os.path.exists(lp) else {}
     S = M.S
     num = {c: i for i, c in enumerate(sorted(k for k in M.CHAPTERS if k != 0), 1)}
     for i, (c, narr, ttl, _) in enumerate(S):
@@ -122,7 +150,10 @@ def build_ass(D, M, durs, offset):
             pop = r"{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}"
             lines.append(f"Dialogue: 1,{ts(show_from)},{ts(end - 0.2)},Title,,0,0,0,,{pop}{ttl}\n")
         last_of_ch = i == len(S) - 1 or S[i + 1][0] != c
-        lines += captions(narr, start, d - (GAP if last_of_ch else 0) - (1.5 if i == len(S) - 1 else 0))
+        if isinstance(narr, str):
+            lines += captions(narr, start, d - (GAP if last_of_ch else 0) - (1.5 if i == len(S) - 1 else 0))
+        else:
+            lines += dialogue_caps(M, DL[str(i + 1)], start)
         prev = c
         t = end
     path = os.path.join(D, "subs.ass")
