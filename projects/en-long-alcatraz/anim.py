@@ -991,5 +991,37 @@ def end_act(cv, t, d):
 SCENES = {k[:-4]: (globals()[k[:-4] + "_bg"], globals()[k]) for k in list(globals()) if k.endswith("_act") and k[:-4] + "_bg" in globals()}
 VIG = {"follow": 0.35, "end": 0.35, "raft_launch": 0.55, "fences": 0.5, "night_climb": 0.5}
 
+# ---------- dialogue version: every character speaks with its own voice (no narrator) ----------
+import dialog as Dg  # noqa: E402
+
+Dg.auto(DIR)
+
+
+def _morris_asks(cv, t, d, k):
+    on = t > Dg.at("MORRIS", k, 0.1)
+    character(cv, 1380, 1010 + breathe(t), h=760, face=0, brows="raised",
+              arms=((-160 + 10 * math.sin(t * 3), -175), (60, 40)) if on else ((80, 95), (100, 85)), **MORRIS)
+    Dg.subscribe(cv, t, on)
+    if not on:
+        qmark(cv, 700, 420, 160 + 10 * math.sin(t * 4))
+
+
+def follow_act(cv, t, d):
+    _morris_asks(cv, t, d, 1)
+
+
+def end_act(cv, t, d):
+    _morris_asks(cv, t, d, 1)
+    if t < Dg.at("MORRIS", 1, 0.1):
+        comment_bubble(cv, 700, 420, 420, 120)
+
+
+SCENES["follow"] = (follow_bg, follow_act)
+SCENES["end"] = (end_bg, end_act)
+COATS = {MORRIS["coat"]: ("MORRIS",), JOHN["coat"]: ("JOHN",), CLAR["coat"]: ("CLARENCE",), WEST["coat"]: ("WEST",),
+         GUARD["coat"]: ("GUARD",), (60, 60, 70): ("WARDEN", "MARSHAL"), (90, 140, 200): ("GUIDE",),
+         (220, 120, 60): ("TOURIST",)}
+Dg.install(globals(), COATS, rest={"MORRIS": "flat", "GUARD": "flat", "WARDEN": "flat"})
+
 if __name__ == "__main__":
     run(SCENES, M.S, DIR, hook_scene=M.HOOK_SCENE, vig=VIG)

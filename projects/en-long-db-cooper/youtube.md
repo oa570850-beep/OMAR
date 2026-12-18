@@ -15,17 +15,19 @@ November 24, 1971. A quiet man in a dark suit boards a short flight from Portlan
 
 This is the true story of D.B. Cooper, the only unsolved hijacking of its kind in American history. Did he die in the forest, or did he get away with it? Tell me in the comments 👇
 
+Told by the people who lived it: the hijacker, the flight attendants, the captain and the FBI. Some dialogue is dramatized, but the events are real.
+
 🔔 Subscribe for more incredible true stories, animated.
 
 ⏱️ Chapters
 0:00 Intro
-0:39 The Passenger in 18C
-1:29 The Note
-2:24 The Ransom
-3:49 The Jump
-5:12 The Manhunt
-5:58 The Money in the Sand
-6:41 Who Was D.B. Cooper?
+0:32 The Passenger in 18C
+1:17 The Note
+2:19 The Ransom
+3:44 The Jump
+4:53 The Manhunt
+5:47 The Money in the Sand
+6:24 Who Was D.B. Cooper?
 
 #dbcooper #truecrime #unsolvedmysteries #history #storytime
 

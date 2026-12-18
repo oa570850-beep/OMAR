@@ -15,17 +15,19 @@ June 1962. On the most famous prison island in the world, three men dig through 
 
 This is the true story of Frank Morris and the Anglin brothers, and the greatest escape in history. Did they drown that night, or did they make it? Tell me in the comments 👇
 
+Told by the people who lived it: Frank Morris, the Anglin brothers, Allen West and the guards. Some dialogue is dramatized, but the events are real.
+
 🔔 Subscribe for more incredible true stories, animated.
 
 ⏱️ Chapters
 0:00 Intro
-0:36 The Rock
-1:42 Three Clever Men
-2:20 Digging With Spoons
-3:15 The Dummies and the Raft
-4:11 The Night of the Escape
-5:07 The Morning Count
-5:53 Did They Survive?
+0:20 The Rock
+1:28 Three Clever Men
+2:11 Digging with Spoons
+3:08 The Dummies and the Raft
+3:58 The Night of the Escape
+4:42 The Morning Count
+5:34 Did They Survive?
 
 #alcatraz #prisonescape #truestory #history #unsolvedmysteries
 

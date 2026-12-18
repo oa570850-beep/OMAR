@@ -1,123 +1,210 @@
 """Long English video (7-9 min, horizontal 16:9): "The Man Who Hijacked a Plane… and Vanished Forever" (D.B. Cooper, 1971).
-S entries: (chapter, narration, on-screen title, scene key in anim.py). Chapter 0 = cold open (no chapter card).
-Run it to write script.md and voiceover.md."""
+Told ONLY by the characters (no narrator): every line has its own voice.
+S entries: (chapter, [(speaker, line), ...], on-screen title, scene key in anim.py). Chapter 0 = cold open (no chapter card).
+VOICES: speaker -> (Kokoro voice, speed, pitch, fx). Run it to write script.md."""
 import os
 
 DIR = os.path.dirname(os.path.abspath(__file__))
 
 TITLE = "He Hijacked a Plane, Took $200,000… and Vanished Forever"
 HOOK_BIG = ("HE JUMPED", "AND VANISHED!")
-HOOK_VOICE = "He jumped… and vanished!"
+HOOK_VOICE = ("AGENT", "He jumped... and vanished!")
 HOOK_SCENE = ("jump", 2.4, 6.0)  # (scene key, time, duration) drawn as the hook image
 CHAPTERS = {0: "", 1: "THE PASSENGER IN 18C", 2: "THE NOTE", 3: "THE RANSOM", 4: "THE JUMP",
             5: "THE MANHUNT", 6: "THE MONEY IN THE SAND", 7: "WHO WAS D.B. COOPER?"}
 
+VOICES = {
+    "COOPER": ("am_onyx", 0.86, 0.90, "deep"),     # the hijacker: deep, slow, calm
+    "FLO": ("af_bella", 1.0, 1.03, ""),            # flight attendant Florence Schaffner
+    "TINA": ("af_sarah", 1.0, 1.0, ""),            # flight attendant Tina Mucklow
+    "PILOT": ("am_eric", 0.98, 0.97, ""),          # Captain William Scott
+    "TICKET": ("am_puck", 1.02, 1.0, ""),          # airline ticket agent
+    "PASSENGER": ("am_echo", 1.0, 1.0, ""),
+    "PRESIDENT": ("bm_george", 0.94, 0.95, "deep"),  # the airline's president
+    "AGENT": ("am_adam", 0.97, 0.97, ""),          # FBI agent
+    "SKYDIVER": ("am_fenrir", 1.0, 1.0, ""),       # skydiving instructor
+    "WORKER": ("am_liam", 1.0, 1.0, ""),           # airline worker with the money
+    "SOLDIER": ("bm_daniel", 1.05, 1.0, ""),
+    "REPORTER": ("bm_lewis", 1.02, 1.0, ""),
+    "FAN": ("af_nicole", 1.0, 1.0, ""),
+    "DAD": ("am_michael", 1.0, 1.0, ""),
+    "BRIAN": ("am_puck", 1.08, 1.22, ""),          # eight-year-old boy
+}
+COLORS = {"COOPER": "8E8EFF", "FLO": "FFB4E6", "TINA": "E0A0FF", "PILOT": "7FE0FF", "TICKET": "60B0FF",
+          "PASSENGER": "C0E0A0", "PRESIDENT": "6060FF", "AGENT": "FFC080", "SKYDIVER": "80FFB0", "WORKER": "C0C0C0",
+          "SOLDIER": "90C090", "REPORTER": "A0FFFF", "FAN": "FF90C0", "DAD": "A0D0FF", "BRIAN": "28C4FF"}
+NAMES = {"COOPER": "COOPER", "FLO": "FLORENCE", "TINA": "TINA", "PILOT": "CAPTAIN", "TICKET": "TICKET AGENT",
+         "PASSENGER": "PASSENGER", "PRESIDENT": "AIRLINE PRESIDENT", "AGENT": "FBI AGENT", "SKYDIVER": "INSTRUCTOR",
+         "WORKER": "AIRLINE WORKER", "SOLDIER": "SOLDIER", "REPORTER": "REPORTER", "FAN": "FAN", "DAD": "DAD", "BRIAN": "BRIAN"}
+
 S = [
-    (0, "November 1971. A quiet man in a dark suit boards a plane in Portland, Oregon. In a few hours, he will become one of the most famous criminals in American history… and then disappear without a trace.",
+    (0, [("COOPER", "November 24th, 1971. Portland, Oregon. The day before Thanksgiving."),
+         ("COOPER", "Nobody at this airport knew my real name. And nobody ever would.")],
      "NOVEMBER 24, 1971", "airport"),
-    (0, "He will hijack a jet, collect two hundred thousand dollars, and jump out into a freezing storm at night. More than fifty years later, nobody knows who he was.",
+    (0, [("PILOT", "Did you feel that? The tail just jerked upward!"),
+         ("TINA", "Captain... is he gone? Did he really jump?")],
      "THE PERFECT CRIME?", "storm"),
-    (0, "This is the true story of D.B. Cooper. The only unsolved airplane hijacking in American history.",
+    (0, [("AGENT", "He hijacked a jet, took two hundred thousand dollars, and jumped into a storm at night."),
+         ("AGENT", "More than fifty years later, we still don't know who he was. This is the story of D.B. Cooper.")],
      "D.B. COOPER", "wanted"),
 
-    (1, "It was the day before Thanksgiving, and the airport was full of families going home for the holiday. At the airline counter, a man paid cash for a one-way ticket to Seattle.",
+    (1, [("COOPER", "One ticket to Seattle, please. One way."),
+         ("TICKET", "Flight 305, leaving at two fifty. And your name, sir?"),
+         ("COOPER", "Cooper. Dan Cooper. I'll pay cash."),
+         ("TICKET", "Thank you, Mister Cooper. Have a nice Thanksgiving!")],
      "PORTLAND AIRPORT", "counter"),
-    (1, "He gave his name as Dan Cooper. He looked about forty-five, with a white shirt, a thin black tie, a raincoat… and a black briefcase that never left his hand.",
+    (1, [("COOPER", "White shirt. Thin black tie. A raincoat. And this black briefcase, which never leaves my hand."),
+         ("COOPER", "Nobody looks twice at a quiet businessman.")],
      "\"DAN COOPER\"", "portrait"),
-    (1, "Flight 305 was a short trip, just thirty minutes. Cooper boarded the Boeing 727 and took seat 18C, in the last row, right next to the back of the plane.",
+    (1, [("PASSENGER", "Busy flight today, huh? Everybody's going home for the holiday."),
+         ("COOPER", "Mm-hm. Seat 18C. The last row."),
+         ("PASSENGER", "Quiet guy...")],
      "SEAT 18C", "boarding"),
-    (1, "He lit a cigarette, as people still could back then, and calmly ordered a drink: bourbon and soda. At ten to three in the afternoon, the plane took off.",
+    (1, [("FLO", "Can I get you anything to drink, sir?"),
+         ("COOPER", "Bourbon and soda, please."),
+         ("FLO", "Coming right up. We'll be taking off in a minute.")],
      "2:50 PM", "drink"),
 
-    (2, "A few minutes later, Cooper handed a small envelope to the flight attendant sitting near him, a young woman named Florence Schaffner.",
+    (2, [("COOPER", "Miss. This is for you."),
+         ("FLO", "Oh... thank you, sir.")],
      "THE NOTE", "note"),
-    (2, "Florence thought it was just another businessman giving her his phone number. She dropped the note into her purse… without reading it.",
+    (2, [("FLO", "Another businessman giving me his phone number. I'll read it later."),
+         ("FLO", "Into the purse you go.")],
      "A PHONE NUMBER?", "purse"),
-    (2, "Cooper leaned toward her and said quietly: Miss, you'd better look at that note. I have a bomb.",
+    (2, [("COOPER", "Miss. You'd better look at that note. I have a bomb."),
+         ("FLO", "A... a bomb? Sir, is this a joke?"),
+         ("COOPER", "No, miss. This is no joke.")],
      "\"I HAVE A BOMB\"", "whisper"),
-    (2, "She sat down next to him, and he opened the briefcase just a little. Inside, she saw red sticks, a tangle of wires, and a big battery.",
+    (2, [("COOPER", "Sit down next to me. Now look inside. Don't scream."),
+         ("FLO", "Red sticks... wires... a big battery. Oh my God."),
+         ("COOPER", "One wire... and this whole plane goes up.")],
      "THE BRIEFCASE", "briefcase"),
-    (2, "His demands were simple. Two hundred thousand dollars in twenty-dollar bills. Four parachutes. And a fuel truck waiting for them in Seattle.",
-     "HIS DEMANDS", "demands"),
-    (2, "Florence hurried to the cockpit and told the captain. Within minutes, the airline, the police and the FBI were all on the line.",
+    (2, [("COOPER", "Write this down. Two hundred thousand dollars, in twenty-dollar bills. Four parachutes. And a fuel truck waiting in Seattle."),
+         ("COOPER", "No funny stuff... or I'll do the job."),
+         ("FLO", "Yes, sir. I'll tell the captain.")],
+     "THE DEMANDS", "demands"),
+    (2, [("FLO", "Captain! The man in 18C has a bomb! He wants two hundred thousand dollars and four parachutes!"),
+         ("PILOT", "Okay, Flo. Stay calm. I'm calling the ground right now."),
+         ("PILOT", "Seattle, this is Flight 305. We have a hijacking.")],
      "THE COCKPIT", "cockpit"),
 
-    (3, "The airline's president made a quick decision: give the man everything he wants. Nobody was going to risk a bomb on a plane full of people.",
-     "PAY HIM", "boss"),
-    (3, "But the money had to be collected first. So the plane circled over Seattle for almost two hours, while the passengers were told there was a small mechanical problem.",
+    (3, [("PRESIDENT", "Give the man everything he wants. The money, the parachutes, all of it."),
+         ("PRESIDENT", "I will not risk a bomb on a plane full of people."),
+         ("PRESIDENT", "Call the bank. Call the FBI. Get that money together, fast.")],
+     "THE AIRLINE'S DECISION", "boss"),
+    (3, [("PILOT", "Ladies and gentlemen, this is your captain. We have a small mechanical problem."),
+         ("PILOT", "We'll be circling over Seattle for a little while. Thank you for your patience.")],
      "CIRCLING FOR 2 HOURS", "circling"),
-    (3, "Most of them had no idea a hijacker was sitting right behind them. Some read magazines. Some fell asleep. Cooper stayed calm, and even pointed out the window at a nearby air base.",
-     "NO IDEA", "passengers"),
-    (3, "On the ground, the FBI gathered ten thousand twenty-dollar bills. Before handing them over, agents photographed every single bill, to record its serial number.",
-     "10,000 BILLS", "fbi_money"),
-    (3, "The parachutes came from a local skydiving school. Cooper had refused military ones. He wanted civilian parachutes, with ripcords he could pull himself.",
-     "4 PARACHUTES", "parachutes"),
-    (3, "At 5:39 in the evening, the plane finally landed in Seattle. Cooper ordered the pilots to park in a quiet, well-lit corner, far away from the terminal.",
+    (3, [("PASSENGER", "A mechanical problem? We've been flying in circles for two hours!"),
+         ("COOPER", "Look out the window. That's McChord Air Force Base, down there."),
+         ("PASSENGER", "Huh. You know this area pretty well.")],
+     "NOBODY KNEW", "passengers"),
+    (3, [("AGENT", "Ten thousand twenty-dollar bills. Before this money leaves the building, photograph every single one."),
+         ("AGENT", "I want every serial number on record. If this man ever spends one of these bills, we will find him.")],
+     "THE FBI", "fbi_money"),
+    (3, [("SKYDIVER", "He refused the military parachutes? Smart man."),
+         ("SKYDIVER", "He wants civilian ones, with ripcords he can pull himself. This guy knows something about jumping."),
+         ("SKYDIVER", "And one of the four is a dummy, a training chute sewn shut. I hope he doesn't pick that one.")],
+     "FOUR PARACHUTES", "parachutes"),
+    (3, [("PILOT", "Five thirty-nine PM. We're on the ground in Seattle."),
+         ("COOPER", "Park far from the terminal, somewhere bright. And keep everybody away from this plane.")],
      "SEATTLE, 5:39 PM", "landing"),
-    (3, "An airline worker climbed the stairs with a heavy bank bag full of cash, then came back with the parachutes. Cooper checked everything… and let all thirty-six passengers go.",
+    (3, [("WORKER", "Here's your money, sir. Two hundred thousand dollars. Count it if you want. It's heavy!"),
+         ("COOPER", "Good. Now bring the parachutes."),
+         ("COOPER", "Thank you. Now let the passengers go. All of them.")],
      "THE EXCHANGE", "exchange"),
 
-    (4, "Only four people stayed on board with him: three pilots, and a flight attendant named Tina Mucklow. Then Cooper gave his strangest orders.",
-     "4 HOSTAGES", "orders"),
-    (4, "Fly toward Mexico City. Stay low, under ten thousand feet. Fly as slowly as possible, with the landing gear down… and take off with the back stairs open.",
-     "FLY TO MEXICO", "mexico_map"),
-    (4, "The crew said the stairs were too dangerous, so they agreed to stop in Reno, Nevada, for fuel. At 7:40 that night, the plane took off again into the dark.",
+    (4, [("COOPER", "Now listen carefully. Fly to Mexico City. Stay under ten thousand feet. Landing gear down."),
+         ("COOPER", "And take off with the back stairs open."),
+         ("PILOT", "Sir, we can't take off with the stairs down. It's too dangerous!"),
+         ("COOPER", "Then we stop in Reno for fuel. Let's go.")],
+     "STRANGE ORDERS", "orders"),
+    (4, [("PILOT", "Low and slow, with the gear down... we'll burn fuel like crazy."),
+         ("PILOT", "We'll never reach Mexico without stopping. Reno, then.")],
+     "DESTINATION: MEXICO?", "mexico_map"),
+    (4, [("PILOT", "Seven forty PM. Taking off for Reno."),
+         ("PILOT", "Rain, wind, total darkness. God help us.")],
      "7:40 PM", "takeoff_night"),
-    (4, "Cooper sent Tina to the cockpit and told her to stay there. Now he was completely alone in the cabin. Outside, it was raining, freezing cold, and pitch black.",
-     "ALONE", "alone"),
-    (4, "Around eight o'clock, a red light flashed in the cockpit. The back stairs had been lowered. The pilots asked over the intercom if everything was okay. Cooper answered: No!",
-     "THE RED LIGHT", "red_light"),
-    (4, "Then, at 8:13, the tail of the plane suddenly jerked upward… as if a weight had just left the stairs. After that, there was only the sound of the wind.",
+    (4, [("COOPER", "Go to the cockpit, miss. Close the curtain, and stay there."),
+         ("TINA", "Please... when you go, take the bomb with you."),
+         ("COOPER", "I will."),
+         ("TINA", "Captain... he's all alone back there now.")],
+     "ALONE IN THE CABIN", "alone"),
+    (4, [("PILOT", "A red light! The back stairs are open!"),
+         ("PILOT", "Is everything okay back there? Is there anything we can do?"),
+         ("COOPER", "No!")],
+     "8:00 PM", "red_light"),
+    (4, [("PILOT", "Eight thirteen. The tail just jumped up..."),
+         ("PILOT", "And then... nothing. Only the sound of the wind.")],
      "8:13 PM", "jump"),
-    (4, "Did he really jump? And what would they find on that plane? Before we find out, take a second to subscribe. It really helps us make more stories like this.",
+    (4, [("COOPER", "So... did I survive that jump? And what will they find on that plane?"),
+         ("COOPER", "Before you find out, subscribe to the channel. It really helps more than you think.")],
      "SUBSCRIBE", "follow"),
 
-    (5, "Two hours later, the plane landed in Reno. Police surrounded it, and agents rushed up into the cabin… but it was empty. Cooper was gone.",
-     "RENO: EMPTY", "empty"),
-    (5, "So were the money and two of the parachutes. All he left behind was his black clip-on tie, a tie clip, and eight cigarette butts.",
-     "WHAT HE LEFT", "tie"),
-    (5, "The FBI launched one of the biggest manhunts in its history. Hundreds of soldiers and agents searched the forests for weeks. No body. No parachute. No money.",
+    (5, [("AGENT", "Reno, ten fifteen PM. Go, go, go!"),
+         ("AGENT", "The cabin is empty! Search under every seat! He's gone!"),
+         ("PILOT", "Gone? But we never stopped flying!")],
+     "RENO, NEVADA", "empty"),
+    (5, [("AGENT", "The money's gone. Two parachutes are gone."),
+         ("AGENT", "All he left was his black clip-on tie, a tie clip, and eight cigarette butts."),
+         ("AGENT", "That tie is the only real piece of him we have.")],
+     "WHAT HE LEFT BEHIND", "tie"),
+    (5, [("SOLDIER", "Spread out! Search every inch of this forest!"),
+         ("SOLDIER", "Nothing here, sir! No body, no parachute, no money!"),
+         ("SOLDIER", "Four hundred soldiers, sir, and this forest is enormous."),
+         ("AGENT", "Keep looking. He has to be somewhere.")],
      "THE MANHUNT", "manhunt"),
-    (5, "Meanwhile, a news report mixed up his name and called him D.B. Cooper. The name stuck. He became a folk legend, with songs, T-shirts, and fans who hoped he got away.",
-     "A LEGEND", "legend"),
+    (5, [("REPORTER", "Breaking news! The hijacker, D.B. Cooper, is still missing!"),
+         ("REPORTER", "His real name was Dan Cooper. But a reporter made a mistake... and now the whole world calls him D.B. Cooper."),
+         ("FAN", "Go, Cooper! There are songs about him, even T-shirts! I hope he got away with it!")],
+     "A LEGEND IS BORN", "legend"),
 
-    (6, "Nine years passed. Then, in February 1980, an eight-year-old boy named Brian Ingram was on a picnic with his family, on a sandy beach by the Columbia River.",
-     "FEBRUARY 1980", "river"),
-    (6, "While he was clearing the sand for a campfire, he found three bundles of rotting twenty-dollar bills. Almost six thousand dollars.",
+    (6, [("DAD", "February 1980. What a day for a picnic, kids! Right here by the river."),
+         ("BRIAN", "Dad, can I clear the sand and make the campfire?"),
+         ("DAD", "Go ahead, Brian.")],
+     "COLUMBIA RIVER, 1980", "river"),
+    (6, [("BRIAN", "Dad! Dad! Look! Money! Lots of old money!"),
+         ("DAD", "Twenty-dollar bills... all rotten and stuck together. Brian, don't touch it!"),
+         ("BRIAN", "Is it treasure, Dad?"),
+         ("DAD", "I think we'd better call the police.")],
      "$5,800 IN THE SAND", "found"),
-    (6, "The FBI checked the serial numbers. They matched. It was Cooper's money! But how did it end up there, so far from where he was supposed to have landed?",
-     "IT MATCHED", "match"),
-    (6, "Did he bury it? Did the river carry it? The discovery only made the mystery deeper. The rest of the money has never been found.",
-     "$194,200 STILL MISSING", "missing"),
+    (6, [("AGENT", "Let me check the serial numbers..."),
+         ("AGENT", "They match. They match! This is Cooper's money!")],
+     "IT MATCHES!", "match"),
+    (6, [("AGENT", "But how did it end up on this beach, so far from where he jumped? Did he bury it? Did the river carry it?"),
+         ("AGENT", "And where is the rest of the money?")],
+     "THE REST IS MISSING", "missing"),
 
-    (7, "Over the years, the FBI looked at more than eight hundred suspects. Former soldiers, skydivers, even men who confessed on their deathbeds. None of them could be proven.",
+    (7, [("AGENT", "Over eight hundred suspects. Soldiers, skydivers, even men who confessed on their deathbeds."),
+         ("AGENT", "Some of them even looked like the drawing. But not one of them could be proven.")],
      "800+ SUSPECTS", "suspects"),
-    (7, "There's one strange clue. Dan Cooper was also the name of a hero in a French comic book, a pilot who jumps from planes. Maybe the hijacker had read it somewhere abroad.",
+    (7, [("AGENT", "There's one strange clue. Dan Cooper was also the hero of a French comic book."),
+         ("AGENT", "A pilot... who jumps out of planes. Did our man read it somewhere abroad? We'll never know.")],
      "A COMIC BOOK HERO", "comic"),
-    (7, "Many agents believe he died that night. He jumped in the dark, in the rain, in a business suit and loafers, into a wild forest. But without a body, nobody can be sure.",
+    (7, [("AGENT", "Most of us believe he died that night. Rain, darkness, a business suit, loafers, and a wild forest below. And the money? Except for the bills on that beach, not one has ever turned up."),
+         ("COOPER", "Or maybe... I didn't.")],
      "DID HE SURVIVE?", "survive"),
-    (7, "In 2016, after forty-five years, the FBI finally stopped actively investigating the case. It remains the only unsolved hijacking of its kind in American history.",
-     "UNSOLVED", "closed"),
-    (7, "And because of hijackings like his, airports changed forever. Within a few years, every passenger had to go through security checks before boarding a plane.",
-     "AIRPORTS CHANGED", "security"),
-    (7, "So, what do you think? Did D.B. Cooper die in that forest… or did he get away with it? Tell me in the comments, and subscribe for more incredible true stories.",
+    (7, [("AGENT", "In 2016, after forty-five years, the FBI stopped actively investigating."),
+         ("AGENT", "The case is closed. But it was never solved.")],
+     "CASE CLOSED", "closed"),
+    (7, [("AGENT", "Bags on the table, please. Next!"),
+         ("PASSENGER", "Why do we need all these security checks now?"),
+         ("AGENT", "Because of men like D.B. Cooper.")],
+     "AIRPORTS CHANGED FOREVER", "security"),
+    (7, [("COOPER", "So, what do you think? Did I die in that forest... or did I get away with it?"),
+         ("COOPER", "Tell me in the comments. And subscribe, for more incredible true stories.")],
      "WHAT DO YOU THINK?", "end"),
 ]
 
 if __name__ == "__main__":
-    words = sum(len(s[1].split()) for s in S)
-    out = [f"# {TITLE}\n\n- **Format:** YouTube long video, horizontal 16:9 (1920x1080)\n",
-           f"- **Scenes:** {len(S)} + hook, {len(CHAPTERS) - 1} chapters\n- **Words:** {words} (about {words / 145:.1f} min)\n\n",
-           f"## Hook\n- **Big text:** {HOOK_BIG[0]} | {HOOK_BIG[1]}\n- **Voice:** {HOOK_VOICE}\n"]
-    prev = None
-    for i, (c, narr, title, key) in enumerate(S, 1):
-        if c != prev:
-            out.append(f"\n# {'Cold open' if c == 0 else f'Chapter {c}: {CHAPTERS[c]}'}\n")
-            prev = c
-        out.append(f"\n## Scene {i} ({key})\n- **Voice:** {narr}\n- **On screen:** {title}\n")
-    open(os.path.join(DIR, "script.md"), "w", encoding="utf-8").write("".join(out))
-    open(os.path.join(DIR, "voiceover.md"), "w", encoding="utf-8").write(
-        "# Voiceover\n\nCalm, warm, slightly deep male storyteller, US English, steady documentary pace. "
-        "Tense and quieter on the hijack, slower on each reveal (…), friendly on the subscribe line.\n\n"
-        "```\n" + HOOK_VOICE + "\n\n" + "\n\n".join(s[1] for s in S) + "\n```\n")
-    print(len(S), "scenes,", words, "words, ~", round(words / 145, 1), "min")
+    words = sum(len(l.split()) for x in S for _, l in x[1])
+    md = [f"# {TITLE}\n\nTold only by the characters (no narrator). Hook: {HOOK_VOICE[0]}: {HOOK_VOICE[1]}\n"]
+    ch = None
+    for i, (c, ls, ttl, key) in enumerate(S, 1):
+        if c != ch:
+            md.append(f"\n## {('CHAPTER %d: ' % c + CHAPTERS[c]) if c else 'COLD OPEN'}\n")
+            ch = c
+        md.append(f"\n**Scene {i}** ({key}) — on screen: {ttl}\n")
+        md += [f"- **{NAMES[w]}:** {l}\n" for w, l in ls]
+    open(os.path.join(DIR, "script.md"), "w").write("".join(md))
+    print(len(S), "scenes,", words, "words")

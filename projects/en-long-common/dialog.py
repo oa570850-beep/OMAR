@@ -84,3 +84,52 @@ def u(who, t, k=0):
         return 0.0
     ln = ls[k]
     return max(0.0, min(1.0, (t - ln["start"]) / max(0.01, ln["end"] - ln["start"])))
+
+
+# ---------- for anim.py files first written for a narrated video ----------
+T = 0.0  # scene time of the frame being drawn (set by the wrapped scene functions)
+
+
+def install(G, coats, rest=None):
+    """Lip sync in an anim.py first written for narration. Wraps its character(): a character whose coat belongs to a
+    speaker of this scene moves its mouth with that voice (and nods); the old random talk() mouths stop.
+    coats: {coat tuple: (speaker, ...)}; rest: {speaker: closed mouth}. Call after SCENES is defined."""
+    rest = rest or {}
+    orig = G["character"]
+
+    def character(cv, x, gy, h=700, face=1, **kw):
+        cand = coats.get(tuple(kw.get("coat") or ()), ())
+        who = next((w for w in cand if lines(w)), None)
+        if who:
+            if speaking(who, T):
+                kw["mouth"] = mouth(who, T)
+                gy += nod(who, T)
+            elif kw.get("mouth", "smile") == "smile" and who in rest:
+                kw["mouth"] = rest[who]
+        return orig(cv, x, gy, h=h, face=face, **kw)
+
+    G["character"] = character
+    G["talk"] = lambda t, on=True: "smile"
+
+    def timed(act):
+        def f(cv, t, d):
+            global T
+            T = t
+            return act(cv, t, d)
+        return f
+
+    for k, (b, a) in list(G["SCENES"].items()):
+        G["SCENES"][k] = (b, timed(a))
+
+
+
+def subscribe(cv, t, on):
+    """The channel's subscribe button, bell and clicking cursor (left side), shown while the hero asks."""
+    import wide
+    if not on:
+        return
+    sc = 1 + 0.05 * math.sin(t * 2 * math.pi * 1.2)
+    wide.en.subscribe_btn(cv, 600, 430, sc)
+    wide.en.bell(cv, 1000, 430, s=1.1, swing=18 * math.sin(t * 9))
+    click = (t % 1.4) < 0.15
+    wide.cursor_hand(cv, 680 + (0 if click else 12), 540 + (0 if click else 14), s=0.7)

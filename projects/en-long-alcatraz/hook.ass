@@ -11,5 +11,5 @@ Style: Line,Noto Sans,112,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,10
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 1,0:00:00.10,0:00:02.00,Big,,0,0,0,,{\fscx190\fscy190\frz-5\t(0,180,\fscx100\fscy100\frz0)}THEY ESCAPED
-Dialogue: 1,0:00:00.70,0:00:02.00,Line,,0,0,0,,{\fad(120,0)\fscx130\fscy130\t(0,150,\fscx100\fscy100)}ALCATRAZ!
+Dialogue: 1,0:00:00.10,0:00:01.83,Big,,0,0,0,,{\fscx190\fscy190\frz-5\t(0,180,\fscx100\fscy100\frz0)}THEY ESCAPED
+Dialogue: 1,0:00:00.64,0:00:01.83,Line,,0,0,0,,{\fad(120,0)\fscx130\fscy130\t(0,150,\fscx100\fscy100)}ALCATRAZ!

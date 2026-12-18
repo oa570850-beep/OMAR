@@ -10,439 +10,222 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: Title,Noto Sans,44,&H00181414,&H00181414,&H0028C4FF,&H64000000,1,0,0,0,100,100,0,0,3,12,0,8,60,60,34,1
 Style: Chapter,Noto Sans,92,&H00181414,&H00181414,&H0028C4FF,&H64000000,1,0,0,0,100,100,0,0,3,26,0,5,80,80,0,1
 Style: Cap,Noto Sans,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,1,7,4,2,80,80,64,1
+Style: Dlg,Noto Sans,54,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,1,6,3,2,140,140,48,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 1,0:00:02.30,0:00:17.89,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}NOVEMBER 24, 1971
-Dialogue: 3,0:00:02.05,0:00:03.38,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NOVEMBER 1971. A
-Dialogue: 3,0:00:03.40,0:00:04.46,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}QUIET MAN IN
-Dialogue: 3,0:00:04.48,0:00:05.48,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A DARK SUIT
-Dialogue: 3,0:00:05.50,0:00:06.69,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BOARDS A PLANE
-Dialogue: 3,0:00:06.71,0:00:08.32,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IN PORTLAND, OREGON.
-Dialogue: 3,0:00:08.34,0:00:09.13,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IN A FEW
-Dialogue: 3,0:00:09.15,0:00:10.34,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HOURS, HE WILL
-Dialogue: 3,0:00:10.36,0:00:11.49,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BECOME ONE OF
-Dialogue: 3,0:00:11.51,0:00:12.78,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE MOST FAMOUS
-Dialogue: 3,0:00:12.80,0:00:14.47,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CRIMINALS IN AMERICAN
-Dialogue: 3,0:00:14.49,0:00:15.89,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HISTORY… AND THEN
-Dialogue: 3,0:00:15.91,0:00:17.44,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DISAPPEAR WITHOUT A
-Dialogue: 3,0:00:17.46,0:00:18.12,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TRACE.
-Dialogue: 1,0:00:18.39,0:00:29.98,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE PERFECT CRIME?
-Dialogue: 3,0:00:18.14,0:00:19.27,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HE WILL HIJACK
-Dialogue: 3,0:00:19.29,0:00:20.42,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A JET, COLLECT
-Dialogue: 3,0:00:20.44,0:00:21.96,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TWO HUNDRED THOUSAND
-Dialogue: 3,0:00:21.98,0:00:23.30,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DOLLARS, AND JUMP
-Dialogue: 3,0:00:23.32,0:00:24.20,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OUT INTO A
-Dialogue: 3,0:00:24.22,0:00:25.54,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FREEZING STORM AT
-Dialogue: 3,0:00:25.56,0:00:26.82,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NIGHT. MORE THAN
-Dialogue: 3,0:00:26.84,0:00:28.23,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FIFTY YEARS LATER,
-Dialogue: 3,0:00:28.25,0:00:29.51,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NOBODY KNOWS WHO
-Dialogue: 3,0:00:29.53,0:00:30.21,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HE WAS.
-Dialogue: 1,0:00:30.48,0:00:39.48,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}D.B. COOPER
-Dialogue: 3,0:00:30.23,0:00:31.33,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THIS IS THE
-Dialogue: 3,0:00:31.35,0:00:32.61,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TRUE STORY OF
-Dialogue: 3,0:00:32.63,0:00:34.10,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}D.B. COOPER. THE
-Dialogue: 3,0:00:34.12,0:00:36.05,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ONLY UNSOLVED AIRPLANE
-Dialogue: 3,0:00:36.07,0:00:37.92,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HIJACKING IN AMERICAN
-Dialogue: 3,0:00:37.94,0:00:38.81,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HISTORY.
-Dialogue: 2,0:00:39.83,0:00:42.68,Chapter,,0,0,0,,{\fad(250,300)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}{\fs46}CHAPTER 1\N{\fs92}THE PASSENGER IN 18C
-Dialogue: 1,0:00:42.78,0:00:51.67,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}PORTLAND AIRPORT
-Dialogue: 3,0:00:39.73,0:00:40.54,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IT WAS THE
-Dialogue: 3,0:00:40.56,0:00:42.19,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DAY BEFORE THANKSGIVING,
-Dialogue: 3,0:00:42.21,0:00:43.30,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND THE AIRPORT
-Dialogue: 3,0:00:43.32,0:00:44.19,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WAS FULL OF
-Dialogue: 3,0:00:44.21,0:00:45.54,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FAMILIES GOING HOME
-Dialogue: 3,0:00:45.56,0:00:46.72,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FOR THE HOLIDAY.
-Dialogue: 3,0:00:46.74,0:00:47.78,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AT THE AIRLINE
-Dialogue: 3,0:00:47.80,0:00:48.84,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}COUNTER, A MAN
-Dialogue: 3,0:00:48.86,0:00:49.84,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PAID CASH FOR
-Dialogue: 3,0:00:49.86,0:00:51.01,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A ONE-WAY TICKET
-Dialogue: 3,0:00:51.03,0:00:51.90,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TO SEATTLE.
-Dialogue: 1,0:00:52.17,0:01:03.43,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}"DAN COOPER"
-Dialogue: 3,0:00:51.92,0:00:52.84,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HE GAVE HIS
-Dialogue: 3,0:00:52.86,0:00:53.77,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NAME AS DAN
-Dialogue: 3,0:00:53.79,0:00:55.09,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}COOPER. HE LOOKED
-Dialogue: 3,0:00:55.11,0:00:56.71,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ABOUT FORTY-FIVE, WITH
-Dialogue: 3,0:00:56.73,0:00:57.84,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A WHITE SHIRT,
-Dialogue: 3,0:00:57.86,0:00:58.84,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A THIN BLACK
-Dialogue: 3,0:00:58.86,0:01:00.09,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TIE, A RAINCOAT…
-Dialogue: 3,0:01:00.11,0:01:01.03,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND A BLACK
-Dialogue: 3,0:01:01.05,0:01:02.53,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BRIEFCASE THAT NEVER
-Dialogue: 3,0:01:02.55,0:01:03.66,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}LEFT HIS HAND.
-Dialogue: 1,0:01:03.93,0:01:17.23,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}SEAT 18C
-Dialogue: 3,0:01:03.68,0:01:05.01,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FLIGHT 305 WAS
-Dialogue: 3,0:01:05.03,0:01:06.30,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A SHORT TRIP,
-Dialogue: 3,0:01:06.32,0:01:08.11,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}JUST THIRTY MINUTES.
-Dialogue: 3,0:01:08.13,0:01:09.77,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}COOPER BOARDED THE
-Dialogue: 3,0:01:09.79,0:01:11.12,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BOEING 727 AND
-Dialogue: 3,0:01:11.14,0:01:12.48,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TOOK SEAT 18C,
-Dialogue: 3,0:01:12.50,0:01:13.61,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IN THE LAST
-Dialogue: 3,0:01:13.63,0:01:15.05,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ROW, RIGHT NEXT
-Dialogue: 3,0:01:15.07,0:01:16.18,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TO THE BACK
-Dialogue: 3,0:01:16.20,0:01:17.46,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OF THE PLANE.
-Dialogue: 1,0:01:17.73,0:01:29.04,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}2:50 PM
-Dialogue: 3,0:01:17.48,0:01:18.17,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HE LIT A
-Dialogue: 3,0:01:18.19,0:01:19.60,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CIGARETTE, AS PEOPLE
-Dialogue: 3,0:01:19.62,0:01:20.80,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}STILL COULD BACK
-Dialogue: 3,0:01:20.82,0:01:21.99,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEN, AND CALMLY
-Dialogue: 3,0:01:22.01,0:01:23.18,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ORDERED A DRINK:
-Dialogue: 3,0:01:23.20,0:01:24.43,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BOURBON AND SODA.
-Dialogue: 3,0:01:24.45,0:01:25.21,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AT TEN TO
-Dialogue: 3,0:01:25.23,0:01:26.16,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THREE IN THE
-Dialogue: 3,0:01:26.18,0:01:27.59,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AFTERNOON, THE PLANE
-Dialogue: 3,0:01:27.61,0:01:28.37,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TOOK OFF.
-Dialogue: 2,0:01:29.39,0:01:32.24,Chapter,,0,0,0,,{\fad(250,300)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}{\fs46}CHAPTER 2\N{\fs92}THE NOTE
-Dialogue: 1,0:01:32.34,0:01:37.87,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE NOTE
-Dialogue: 3,0:01:29.29,0:01:30.22,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A FEW MINUTES
-Dialogue: 3,0:01:30.24,0:01:31.56,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}LATER, COOPER HANDED
-Dialogue: 3,0:01:31.58,0:01:32.68,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A SMALL ENVELOPE
-Dialogue: 3,0:01:32.70,0:01:33.63,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TO THE FLIGHT
-Dialogue: 3,0:01:33.65,0:01:35.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ATTENDANT SITTING NEAR
-Dialogue: 3,0:01:35.10,0:01:35.98,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HIM, A YOUNG
-Dialogue: 3,0:01:36.00,0:01:37.32,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WOMAN NAMED FLORENCE
-Dialogue: 3,0:01:37.34,0:01:38.10,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SCHAFFNER.
-Dialogue: 1,0:01:38.37,0:01:46.71,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}A PHONE NUMBER?
-Dialogue: 3,0:01:38.12,0:01:39.38,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FLORENCE THOUGHT IT
-Dialogue: 3,0:01:39.40,0:01:40.49,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WAS JUST ANOTHER
-Dialogue: 3,0:01:40.51,0:01:41.94,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BUSINESSMAN GIVING HER
-Dialogue: 3,0:01:41.96,0:01:43.11,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HIS PHONE NUMBER.
-Dialogue: 3,0:01:43.13,0:01:44.16,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SHE DROPPED THE
-Dialogue: 3,0:01:44.18,0:01:45.11,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NOTE INTO HER
-Dialogue: 3,0:01:45.13,0:01:46.55,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PURSE… WITHOUT READING
-Dialogue: 3,0:01:46.57,0:01:46.94,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IT.
-Dialogue: 1,0:01:47.21,0:01:53.46,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}"I HAVE A BOMB"
-Dialogue: 3,0:01:46.96,0:01:48.36,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}COOPER LEANED TOWARD
-Dialogue: 3,0:01:48.38,0:01:49.31,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HER AND SAID
-Dialogue: 3,0:01:49.33,0:01:50.73,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}QUIETLY: MISS, YOU'D
-Dialogue: 3,0:01:50.75,0:01:51.80,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BETTER LOOK AT
-Dialogue: 3,0:01:51.82,0:01:52.75,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THAT NOTE. I
-Dialogue: 3,0:01:52.77,0:01:53.69,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HAVE A BOMB.
-Dialogue: 1,0:01:53.96,0:02:03.75,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE BRIEFCASE
-Dialogue: 3,0:01:53.71,0:01:54.71,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SHE SAT DOWN
-Dialogue: 3,0:01:54.73,0:01:55.72,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NEXT TO HIM,
-Dialogue: 3,0:01:55.74,0:01:56.80,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND HE OPENED
-Dialogue: 3,0:01:56.82,0:01:58.20,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE BRIEFCASE JUST
-Dialogue: 3,0:01:58.22,0:01:59.53,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A LITTLE. INSIDE,
-Dialogue: 3,0:01:59.55,0:02:00.49,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SHE SAW RED
-Dialogue: 3,0:02:00.51,0:02:01.75,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}STICKS, A TANGLE
-Dialogue: 3,0:02:01.77,0:02:02.83,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OF WIRES, AND
-Dialogue: 3,0:02:02.85,0:02:03.98,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A BIG BATTERY.
-Dialogue: 1,0:02:04.25,0:02:14.15,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}HIS DEMANDS
-Dialogue: 3,0:02:04.00,0:02:05.24,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HIS DEMANDS WERE
-Dialogue: 3,0:02:05.26,0:02:06.69,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SIMPLE. TWO HUNDRED
-Dialogue: 3,0:02:06.71,0:02:08.14,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THOUSAND DOLLARS IN
-Dialogue: 3,0:02:08.16,0:02:09.97,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TWENTY-DOLLAR BILLS. FOUR
-Dialogue: 3,0:02:09.99,0:02:11.29,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PARACHUTES. AND A
-Dialogue: 3,0:02:11.31,0:02:12.68,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FUEL TRUCK WAITING
-Dialogue: 3,0:02:12.70,0:02:13.63,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FOR THEM IN
-Dialogue: 3,0:02:13.65,0:02:14.38,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SEATTLE.
-Dialogue: 1,0:02:14.65,0:02:24.53,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE COCKPIT
-Dialogue: 3,0:02:14.40,0:02:15.82,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FLORENCE HURRIED TO
-Dialogue: 3,0:02:15.84,0:02:17.00,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE COCKPIT AND
-Dialogue: 3,0:02:17.02,0:02:18.31,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TOLD THE CAPTAIN.
-Dialogue: 3,0:02:18.33,0:02:19.75,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WITHIN MINUTES, THE
-Dialogue: 3,0:02:19.77,0:02:21.18,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AIRLINE, THE POLICE
-Dialogue: 3,0:02:21.20,0:02:22.11,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND THE FBI
-Dialogue: 3,0:02:22.13,0:02:23.05,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WERE ALL ON
-Dialogue: 3,0:02:23.07,0:02:23.86,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE LINE.
-Dialogue: 2,0:02:24.88,0:02:27.73,Chapter,,0,0,0,,{\fad(250,300)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}{\fs46}CHAPTER 3\N{\fs92}THE RANSOM
-Dialogue: 1,0:02:27.83,0:02:34.14,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}PAY HIM
-Dialogue: 3,0:02:24.78,0:02:26.31,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE AIRLINE'S PRESIDENT
-Dialogue: 3,0:02:26.33,0:02:27.23,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MADE A QUICK
-Dialogue: 3,0:02:27.25,0:02:28.50,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DECISION: GIVE THE
-Dialogue: 3,0:02:28.52,0:02:29.71,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MAN EVERYTHING HE
-Dialogue: 3,0:02:29.73,0:02:30.92,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WANTS. NOBODY WAS
-Dialogue: 3,0:02:30.94,0:02:31.89,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}GOING TO RISK
-Dialogue: 3,0:02:31.91,0:02:32.64,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A BOMB ON
-Dialogue: 3,0:02:32.66,0:02:33.56,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A PLANE FULL
-Dialogue: 3,0:02:33.58,0:02:34.37,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OF PEOPLE.
-Dialogue: 1,0:02:34.64,0:02:45.62,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}CIRCLING FOR 2 HOURS
-Dialogue: 3,0:02:34.39,0:02:35.36,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BUT THE MONEY
-Dialogue: 3,0:02:35.38,0:02:36.13,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HAD TO BE
-Dialogue: 3,0:02:36.15,0:02:37.47,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}COLLECTED FIRST. SO
-Dialogue: 3,0:02:37.49,0:02:38.70,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE PLANE CIRCLED
-Dialogue: 3,0:02:38.72,0:02:39.88,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OVER SEATTLE FOR
-Dialogue: 3,0:02:39.90,0:02:41.11,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ALMOST TWO HOURS,
-Dialogue: 3,0:02:41.13,0:02:42.51,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WHILE THE PASSENGERS
-Dialogue: 3,0:02:42.53,0:02:43.63,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WERE TOLD THERE
-Dialogue: 3,0:02:43.65,0:02:44.51,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WAS A SMALL
-Dialogue: 3,0:02:44.53,0:02:45.85,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MECHANICAL PROBLEM.
-Dialogue: 1,0:02:46.12,0:02:59.77,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}NO IDEA
-Dialogue: 3,0:02:45.87,0:02:46.92,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MOST OF THEM
-Dialogue: 3,0:02:46.94,0:02:47.91,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HAD NO IDEA
-Dialogue: 3,0:02:47.93,0:02:49.11,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A HIJACKER WAS
-Dialogue: 3,0:02:49.13,0:02:50.70,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SITTING RIGHT BEHIND
-Dialogue: 3,0:02:50.72,0:02:51.96,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEM. SOME READ
-Dialogue: 3,0:02:51.98,0:02:53.56,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MAGAZINES. SOME FELL
-Dialogue: 3,0:02:53.58,0:02:55.22,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ASLEEP. COOPER STAYED
-Dialogue: 3,0:02:55.24,0:02:56.41,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CALM, AND EVEN
-Dialogue: 3,0:02:56.43,0:02:57.68,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}POINTED OUT THE
-Dialogue: 3,0:02:57.70,0:02:58.67,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WINDOW AT A
-Dialogue: 3,0:02:58.69,0:02:60.00,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NEARBY AIR BASE.
-Dialogue: 1,0:03:00.27,0:03:11.83,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}10,000 BILLS
-Dialogue: 3,0:03:00.02,0:03:01.18,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ON THE GROUND,
-Dialogue: 3,0:03:01.20,0:03:02.49,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE FBI GATHERED
-Dialogue: 3,0:03:02.51,0:03:04.46,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TEN THOUSAND TWENTY-DOLLAR
-Dialogue: 3,0:03:04.48,0:03:06.09,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BILLS. BEFORE HANDING
-Dialogue: 3,0:03:06.11,0:03:07.47,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEM OVER, AGENTS
-Dialogue: 3,0:03:07.49,0:03:09.37,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PHOTOGRAPHED EVERY SINGLE
-Dialogue: 3,0:03:09.39,0:03:10.62,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BILL, TO RECORD
-Dialogue: 3,0:03:10.64,0:03:12.06,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ITS SERIAL NUMBER.
-Dialogue: 1,0:03:12.33,0:03:23.52,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}4 PARACHUTES
-Dialogue: 3,0:03:12.08,0:03:13.58,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE PARACHUTES CAME
-Dialogue: 3,0:03:13.60,0:03:14.63,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FROM A LOCAL
-Dialogue: 3,0:03:14.65,0:03:16.48,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SKYDIVING SCHOOL. COOPER
-Dialogue: 3,0:03:16.50,0:03:18.07,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HAD REFUSED MILITARY
-Dialogue: 3,0:03:18.09,0:03:19.32,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ONES. HE WANTED
-Dialogue: 3,0:03:19.34,0:03:21.24,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CIVILIAN PARACHUTES, WITH
-Dialogue: 3,0:03:21.26,0:03:22.63,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}RIPCORDS HE COULD
-Dialogue: 3,0:03:22.65,0:03:23.75,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PULL HIMSELF.
-Dialogue: 1,0:03:24.02,0:03:35.69,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}SEATTLE, 5:39 PM
-Dialogue: 3,0:03:23.77,0:03:24.70,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AT 5:39 IN
-Dialogue: 3,0:03:24.72,0:03:26.06,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE EVENING, THE
-Dialogue: 3,0:03:26.08,0:03:27.69,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PLANE FINALLY LANDED
-Dialogue: 3,0:03:27.71,0:03:29.19,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IN SEATTLE. COOPER
-Dialogue: 3,0:03:29.21,0:03:30.68,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ORDERED THE PILOTS
-Dialogue: 3,0:03:30.70,0:03:31.64,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TO PARK IN
-Dialogue: 3,0:03:31.66,0:03:33.06,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A QUIET, WELL-LIT
-Dialogue: 3,0:03:33.08,0:03:34.42,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CORNER, FAR AWAY
-Dialogue: 3,0:03:34.44,0:03:35.92,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FROM THE TERMINAL.
-Dialogue: 1,0:03:36.19,0:03:49.75,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE EXCHANGE
-Dialogue: 3,0:03:35.94,0:03:37.27,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AN AIRLINE WORKER
-Dialogue: 3,0:03:37.29,0:03:38.69,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CLIMBED THE STAIRS
-Dialogue: 3,0:03:38.71,0:03:39.73,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WITH A HEAVY
-Dialogue: 3,0:03:39.75,0:03:40.82,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BANK BAG FULL
-Dialogue: 3,0:03:40.84,0:03:41.92,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OF CASH, THEN
-Dialogue: 3,0:03:41.94,0:03:43.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CAME BACK WITH
-Dialogue: 3,0:03:43.10,0:03:44.76,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE PARACHUTES. COOPER
-Dialogue: 3,0:03:44.78,0:03:46.50,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CHECKED EVERYTHING… AND
-Dialogue: 3,0:03:46.52,0:03:47.92,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}LET ALL THIRTY-SIX
-Dialogue: 3,0:03:47.94,0:03:49.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PASSENGERS GO.
-Dialogue: 2,0:03:50.10,0:03:52.95,Chapter,,0,0,0,,{\fad(250,300)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}{\fs46}CHAPTER 4\N{\fs92}THE JUMP
-Dialogue: 1,0:03:53.05,0:03:59.82,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}4 HOSTAGES
-Dialogue: 3,0:03:50.00,0:03:51.22,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ONLY FOUR PEOPLE
-Dialogue: 3,0:03:51.24,0:03:52.39,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}STAYED ON BOARD
-Dialogue: 3,0:03:52.41,0:03:53.56,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WITH HIM: THREE
-Dialogue: 3,0:03:53.58,0:03:54.62,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PILOTS, AND A
-Dialogue: 3,0:03:54.64,0:03:56.22,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FLIGHT ATTENDANT NAMED
-Dialogue: 3,0:03:56.24,0:03:57.58,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TINA MUCKLOW. THEN
-Dialogue: 3,0:03:57.60,0:03:58.76,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}COOPER GAVE HIS
-Dialogue: 3,0:03:58.78,0:04:00.05,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}STRANGEST ORDERS.
-Dialogue: 1,0:04:00.32,0:04:12.03,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}FLY TO MEXICO
-Dialogue: 3,0:04:00.07,0:04:01.45,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FLY TOWARD MEXICO
-Dialogue: 3,0:04:01.47,0:04:02.71,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CITY. STAY LOW,
-Dialogue: 3,0:04:02.73,0:04:04.17,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}UNDER TEN THOUSAND
-Dialogue: 3,0:04:04.19,0:04:05.23,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FEET. FLY AS
-Dialogue: 3,0:04:05.25,0:04:06.76,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SLOWLY AS POSSIBLE,
-Dialogue: 3,0:04:06.78,0:04:08.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WITH THE LANDING
-Dialogue: 3,0:04:08.10,0:04:09.28,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}GEAR DOWN… AND
-Dialogue: 3,0:04:09.30,0:04:10.41,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TAKE OFF WITH
-Dialogue: 3,0:04:10.43,0:04:11.67,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE BACK STAIRS
-Dialogue: 3,0:04:11.69,0:04:12.26,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OPEN.
-Dialogue: 1,0:04:12.53,0:04:24.00,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}7:40 PM
-Dialogue: 3,0:04:12.28,0:04:13.36,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE CREW SAID
-Dialogue: 3,0:04:13.38,0:04:14.59,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE STAIRS WERE
-Dialogue: 3,0:04:14.61,0:04:15.95,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TOO DANGEROUS, SO
-Dialogue: 3,0:04:15.97,0:04:17.12,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEY AGREED TO
-Dialogue: 3,0:04:17.14,0:04:18.22,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}STOP IN RENO,
-Dialogue: 3,0:04:18.24,0:04:19.58,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NEVADA, FOR FUEL.
-Dialogue: 3,0:04:19.60,0:04:20.61,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AT 7:40 THAT
-Dialogue: 3,0:04:20.63,0:04:21.90,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NIGHT, THE PLANE
-Dialogue: 3,0:04:21.92,0:04:23.07,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TOOK OFF AGAIN
-Dialogue: 3,0:04:23.09,0:04:24.23,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}INTO THE DARK.
-Dialogue: 1,0:04:24.50,0:04:35.48,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}ALONE
-Dialogue: 3,0:04:24.25,0:04:25.45,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}COOPER SENT TINA
-Dialogue: 3,0:04:25.47,0:04:26.54,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TO THE COCKPIT
-Dialogue: 3,0:04:26.56,0:04:27.51,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND TOLD HER
-Dialogue: 3,0:04:27.53,0:04:28.61,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TO STAY THERE.
-Dialogue: 3,0:04:28.63,0:04:29.46,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NOW HE WAS
-Dialogue: 3,0:04:29.48,0:04:30.85,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}COMPLETELY ALONE IN
-Dialogue: 3,0:04:30.87,0:04:32.25,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE CABIN. OUTSIDE,
-Dialogue: 3,0:04:32.27,0:04:33.41,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IT WAS RAINING,
-Dialogue: 3,0:04:33.43,0:04:34.74,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FREEZING COLD, AND
-Dialogue: 3,0:04:34.76,0:04:35.71,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PITCH BLACK.
-Dialogue: 1,0:04:35.98,0:04:48.18,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE RED LIGHT
-Dialogue: 3,0:04:35.73,0:04:37.29,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AROUND EIGHT O'CLOCK,
-Dialogue: 3,0:04:37.31,0:04:38.23,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A RED LIGHT
-Dialogue: 3,0:04:38.25,0:04:39.36,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FLASHED IN THE
-Dialogue: 3,0:04:39.38,0:04:40.68,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}COCKPIT. THE BACK
-Dialogue: 3,0:04:40.70,0:04:41.88,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}STAIRS HAD BEEN
-Dialogue: 3,0:04:41.90,0:04:43.32,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}LOWERED. THE PILOTS
-Dialogue: 3,0:04:43.34,0:04:44.45,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ASKED OVER THE
-Dialogue: 3,0:04:44.47,0:04:46.09,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}INTERCOM IF EVERYTHING
-Dialogue: 3,0:04:46.11,0:04:47.35,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WAS OKAY. COOPER
-Dialogue: 3,0:04:47.37,0:04:48.41,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ANSWERED: NO!
-Dialogue: 1,0:04:48.68,0:04:59.88,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}8:13 PM
-Dialogue: 3,0:04:48.43,0:04:49.57,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEN, AT 8:13,
-Dialogue: 3,0:04:49.59,0:04:50.54,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE TAIL OF
-Dialogue: 3,0:04:50.56,0:04:51.95,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE PLANE SUDDENLY
-Dialogue: 3,0:04:51.97,0:04:53.30,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}JERKED UPWARD… AS
-Dialogue: 3,0:04:53.32,0:04:54.26,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IF A WEIGHT
-Dialogue: 3,0:04:54.28,0:04:55.36,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HAD JUST LEFT
-Dialogue: 3,0:04:55.38,0:04:56.70,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE STAIRS. AFTER
-Dialogue: 3,0:04:56.72,0:04:57.93,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THAT, THERE WAS
-Dialogue: 3,0:04:57.95,0:04:59.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ONLY THE SOUND
-Dialogue: 3,0:04:59.10,0:05:00.11,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OF THE WIND.
-Dialogue: 1,0:05:00.38,0:05:11.81,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}SUBSCRIBE
-Dialogue: 3,0:05:00.13,0:05:01.12,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DID HE REALLY
-Dialogue: 3,0:05:01.14,0:05:02.19,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}JUMP? AND WHAT
-Dialogue: 3,0:05:02.21,0:05:03.31,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WOULD THEY FIND
-Dialogue: 3,0:05:03.33,0:05:04.38,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ON THAT PLANE?
-Dialogue: 3,0:05:04.40,0:05:05.45,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BEFORE WE FIND
-Dialogue: 3,0:05:05.47,0:05:06.34,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OUT, TAKE A
-Dialogue: 3,0:05:06.36,0:05:07.76,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SECOND TO SUBSCRIBE.
-Dialogue: 3,0:05:07.78,0:05:08.89,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IT REALLY HELPS
-Dialogue: 3,0:05:08.91,0:05:09.84,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}US MAKE MORE
-Dialogue: 3,0:05:09.86,0:05:11.14,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}STORIES LIKE THIS.
-Dialogue: 2,0:05:12.16,0:05:15.01,Chapter,,0,0,0,,{\fad(250,300)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}{\fs46}CHAPTER 5\N{\fs92}THE MANHUNT
-Dialogue: 1,0:05:15.11,0:05:21.87,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}RENO: EMPTY
-Dialogue: 3,0:05:12.06,0:05:13.27,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TWO HOURS LATER,
-Dialogue: 3,0:05:13.29,0:05:14.49,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE PLANE LANDED
-Dialogue: 3,0:05:14.51,0:05:15.66,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IN RENO. POLICE
-Dialogue: 3,0:05:15.68,0:05:17.01,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SURROUNDED IT, AND
-Dialogue: 3,0:05:17.03,0:05:18.24,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AGENTS RUSHED UP
-Dialogue: 3,0:05:18.26,0:05:19.40,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}INTO THE CABIN…
-Dialogue: 3,0:05:19.42,0:05:20.26,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BUT IT WAS
-Dialogue: 3,0:05:20.28,0:05:21.55,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}EMPTY. COOPER WAS
-Dialogue: 3,0:05:21.57,0:05:22.10,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}GONE.
-Dialogue: 1,0:05:22.37,0:05:31.58,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}WHAT HE LEFT
-Dialogue: 3,0:05:22.12,0:05:23.03,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SO WERE THE
-Dialogue: 3,0:05:23.05,0:05:24.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MONEY AND TWO
-Dialogue: 3,0:05:24.10,0:05:25.44,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OF THE PARACHUTES.
-Dialogue: 3,0:05:25.46,0:05:26.37,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ALL HE LEFT
-Dialogue: 3,0:05:26.39,0:05:27.48,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BEHIND WAS HIS
-Dialogue: 3,0:05:27.50,0:05:28.84,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BLACK CLIP-ON TIE,
-Dialogue: 3,0:05:28.86,0:05:29.77,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A TIE CLIP,
-Dialogue: 3,0:05:29.79,0:05:31.19,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND EIGHT CIGARETTE
-Dialogue: 3,0:05:31.21,0:05:31.81,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BUTTS.
-Dialogue: 1,0:05:32.08,0:05:44.20,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE MANHUNT
-Dialogue: 3,0:05:31.83,0:05:33.18,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE FBI LAUNCHED
-Dialogue: 3,0:05:33.20,0:05:34.13,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ONE OF THE
-Dialogue: 3,0:05:34.15,0:05:35.70,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BIGGEST MANHUNTS IN
-Dialogue: 3,0:05:35.72,0:05:37.40,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ITS HISTORY. HUNDREDS
-Dialogue: 3,0:05:37.42,0:05:38.70,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OF SOLDIERS AND
-Dialogue: 3,0:05:38.72,0:05:40.27,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AGENTS SEARCHED THE
-Dialogue: 3,0:05:40.29,0:05:41.77,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FORESTS FOR WEEKS.
-Dialogue: 3,0:05:41.79,0:05:42.79,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NO BODY. NO
-Dialogue: 3,0:05:42.81,0:05:44.43,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PARACHUTE. NO MONEY.
-Dialogue: 1,0:05:44.70,0:05:58.00,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}A LEGEND
-Dialogue: 3,0:05:44.45,0:05:45.79,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MEANWHILE, A NEWS
-Dialogue: 3,0:05:45.81,0:05:47.02,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}REPORT MIXED UP
-Dialogue: 3,0:05:47.04,0:05:48.06,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HIS NAME AND
-Dialogue: 3,0:05:48.08,0:05:49.29,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CALLED HIM D.B.
-Dialogue: 3,0:05:49.31,0:05:50.59,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}COOPER. THE NAME
-Dialogue: 3,0:05:50.61,0:05:51.89,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}STUCK. HE BECAME
-Dialogue: 3,0:05:51.91,0:05:53.05,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A FOLK LEGEND,
-Dialogue: 3,0:05:53.07,0:05:54.68,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WITH SONGS, T-SHIRTS,
-Dialogue: 3,0:05:54.70,0:05:55.71,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND FANS WHO
-Dialogue: 3,0:05:55.73,0:05:56.75,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HOPED HE GOT
-Dialogue: 3,0:05:56.77,0:05:57.33,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AWAY.
-Dialogue: 2,0:05:58.35,0:06:01.20,Chapter,,0,0,0,,{\fad(250,300)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}{\fs46}CHAPTER 6\N{\fs92}THE MONEY IN THE SAND
-Dialogue: 1,0:06:01.30,0:06:11.24,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}FEBRUARY 1980
-Dialogue: 3,0:05:58.25,0:05:59.79,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NINE YEARS PASSED.
-Dialogue: 3,0:05:59.81,0:06:01.28,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEN, IN FEBRUARY
-Dialogue: 3,0:06:01.30,0:06:03.19,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}1980, AN EIGHT-YEAR-OLD
-Dialogue: 3,0:06:03.21,0:06:04.54,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BOY NAMED BRIAN
-Dialogue: 3,0:06:04.56,0:06:05.74,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}INGRAM WAS ON
-Dialogue: 3,0:06:05.76,0:06:06.94,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A PICNIC WITH
-Dialogue: 3,0:06:06.96,0:06:08.22,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HIS FAMILY, ON
-Dialogue: 3,0:06:08.24,0:06:09.42,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A SANDY BEACH
-Dialogue: 3,0:06:09.44,0:06:10.77,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BY THE COLUMBIA
-Dialogue: 3,0:06:10.79,0:06:11.47,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}RIVER.
-Dialogue: 1,0:06:11.74,0:06:20.51,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}$5,800 IN THE SAND
-Dialogue: 3,0:06:11.49,0:06:12.45,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WHILE HE WAS
-Dialogue: 3,0:06:12.47,0:06:13.73,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CLEARING THE SAND
-Dialogue: 3,0:06:13.75,0:06:14.89,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FOR A CAMPFIRE,
-Dialogue: 3,0:06:14.91,0:06:15.98,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HE FOUND THREE
-Dialogue: 3,0:06:16.00,0:06:17.33,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BUNDLES OF ROTTING
-Dialogue: 3,0:06:17.35,0:06:19.22,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TWENTY-DOLLAR BILLS. ALMOST
-Dialogue: 3,0:06:19.24,0:06:20.74,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SIX THOUSAND DOLLARS.
-Dialogue: 1,0:06:21.01,0:06:31.27,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}IT MATCHED
-Dialogue: 3,0:06:20.76,0:06:21.86,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE FBI CHECKED
-Dialogue: 3,0:06:21.88,0:06:23.22,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE SERIAL NUMBERS.
-Dialogue: 3,0:06:23.24,0:06:24.41,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEY MATCHED. IT
-Dialogue: 3,0:06:24.43,0:06:25.76,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WAS COOPER'S MONEY!
-Dialogue: 3,0:06:25.78,0:06:26.65,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BUT HOW DID
-Dialogue: 3,0:06:26.67,0:06:27.42,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IT END UP
-Dialogue: 3,0:06:27.44,0:06:28.43,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THERE, SO FAR
-Dialogue: 3,0:06:28.45,0:06:29.43,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FROM WHERE HE
-Dialogue: 3,0:06:29.45,0:06:30.55,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WAS SUPPOSED TO
-Dialogue: 3,0:06:30.57,0:06:31.50,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HAVE LANDED?
-Dialogue: 1,0:06:31.77,0:06:41.41,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}$194,200 STILL MISSING
-Dialogue: 3,0:06:31.52,0:06:32.39,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DID HE BURY
-Dialogue: 3,0:06:32.41,0:06:33.29,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IT? DID THE
-Dialogue: 3,0:06:33.31,0:06:34.42,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}RIVER CARRY IT?
-Dialogue: 3,0:06:34.44,0:06:35.73,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE DISCOVERY ONLY
-Dialogue: 3,0:06:35.75,0:06:36.93,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MADE THE MYSTERY
-Dialogue: 3,0:06:36.95,0:06:38.12,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DEEPER. THE REST
-Dialogue: 3,0:06:38.14,0:06:39.07,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OF THE MONEY
-Dialogue: 3,0:06:39.09,0:06:40.15,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HAS NEVER BEEN
-Dialogue: 3,0:06:40.17,0:06:40.74,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FOUND.
-Dialogue: 2,0:06:41.76,0:06:44.61,Chapter,,0,0,0,,{\fad(250,300)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}{\fs46}CHAPTER 7\N{\fs92}WHO WAS D.B. COOPER?
-Dialogue: 1,0:06:44.71,0:06:53.96,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}800+ SUSPECTS
-Dialogue: 3,0:06:41.66,0:06:42.84,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OVER THE YEARS,
-Dialogue: 3,0:06:42.86,0:06:43.98,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE FBI LOOKED
-Dialogue: 3,0:06:44.00,0:06:44.99,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AT MORE THAN
-Dialogue: 3,0:06:45.01,0:06:46.69,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}EIGHT HUNDRED SUSPECTS.
-Dialogue: 3,0:06:46.71,0:06:48.64,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FORMER SOLDIERS, SKYDIVERS,
-Dialogue: 3,0:06:48.66,0:06:49.65,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}EVEN MEN WHO
-Dialogue: 3,0:06:49.67,0:06:51.04,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CONFESSED ON THEIR
-Dialogue: 3,0:06:51.06,0:06:52.43,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DEATHBEDS. NONE OF
-Dialogue: 3,0:06:52.45,0:06:53.50,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEM COULD BE
-Dialogue: 3,0:06:53.52,0:06:54.19,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PROVEN.
-Dialogue: 1,0:06:54.46,0:07:07.00,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}A COMIC BOOK HERO
-Dialogue: 3,0:06:54.21,0:06:55.68,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THERE'S ONE STRANGE
-Dialogue: 3,0:06:55.70,0:06:56.97,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CLUE. DAN COOPER
-Dialogue: 3,0:06:56.99,0:06:58.00,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WAS ALSO THE
-Dialogue: 3,0:06:58.02,0:06:58.84,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NAME OF A
-Dialogue: 3,0:06:58.86,0:06:59.68,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HERO IN A
-Dialogue: 3,0:06:59.70,0:07:01.10,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FRENCH COMIC BOOK,
-Dialogue: 3,0:07:01.12,0:07:02.07,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A PILOT WHO
-Dialogue: 3,0:07:02.09,0:07:03.49,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}JUMPS FROM PLANES.
-Dialogue: 3,0:07:03.51,0:07:04.91,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MAYBE THE HIJACKER
-Dialogue: 3,0:07:04.93,0:07:05.88,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HAD READ IT
-Dialogue: 3,0:07:05.90,0:07:07.23,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SOMEWHERE ABROAD.
-Dialogue: 1,0:07:07.50,0:07:19.48,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}DID HE SURVIVE?
-Dialogue: 3,0:07:07.25,0:07:08.66,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MANY AGENTS BELIEVE
-Dialogue: 3,0:07:08.68,0:07:09.66,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HE DIED THAT
-Dialogue: 3,0:07:09.68,0:07:10.90,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NIGHT. HE JUMPED
-Dialogue: 3,0:07:10.92,0:07:11.89,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IN THE DARK,
-Dialogue: 3,0:07:11.91,0:07:12.88,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IN THE RAIN,
-Dialogue: 3,0:07:12.90,0:07:13.94,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IN A BUSINESS
-Dialogue: 3,0:07:13.96,0:07:15.24,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SUIT AND LOAFERS,
-Dialogue: 3,0:07:15.26,0:07:16.18,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}INTO A WILD
-Dialogue: 3,0:07:16.20,0:07:17.60,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FOREST. BUT WITHOUT
-Dialogue: 3,0:07:17.62,0:07:18.72,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A BODY, NOBODY
-Dialogue: 3,0:07:18.74,0:07:19.71,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CAN BE SURE.
-Dialogue: 1,0:07:19.98,0:07:34.29,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}UNSOLVED
-Dialogue: 3,0:07:19.73,0:07:21.13,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IN 2016, AFTER
-Dialogue: 3,0:07:21.15,0:07:23.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FORTY-FIVE YEARS, THE
-Dialogue: 3,0:07:23.10,0:07:24.89,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FBI FINALLY STOPPED
-Dialogue: 3,0:07:24.91,0:07:27.24,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ACTIVELY INVESTIGATING THE
-Dialogue: 3,0:07:27.26,0:07:28.80,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CASE. IT REMAINS
-Dialogue: 3,0:07:28.82,0:07:30.45,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE ONLY UNSOLVED
-Dialogue: 3,0:07:30.47,0:07:32.02,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HIJACKING OF ITS
-Dialogue: 3,0:07:32.04,0:07:33.58,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}KIND IN AMERICAN
-Dialogue: 3,0:07:33.60,0:07:34.52,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HISTORY.
-Dialogue: 1,0:07:34.79,0:07:45.69,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}AIRPORTS CHANGED
-Dialogue: 3,0:07:34.54,0:07:35.64,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND BECAUSE OF
-Dialogue: 3,0:07:35.66,0:07:37.13,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HIJACKINGS LIKE HIS,
-Dialogue: 3,0:07:37.15,0:07:38.92,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AIRPORTS CHANGED FOREVER.
-Dialogue: 3,0:07:38.94,0:07:39.91,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WITHIN A FEW
-Dialogue: 3,0:07:39.93,0:07:41.52,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}YEARS, EVERY PASSENGER
-Dialogue: 3,0:07:41.54,0:07:42.33,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HAD TO GO
-Dialogue: 3,0:07:42.35,0:07:44.00,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THROUGH SECURITY CHECKS
-Dialogue: 3,0:07:44.02,0:07:45.30,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BEFORE BOARDING A
-Dialogue: 3,0:07:45.32,0:07:45.92,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PLANE.
-Dialogue: 1,0:07:46.19,0:07:59.85,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}WHAT DO YOU THINK?
-Dialogue: 3,0:07:45.94,0:07:46.84,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SO, WHAT DO
-Dialogue: 3,0:07:46.86,0:07:47.93,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}YOU THINK? DID
-Dialogue: 3,0:07:47.95,0:07:49.09,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}D.B. COOPER DIE
-Dialogue: 3,0:07:49.11,0:07:50.25,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IN THAT FOREST…
-Dialogue: 3,0:07:50.27,0:07:51.04,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OR DID HE
-Dialogue: 3,0:07:51.06,0:07:52.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}GET AWAY WITH
-Dialogue: 3,0:07:52.10,0:07:52.99,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IT? TELL ME
-Dialogue: 3,0:07:53.01,0:07:54.21,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IN THE COMMENTS,
-Dialogue: 3,0:07:54.23,0:07:55.49,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND SUBSCRIBE FOR
-Dialogue: 3,0:07:55.51,0:07:56.95,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MORE INCREDIBLE TRUE
-Dialogue: 3,0:07:56.97,0:07:57.68,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}STORIES.
+Dialogue: 1,0:00:02.05,0:00:13.63,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}NOVEMBER 24, 1971
+Dialogue: 3,0:00:01.75,0:00:08.60,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} November 24th, 1971. Portland, Oregon. The day before Thanksgiving.
+Dialogue: 3,0:00:08.75,0:00:11.01,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} Nobody at this airport knew my
+Dialogue: 3,0:00:11.03,0:00:13.76,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} real name. And nobody ever would.
+Dialogue: 1,0:00:14.13,0:00:19.47,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE PERFECT CRIME?
+Dialogue: 3,0:00:14.16,0:00:16.96,Dlg,,0,0,0,,{\c&H7FE0FF&}CAPTAIN:{\c&HFFFFFF&} Did you feel that? The tail just jerked upward!
+Dialogue: 3,0:00:17.11,0:00:19.59,Dlg,,0,0,0,,{\c&HE0A0FF&}TINA:{\c&HFFFFFF&} Captain... is he gone? Did he really jump?
+Dialogue: 1,0:00:19.97,0:00:32.04,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}D.B. COOPER
+Dialogue: 3,0:00:19.99,0:00:22.45,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} He hijacked a jet, took two hundred thousand
+Dialogue: 3,0:00:22.47,0:00:25.08,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} dollars, and jumped into a storm at night.
+Dialogue: 3,0:00:25.23,0:00:27.38,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} More than fifty years later, we still
+Dialogue: 3,0:00:27.40,0:00:29.16,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} don't know who he was. This is
+Dialogue: 3,0:00:29.18,0:00:30.94,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} the story of D.B. Cooper.
+Dialogue: 2,0:00:32.39,0:00:35.24,Chapter,,0,0,0,,{\fad(250,300)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}{\fs46}CHAPTER 1\N{\fs92}THE PASSENGER IN 18C
+Dialogue: 1,0:00:35.34,0:00:46.16,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}PORTLAND AIRPORT
+Dialogue: 3,0:00:32.24,0:00:35.87,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} One ticket to Seattle, please. One way.
+Dialogue: 3,0:00:36.02,0:00:37.85,Dlg,,0,0,0,,{\c&H60B0FF&}TICKET AGENT:{\c&HFFFFFF&} Flight 305, leaving at two
+Dialogue: 3,0:00:37.87,0:00:39.97,Dlg,,0,0,0,,{\c&H60B0FF&}TICKET AGENT:{\c&HFFFFFF&} fifty. And your name, sir?
+Dialogue: 3,0:00:40.12,0:00:43.37,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} Cooper. Dan Cooper. I'll pay cash.
+Dialogue: 3,0:00:43.52,0:00:46.29,Dlg,,0,0,0,,{\c&H60B0FF&}TICKET AGENT:{\c&HFFFFFF&} Thank you, Mister Cooper. Have a nice Thanksgiving!
+Dialogue: 1,0:00:46.66,0:00:57.18,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}"DAN COOPER"
+Dialogue: 3,0:00:46.69,0:00:49.72,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} White shirt. Thin black tie. A raincoat. And
+Dialogue: 3,0:00:49.74,0:00:53.36,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} this black briefcase, which never leaves my hand.
+Dialogue: 3,0:00:53.51,0:00:57.31,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} Nobody looks twice at a quiet businessman.
+Dialogue: 1,0:00:57.68,0:01:07.61,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}SEAT 18C
+Dialogue: 3,0:00:57.71,0:00:59.84,Dlg,,0,0,0,,{\c&HC0E0A0&}PASSENGER:{\c&HFFFFFF&} Busy flight today, huh? Everybody's
+Dialogue: 3,0:00:59.86,0:01:01.81,Dlg,,0,0,0,,{\c&HC0E0A0&}PASSENGER:{\c&HFFFFFF&} going home for the holiday.
+Dialogue: 3,0:01:01.96,0:01:06.01,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} Mm-hm. Seat 18C. The last row.
+Dialogue: 3,0:01:06.16,0:01:07.73,Dlg,,0,0,0,,{\c&HC0E0A0&}PASSENGER:{\c&HFFFFFF&} Quiet guy...
+Dialogue: 1,0:01:08.11,0:01:17.19,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}2:50 PM
+Dialogue: 3,0:01:08.13,0:01:10.27,Dlg,,0,0,0,,{\c&HFFB4E6&}FLORENCE:{\c&HFFFFFF&} Can I get you anything to drink, sir?
+Dialogue: 3,0:01:10.42,0:01:13.27,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} Bourbon and soda, please.
+Dialogue: 3,0:01:13.42,0:01:14.65,Dlg,,0,0,0,,{\c&HFFB4E6&}FLORENCE:{\c&HFFFFFF&} Coming right up. We'll be
+Dialogue: 3,0:01:14.67,0:01:16.09,Dlg,,0,0,0,,{\c&HFFB4E6&}FLORENCE:{\c&HFFFFFF&} taking off in a minute.
+Dialogue: 2,0:01:17.54,0:01:20.39,Chapter,,0,0,0,,{\fad(250,300)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}{\fs46}CHAPTER 2\N{\fs92}THE NOTE
+Dialogue: 1,0:01:20.49,0:01:21.66,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE NOTE
+Dialogue: 3,0:01:17.39,0:01:19.97,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} Miss. This is for you.
+Dialogue: 3,0:01:20.12,0:01:21.79,Dlg,,0,0,0,,{\c&HFFB4E6&}FLORENCE:{\c&HFFFFFF&} Oh... thank you, sir.
+Dialogue: 1,0:01:22.16,0:01:27.49,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}A PHONE NUMBER?
+Dialogue: 3,0:01:22.19,0:01:24.25,Dlg,,0,0,0,,{\c&HFFB4E6&}FLORENCE:{\c&HFFFFFF&} Another businessman giving me his phone
+Dialogue: 3,0:01:24.27,0:01:26.01,Dlg,,0,0,0,,{\c&HFFB4E6&}FLORENCE:{\c&HFFFFFF&} number. I'll read it later.
+Dialogue: 3,0:01:26.16,0:01:27.61,Dlg,,0,0,0,,{\c&HFFB4E6&}FLORENCE:{\c&HFFFFFF&} Into the purse you go.
+Dialogue: 1,0:01:27.99,0:01:37.39,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}"I HAVE A BOMB"
+Dialogue: 3,0:01:28.01,0:01:30.09,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} Miss. You'd better look at that
+Dialogue: 3,0:01:30.11,0:01:31.79,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} note. I have a bomb.
+Dialogue: 3,0:01:31.94,0:01:34.46,Dlg,,0,0,0,,{\c&HFFB4E6&}FLORENCE:{\c&HFFFFFF&} A... a bomb? Sir, is this a joke?
+Dialogue: 3,0:01:34.61,0:01:37.51,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} No, miss. This is no joke.
+Dialogue: 1,0:01:37.89,0:01:49.30,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE BRIEFCASE
+Dialogue: 3,0:01:37.91,0:01:39.51,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} Sit down next to me.
+Dialogue: 3,0:01:39.53,0:01:42.09,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} Now look inside. Don't scream.
+Dialogue: 3,0:01:42.24,0:01:45.87,Dlg,,0,0,0,,{\c&HFFB4E6&}FLORENCE:{\c&HFFFFFF&} Red sticks... wires... a big battery. Oh my God.
+Dialogue: 3,0:01:46.02,0:01:49.43,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} One wire... and this whole plane goes up.
+Dialogue: 1,0:01:49.80,0:02:03.57,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE DEMANDS
+Dialogue: 3,0:01:49.83,0:01:52.69,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} Write this down. Two hundred thousand dollars,
+Dialogue: 3,0:01:52.71,0:01:55.58,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} in twenty-dollar bills. Four parachutes. And a
+Dialogue: 3,0:01:55.60,0:01:57.80,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} fuel truck waiting in Seattle.
+Dialogue: 3,0:01:57.95,0:02:01.45,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} No funny stuff... or I'll do the job.
+Dialogue: 3,0:02:01.60,0:02:03.69,Dlg,,0,0,0,,{\c&HFFB4E6&}FLORENCE:{\c&HFFFFFF&} Yes, sir. I'll tell the captain.
+Dialogue: 1,0:02:04.07,0:02:18.81,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE COCKPIT
+Dialogue: 3,0:02:04.09,0:02:06.59,Dlg,,0,0,0,,{\c&HFFB4E6&}FLORENCE:{\c&HFFFFFF&} Captain! The man in 18C has a bomb! He
+Dialogue: 3,0:02:06.61,0:02:10.41,Dlg,,0,0,0,,{\c&HFFB4E6&}FLORENCE:{\c&HFFFFFF&} wants two hundred thousand dollars and four parachutes!
+Dialogue: 3,0:02:10.56,0:02:11.99,Dlg,,0,0,0,,{\c&H7FE0FF&}CAPTAIN:{\c&HFFFFFF&} Okay, Flo. Stay calm. I'm
+Dialogue: 3,0:02:12.01,0:02:13.91,Dlg,,0,0,0,,{\c&H7FE0FF&}CAPTAIN:{\c&HFFFFFF&} calling the ground right now.
+Dialogue: 3,0:02:14.06,0:02:17.71,Dlg,,0,0,0,,{\c&H7FE0FF&}CAPTAIN:{\c&HFFFFFF&} Seattle, this is Flight 305. We have a hijacking.
+Dialogue: 2,0:02:19.16,0:02:22.01,Chapter,,0,0,0,,{\fad(250,300)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}{\fs46}CHAPTER 3\N{\fs92}THE RANSOM
+Dialogue: 1,0:02:22.11,0:02:32.44,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE AIRLINE'S DECISION
+Dialogue: 3,0:02:19.01,0:02:21.47,Dlg,,0,0,0,,{\c&H6060FF&}AIRLINE PRESIDENT:{\c&HFFFFFF&} Give the man everything he wants. The
+Dialogue: 3,0:02:21.49,0:02:23.97,Dlg,,0,0,0,,{\c&H6060FF&}AIRLINE PRESIDENT:{\c&HFFFFFF&} money, the parachutes, all of it.
+Dialogue: 3,0:02:24.12,0:02:25.67,Dlg,,0,0,0,,{\c&H6060FF&}AIRLINE PRESIDENT:{\c&HFFFFFF&} I will not risk a bomb
+Dialogue: 3,0:02:25.69,0:02:27.77,Dlg,,0,0,0,,{\c&H6060FF&}AIRLINE PRESIDENT:{\c&HFFFFFF&} on a plane full of people.
+Dialogue: 3,0:02:27.92,0:02:30.03,Dlg,,0,0,0,,{\c&H6060FF&}AIRLINE PRESIDENT:{\c&HFFFFFF&} Call the bank. Call the FBI.
+Dialogue: 3,0:02:30.05,0:02:32.57,Dlg,,0,0,0,,{\c&H6060FF&}AIRLINE PRESIDENT:{\c&HFFFFFF&} Get that money together, fast.
+Dialogue: 1,0:02:32.94,0:02:41.56,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}CIRCLING FOR 2 HOURS
+Dialogue: 3,0:02:32.97,0:02:35.25,Dlg,,0,0,0,,{\c&H7FE0FF&}CAPTAIN:{\c&HFFFFFF&} Ladies and gentlemen, this is your captain.
+Dialogue: 3,0:02:35.27,0:02:37.43,Dlg,,0,0,0,,{\c&H7FE0FF&}CAPTAIN:{\c&HFFFFFF&} We have a small mechanical problem.
+Dialogue: 3,0:02:37.58,0:02:39.35,Dlg,,0,0,0,,{\c&H7FE0FF&}CAPTAIN:{\c&HFFFFFF&} We'll be circling over Seattle for a
+Dialogue: 3,0:02:39.37,0:02:41.68,Dlg,,0,0,0,,{\c&H7FE0FF&}CAPTAIN:{\c&HFFFFFF&} little while. Thank you for your patience.
+Dialogue: 1,0:02:42.06,0:02:53.69,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}NOBODY KNEW
+Dialogue: 3,0:02:42.08,0:02:44.44,Dlg,,0,0,0,,{\c&HC0E0A0&}PASSENGER:{\c&HFFFFFF&} A mechanical problem? We've been flying
+Dialogue: 3,0:02:44.46,0:02:46.30,Dlg,,0,0,0,,{\c&HC0E0A0&}PASSENGER:{\c&HFFFFFF&} in circles for two hours!
+Dialogue: 3,0:02:46.45,0:02:48.83,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} Look out the window. That's McChord
+Dialogue: 3,0:02:48.85,0:02:50.99,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} Air Force Base, down there.
+Dialogue: 3,0:02:51.14,0:02:53.82,Dlg,,0,0,0,,{\c&HC0E0A0&}PASSENGER:{\c&HFFFFFF&} Huh. You know this area pretty well.
+Dialogue: 1,0:02:54.19,0:03:05.81,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE FBI
+Dialogue: 3,0:02:54.22,0:02:56.95,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} Ten thousand twenty-dollar bills. Before this money
+Dialogue: 3,0:02:56.97,0:02:59.87,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} leaves the building, photograph every single one.
+Dialogue: 3,0:03:00.02,0:03:02.14,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} I want every serial number on record.
+Dialogue: 3,0:03:02.16,0:03:03.90,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} If this man ever spends one of
+Dialogue: 3,0:03:03.92,0:03:05.94,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} these bills, we will find him.
+Dialogue: 1,0:03:06.31,0:03:21.24,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}FOUR PARACHUTES
+Dialogue: 3,0:03:06.34,0:03:09.48,Dlg,,0,0,0,,{\c&H80FFB0&}INSTRUCTOR:{\c&HFFFFFF&} He refused the military parachutes? Smart man.
+Dialogue: 3,0:03:09.63,0:03:12.30,Dlg,,0,0,0,,{\c&H80FFB0&}INSTRUCTOR:{\c&HFFFFFF&} He wants civilian ones, with ripcords he can
+Dialogue: 3,0:03:12.32,0:03:15.77,Dlg,,0,0,0,,{\c&H80FFB0&}INSTRUCTOR:{\c&HFFFFFF&} pull himself. This guy knows something about jumping.
+Dialogue: 3,0:03:15.92,0:03:17.31,Dlg,,0,0,0,,{\c&H80FFB0&}INSTRUCTOR:{\c&HFFFFFF&} And one of the four is a
+Dialogue: 3,0:03:17.33,0:03:19.36,Dlg,,0,0,0,,{\c&H80FFB0&}INSTRUCTOR:{\c&HFFFFFF&} dummy, a training chute sewn shut. I
+Dialogue: 3,0:03:19.38,0:03:21.36,Dlg,,0,0,0,,{\c&H80FFB0&}INSTRUCTOR:{\c&HFFFFFF&} hope he doesn't pick that one.
+Dialogue: 1,0:03:21.74,0:03:31.05,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}SEATTLE, 5:39 PM
+Dialogue: 3,0:03:21.76,0:03:25.12,Dlg,,0,0,0,,{\c&H7FE0FF&}CAPTAIN:{\c&HFFFFFF&} Five thirty-nine PM. We're on the ground in Seattle.
+Dialogue: 3,0:03:25.27,0:03:28.23,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} Park far from the terminal, somewhere bright.
+Dialogue: 3,0:03:28.25,0:03:31.17,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} And keep everybody away from this plane.
+Dialogue: 1,0:03:31.55,0:03:44.27,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE EXCHANGE
+Dialogue: 3,0:03:31.57,0:03:34.06,Dlg,,0,0,0,,{\c&HC0C0C0&}AIRLINE WORKER:{\c&HFFFFFF&} Here's your money, sir. Two hundred thousand dollars.
+Dialogue: 3,0:03:34.08,0:03:35.94,Dlg,,0,0,0,,{\c&HC0C0C0&}AIRLINE WORKER:{\c&HFFFFFF&} Count it if you want. It's heavy!
+Dialogue: 3,0:03:36.09,0:03:38.95,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} Good. Now bring the parachutes.
+Dialogue: 3,0:03:39.10,0:03:40.81,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} Thank you. Now let the
+Dialogue: 3,0:03:40.83,0:03:43.17,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} passengers go. All of them.
+Dialogue: 2,0:03:44.62,0:03:47.47,Chapter,,0,0,0,,{\fad(250,300)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}{\fs46}CHAPTER 4\N{\fs92}THE JUMP
+Dialogue: 1,0:03:47.57,0:04:02.34,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}STRANGE ORDERS
+Dialogue: 3,0:03:44.47,0:03:47.89,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} Now listen carefully. Fly to Mexico City. Stay
+Dialogue: 3,0:03:47.91,0:03:51.40,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} under ten thousand feet. Landing gear down.
+Dialogue: 3,0:03:51.55,0:03:54.90,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} And take off with the back stairs open.
+Dialogue: 3,0:03:55.05,0:03:56.44,Dlg,,0,0,0,,{\c&H7FE0FF&}CAPTAIN:{\c&HFFFFFF&} Sir, we can't take off with
+Dialogue: 3,0:03:56.46,0:03:58.55,Dlg,,0,0,0,,{\c&H7FE0FF&}CAPTAIN:{\c&HFFFFFF&} the stairs down. It's too dangerous!
+Dialogue: 3,0:03:58.70,0:04:02.47,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} Then we stop in Reno for fuel. Let's go.
+Dialogue: 1,0:04:02.84,0:04:09.72,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}DESTINATION: MEXICO?
+Dialogue: 3,0:04:02.87,0:04:04.25,Dlg,,0,0,0,,{\c&H7FE0FF&}CAPTAIN:{\c&HFFFFFF&} Low and slow, with the gear
+Dialogue: 3,0:04:04.27,0:04:06.28,Dlg,,0,0,0,,{\c&H7FE0FF&}CAPTAIN:{\c&HFFFFFF&} down... we'll burn fuel like crazy.
+Dialogue: 3,0:04:06.43,0:04:09.85,Dlg,,0,0,0,,{\c&H7FE0FF&}CAPTAIN:{\c&HFFFFFF&} We'll never reach Mexico without stopping. Reno, then.
+Dialogue: 1,0:04:10.22,0:04:16.17,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}7:40 PM
+Dialogue: 3,0:04:10.25,0:04:13.15,Dlg,,0,0,0,,{\c&H7FE0FF&}CAPTAIN:{\c&HFFFFFF&} Seven forty PM. Taking off for Reno.
+Dialogue: 3,0:04:13.30,0:04:16.29,Dlg,,0,0,0,,{\c&H7FE0FF&}CAPTAIN:{\c&HFFFFFF&} Rain, wind, total darkness. God help us.
+Dialogue: 1,0:04:16.67,0:04:27.34,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}ALONE IN THE CABIN
+Dialogue: 3,0:04:16.69,0:04:18.70,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} Go to the cockpit, miss. Close
+Dialogue: 3,0:04:18.72,0:04:20.87,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} the curtain, and stay there.
+Dialogue: 3,0:04:21.02,0:04:23.46,Dlg,,0,0,0,,{\c&HE0A0FF&}TINA:{\c&HFFFFFF&} Please... when you go, take the bomb with you.
+Dialogue: 3,0:04:23.61,0:04:24.91,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} I will.
+Dialogue: 3,0:04:25.06,0:04:27.46,Dlg,,0,0,0,,{\c&HE0A0FF&}TINA:{\c&HFFFFFF&} Captain... he's all alone back there now.
+Dialogue: 1,0:04:27.84,0:04:35.15,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}8:00 PM
+Dialogue: 3,0:04:27.86,0:04:30.40,Dlg,,0,0,0,,{\c&H7FE0FF&}CAPTAIN:{\c&HFFFFFF&} A red light! The back stairs are open!
+Dialogue: 3,0:04:30.55,0:04:32.37,Dlg,,0,0,0,,{\c&H7FE0FF&}CAPTAIN:{\c&HFFFFFF&} Is everything okay back there? Is
+Dialogue: 3,0:04:32.39,0:04:34.07,Dlg,,0,0,0,,{\c&H7FE0FF&}CAPTAIN:{\c&HFFFFFF&} there anything we can do?
+Dialogue: 3,0:04:34.22,0:04:35.27,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} No!
+Dialogue: 1,0:04:35.65,0:04:40.91,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}8:13 PM
+Dialogue: 3,0:04:35.67,0:04:38.17,Dlg,,0,0,0,,{\c&H7FE0FF&}CAPTAIN:{\c&HFFFFFF&} Eight thirteen. The tail just jumped up...
+Dialogue: 3,0:04:38.32,0:04:41.03,Dlg,,0,0,0,,{\c&H7FE0FF&}CAPTAIN:{\c&HFFFFFF&} And then... nothing. Only the sound of the wind.
+Dialogue: 1,0:04:41.41,0:04:53.34,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}SUBSCRIBE
+Dialogue: 3,0:04:41.43,0:04:43.84,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} So... did I survive that jump? And
+Dialogue: 3,0:04:43.86,0:04:46.55,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} what will they find on that plane?
+Dialogue: 3,0:04:46.70,0:04:49.62,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} Before you find out, subscribe to the channel.
+Dialogue: 3,0:04:49.64,0:04:52.24,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} It really helps more than you think.
+Dialogue: 2,0:04:53.69,0:04:56.54,Chapter,,0,0,0,,{\fad(250,300)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}{\fs46}CHAPTER 5\N{\fs92}THE MANHUNT
+Dialogue: 1,0:04:56.64,0:05:02.50,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}RENO, NEVADA
+Dialogue: 3,0:04:53.54,0:04:56.72,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} Reno, ten fifteen PM. Go, go, go!
+Dialogue: 3,0:04:56.87,0:04:58.30,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} The cabin is empty! Search
+Dialogue: 3,0:04:58.32,0:05:00.13,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} under every seat! He's gone!
+Dialogue: 3,0:05:00.28,0:05:02.63,Dlg,,0,0,0,,{\c&H7FE0FF&}CAPTAIN:{\c&HFFFFFF&} Gone? But we never stopped flying!
+Dialogue: 1,0:05:03.00,0:05:13.50,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}WHAT HE LEFT BEHIND
+Dialogue: 3,0:05:03.03,0:05:05.67,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} The money's gone. Two parachutes are gone.
+Dialogue: 3,0:05:05.82,0:05:08.04,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} All he left was his black clip-on tie,
+Dialogue: 3,0:05:08.06,0:05:10.55,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} a tie clip, and eight cigarette butts.
+Dialogue: 3,0:05:10.70,0:05:12.12,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} That tie is the only real
+Dialogue: 3,0:05:12.14,0:05:13.63,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} piece of him we have.
+Dialogue: 1,0:05:14.00,0:05:25.90,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE MANHUNT
+Dialogue: 3,0:05:14.03,0:05:16.79,Dlg,,0,0,0,,{\c&H90C090&}SOLDIER:{\c&HFFFFFF&} Spread out! Search every inch of this forest!
+Dialogue: 3,0:05:16.94,0:05:20.13,Dlg,,0,0,0,,{\c&H90C090&}SOLDIER:{\c&HFFFFFF&} Nothing here, sir! No body, no parachute, no money!
+Dialogue: 3,0:05:20.28,0:05:23.77,Dlg,,0,0,0,,{\c&H90C090&}SOLDIER:{\c&HFFFFFF&} Four hundred soldiers, sir, and this forest is enormous.
+Dialogue: 3,0:05:23.92,0:05:26.03,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} Keep looking. He has to be somewhere.
+Dialogue: 1,0:05:26.40,0:05:47.38,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}A LEGEND IS BORN
+Dialogue: 3,0:05:26.43,0:05:30.56,Dlg,,0,0,0,,{\c&HA0FFFF&}REPORTER:{\c&HFFFFFF&} Breaking news! The hijacker, D.B. Cooper, is still missing!
+Dialogue: 3,0:05:30.71,0:05:32.97,Dlg,,0,0,0,,{\c&HA0FFFF&}REPORTER:{\c&HFFFFFF&} His real name was Dan Cooper. But
+Dialogue: 3,0:05:32.99,0:05:35.45,Dlg,,0,0,0,,{\c&HA0FFFF&}REPORTER:{\c&HFFFFFF&} a reporter made a mistake... and now
+Dialogue: 3,0:05:35.47,0:05:38.33,Dlg,,0,0,0,,{\c&HA0FFFF&}REPORTER:{\c&HFFFFFF&} the whole world calls him D.B. Cooper.
+Dialogue: 3,0:05:38.48,0:05:42.50,Dlg,,0,0,0,,{\c&HFF90C0&}FAN:{\c&HFFFFFF&} Go, Cooper! There are songs about him, even
+Dialogue: 3,0:05:42.52,0:05:46.28,Dlg,,0,0,0,,{\c&HFF90C0&}FAN:{\c&HFFFFFF&} T-shirts! I hope he got away with it!
+Dialogue: 2,0:05:47.73,0:05:50.58,Chapter,,0,0,0,,{\fad(250,300)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}{\fs46}CHAPTER 6\N{\fs92}THE MONEY IN THE SAND
+Dialogue: 1,0:05:50.68,0:05:58.06,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}COLUMBIA RIVER, 1980
+Dialogue: 3,0:05:47.58,0:05:50.21,Dlg,,0,0,0,,{\c&HA0D0FF&}DAD:{\c&HFFFFFF&} February 1980. What a day for a
+Dialogue: 3,0:05:50.23,0:05:53.67,Dlg,,0,0,0,,{\c&HA0D0FF&}DAD:{\c&HFFFFFF&} picnic, kids! Right here by the river.
+Dialogue: 3,0:05:53.82,0:05:54.85,Dlg,,0,0,0,,{\c&H28C4FF&}BRIAN:{\c&HFFFFFF&} Dad, can I clear the
+Dialogue: 3,0:05:54.87,0:05:56.48,Dlg,,0,0,0,,{\c&H28C4FF&}BRIAN:{\c&HFFFFFF&} sand and make the campfire?
+Dialogue: 3,0:05:56.63,0:05:58.19,Dlg,,0,0,0,,{\c&HA0D0FF&}DAD:{\c&HFFFFFF&} Go ahead, Brian.
+Dialogue: 1,0:05:58.56,0:06:09.72,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}$5,800 IN THE SAND
+Dialogue: 3,0:05:58.59,0:06:00.93,Dlg,,0,0,0,,{\c&H28C4FF&}BRIAN:{\c&HFFFFFF&} Dad! Dad! Look! Money! Lots of old money!
+Dialogue: 3,0:06:01.08,0:06:03.65,Dlg,,0,0,0,,{\c&HA0D0FF&}DAD:{\c&HFFFFFF&} Twenty-dollar bills... all rotten and stuck
+Dialogue: 3,0:06:03.67,0:06:05.89,Dlg,,0,0,0,,{\c&HA0D0FF&}DAD:{\c&HFFFFFF&} together. Brian, don't touch it!
+Dialogue: 3,0:06:06.04,0:06:07.35,Dlg,,0,0,0,,{\c&H28C4FF&}BRIAN:{\c&HFFFFFF&} Is it treasure, Dad?
+Dialogue: 3,0:06:07.50,0:06:09.84,Dlg,,0,0,0,,{\c&HA0D0FF&}DAD:{\c&HFFFFFF&} I think we'd better call the police.
+Dialogue: 1,0:06:10.22,0:06:14.97,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}IT MATCHES!
+Dialogue: 3,0:06:10.24,0:06:12.24,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} Let me check the serial numbers...
+Dialogue: 3,0:06:12.39,0:06:15.10,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} They match. They match! This is Cooper's money!
+Dialogue: 1,0:06:15.47,0:06:24.26,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE REST IS MISSING
+Dialogue: 3,0:06:15.50,0:06:17.03,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} But how did it end up on this
+Dialogue: 3,0:06:17.05,0:06:19.06,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} beach, so far from where he jumped? Did
+Dialogue: 3,0:06:19.08,0:06:21.17,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} he bury it? Did the river carry it?
+Dialogue: 3,0:06:21.32,0:06:23.16,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} And where is the rest of the money?
+Dialogue: 2,0:06:24.61,0:06:27.46,Chapter,,0,0,0,,{\fad(250,300)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}{\fs46}CHAPTER 7\N{\fs92}WHO WAS D.B. COOPER?
+Dialogue: 1,0:06:27.56,0:06:34.16,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}800+ SUSPECTS
+Dialogue: 3,0:06:24.46,0:06:27.53,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} Over eight hundred suspects. Soldiers, skydivers, even
+Dialogue: 3,0:06:27.55,0:06:29.97,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} men who confessed on their deathbeds.
+Dialogue: 3,0:06:30.12,0:06:32.19,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} Some of them even looked like the drawing.
+Dialogue: 3,0:06:32.21,0:06:34.28,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} But not one of them could be proven.
+Dialogue: 1,0:06:34.66,0:06:44.87,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}A COMIC BOOK HERO
+Dialogue: 3,0:06:34.68,0:06:37.35,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} There's one strange clue. Dan Cooper was also
+Dialogue: 3,0:06:37.37,0:06:39.57,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} the hero of a French comic book.
+Dialogue: 3,0:06:39.72,0:06:42.11,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} A pilot... who jumps out of planes. Did our
+Dialogue: 3,0:06:42.13,0:06:44.99,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} man read it somewhere abroad? We'll never know.
+Dialogue: 1,0:06:45.37,0:06:58.82,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}DID HE SURVIVE?
+Dialogue: 3,0:06:45.39,0:06:47.96,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} Most of us believe he died that night. Rain,
+Dialogue: 3,0:06:47.98,0:06:51.05,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} darkness, a business suit, loafers, and a wild forest
+Dialogue: 3,0:06:51.07,0:06:53.70,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} below. And the money? Except for the bills on
+Dialogue: 3,0:06:53.72,0:06:56.28,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} that beach, not one has ever turned up.
+Dialogue: 3,0:06:56.43,0:06:58.95,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} Or maybe... I didn't.
+Dialogue: 1,0:06:59.32,0:07:08.07,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}CASE CLOSED
+Dialogue: 3,0:06:59.35,0:07:01.88,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} In 2016, after forty-five years,
+Dialogue: 3,0:07:01.90,0:07:05.22,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} the FBI stopped actively investigating.
+Dialogue: 3,0:07:05.37,0:07:08.20,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} The case is closed. But it was never solved.
+Dialogue: 1,0:07:08.57,0:07:16.45,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}AIRPORTS CHANGED FOREVER
+Dialogue: 3,0:07:08.60,0:07:10.82,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} Bags on the table, please. Next!
+Dialogue: 3,0:07:10.97,0:07:14.08,Dlg,,0,0,0,,{\c&HC0E0A0&}PASSENGER:{\c&HFFFFFF&} Why do we need all these security checks now?
+Dialogue: 3,0:07:14.23,0:07:16.57,Dlg,,0,0,0,,{\c&HFFC080&}FBI AGENT:{\c&HFFFFFF&} Because of men like D.B. Cooper.
+Dialogue: 1,0:07:16.95,0:07:30.01,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}WHAT DO YOU THINK?
+Dialogue: 3,0:07:16.97,0:07:19.20,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} So, what do you think? Did I die in
+Dialogue: 3,0:07:19.22,0:07:22.06,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} that forest... or did I get away with it?
+Dialogue: 3,0:07:22.21,0:07:24.16,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} Tell me in the comments. And
+Dialogue: 3,0:07:24.18,0:07:27.41,Dlg,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} subscribe, for more incredible true stories.

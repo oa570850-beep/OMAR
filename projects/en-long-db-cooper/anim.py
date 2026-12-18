@@ -1181,5 +1181,38 @@ SCENES = {
 }
 VIG = {"storm": 0.5, "jump": 0.5, "alone": 0.55, "empty": 0.6, "follow": 0.35, "end": 0.35}
 
+# ---------- dialogue version: every character speaks with its own voice (no narrator) ----------
+import dialog as Dg  # noqa: E402
+
+Dg.auto(DIR)
+
+
+def _cooper_asks(cv, t, d, k):
+    on = t > Dg.at("COOPER", k, 0.1)
+    cooper(cv, 1380, 1010 + breathe(t), h=760, face=0, sunglasses=True, brows="raised",
+           arms=((-160 + 10 * math.sin(t * 3), -175), (60, 40)) if on else ((80, 95), (100, 85)))
+    Dg.subscribe(cv, t, on)
+    if not on:
+        qmark(cv, 700, 420, 160 + 10 * math.sin(t * 4))
+
+
+def follow_act(cv, t, d):
+    _cooper_asks(cv, t, d, 1)
+
+
+def end_act(cv, t, d):
+    _cooper_asks(cv, t, d, 1)
+    if t < Dg.at("COOPER", 1, 0.1):
+        comment_bubble(cv, 700, 420, 420, 120)
+
+
+SCENES["follow"] = (follow_bg, follow_act)
+SCENES["end"] = (end_bg, end_act)
+COATS = {(46, 46, 54): ("COOPER",), (52, 86, 150): ("FLO", "TINA"), (30, 36, 60): ("PILOT",), (70, 72, 80): ("AGENT",),
+         (150, 46, 50): ("TICKET", "WORKER"), (60, 60, 70): ("PRESIDENT",), (120, 80, 60): ("PASSENGER",),
+         (200, 90, 50): ("SKYDIVER",), (80, 96, 60): ("SOLDIER",), (170, 60, 60): ("DAD", "PASSENGER"),
+         (230, 160, 60): ("BRIAN",)}
+Dg.install(globals(), COATS, rest={"COOPER": "flat", "AGENT": "flat", "PILOT": "flat"})
+
 if __name__ == "__main__":
     run(SCENES, M.S, DIR, hook_scene=M.HOOK_SCENE, vig=VIG)
