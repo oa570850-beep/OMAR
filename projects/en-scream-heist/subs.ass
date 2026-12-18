@@ -1,0 +1,88 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Noto Sans,62,&H00181414,&H00181414,&H0028C4FF,&H64000000,1,0,0,0,100,100,0,0,3,16,0,8,60,60,230,1
+Style: Chapter,Noto Sans,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,1
+Style: Cap,Noto Sans,86,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,1,9,5,2,70,70,520,1
+Style: ChapterBox,Noto Sans,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:02.24,0:00:07.77,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}NORWAY, 1994
+Dialogue: 3,0:00:01.94,0:00:03.50,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}NORWAY, 1994. THE
+Dialogue: 3,0:00:03.52,0:00:04.92,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}WHOLE WORLD WAS
+Dialogue: 3,0:00:04.94,0:00:06.65,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}WATCHING THE WINTER
+Dialogue: 3,0:00:06.67,0:00:07.85,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}OLYMPICS.
+Dialogue: 1,0:00:08.27,0:00:15.49,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE SCREAM
+Dialogue: 3,0:00:08.30,0:00:09.12,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}BUT TWO MEN
+Dialogue: 3,0:00:09.14,0:00:10.02,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}IN OSLO WERE
+Dialogue: 3,0:00:10.04,0:00:11.59,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}WATCHING SOMETHING ELSE…
+Dialogue: 3,0:00:11.61,0:00:12.65,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}THE SCREAM, ONE
+Dialogue: 3,0:00:12.67,0:00:13.49,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}OF THE MOST
+Dialogue: 3,0:00:13.51,0:00:14.78,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}FAMOUS PAINTINGS ON
+Dialogue: 3,0:00:14.80,0:00:15.56,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}EARTH.
+Dialogue: 1,0:00:15.99,0:00:20.85,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE LADDER
+Dialogue: 3,0:00:16.01,0:00:16.85,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}AT DAWN, THEY
+Dialogue: 3,0:00:16.87,0:00:17.82,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}LEANED A LADDER
+Dialogue: 3,0:00:17.84,0:00:18.93,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}AGAINST THE MUSEUM
+Dialogue: 3,0:00:18.95,0:00:19.71,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}WINDOW.
+Dialogue: 3,0:00:19.91,0:00:20.93,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}GO! UP, UP!
+Dialogue: 1,0:00:21.35,0:00:27.91,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}50 SECONDS
+Dialogue: 3,0:00:21.38,0:00:22.37,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}THEY BROKE THE
+Dialogue: 3,0:00:22.39,0:00:23.38,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}GLASS, CUT THE
+Dialogue: 3,0:00:23.40,0:00:24.62,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}WIRES, AND CLIMBED
+Dialogue: 3,0:00:24.64,0:00:25.57,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}DOWN WITH THE
+Dialogue: 3,0:00:25.59,0:00:26.75,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}PAINTING… IN JUST
+Dialogue: 3,0:00:26.77,0:00:27.99,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}FIFTY SECONDS!
+Dialogue: 1,0:00:28.41,0:00:33.42,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}FOLLOW US
+Dialogue: 3,0:00:28.44,0:00:29.30,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}BUT BEFORE WE
+Dialogue: 3,0:00:29.32,0:00:30.40,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}SEE WHAT HAPPENED
+Dialogue: 3,0:00:30.42,0:00:31.45,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}NEXT, FOLLOW THE
+Dialogue: 3,0:00:31.47,0:00:32.59,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}CHANNEL. IT REALLY
+Dialogue: 3,0:00:32.61,0:00:33.49,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}HELPS US.
+Dialogue: 1,0:00:33.92,0:00:40.23,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}ALARM
+Dialogue: 3,0:00:33.94,0:00:35.13,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}INSIDE, THE ALARM
+Dialogue: 3,0:00:35.15,0:00:36.11,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}RANG… BUT THE
+Dialogue: 3,0:00:36.13,0:00:37.49,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}GUARD DIDN'T BELIEVE
+Dialogue: 3,0:00:37.51,0:00:38.12,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}IT.
+Dialogue: 3,0:00:38.32,0:00:39.22,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}AGAIN? IT MUST
+Dialogue: 3,0:00:39.24,0:00:40.30,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}BE A MISTAKE.
+Dialogue: 1,0:00:40.73,0:00:45.84,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}A RUDE NOTE
+Dialogue: 3,0:00:40.75,0:00:41.45,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}AND ON THE
+Dialogue: 3,0:00:41.47,0:00:42.42,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}EMPTY WALL, THE
+Dialogue: 3,0:00:42.44,0:00:43.34,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}THIEVES LEFT A
+Dialogue: 3,0:00:43.36,0:00:44.02,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}NOTE.
+Dialogue: 3,0:00:44.22,0:00:44.95,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}THANKS FOR THE
+Dialogue: 3,0:00:44.97,0:00:45.92,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}POOR SECURITY!
+Dialogue: 1,0:00:46.34,0:00:54.63,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE BUYER
+Dialogue: 3,0:00:46.37,0:00:47.35,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}MONTHS LATER, A
+Dialogue: 3,0:00:47.37,0:00:48.34,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}RICH BUYER FROM
+Dialogue: 3,0:00:48.36,0:00:49.50,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}AN AMERICAN MUSEUM
+Dialogue: 3,0:00:49.52,0:00:50.28,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}CAME TO PAY
+Dialogue: 3,0:00:50.30,0:00:51.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}FOR IT.
+Dialogue: 3,0:00:51.28,0:00:51.92,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8080FF&}I HAVE THE
+Dialogue: 3,0:00:51.94,0:00:52.73,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8080FF&}CASH. SHOW ME
+Dialogue: 3,0:00:52.75,0:00:53.75,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8080FF&}THE PAINTING.
+Dialogue: 3,0:00:53.95,0:00:54.70,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}DEAL!
+Dialogue: 1,0:00:55.13,0:01:01.02,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}UNDERCOVER
+Dialogue: 3,0:00:55.15,0:00:56.16,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}BUT THE BUYER
+Dialogue: 3,0:00:56.18,0:00:57.18,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}WAS A BRITISH
+Dialogue: 3,0:00:57.20,0:00:59.03,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}DETECTIVE… IN DISGUISE!
+Dialogue: 3,0:00:59.23,0:01:01.10,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8080FF&}SURPRISE! POLICE!
+Dialogue: 1,0:01:01.52,0:01:04.99,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}BACK HOME
+Dialogue: 3,0:01:01.55,0:01:02.59,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}AND THE SCREAM
+Dialogue: 3,0:01:02.61,0:01:03.72,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}WENT BACK HOME…
+Dialogue: 3,0:01:03.74,0:01:05.07,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}SAFE AND SOUND.
+Dialogue: 1,0:01:05.49,0:01:13.41,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}FOLLOW FOR MORE
+Dialogue: 3,0:01:05.52,0:01:06.36,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}WOULD YOU HAVE
+Dialogue: 3,0:01:06.38,0:01:07.37,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}CAUGHT THEM? TELL
+Dialogue: 3,0:01:07.39,0:01:07.99,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ME IN THE
+Dialogue: 3,0:01:08.01,0:01:09.15,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}COMMENTS, AND FOLLOW
+Dialogue: 3,0:01:09.17,0:01:09.96,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}FOR MORE TRUE
+Dialogue: 3,0:01:09.98,0:01:10.76,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}STORIES.
