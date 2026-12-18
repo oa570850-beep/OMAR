@@ -1,5 +1,5 @@
-"""Brand images of the English channel "Sketchy History" (YouTube, TikTok, Instagram).
-Noir look with police-tape yellow; mascot: Inspector Sketch (trench coat, fedora, magnifier).
+"""Brand images of the English channel "Tales & Adventures" (YouTube, TikTok, Instagram).
+Deep navy and gold; mascot: Sketch the explorer-storyteller (coat, fedora, magnifier), with compass and treasure map.
 Output (in this folder):
 - logo.png      800x800   profile picture for all platforms (cropped to a circle)
 - banner.png    2560x1440 YouTube banner (text inside the 1546x423 safe area in the middle)
@@ -18,8 +18,8 @@ from lib import E, character, text  # noqa: E402
 import en  # noqa: E402
 
 en.use(lib)
-NAME = "SKETCHY HISTORY"
-TAG = "History's wildest true stories, sketched"
+NAME = "TALES & ADVENTURES"
+TAG = "Wild true stories from history, animated"
 LUSTIG = dict(glasses=False, scarf=False, mustache=True, tophat=True, coat=(46, 44, 56), long_coat=True)
 
 
@@ -35,7 +35,7 @@ def save(cv, name, size):
 
 
 def head_only(cv, cx, cy, r, mouth="grin", wink=False):
-    """Inspector Sketch's head and shoulders at a given head centre and radius."""
+    """Sketch's head and shoulders at a given head centre and radius."""
     h = r / 0.16
     o, head, rr = en.detective(cv, cx, cy + 0.835 * h, h=h, face=0, arms=((100, 95), (80, 85)), brows="raised", mouth=mouth, wink=wink)
     return head, rr
@@ -47,8 +47,8 @@ def logo():
     cv.glow(400, 420, 380, (255, 220, 140), 120)
     cv.circle(400, 400, 360, fill=None, out=en.YELLOW, w=26)
     head_only(cv, 400, 430, 190, wink=True)
-    en.magnifier(cv, 590, 590, s=1.0, ang=45)
-    en.tape(cv, 400, 735, 1100, 6, text="SKETCHY HISTORY  •  ", height=80, W=800)
+    en.compass(cv, 610, 600, r=95, ang=35)
+    en.tape(cv, 400, 735, 1100, 6, height=80, W=800)
     E.Canvas.vignette(cv, 0.35)
     save(cv, "logo.png", (800, 800))
 
@@ -67,9 +67,11 @@ def banner():
     character(cv, 2260, 1360, h=780, face=-1, arms=((100, 95), (-30, -60)), mouth="grin", wink=True, **LUSTIG)
     en.tape(cv, 300, 120, 1300, -12, W=2560)
     en.tape(cv, 2300, 140, 1300, 12, W=2560)
+    en.treasure_map(cv, 640, 990, 1040, 1230)
+    en.compass(cv, 1880, 1110, r=110, ang=40)
     # safe area: x 507..2053, y 508..931
     cv.rrect(600, 530, 1960, 910, 30, fill=en.YELLOW, out=en.INK, w=10)
-    text(cv, 1280, 665, NAME, 128, color=en.INK)
+    text(cv, 1280, 665, NAME, 112, color=en.INK)
     text(cv, 1280, 815, TAG, 62, color=en.INK)
     save(cv, "banner.png", (2560, 1440))
 

@@ -1,5 +1,5 @@
-"""Shared look of the English channel "Sketchy History" (noir + police-tape yellow).
-The narrator mascot is Inspector Sketch: tan trench coat, fedora, magnifying glass.
+"""Shared look of the English channel "Tales & Adventures" (deep navy + gold).
+The narrator mascot is Sketch, the explorer-storyteller: tan coat, fedora, magnifying glass.
 Works with any project's drawing library: call use(lib_module) first."""
 import math
 import os
@@ -7,9 +7,9 @@ import os
 from PIL import Image, ImageDraw, ImageFont
 
 FONT = "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"
-YELLOW = (255, 212, 0)
+YELLOW = (255, 196, 40)
 INK = (20, 20, 24)
-NOIR0, NOIR1 = (26, 28, 34), (58, 60, 70)
+NOIR0, NOIR1 = (16, 28, 42), (40, 62, 82)
 DET = dict(glasses=False, scarf=False, coat=(186, 148, 96), long_coat=True)
 HAT = (58, 50, 46)
 L = None  # drawing library (character, text, …)
@@ -45,6 +45,34 @@ def hand_magnifier(cv, hand, s=1.0, ang=120):
     magnifier(cv, hand[0] - 175 * s * math.cos(a), hand[1] - 175 * s * math.sin(a), s=s, ang=ang)
 
 
+def compass(cv, x, y, r=90, ang=20):
+    cv.circle(x, y, r, fill=(210, 170, 90), out=INK, w=6)
+    cv.circle(x, y, r * 0.8, fill=(250, 240, 210), out=INK, w=4)
+    for a in range(0, 360, 90):
+        cv.line([(x + r * 0.62 * math.cos(math.radians(a)), y + r * 0.62 * math.sin(math.radians(a))),
+                 (x + r * 0.75 * math.cos(math.radians(a)), y + r * 0.75 * math.sin(math.radians(a)))], w=4, c=INK)
+    a = math.radians(ang - 90)
+    tip = (x + r * 0.6 * math.cos(a), y + r * 0.6 * math.sin(a))
+    tail = (x - r * 0.6 * math.cos(a), y - r * 0.6 * math.sin(a))
+    side = (math.cos(a + math.pi / 2) * r * 0.14, math.sin(a + math.pi / 2) * r * 0.14)
+    cv.poly([tip, (x + side[0], y + side[1]), (x - side[0], y - side[1])], fill=(210, 50, 50), out=None)
+    cv.poly([tail, (x + side[0], y + side[1]), (x - side[0], y - side[1])], fill=(60, 60, 70), out=None)
+    cv.circle(x, y, r * 0.08, fill=INK, out=None)
+
+
+def treasure_map(cv, x0, y0, x1, y1):
+    cv.rect(x0, y0, x1, y1, fill=(236, 214, 160), out=INK, w=6)
+    cv.ell(x0, (y0 + y1) / 2, 26, (y1 - y0) / 2, fill=(214, 186, 128), out=INK, w=5)
+    cv.ell(x1, (y0 + y1) / 2, 26, (y1 - y0) / 2, fill=(214, 186, 128), out=INK, w=5)
+    w, h = x1 - x0, y1 - y0
+    pts = [(x0 + w * t, y0 + h * (0.55 - 0.28 * math.sin(t * 5))) for t in [i / 12 for i in range(1, 11)]]
+    for a, b in zip(pts[::2], pts[1::2]):
+        cv.line([a, b], w=5, c=(170, 60, 40))
+    ex, ey = x0 + w * 0.86, y0 + h * 0.32
+    cv.line([(ex - 22, ey - 22), (ex + 22, ey + 22)], w=9, c=(200, 40, 40))
+    cv.line([(ex - 22, ey + 22), (ex + 22, ey - 22)], w=9, c=(200, 40, 40))
+
+
 def detective(cv, x, gy, h=900, face=0, hat_tilt=0.0, **kw):
     kw.setdefault("mouth", "smile")
     o, head, r = L.character(cv, x, gy, h=h, face=face, **dict(DET, **kw))
@@ -52,8 +80,8 @@ def detective(cv, x, gy, h=900, face=0, hat_tilt=0.0, **kw):
     return o, head, r
 
 
-def tape(cv, cx, cy, length, ang, text="CASE FILE  •  DO NOT CROSS  •  ", height=90, W=1080):
-    """Yellow police tape across the frame (rotated band with repeated text)."""
+def tape(cv, cx, cy, length, ang, text="TALES & ADVENTURES  •  ", height=90, W=1080):
+    """Gold ribbon across the frame (rotated band with repeated text)."""
     S = cv.img.width / W
     w, h = int(length * S), int(height * S)
     band = Image.new("RGBA", (w, h), YELLOW + (255,))
@@ -100,7 +128,7 @@ def follow_bg(cv, seed=1):
 
 
 def follow_act(cv, t=0.0, d=1.0, talking=True):
-    """Inspector Sketch tips his hat and points to the subscribe button; it pulses, the bell rings."""
+    """Sketch tips his hat and points to the subscribe button; it pulses, the bell rings."""
     tip = 0.25 * max(0.0, math.sin(t * 2 * math.pi * 0.7))
     mouth = ["grin", "o", "smile", "o", "grin", "smile"][int(t * 8) % 6] if talking and t < d - 1.0 else "grin"
     blink = (t % 2.3) < 0.12
