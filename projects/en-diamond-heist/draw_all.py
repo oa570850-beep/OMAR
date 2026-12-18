@@ -22,6 +22,11 @@ def text_en(cv, x, y, s, size, **kw):
 
 scenes.text = text_en
 lib._C.text = text_en  # follow_end lives in the shared library
+sys.path.insert(0, os.path.join(DIR, "..", "en-common"))
+import en  # noqa: E402
+
+en.use(lib)
+scenes.follow_end = en.follow_end  # the English channel's own subscribe scene (Sketch)
 
 from PIL import Image  # noqa: E402
 

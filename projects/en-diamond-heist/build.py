@@ -161,7 +161,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Big,Noto Sans,120,&H0045C8FF,&H0045C8FF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,12,8,8,40,40,250,1
+Style: Big,Noto Sans,120,&H0028C4FF,&H0045C8FF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,12,8,8,40,40,250,1
 Style: Line,Noto Sans,120,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,12,8,8,40,40,420,1
 
 [Events]
@@ -178,7 +178,7 @@ def make_hook():
         return 0.0
     import make_script as M
     intro = os.path.join(DIR, "audio", "intro.wav")
-    dur = round(max(3.0, duration(intro) + 0.9), 2) if os.path.exists(intro) else 3.0
+    dur = round(min(2.0, max(1.5, duration(intro) + 0.35)), 2) if os.path.exists(intro) else 1.8  # short hook: 1-2 s
     sfx = os.path.join(DIR, "audio", "hook_sfx.wav")
     sh(["python3", os.path.join(DIR, "hook_sfx.py")], env=dict(os.environ, HOOK_DUR=str(dur)))
     ass = os.path.join(DIR, "hook.ass")
@@ -207,7 +207,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Title,Noto Sans,62,&H0078D7FF,&H0078D7FF,&H00201814,&H64140E0A,1,0,0,0,100,100,0,0,3,16,0,8,60,60,230,1
+Style: Title,Noto Sans,62,&H00181414,&H00181414,&H0028C4FF,&H64000000,1,0,0,0,100,100,0,0,3,16,0,8,60,60,230,1
 Style: Chapter,Noto Sans,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,1
 Style: Cap,Noto Sans,86,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,1,9,5,2,70,70,520,1
 Style: ChapterBox,Noto Sans,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,1
@@ -322,7 +322,7 @@ def main():
         k += 1
         if has_intro:
             ins += ["-i", intro]
-            fc.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.25,adelay=450|450[iv]")
+            fc.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.25,adelay=10|10[iv]")
             mix.append("[iv]")
             k += 1
     if have_audio:

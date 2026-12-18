@@ -3,7 +3,7 @@
 Warm, curious male storyteller, US English, slightly fast (Shorts pace). Excited on the hook, friendly on the follow line, slower and lower on each reveal (…), smiling on the last line.
 
 ```
-A hundred million dollars in diamonds… and the thieves got caught because of half a sandwich.
+Caught by half a sandwich!
 
 Before we start, follow the channel. It really helps us make more stories like this.
 Antwerp, Belgium. The diamond capital of the world. Deep under its diamond center sits a vault they called impossible to break into.

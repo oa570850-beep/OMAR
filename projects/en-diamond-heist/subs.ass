@@ -7,98 +7,98 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Title,Noto Sans,62,&H0078D7FF,&H0078D7FF,&H00201814,&H64140E0A,1,0,0,0,100,100,0,0,3,16,0,8,60,60,230,1
+Style: Title,Noto Sans,62,&H00181414,&H00181414,&H0028C4FF,&H64000000,1,0,0,0,100,100,0,0,3,16,0,8,60,60,230,1
 Style: Chapter,Noto Sans,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,1
 Style: Cap,Noto Sans,86,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,1,9,5,2,70,70,520,1
 Style: ChapterBox,Noto Sans,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 1,0:00:07.26,0:00:12.36,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}FOLLOW US
-Dialogue: 3,0:00:07.01,0:00:08.11,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BEFORE WE START,
-Dialogue: 3,0:00:08.13,0:00:09.40,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FOLLOW THE CHANNEL.
-Dialogue: 3,0:00:09.42,0:00:10.46,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IT REALLY HELPS
-Dialogue: 3,0:00:10.48,0:00:11.35,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}US MAKE MORE
-Dialogue: 3,0:00:11.37,0:00:12.59,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}STORIES LIKE THIS.
-Dialogue: 1,0:00:12.86,0:00:22.55,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}ANTWERP, BELGIUM
-Dialogue: 3,0:00:12.61,0:00:14.21,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ANTWERP, BELGIUM. THE
-Dialogue: 3,0:00:14.23,0:00:15.64,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DIAMOND CAPITAL OF
-Dialogue: 3,0:00:15.66,0:00:16.87,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE WORLD. DEEP
-Dialogue: 3,0:00:16.89,0:00:18.24,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}UNDER ITS DIAMOND
-Dialogue: 3,0:00:18.26,0:00:19.34,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CENTER SITS A
-Dialogue: 3,0:00:19.36,0:00:20.70,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}VAULT THEY CALLED
-Dialogue: 3,0:00:20.72,0:00:22.20,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IMPOSSIBLE TO BREAK
-Dialogue: 3,0:00:22.22,0:00:22.78,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}INTO.
-Dialogue: 1,0:00:23.05,0:00:31.15,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}10 LAYERS OF SECURITY
-Dialogue: 3,0:00:22.80,0:00:23.95,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TEN LAYERS OF
-Dialogue: 3,0:00:23.97,0:00:25.81,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SECURITY: CAMERAS, HEAT
-Dialogue: 3,0:00:25.83,0:00:27.87,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SENSORS, MOTION DETECTORS,
-Dialogue: 3,0:00:27.89,0:00:28.83,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND A LOCK
-Dialogue: 3,0:00:28.85,0:00:30.21,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WITH MILLIONS OF
-Dialogue: 3,0:00:30.23,0:00:31.38,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}COMBINATIONS.
-Dialogue: 1,0:00:31.65,0:00:42.03,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE FAKE DEALER
-Dialogue: 3,0:00:31.40,0:00:32.58,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BUT AN ITALIAN
-Dialogue: 3,0:00:32.60,0:00:34.05,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MAN NAMED LEONARDO
-Dialogue: 3,0:00:34.07,0:00:35.78,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NOTARBARTOLO RENTED AN
-Dialogue: 3,0:00:35.80,0:00:36.92,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OFFICE IN THE
-Dialogue: 3,0:00:36.94,0:00:38.39,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SAME BUILDING, AND
-Dialogue: 3,0:00:38.41,0:00:39.59,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FOR TWO YEARS,
-Dialogue: 3,0:00:39.61,0:00:40.85,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PRETENDED TO BE
-Dialogue: 3,0:00:40.87,0:00:42.26,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A DIAMOND DEALER.
-Dialogue: 1,0:00:42.53,0:00:49.42,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}2 YEARS OF PLANNING
-Dialogue: 3,0:00:42.28,0:00:43.41,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE WHOLE TIME,
-Dialogue: 3,0:00:43.43,0:00:44.50,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HE WAS QUIETLY
-Dialogue: 3,0:00:44.52,0:00:46.20,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}STUDYING EVERYTHING: THE
-Dialogue: 3,0:00:46.22,0:00:47.53,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}GUARDS, THE DOORS,
-Dialogue: 3,0:00:47.55,0:00:48.62,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}EVEN WHERE THE
-Dialogue: 3,0:00:48.64,0:00:49.65,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}KEY WAS KEPT.
-Dialogue: 1,0:00:49.92,0:00:58.81,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE NIGHT OF THE HEIST
-Dialogue: 3,0:00:49.67,0:00:51.13,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEN, ONE WEEKEND
-Dialogue: 3,0:00:51.15,0:00:52.60,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IN FEBRUARY 2003,
-Dialogue: 3,0:00:52.62,0:00:53.58,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HE AND HIS
-Dialogue: 3,0:00:53.60,0:00:55.05,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CREW SLIPPED INTO
-Dialogue: 3,0:00:55.07,0:00:56.52,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE BASEMENT… AND
-Dialogue: 3,0:00:56.54,0:00:57.99,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BEAT THE SENSORS,
-Dialogue: 3,0:00:58.01,0:00:59.04,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ONE BY ONE.
-Dialogue: 1,0:00:59.31,0:01:08.94,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}$100 MILLION
-Dialogue: 3,0:00:59.06,0:01:00.27,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEY OPENED MORE
-Dialogue: 3,0:01:00.29,0:01:01.37,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THAN A HUNDRED
-Dialogue: 3,0:01:01.39,0:01:02.79,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SAFE DEPOSIT BOXES,
-Dialogue: 3,0:01:02.81,0:01:03.89,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND WALKED OUT
-Dialogue: 3,0:01:03.91,0:01:05.06,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WITH LOOT WORTH
-Dialogue: 3,0:01:05.08,0:01:06.28,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AROUND A HUNDRED
-Dialogue: 3,0:01:06.30,0:01:08.00,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MILLION DOLLARS… WITHOUT
-Dialogue: 3,0:01:08.02,0:01:09.17,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A SINGLE ALARM.
-Dialogue: 1,0:01:09.44,0:01:16.67,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}ONE SMALL MISTAKE
-Dialogue: 3,0:01:09.19,0:01:10.26,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A PERFECT PLAN.
-Dialogue: 3,0:01:10.28,0:01:11.06,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BUT ON THE
-Dialogue: 3,0:01:11.08,0:01:12.03,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WAY OUT, THEY
-Dialogue: 3,0:01:12.05,0:01:13.41,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PANICKED, AND DUMPED
-Dialogue: 3,0:01:13.43,0:01:14.09,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A BAG OF
-Dialogue: 3,0:01:14.11,0:01:14.90,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TRASH IN A
-Dialogue: 3,0:01:14.92,0:01:15.98,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SMALL FOREST BY
-Dialogue: 3,0:01:16.00,0:01:16.90,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE HIGHWAY.
-Dialogue: 1,0:01:17.17,0:01:24.39,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}HALF A SANDWICH
-Dialogue: 3,0:01:16.92,0:01:18.38,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE LANDOWNER FOUND
-Dialogue: 3,0:01:18.40,0:01:19.60,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IT. INSIDE WERE
-Dialogue: 3,0:01:19.62,0:01:20.83,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PAPERS FROM THE
-Dialogue: 3,0:01:20.85,0:01:22.31,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DIAMOND CENTER… AND
-Dialogue: 3,0:01:22.33,0:01:23.79,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A HALF-EATEN SALAMI
-Dialogue: 3,0:01:23.81,0:01:24.62,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SANDWICH.
-Dialogue: 1,0:01:24.89,0:01:33.16,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}STILL MISSING
-Dialogue: 3,0:01:24.64,0:01:25.89,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE POLICE TRACED
-Dialogue: 3,0:01:25.91,0:01:26.80,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IT ALL BACK
-Dialogue: 3,0:01:26.82,0:01:28.01,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TO LEONARDO, AND
-Dialogue: 3,0:01:28.03,0:01:28.85,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HE GOT TEN
-Dialogue: 3,0:01:28.87,0:01:30.06,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}YEARS IN PRISON.
-Dialogue: 3,0:01:30.08,0:01:31.33,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BUT THE DIAMONDS?
-Dialogue: 3,0:01:31.35,0:01:32.48,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEY HAVE NEVER
-Dialogue: 3,0:01:32.50,0:01:33.39,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BEEN FOUND.
-Dialogue: 1,0:01:33.66,0:01:43.13,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}FOLLOW FOR MORE
-Dialogue: 3,0:01:33.41,0:01:34.50,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WHERE DO YOU
-Dialogue: 3,0:01:34.52,0:01:36.04,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THINK THE DIAMONDS
-Dialogue: 3,0:01:36.06,0:01:37.15,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ARE? TELL ME
-Dialogue: 3,0:01:37.17,0:01:38.55,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IN THE COMMENTS,
-Dialogue: 3,0:01:38.57,0:01:39.80,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND FOLLOW FOR
-Dialogue: 3,0:01:39.82,0:01:41.62,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MORE UNBELIEVABLE TRUE
-Dialogue: 3,0:01:41.64,0:01:42.46,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}STORIES.
+Dialogue: 1,0:00:02.30,0:00:07.40,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}FOLLOW US
+Dialogue: 3,0:00:02.05,0:00:03.15,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BEFORE WE START,
+Dialogue: 3,0:00:03.17,0:00:04.44,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FOLLOW THE CHANNEL.
+Dialogue: 3,0:00:04.46,0:00:05.50,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IT REALLY HELPS
+Dialogue: 3,0:00:05.52,0:00:06.39,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}US MAKE MORE
+Dialogue: 3,0:00:06.41,0:00:07.63,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}STORIES LIKE THIS.
+Dialogue: 1,0:00:07.90,0:00:17.59,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}ANTWERP, BELGIUM
+Dialogue: 3,0:00:07.65,0:00:09.25,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ANTWERP, BELGIUM. THE
+Dialogue: 3,0:00:09.27,0:00:10.68,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DIAMOND CAPITAL OF
+Dialogue: 3,0:00:10.70,0:00:11.91,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE WORLD. DEEP
+Dialogue: 3,0:00:11.93,0:00:13.28,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}UNDER ITS DIAMOND
+Dialogue: 3,0:00:13.30,0:00:14.38,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CENTER SITS A
+Dialogue: 3,0:00:14.40,0:00:15.74,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}VAULT THEY CALLED
+Dialogue: 3,0:00:15.76,0:00:17.24,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IMPOSSIBLE TO BREAK
+Dialogue: 3,0:00:17.26,0:00:17.82,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}INTO.
+Dialogue: 1,0:00:18.09,0:00:26.19,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}10 LAYERS OF SECURITY
+Dialogue: 3,0:00:17.84,0:00:18.99,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TEN LAYERS OF
+Dialogue: 3,0:00:19.01,0:00:20.85,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SECURITY: CAMERAS, HEAT
+Dialogue: 3,0:00:20.87,0:00:22.91,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SENSORS, MOTION DETECTORS,
+Dialogue: 3,0:00:22.93,0:00:23.87,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND A LOCK
+Dialogue: 3,0:00:23.89,0:00:25.25,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WITH MILLIONS OF
+Dialogue: 3,0:00:25.27,0:00:26.42,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}COMBINATIONS.
+Dialogue: 1,0:00:26.69,0:00:37.07,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE FAKE DEALER
+Dialogue: 3,0:00:26.44,0:00:27.62,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BUT AN ITALIAN
+Dialogue: 3,0:00:27.64,0:00:29.09,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MAN NAMED LEONARDO
+Dialogue: 3,0:00:29.11,0:00:30.82,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NOTARBARTOLO RENTED AN
+Dialogue: 3,0:00:30.84,0:00:31.96,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OFFICE IN THE
+Dialogue: 3,0:00:31.98,0:00:33.43,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SAME BUILDING, AND
+Dialogue: 3,0:00:33.45,0:00:34.63,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FOR TWO YEARS,
+Dialogue: 3,0:00:34.65,0:00:35.89,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PRETENDED TO BE
+Dialogue: 3,0:00:35.91,0:00:37.30,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A DIAMOND DEALER.
+Dialogue: 1,0:00:37.57,0:00:44.46,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}2 YEARS OF PLANNING
+Dialogue: 3,0:00:37.32,0:00:38.45,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE WHOLE TIME,
+Dialogue: 3,0:00:38.47,0:00:39.54,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HE WAS QUIETLY
+Dialogue: 3,0:00:39.56,0:00:41.24,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}STUDYING EVERYTHING: THE
+Dialogue: 3,0:00:41.26,0:00:42.57,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}GUARDS, THE DOORS,
+Dialogue: 3,0:00:42.59,0:00:43.66,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}EVEN WHERE THE
+Dialogue: 3,0:00:43.68,0:00:44.69,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}KEY WAS KEPT.
+Dialogue: 1,0:00:44.96,0:00:53.85,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE NIGHT OF THE HEIST
+Dialogue: 3,0:00:44.71,0:00:46.17,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEN, ONE WEEKEND
+Dialogue: 3,0:00:46.19,0:00:47.64,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IN FEBRUARY 2003,
+Dialogue: 3,0:00:47.66,0:00:48.62,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HE AND HIS
+Dialogue: 3,0:00:48.64,0:00:50.09,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CREW SLIPPED INTO
+Dialogue: 3,0:00:50.11,0:00:51.56,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE BASEMENT… AND
+Dialogue: 3,0:00:51.58,0:00:53.03,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BEAT THE SENSORS,
+Dialogue: 3,0:00:53.05,0:00:54.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ONE BY ONE.
+Dialogue: 1,0:00:54.35,0:01:03.98,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}$100 MILLION
+Dialogue: 3,0:00:54.10,0:00:55.31,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEY OPENED MORE
+Dialogue: 3,0:00:55.33,0:00:56.41,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THAN A HUNDRED
+Dialogue: 3,0:00:56.43,0:00:57.83,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SAFE DEPOSIT BOXES,
+Dialogue: 3,0:00:57.85,0:00:58.93,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND WALKED OUT
+Dialogue: 3,0:00:58.95,0:01:00.10,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WITH LOOT WORTH
+Dialogue: 3,0:01:00.12,0:01:01.32,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AROUND A HUNDRED
+Dialogue: 3,0:01:01.34,0:01:03.04,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MILLION DOLLARS… WITHOUT
+Dialogue: 3,0:01:03.06,0:01:04.21,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A SINGLE ALARM.
+Dialogue: 1,0:01:04.48,0:01:11.71,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}ONE SMALL MISTAKE
+Dialogue: 3,0:01:04.23,0:01:05.30,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A PERFECT PLAN.
+Dialogue: 3,0:01:05.32,0:01:06.10,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BUT ON THE
+Dialogue: 3,0:01:06.12,0:01:07.07,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WAY OUT, THEY
+Dialogue: 3,0:01:07.09,0:01:08.45,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PANICKED, AND DUMPED
+Dialogue: 3,0:01:08.47,0:01:09.13,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A BAG OF
+Dialogue: 3,0:01:09.15,0:01:09.94,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TRASH IN A
+Dialogue: 3,0:01:09.96,0:01:11.02,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SMALL FOREST BY
+Dialogue: 3,0:01:11.04,0:01:11.94,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE HIGHWAY.
+Dialogue: 1,0:01:12.21,0:01:19.43,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}HALF A SANDWICH
+Dialogue: 3,0:01:11.96,0:01:13.42,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE LANDOWNER FOUND
+Dialogue: 3,0:01:13.44,0:01:14.64,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IT. INSIDE WERE
+Dialogue: 3,0:01:14.66,0:01:15.87,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PAPERS FROM THE
+Dialogue: 3,0:01:15.89,0:01:17.35,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DIAMOND CENTER… AND
+Dialogue: 3,0:01:17.37,0:01:18.83,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A HALF-EATEN SALAMI
+Dialogue: 3,0:01:18.85,0:01:19.66,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SANDWICH.
+Dialogue: 1,0:01:19.93,0:01:28.20,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}STILL MISSING
+Dialogue: 3,0:01:19.68,0:01:20.93,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE POLICE TRACED
+Dialogue: 3,0:01:20.95,0:01:21.84,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IT ALL BACK
+Dialogue: 3,0:01:21.86,0:01:23.05,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TO LEONARDO, AND
+Dialogue: 3,0:01:23.07,0:01:23.89,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HE GOT TEN
+Dialogue: 3,0:01:23.91,0:01:25.10,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}YEARS IN PRISON.
+Dialogue: 3,0:01:25.12,0:01:26.37,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BUT THE DIAMONDS?
+Dialogue: 3,0:01:26.39,0:01:27.52,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEY HAVE NEVER
+Dialogue: 3,0:01:27.54,0:01:28.43,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BEEN FOUND.
+Dialogue: 1,0:01:28.70,0:01:38.17,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}FOLLOW FOR MORE
+Dialogue: 3,0:01:28.45,0:01:29.54,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WHERE DO YOU
+Dialogue: 3,0:01:29.56,0:01:31.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THINK THE DIAMONDS
+Dialogue: 3,0:01:31.10,0:01:32.19,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ARE? TELL ME
+Dialogue: 3,0:01:32.21,0:01:33.59,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IN THE COMMENTS,
+Dialogue: 3,0:01:33.61,0:01:34.84,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND FOLLOW FOR
+Dialogue: 3,0:01:34.86,0:01:36.66,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MORE UNBELIEVABLE TRUE
+Dialogue: 3,0:01:36.68,0:01:37.50,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}STORIES.

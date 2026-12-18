@@ -2,11 +2,11 @@
 
 - **Format:** YouTube Shorts / TikTok / Reels, vertical 9:16 (1080x1920)
 - **Scenes:** 11 + hook
-- **Words:** 237 (about 91 s)
+- **Words:** 226 (about 87 s)
 
 ## Hook
 - **Big text:** $100M HEIST | FOILED BY A SANDWICH
-- **Voice:** A hundred million dollars in diamonds… and the thieves got caught because of half a sandwich.
+- **Voice:** Caught by half a sandwich!
 - **Scene:** An open vault glittering with diamonds, and a half-eaten sandwich under a spotlight.
 
 ## Scene 1

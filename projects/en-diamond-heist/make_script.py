@@ -7,7 +7,7 @@ DIR = os.path.dirname(os.path.abspath(__file__))
 
 TITLE = "They Stole $100 Million in Diamonds… and Got Caught Because of a Sandwich"
 HOOK_BIG = ("$100M HEIST", "FOILED BY A SANDWICH")
-HOOK_VOICE = "A hundred million dollars in diamonds… and the thieves got caught because of half a sandwich."
+HOOK_VOICE = "Caught by half a sandwich!"
 HOOK_DESC = "An open vault glittering with diamonds, and a half-eaten sandwich under a spotlight."
 
 S = [
