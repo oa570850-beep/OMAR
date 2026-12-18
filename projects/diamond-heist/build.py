@@ -238,6 +238,7 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: Title,Noto Kufi Arabic,62,&H0078D7FF,&H0078D7FF,&H00201814,&H64140E0A,1,0,0,0,100,100,0,0,3,16,0,8,60,60,230,178
 Style: Chapter,Noto Kufi Arabic,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,178
 Style: ChapterBox,Noto Kufi Arabic,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,178
+Style: Cap,Noto Kufi Arabic,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,9,5,2,60,60,560,178
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -269,9 +270,83 @@ def build_ass(ch, titles, names, durs, offset=0.0):
             lines.append(f"Dialogue: 1,{ts(show_from)},{ts(end - 0.2)},Title,,0,0,0,,{pop}{rtl(ttl)}\n")
         prev = c
         t = end
+    lines += captions(ch, durs, offset)
     path = os.path.join(DIR, "subs.ass")
     open(path, "w", encoding="utf-8").write("".join(lines))
     return path
+
+
+# ---------- الكتابة في منتصف الشاشة (كلمتان أو ثلاث مع الصوت) ----------
+TASHKEEL = re.compile("[\u064B-\u0652\u0670]")
+
+
+def speech_spans(wav, a, b):
+    """مقاطع الكلام بين a وb (ثوانٍ) في ملف الفصل، مفصولة بالوقفات."""
+    log = subprocess.run(["ffmpeg", "-hide_banner", "-i", wav, "-af", "silencedetect=n=-36dB:d=0.16", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    st = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", log)]
+    en = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", log)]
+    spans, cur = [], a
+    for x, y in zip(st, en):
+        if y <= a or x >= b:
+            continue
+        if x > cur + 0.05:
+            spans.append((cur, min(x, b)))
+        cur = max(cur, y)
+    if cur < b - 0.1:
+        spans.append((cur, b))
+    return spans or [(a, b)]
+
+
+def chunks(words, n=3):
+    out, cur = [], []
+    for w in words:
+        cur.append(w)
+        if len(cur) >= n or re.search(r"[.؟?!]$", w) or (len(cur) >= 2 and re.search(r"[،,…:]$", w)):
+            out.append(cur)
+            cur = []
+    if cur:
+        if out and len(cur) == 1:
+            out[-1] += cur
+        else:
+            out.append(cur)
+    return out
+
+
+def captions(ch, durs, offset):
+    _, narr, _, _ = parse()
+    lines, t = [], offset
+    starts = {}
+    for i, c in enumerate(ch):
+        starts.setdefault(c, t)
+        wav = os.path.join(DIR, "audio", f"ch{c}.wav")
+        a = t - starts[c]
+        b = a + durs[i] - (GAP if i + 1 == len(ch) or ch[i + 1] != c else 0)
+        if os.path.exists(wav):
+            spans = speech_spans(wav, a, b)
+        else:
+            spans = [(a, b - 0.3)]
+        groups = chunks(narr[i].split())
+        texts = [TASHKEEL.sub("", " ".join(g)).replace("…", "").strip().rstrip(".،,") for g in groups]
+        weights = [max(1, len(x)) for x in texts]
+        total_speech = sum(y - x for x, y in spans)
+        # توزيع المجموعات على زمن الكلام الفعلي (بلا الوقفات) بحسب طولها
+        def at(frac):
+            k = frac * total_speech
+            for x, y in spans:
+                if k <= y - x:
+                    return x + k
+                k -= y - x
+            return spans[-1][1]
+        acc, W_ = 0, sum(weights)
+        for txt, w in zip(texts, weights):
+            s0, s1 = at(acc / W_), at((acc + w) / W_)
+            acc += w
+            g0, g1 = starts[c] + s0, starts[c] + s1
+            pop = r"{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}"
+            lines.append(f"Dialogue: 3,{ts(g0)},{ts(max(g1, g0 + 0.25))},Cap,,0,0,0,,{pop}{rtl(txt)}\n")
+        t += durs[i]
+    return lines
 
 
 # ---------- الصوت ----------
