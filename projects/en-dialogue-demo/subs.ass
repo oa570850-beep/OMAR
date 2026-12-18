@@ -1,0 +1,20 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Noto Sans,52,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,4,1,2,160,160,48,1
+Style: Nar,Noto Serif,50,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,1,0,0,100,100,0,0,1,4,1,2,160,160,48,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.60,0:00:08.79,Nar,,0,0,0,,November, 1971. A quiet man in seat 18C hands a note to the flight attendant.
+Dialogue: 0,0:00:09.24,0:00:11.82,Cap,,0,0,0,,{\c&HFFB4E6&}FLORENCE:{\c&HFFFFFF&} Oh... thank you, sir. I'll read it later.
+Dialogue: 0,0:00:11.92,0:00:15.70,Cap,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} Miss. You'd better look at that note. I have a bomb.
+Dialogue: 0,0:00:15.79,0:00:16.74,Cap,,0,0,0,,{\c&HFFB4E6&}FLORENCE:{\c&HFFFFFF&} A bomb?!
+Dialogue: 0,0:00:17.19,0:00:23.58,Cap,,0,0,0,,{\c&HFFB4E6&}FLORENCE:{\c&HFFFFFF&} Captain! The man in 18C has a bomb! He wants two hundred thousand dollars, and four parachutes!
+Dialogue: 0,0:00:23.68,0:00:27.61,Cap,,0,0,0,,{\c&H7FE0FF&}CAPTAIN:{\c&HFFFFFF&} Four parachutes? Okay. Stay calm, Flo. We give him whatever he wants.
+Dialogue: 0,0:00:28.06,0:00:31.56,Cap,,0,0,0,,{\c&H8E8EFF&}COOPER:{\c&HFFFFFF&} No funny stuff... or I'll do the job.
+Dialogue: 0,0:00:32.01,0:00:36.20,Nar,,0,0,0,,Hours later, he jumped into the night... and vanished forever.
