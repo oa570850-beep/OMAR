@@ -85,7 +85,6 @@ def s04():  # التاجر المزيف
     cv = Canvas()
     room(cv, floor_y=FLOOR, seed=3, wall0=(150, 140, 120), wall1=(210, 200, 180))
     character(cv, 380, 1780, h=1000, face=1, arms=((60, 90), (110, 85)), mouth="grin", **LEO)
-    cv.rrect(500, 1250, 680, 1380, 14, fill=(90, 60, 40), w=5)
     o, head, r = character(cv, 860, 1780, h=900, face=-1, arms=((100, 95), (80, 85)), mouth="smile", glasses=False, scarf=False, coat=(60, 60, 70))
     cap(cv, head, r, face=0, color=(40, 40, 50))
     cv.save("scene_04.png")

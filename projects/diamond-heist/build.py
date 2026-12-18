@@ -143,9 +143,33 @@ def motion(n, dur):
     return f"scale={sw}:{sh_}:flags=lanczos,crop={W}:{H}:x='{x0}+({dx})*t/{dur}':y=31"
 
 
+ANIM_CFG = os.path.join(DIR, "anim.json")
+ANIM_PY = os.path.join(DIR, "..", "daily-common", "anim.py")
+FPS_A = 12
+
+
 def animate(n, dur, fade_in=False, fade_out=False):
     src = os.path.join(DIR, "images", f"scene_{n:02d}.png")
     dst = os.path.join(DIR, "scenes", f"scene_{n:02d}.mp4")
+    if os.path.exists(ANIM_CFG):  # تحريك الشخصيات إطارًا بإطار
+        cfg = json.load(open(ANIM_CFG))
+        fr = os.path.join(DIR, "scenes", f"frames_{n:02d}")
+        subprocess.run(["rm", "-rf", fr])
+        sh(["python3", ANIM_PY, DIR, str(n), f"{dur:.3f}", fr] + (["walk"] if n in cfg.get("walk", []) else []))
+        if not os.path.exists(os.path.join(fr, "static")):
+            vf = motion(n, dur).replace(f"d={int(round(dur * FPS))}:", "d=1:").replace(f":fps={FPS}", f":fps={FPS_A}")
+            vf = vf.replace(f"on/{int(round(dur * FPS)) - 1}", f"on/{max(1, int(round(dur * FPS_A)) - 1)}")
+            vf += f",fps={FPS}"
+            if fade_in:
+                vf += ",fade=in:st=0:d=0.4"
+            if fade_out:
+                vf += f",fade=out:st={dur - 0.5}:d=0.5"
+            sh(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS_A), "-i", os.path.join(fr, "f%04d.png"),
+                "-vf", vf + ",format=yuv420p", "-t", f"{dur:.3f}", "-r", str(FPS), "-c:v", "libx264", "-crf", "19",
+                "-preset", "veryfast", "-pix_fmt", "yuv420p", dst])
+            subprocess.run(["rm", "-rf", fr])
+            return n
+        subprocess.run(["rm", "-rf", fr])
     vf = motion(n, dur)
     if fade_in:
         vf += ",fade=in:st=0:d=0.4"
