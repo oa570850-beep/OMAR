@@ -1,7 +1,13 @@
 # Upload pack: YouTube Shorts / TikTok / Reels
 
 **Title (Shorts):**
-They Stole $100M in Diamonds… Caught by a Sandwich 🥪 #shorts
+$100M Diamond Heist Ruined by a Sandwich 🥪 #shorts
+
+**Backup titles (swap in if views are low after 48 h):**
+- They Stole $100 Million… Then a Sandwich Caught Them
+- The Perfect Heist Ruined by Half a Sandwich 💎
+- The Diamonds Are STILL Missing 💎❓
+- The Biggest Diamond Heist in History 💎
 
 **Description:**
 In 2003, thieves broke into "the safest vault in the world" in Antwerp and walked out with around $100 million in diamonds, without setting off a single alarm. Then they made one tiny mistake… 🥪💎
