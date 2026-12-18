@@ -13,14 +13,14 @@ Style: ChapterBox,Noto Kufi Arabic,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H0000000
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 1,0:00:06.76,0:00:11.41,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏تابعونا‏
-Dialogue: 1,0:00:11.91,0:00:25.46,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏أنتويرب - بلجيكا‏
-Dialogue: 1,0:00:25.96,0:00:33.76,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏عشر طبقات حماية‏
-Dialogue: 1,0:00:34.26,0:00:40.16,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏تاجر مزيّف‏
-Dialogue: 1,0:00:40.66,0:00:51.11,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏عامان من الدراسة‏
-Dialogue: 1,0:00:51.61,0:01:00.26,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏ليلة السرقة‏
-Dialogue: 1,0:01:00.76,0:01:10.26,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏مئة مليون دولار‏
-Dialogue: 1,0:01:10.76,0:01:17.36,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏الخطأ الصغير‏
-Dialogue: 1,0:01:17.86,0:01:22.96,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏نصف ساندويتش‏
-Dialogue: 1,0:01:23.46,0:01:33.36,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏الماس مفقود‏
-Dialogue: 1,0:01:33.86,0:01:42.28,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏تابعني‏
+Dialogue: 1,0:00:01.80,0:00:15.35,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏أنتويرب - بلجيكا‏
+Dialogue: 1,0:00:15.85,0:00:23.65,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏عشر طبقات حماية‏
+Dialogue: 1,0:00:24.15,0:00:30.05,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏تاجر مزيّف‏
+Dialogue: 1,0:00:30.55,0:00:41.00,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏عامان من الدراسة‏
+Dialogue: 1,0:00:41.50,0:00:50.15,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏ليلة السرقة‏
+Dialogue: 1,0:00:50.65,0:01:00.15,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏مئة مليون دولار‏
+Dialogue: 1,0:01:00.65,0:01:07.25,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏الخطأ الصغير‏
+Dialogue: 1,0:01:07.75,0:01:12.85,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏نصف ساندويتش‏
+Dialogue: 1,0:01:13.35,0:01:23.25,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏الماس مفقود‏
+Dialogue: 1,0:01:23.75,0:01:30.02,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏أين الماس؟‏
+Dialogue: 1,0:01:30.52,0:01:36.50,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏تابعونا‏

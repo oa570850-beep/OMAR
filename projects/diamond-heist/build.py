@@ -206,14 +206,14 @@ def make_hook():
         return 0.0
     import make_script as M
     intro = os.path.join(DIR, "audio", "intro.wav")
-    dur = round(max(3.0, duration(intro) + 0.9), 2) if os.path.exists(intro) else 3.0
+    dur = round(min(2.0, max(1.5, duration(intro) + 0.35)), 2) if os.path.exists(intro) else 1.8
     sfx = os.path.join(DIR, "audio", "hook_sfx.wav")
     sh(["python3", os.path.join(DIR, "hook_sfx.py")], env=dict(os.environ, HOOK_DUR=str(dur)))
     ass = os.path.join(DIR, "hook.ass")
     open(ass, "w", encoding="utf-8").write(HOOK_ASS.format(d=dur, t2=min(1.0, dur * 0.35),
                                                           a=rtl(M.HOOK_BIG[0]), b=rtl(M.HOOK_BIG[1])))
     N = int(dur * FPS)
-    z = f"if(lt(on,8),1.45-0.4*on/8,1.05+0.06*(on-8)/{N - 8})"
+    z = f"if(lt(on,6),1.4-0.35*on/6,1.05+0.05*(on-6)/{N - 6})"
     shake = "34*sin(on*2.3)*exp(-on/9)"
     x = f"max(0,min(iw-iw/zoom,iw/2-iw/zoom/2+{shake}))"
     y = f"max(0,min(ih-ih/zoom,ih*0.45-ih/zoom/2+{shake}*0.7))"
@@ -334,7 +334,7 @@ def main():
         k += 1
         if has_intro:
             ins += ["-i", intro]
-            fc.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.25,adelay=450|450[iv]")
+            fc.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.25,adelay=10|10[iv]")
             mix.append("[iv]")
             k += 1
     if have_audio:
