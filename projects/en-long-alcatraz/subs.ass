@@ -1,0 +1,417 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Noto Sans,44,&H00181414,&H00181414,&H0028C4FF,&H64000000,1,0,0,0,100,100,0,0,3,12,0,8,60,60,34,1
+Style: Chapter,Noto Sans,92,&H00181414,&H00181414,&H0028C4FF,&H64000000,1,0,0,0,100,100,0,0,3,26,0,5,80,80,0,1
+Style: Cap,Noto Sans,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,1,7,4,2,80,80,64,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:02.30,0:00:15.53,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}JUNE 12, 1962
+Dialogue: 3,0:00:02.05,0:00:03.44,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}JUNE 12TH, 1962.
+Dialogue: 3,0:00:03.46,0:00:04.92,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}EARLY MORNING, ON
+Dialogue: 3,0:00:04.94,0:00:06.25,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE MOST FAMOUS
+Dialogue: 3,0:00:06.27,0:00:07.66,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PRISON ISLAND IN
+Dialogue: 3,0:00:07.68,0:00:08.79,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE WORLD. A
+Dialogue: 3,0:00:08.81,0:00:10.20,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}GUARD WALKS PAST
+Dialogue: 3,0:00:10.22,0:00:11.39,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A CELL, LOOKS
+Dialogue: 3,0:00:11.41,0:00:12.73,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AT THE SLEEPING
+Dialogue: 3,0:00:12.75,0:00:14.63,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PRISONER… AND SOMETHING
+Dialogue: 3,0:00:14.65,0:00:15.76,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FEELS WRONG.
+Dialogue: 1,0:00:16.03,0:00:25.69,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE HEAD WAS FAKE
+Dialogue: 3,0:00:15.78,0:00:17.11,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HE REACHES THROUGH
+Dialogue: 3,0:00:17.13,0:00:18.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE BARS AND
+Dialogue: 3,0:00:18.10,0:00:19.37,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TOUCHES THE MAN'S
+Dialogue: 3,0:00:19.39,0:00:20.47,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HEAD. THE HEAD
+Dialogue: 3,0:00:20.49,0:00:21.57,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FALLS OFF, AND
+Dialogue: 3,0:00:21.59,0:00:22.80,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ROLLS ACROSS THE
+Dialogue: 3,0:00:22.82,0:00:23.84,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FLOOR. IT'S A
+Dialogue: 3,0:00:23.86,0:00:25.18,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FAKE. THE PRISONER
+Dialogue: 3,0:00:25.20,0:00:25.92,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IS GONE.
+Dialogue: 1,0:00:26.19,0:00:36.19,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE GREAT ESCAPE
+Dialogue: 3,0:00:25.94,0:00:26.82,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THIS IS THE
+Dialogue: 3,0:00:26.84,0:00:27.85,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TRUE STORY OF
+Dialogue: 3,0:00:27.87,0:00:28.99,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE ONLY ESCAPE
+Dialogue: 3,0:00:29.01,0:00:30.32,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FROM ALCATRAZ THAT
+Dialogue: 3,0:00:30.34,0:00:31.59,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MAY HAVE ACTUALLY
+Dialogue: 3,0:00:31.61,0:00:32.74,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WORKED… AND THE
+Dialogue: 3,0:00:32.76,0:00:33.76,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THREE MEN WHO
+Dialogue: 3,0:00:33.78,0:00:34.91,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WERE NEVER SEEN
+Dialogue: 3,0:00:34.93,0:00:35.52,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AGAIN.
+Dialogue: 2,0:00:36.54,0:00:39.39,Chapter,,0,0,0,,{\fad(250,300)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}{\fs46}CHAPTER 1\N{\fs92}THE ROCK
+Dialogue: 1,0:00:39.49,0:00:50.01,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}ALCATRAZ ISLAND
+Dialogue: 3,0:00:36.44,0:00:37.80,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ALCATRAZ SITS ON
+Dialogue: 3,0:00:37.82,0:00:38.97,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A SMALL ROCKY
+Dialogue: 3,0:00:38.99,0:00:40.15,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ISLAND IN THE
+Dialogue: 3,0:00:40.17,0:00:41.32,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MIDDLE OF SAN
+Dialogue: 3,0:00:41.34,0:00:42.91,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FRANCISCO BAY. FROM
+Dialogue: 3,0:00:42.93,0:00:44.02,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}1934, IT WAS
+Dialogue: 3,0:00:44.04,0:00:45.40,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A FEDERAL PRISON
+Dialogue: 3,0:00:45.42,0:00:46.51,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FOR THE MOST
+Dialogue: 3,0:00:46.53,0:00:48.52,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DANGEROUS AND TROUBLESOME
+Dialogue: 3,0:00:48.54,0:00:50.24,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CRIMINALS IN AMERICA.
+Dialogue: 1,0:00:50.51,0:01:02.55,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}"THE ROCK"
+Dialogue: 3,0:00:50.26,0:00:51.58,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ITS NICKNAME WAS
+Dialogue: 3,0:00:51.60,0:00:52.64,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE ROCK. AL
+Dialogue: 3,0:00:52.66,0:00:54.04,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CAPONE WAS LOCKED
+Dialogue: 3,0:00:54.06,0:00:55.04,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}UP HERE. SO
+Dialogue: 3,0:00:55.06,0:00:56.31,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WAS MACHINE GUN
+Dialogue: 3,0:00:56.33,0:00:57.51,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}KELLY. AND THE
+Dialogue: 3,0:00:57.53,0:00:58.78,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}GUARDS SAID ONE
+Dialogue: 3,0:00:58.80,0:00:59.98,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THING OVER AND
+Dialogue: 3,0:00:60.00,0:01:01.58,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OVER: NOBODY ESCAPES
+Dialogue: 3,0:01:01.60,0:01:02.78,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FROM ALCATRAZ.
+Dialogue: 1,0:01:03.05,0:01:17.22,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}5 FT x 9 FT
+Dialogue: 3,0:01:02.80,0:01:03.68,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}LIFE ON THE
+Dialogue: 3,0:01:03.70,0:01:04.83,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ROCK WAS STRICT
+Dialogue: 3,0:01:04.85,0:01:06.10,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND LONELY. EVERY
+Dialogue: 3,0:01:06.12,0:01:07.31,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PRISONER HAD HIS
+Dialogue: 3,0:01:07.33,0:01:08.39,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OWN CELL, JUST
+Dialogue: 3,0:01:08.41,0:01:09.48,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FIVE FEET WIDE
+Dialogue: 3,0:01:09.50,0:01:10.51,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND NINE FEET
+Dialogue: 3,0:01:10.53,0:01:11.59,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}LONG. ON QUIET
+Dialogue: 3,0:01:11.61,0:01:12.92,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NIGHTS, THEY COULD
+Dialogue: 3,0:01:12.94,0:01:14.01,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HEAR MUSIC AND
+Dialogue: 3,0:01:14.03,0:01:15.58,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}LAUGHTER DRIFTING OVER
+Dialogue: 3,0:01:15.60,0:01:16.67,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE WATER FROM
+Dialogue: 3,0:01:16.69,0:01:17.45,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE CITY.
+Dialogue: 1,0:01:17.72,0:01:29.72,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}NO WAY OUT
+Dialogue: 3,0:01:17.47,0:01:18.34,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND EVEN IF
+Dialogue: 3,0:01:18.36,0:01:19.24,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}YOU GOT OUT
+Dialogue: 3,0:01:19.26,0:01:20.25,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OF YOUR CELL,
+Dialogue: 3,0:01:20.27,0:01:21.50,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THERE WERE WALLS,
+Dialogue: 3,0:01:21.52,0:01:22.99,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FENCES, GUARD TOWERS,
+Dialogue: 3,0:01:23.01,0:01:24.18,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND COUNTS AGAIN
+Dialogue: 3,0:01:24.20,0:01:25.31,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND AGAIN EVERY
+Dialogue: 3,0:01:25.33,0:01:26.44,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DAY. AND AROUND
+Dialogue: 3,0:01:26.46,0:01:27.87,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE ISLAND, FREEZING
+Dialogue: 3,0:01:27.89,0:01:29.18,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WATER AND POWERFUL
+Dialogue: 3,0:01:29.20,0:01:29.95,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CURRENTS.
+Dialogue: 1,0:01:30.22,0:01:42.24,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}36 MEN TRIED
+Dialogue: 3,0:01:29.97,0:01:31.12,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OVER THE YEARS,
+Dialogue: 3,0:01:31.14,0:01:32.59,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THIRTY-SIX MEN TRIED
+Dialogue: 3,0:01:32.61,0:01:33.76,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TO ESCAPE. MOST
+Dialogue: 3,0:01:33.78,0:01:35.05,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WERE CAUGHT. SOME
+Dialogue: 3,0:01:35.07,0:01:36.22,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WERE SHOT. SOME
+Dialogue: 3,0:01:36.24,0:01:37.33,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DROWNED IN THE
+Dialogue: 3,0:01:37.35,0:01:38.31,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BAY. NOT ONE
+Dialogue: 3,0:01:38.33,0:01:39.24,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OF THEM WAS
+Dialogue: 3,0:01:39.26,0:01:40.53,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}EVER CONFIRMED TO
+Dialogue: 3,0:01:40.55,0:01:41.57,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HAVE MADE IT.
+Dialogue: 2,0:01:42.59,0:01:45.44,Chapter,,0,0,0,,{\fad(250,300)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}{\fs46}CHAPTER 2\N{\fs92}THREE CLEVER MEN
+Dialogue: 1,0:01:45.54,0:01:55.93,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}FRANK MORRIS
+Dialogue: 3,0:01:42.49,0:01:43.67,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEN, IN 1960,
+Dialogue: 3,0:01:43.69,0:01:44.87,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A NEW PRISONER
+Dialogue: 3,0:01:44.89,0:01:46.59,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ARRIVED: FRANK MORRIS.
+Dialogue: 3,0:01:46.61,0:01:47.66,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HE HAD SPENT
+Dialogue: 3,0:01:47.68,0:01:48.65,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MOST OF HIS
+Dialogue: 3,0:01:48.67,0:01:49.98,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}LIFE IN PRISONS,
+Dialogue: 3,0:01:50.00,0:01:50.91,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND HE HAD
+Dialogue: 3,0:01:50.93,0:01:52.50,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ESCAPED FROM SEVERAL
+Dialogue: 3,0:01:52.52,0:01:53.70,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OF THEM. TESTS
+Dialogue: 3,0:01:53.72,0:01:54.83,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SHOWED HE WAS
+Dialogue: 3,0:01:54.85,0:01:56.16,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}UNUSUALLY SMART.
+Dialogue: 1,0:01:56.43,0:02:06.47,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE ANGLIN BROTHERS
+Dialogue: 3,0:01:56.18,0:01:57.32,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SOON AFTER, TWO
+Dialogue: 3,0:01:57.34,0:01:58.78,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BROTHERS JOINED HIM:
+Dialogue: 3,0:01:58.80,0:02:00.06,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}JOHN AND CLARENCE
+Dialogue: 3,0:02:00.08,0:02:01.52,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ANGLIN, BANK ROBBERS
+Dialogue: 3,0:02:01.54,0:02:02.68,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FROM THE SOUTH.
+Dialogue: 3,0:02:02.70,0:02:03.96,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEY ALREADY KNEW
+Dialogue: 3,0:02:03.98,0:02:05.36,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MORRIS FROM ANOTHER
+Dialogue: 3,0:02:05.38,0:02:06.70,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PRISON IN ATLANTA.
+Dialogue: 1,0:02:06.97,0:02:20.56,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE PLAN
+Dialogue: 3,0:02:06.72,0:02:07.95,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A FOURTH MAN,
+Dialogue: 3,0:02:07.97,0:02:09.35,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ALLEN WEST, HAD
+Dialogue: 3,0:02:09.37,0:02:10.83,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CELLS RIGHT NEXT
+Dialogue: 3,0:02:10.85,0:02:12.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TO THEM. LATE
+Dialogue: 3,0:02:12.10,0:02:13.26,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IN 1961, THE
+Dialogue: 3,0:02:13.28,0:02:14.73,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FOUR MEN STARTED
+Dialogue: 3,0:02:14.75,0:02:16.35,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TALKING QUIETLY AT
+Dialogue: 3,0:02:16.37,0:02:17.53,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NIGHT… AND A
+Dialogue: 3,0:02:17.55,0:02:18.79,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PLAN BEGAN TO
+Dialogue: 3,0:02:18.81,0:02:19.89,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TAKE SHAPE.
+Dialogue: 2,0:02:20.91,0:02:23.76,Chapter,,0,0,0,,{\fad(250,300)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}{\fs46}CHAPTER 3\N{\fs92}DIGGING WITH SPOONS
+Dialogue: 1,0:02:23.86,0:02:31.33,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE AIR VENT
+Dialogue: 3,0:02:20.81,0:02:21.69,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AT THE BACK
+Dialogue: 3,0:02:21.71,0:02:22.66,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OF EACH TINY
+Dialogue: 3,0:02:22.68,0:02:23.50,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CELL WAS A
+Dialogue: 3,0:02:23.52,0:02:24.64,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SMALL AIR VENT,
+Dialogue: 3,0:02:24.66,0:02:25.73,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ABOUT THE SIZE
+Dialogue: 3,0:02:25.75,0:02:26.57,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OF A BOOK.
+Dialogue: 3,0:02:26.59,0:02:27.59,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE SALTY SEA
+Dialogue: 3,0:02:27.61,0:02:28.55,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AIR HAD MADE
+Dialogue: 3,0:02:28.57,0:02:29.94,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE CONCRETE AROUND
+Dialogue: 3,0:02:29.96,0:02:30.84,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IT SOFT AND
+Dialogue: 3,0:02:30.86,0:02:31.56,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CRUMBLY.
+Dialogue: 1,0:02:31.83,0:02:42.05,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}SPOONS & A DRILL
+Dialogue: 3,0:02:31.58,0:02:32.71,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SO THEY STARTED
+Dialogue: 3,0:02:32.73,0:02:34.35,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DIGGING. WITH SHARPENED
+Dialogue: 3,0:02:34.37,0:02:35.68,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SPOONS STOLEN FROM
+Dialogue: 3,0:02:35.70,0:02:36.89,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE DINING ROOM.
+Dialogue: 3,0:02:36.91,0:02:38.10,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}LATER, THEY EVEN
+Dialogue: 3,0:02:38.12,0:02:39.13,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BUILT A DRILL
+Dialogue: 3,0:02:39.15,0:02:40.22,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FROM THE MOTOR
+Dialogue: 3,0:02:40.24,0:02:41.13,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OF A STOLEN
+Dialogue: 3,0:02:41.15,0:02:42.28,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}VACUUM CLEANER.
+Dialogue: 1,0:02:42.55,0:02:51.72,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}MUSIC HOUR
+Dialogue: 3,0:02:42.30,0:02:43.14,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TO HIDE THE
+Dialogue: 3,0:02:43.16,0:02:44.41,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NOISE, THEY WORKED
+Dialogue: 3,0:02:44.43,0:02:45.68,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DURING MUSIC HOUR,
+Dialogue: 3,0:02:45.70,0:02:47.00,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WHEN PRISONERS WERE
+Dialogue: 3,0:02:47.02,0:02:48.09,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ALLOWED TO PLAY
+Dialogue: 3,0:02:48.11,0:02:49.59,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}INSTRUMENTS. THE SOUND
+Dialogue: 3,0:02:49.61,0:02:50.51,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OF THE MUSIC
+Dialogue: 3,0:02:50.53,0:02:51.95,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}COVERED THE SCRAPING.
+Dialogue: 1,0:02:52.22,0:03:03.19,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}FAKE VENTS
+Dialogue: 3,0:02:51.97,0:02:53.22,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}EVERY NIGHT, THEY
+Dialogue: 3,0:02:53.24,0:02:54.25,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HID THE HOLES
+Dialogue: 3,0:02:54.27,0:02:55.47,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BEHIND FAKE VENT
+Dialogue: 3,0:02:55.49,0:02:56.56,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}COVERS MADE OF
+Dialogue: 3,0:02:56.58,0:02:58.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CARDBOARD, PAINTED TO
+Dialogue: 3,0:02:58.10,0:02:59.35,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}LOOK EXACTLY LIKE
+Dialogue: 3,0:02:59.37,0:03:00.45,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE REAL ONES.
+Dialogue: 3,0:03:00.47,0:03:01.72,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE GUARDS WALKED
+Dialogue: 3,0:03:01.74,0:03:02.75,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PAST THEM FOR
+Dialogue: 3,0:03:02.77,0:03:03.42,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MONTHS.
+Dialogue: 1,0:03:03.69,0:03:15.36,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE SECRET WORKSHOP
+Dialogue: 3,0:03:03.44,0:03:04.61,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BEHIND THE WALLS
+Dialogue: 3,0:03:04.63,0:03:05.45,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WAS A DARK
+Dialogue: 3,0:03:05.47,0:03:06.94,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SERVICE CORRIDOR FULL
+Dialogue: 3,0:03:06.96,0:03:08.01,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OF PIPES. THEY
+Dialogue: 3,0:03:08.03,0:03:09.09,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CLIMBED IT ALL
+Dialogue: 3,0:03:09.11,0:03:09.92,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE WAY TO
+Dialogue: 3,0:03:09.94,0:03:10.76,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE TOP OF
+Dialogue: 3,0:03:10.78,0:03:11.89,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE CELL BLOCK…
+Dialogue: 3,0:03:11.91,0:03:12.78,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND BUILT A
+Dialogue: 3,0:03:12.80,0:03:14.10,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SECRET WORKSHOP UP
+Dialogue: 3,0:03:14.12,0:03:14.69,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THERE.
+Dialogue: 2,0:03:15.71,0:03:18.56,Chapter,,0,0,0,,{\fad(250,300)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}{\fs46}CHAPTER 4\N{\fs92}THE DUMMIES AND THE RAFT
+Dialogue: 1,0:03:18.66,0:03:27.02,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE DUMMY HEADS
+Dialogue: 3,0:03:15.61,0:03:16.82,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NEXT, THEY NEEDED
+Dialogue: 3,0:03:16.84,0:03:18.04,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SOMETHING TO FOOL
+Dialogue: 3,0:03:18.06,0:03:19.03,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE GUARDS AT
+Dialogue: 3,0:03:19.05,0:03:20.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NIGHT. SO THEY
+Dialogue: 3,0:03:20.10,0:03:21.24,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MADE DUMMY HEADS
+Dialogue: 3,0:03:21.26,0:03:22.47,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FROM SOAP, TOILET
+Dialogue: 3,0:03:22.49,0:03:23.75,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PAPER AND CONCRETE
+Dialogue: 3,0:03:23.77,0:03:25.03,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DUST, PAINTED WITH
+Dialogue: 3,0:03:25.05,0:03:26.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PAINT FROM THE
+Dialogue: 3,0:03:26.10,0:03:27.25,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PRISON WORKSHOP.
+Dialogue: 1,0:03:27.52,0:03:37.89,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}REAL HAIR
+Dialogue: 3,0:03:27.27,0:03:28.40,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FOR HAIR, THEY
+Dialogue: 3,0:03:28.42,0:03:29.62,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}USED REAL HUMAN
+Dialogue: 3,0:03:29.64,0:03:31.15,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HAIR, COLLECTED FROM
+Dialogue: 3,0:03:31.17,0:03:32.81,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE PRISON BARBERSHOP.
+Dialogue: 3,0:03:32.83,0:03:33.84,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IN THE DARK,
+Dialogue: 3,0:03:33.86,0:03:34.73,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}LYING IN A
+Dialogue: 3,0:03:34.75,0:03:35.89,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BED, THE HEADS
+Dialogue: 3,0:03:35.91,0:03:37.10,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}LOOKED LIKE MEN
+Dialogue: 3,0:03:37.12,0:03:38.12,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FAST ASLEEP.
+Dialogue: 1,0:03:38.39,0:03:48.76,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}50 RAINCOATS
+Dialogue: 3,0:03:38.14,0:03:39.17,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEN CAME THE
+Dialogue: 3,0:03:39.19,0:03:40.64,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BOAT. THEY COLLECTED
+Dialogue: 3,0:03:40.66,0:03:41.81,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MORE THAN FIFTY
+Dialogue: 3,0:03:41.83,0:03:43.34,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PRISON RAINCOATS, AND
+Dialogue: 3,0:03:43.36,0:03:44.75,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}GLUED THEM TOGETHER
+Dialogue: 3,0:03:44.77,0:03:45.73,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}INTO A RAFT,
+Dialogue: 3,0:03:45.75,0:03:46.84,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ABOUT SIX FEET
+Dialogue: 3,0:03:46.86,0:03:48.13,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WIDE AND FOURTEEN
+Dialogue: 3,0:03:48.15,0:03:48.99,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FEET LONG.
+Dialogue: 1,0:03:49.26,0:03:59.09,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE RAFT
+Dialogue: 3,0:03:49.01,0:03:50.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEY SEALED THE
+Dialogue: 3,0:03:50.10,0:03:51.17,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SEAMS WITH HEAT
+Dialogue: 3,0:03:51.19,0:03:52.09,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FROM THE HOT
+Dialogue: 3,0:03:52.11,0:03:53.29,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}STEAM PIPES, MADE
+Dialogue: 3,0:03:53.31,0:03:54.56,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PADDLES FROM WOOD,
+Dialogue: 3,0:03:54.58,0:03:55.47,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND TURNED A
+Dialogue: 3,0:03:55.49,0:03:56.85,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SMALL ACCORDION INTO
+Dialogue: 3,0:03:56.87,0:03:57.60,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A PUMP TO
+Dialogue: 3,0:03:57.62,0:03:58.57,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FILL THE RAFT
+Dialogue: 3,0:03:58.59,0:03:59.32,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WITH AIR.
+Dialogue: 1,0:03:59.59,0:04:11.43,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}READY
+Dialogue: 3,0:03:59.34,0:04:00.28,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND ON THE
+Dialogue: 3,0:04:00.30,0:04:01.79,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ROOF, THEY QUIETLY
+Dialogue: 3,0:04:01.81,0:04:03.22,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}LOOSENED THE VENT
+Dialogue: 3,0:04:03.24,0:04:04.53,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}COVER ABOVE THE
+Dialogue: 3,0:04:04.55,0:04:05.76,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CELL BLOCK, SO
+Dialogue: 3,0:04:05.78,0:04:06.79,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IT COULD BE
+Dialogue: 3,0:04:06.81,0:04:08.09,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PUSHED OPEN. BY
+Dialogue: 3,0:04:08.11,0:04:09.80,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}JUNE 1962, EVERYTHING
+Dialogue: 3,0:04:09.82,0:04:10.76,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WAS READY.
+Dialogue: 2,0:04:11.78,0:04:14.63,Chapter,,0,0,0,,{\fad(250,300)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}{\fs46}CHAPTER 5\N{\fs92}THE NIGHT OF THE ESCAPE
+Dialogue: 1,0:04:14.73,0:04:20.87,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}JUNE 11, 10 PM
+Dialogue: 3,0:04:11.68,0:04:12.53,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ON THE NIGHT
+Dialogue: 3,0:04:12.55,0:04:13.45,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OF JUNE 11TH,
+Dialogue: 3,0:04:13.47,0:04:14.86,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AFTER LIGHTS-OUT, THEY
+Dialogue: 3,0:04:14.88,0:04:15.78,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PUT THE DUMMY
+Dialogue: 3,0:04:15.80,0:04:16.76,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HEADS IN THEIR
+Dialogue: 3,0:04:16.78,0:04:18.12,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BEDS, CRAWLED THROUGH
+Dialogue: 3,0:04:18.14,0:04:19.09,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE HOLES, AND
+Dialogue: 3,0:04:19.11,0:04:20.23,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CLIMBED THE PIPES
+Dialogue: 3,0:04:20.25,0:04:21.10,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TO THE ROOF.
+Dialogue: 1,0:04:21.37,0:04:30.97,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}LEFT BEHIND
+Dialogue: 3,0:04:21.12,0:04:22.20,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BUT ALLEN WEST
+Dialogue: 3,0:04:22.22,0:04:23.29,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HAD A PROBLEM.
+Dialogue: 3,0:04:23.31,0:04:24.45,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HE HAD CEMENTED
+Dialogue: 3,0:04:24.47,0:04:25.48,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HIS FAKE VENT
+Dialogue: 3,0:04:25.50,0:04:26.45,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IN PLACE TOO
+Dialogue: 3,0:04:26.47,0:04:27.43,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WELL. BY THE
+Dialogue: 3,0:04:27.45,0:04:28.46,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TIME HE BROKE
+Dialogue: 3,0:04:28.48,0:04:29.86,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THROUGH… THE OTHERS
+Dialogue: 3,0:04:29.88,0:04:31.20,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WERE ALREADY GONE.
+Dialogue: 1,0:04:31.47,0:04:43.60,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}OVER THE FENCES
+Dialogue: 3,0:04:31.22,0:04:32.26,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MORRIS AND THE
+Dialogue: 3,0:04:32.28,0:04:33.78,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ANGLINS PUSHED THROUGH
+Dialogue: 3,0:04:33.80,0:04:34.84,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE ROOF VENT,
+Dialogue: 3,0:04:34.86,0:04:36.02,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CREPT ACROSS THE
+Dialogue: 3,0:04:36.04,0:04:37.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ROOF, AND SLID
+Dialogue: 3,0:04:37.10,0:04:38.31,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DOWN A FIFTY-FOOT
+Dialogue: 3,0:04:38.33,0:04:39.19,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PIPE TO THE
+Dialogue: 3,0:04:39.21,0:04:40.43,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}GROUND. THEN THEY
+Dialogue: 3,0:04:40.45,0:04:41.60,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CLIMBED TWO TALL
+Dialogue: 3,0:04:41.62,0:04:42.89,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FENCES TOPPED WITH
+Dialogue: 3,0:04:42.91,0:04:43.83,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BARBED WIRE.
+Dialogue: 1,0:04:44.10,0:04:54.78,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}INTO THE BAY
+Dialogue: 3,0:04:43.85,0:04:45.04,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEY REACHED THE
+Dialogue: 3,0:04:45.06,0:04:46.42,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ROCKY SHORE, PUMPED
+Dialogue: 3,0:04:46.44,0:04:47.68,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}UP THEIR RAINCOAT
+Dialogue: 3,0:04:47.70,0:04:48.94,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}RAFT, CLIMBED IN…
+Dialogue: 3,0:04:48.96,0:04:50.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND PADDLED OUT
+Dialogue: 3,0:04:50.10,0:04:51.17,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}INTO THE COLD,
+Dialogue: 3,0:04:51.19,0:04:52.37,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BLACK WATER. AND
+Dialogue: 3,0:04:52.39,0:04:53.87,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEN THEY DISAPPEARED
+Dialogue: 3,0:04:53.89,0:04:55.01,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}INTO THE NIGHT.
+Dialogue: 1,0:04:55.28,0:05:07.39,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}SUBSCRIBE
+Dialogue: 3,0:04:55.03,0:04:56.00,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DID THEY MAKE
+Dialogue: 3,0:04:56.02,0:04:57.05,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IT ACROSS? AND
+Dialogue: 3,0:04:57.07,0:04:57.98,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WHAT DID THE
+Dialogue: 3,0:04:58.00,0:04:59.09,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}GUARDS FIND THE
+Dialogue: 3,0:04:59.11,0:05:00.49,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NEXT MORNING? BEFORE
+Dialogue: 3,0:05:00.51,0:05:01.42,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WE FIND OUT,
+Dialogue: 3,0:05:01.44,0:05:02.41,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TAKE A SECOND
+Dialogue: 3,0:05:02.43,0:05:03.57,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TO SUBSCRIBE. IT
+Dialogue: 3,0:05:03.59,0:05:04.68,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}REALLY HELPS US
+Dialogue: 3,0:05:04.70,0:05:05.90,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MAKE MORE STORIES
+Dialogue: 3,0:05:05.92,0:05:06.72,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}LIKE THIS.
+Dialogue: 2,0:05:07.74,0:05:10.59,Chapter,,0,0,0,,{\fad(250,300)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}{\fs46}CHAPTER 6\N{\fs92}THE MORNING COUNT
+Dialogue: 1,0:05:10.69,0:05:20.35,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE ALARM
+Dialogue: 3,0:05:07.64,0:05:08.95,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE NEXT MORNING,
+Dialogue: 3,0:05:08.97,0:05:09.72,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AT THE 7
+Dialogue: 3,0:05:09.74,0:05:10.92,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A.M. COUNT, THE
+Dialogue: 3,0:05:10.94,0:05:12.13,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FAKE HEADS WERE
+Dialogue: 3,0:05:12.15,0:05:13.84,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DISCOVERED. ALARMS RANG
+Dialogue: 3,0:05:13.86,0:05:15.24,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ACROSS THE ISLAND.
+Dialogue: 3,0:05:15.26,0:05:16.13,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IT WAS THE
+Dialogue: 3,0:05:16.15,0:05:17.15,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}START OF ONE
+Dialogue: 3,0:05:17.17,0:05:18.29,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OF THE BIGGEST
+Dialogue: 3,0:05:18.31,0:05:19.82,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MANHUNTS IN AMERICAN
+Dialogue: 3,0:05:19.84,0:05:20.58,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HISTORY.
+Dialogue: 1,0:05:20.85,0:05:31.87,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE SEARCH
+Dialogue: 3,0:05:20.60,0:05:22.32,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BOATS, PLANES, SOLDIERS
+Dialogue: 3,0:05:22.34,0:05:23.28,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND THE FBI
+Dialogue: 3,0:05:23.30,0:05:24.57,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SEARCHED THE BAY
+Dialogue: 3,0:05:24.59,0:05:25.66,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND THE COAST
+Dialogue: 3,0:05:25.68,0:05:26.82,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FOR DAYS. THEY
+Dialogue: 3,0:05:26.84,0:05:27.98,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FOUND A PADDLE
+Dialogue: 3,0:05:28.00,0:05:29.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IN THE WATER,
+Dialogue: 3,0:05:29.10,0:05:30.17,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND PIECES OF
+Dialogue: 3,0:05:30.19,0:05:31.40,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A RAINCOAT LIFE
+Dialogue: 3,0:05:31.42,0:05:32.10,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}JACKET.
+Dialogue: 1,0:05:32.37,0:05:41.37,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}A PACKAGE
+Dialogue: 3,0:05:32.12,0:05:33.25,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEN THEY FOUND
+Dialogue: 3,0:05:33.27,0:05:34.39,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A SMALL PACKAGE
+Dialogue: 3,0:05:34.41,0:05:35.71,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WRAPPED IN RUBBER,
+Dialogue: 3,0:05:35.73,0:05:36.85,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FLOATING IN THE
+Dialogue: 3,0:05:36.87,0:05:38.05,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BAY. INSIDE WERE
+Dialogue: 3,0:05:38.07,0:05:39.50,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PERSONAL LETTERS AND
+Dialogue: 3,0:05:39.52,0:05:40.52,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PHOTOS OF THE
+Dialogue: 3,0:05:40.54,0:05:41.60,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ANGLIN FAMILY.
+Dialogue: 1,0:05:41.87,0:05:52.92,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}NO BODIES
+Dialogue: 3,0:05:41.62,0:05:42.78,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BUT THERE WERE
+Dialogue: 3,0:05:42.80,0:05:43.90,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NO BODIES. NO
+Dialogue: 3,0:05:43.92,0:05:45.28,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FOOTPRINTS ON THE
+Dialogue: 3,0:05:45.30,0:05:46.86,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SHORE. NO WITNESSES.
+Dialogue: 3,0:05:46.88,0:05:48.31,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NOTHING. LESS THAN
+Dialogue: 3,0:05:48.33,0:05:49.42,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A YEAR LATER,
+Dialogue: 3,0:05:49.44,0:05:50.94,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ALCATRAZ PRISON WAS
+Dialogue: 3,0:05:50.96,0:05:52.25,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CLOSED FOR GOOD.
+Dialogue: 2,0:05:53.27,0:05:56.12,Chapter,,0,0,0,,{\fad(250,300)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}{\fs46}CHAPTER 7\N{\fs92}DID THEY SURVIVE?
+Dialogue: 1,0:05:56.22,0:06:04.77,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}CASE OPEN
+Dialogue: 3,0:05:53.17,0:05:54.49,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE FBI CONCLUDED
+Dialogue: 3,0:05:54.51,0:05:55.76,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEY MOST LIKELY
+Dialogue: 3,0:05:55.78,0:05:56.91,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DROWNED IN THE
+Dialogue: 3,0:05:56.93,0:05:58.38,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}FREEZING WATER. BUT
+Dialogue: 3,0:05:58.40,0:05:59.65,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEY COULD NEVER
+Dialogue: 3,0:05:59.67,0:06:00.73,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PROVE IT, AND
+Dialogue: 3,0:06:00.75,0:06:02.07,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE U.S. MARSHALS
+Dialogue: 3,0:06:02.09,0:06:03.15,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HAVE KEPT THE
+Dialogue: 3,0:06:03.17,0:06:04.24,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CASE OPEN FOR
+Dialogue: 3,0:06:04.26,0:06:05.00,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DECADES.
+Dialogue: 1,0:06:05.27,0:06:21.80,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}A PHOTO FROM BRAZIL?
+Dialogue: 3,0:06:05.02,0:06:06.30,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OVER THE YEARS,
+Dialogue: 3,0:06:06.32,0:06:08.15,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}STRANGE CLUES APPEARED.
+Dialogue: 3,0:06:08.17,0:06:09.58,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE ANGLIN FAMILY
+Dialogue: 3,0:06:09.60,0:06:11.02,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SAID THE BROTHERS
+Dialogue: 3,0:06:11.04,0:06:12.59,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SENT THEM MESSAGES.
+Dialogue: 3,0:06:12.61,0:06:13.96,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEY EVEN SHOWED
+Dialogue: 3,0:06:13.98,0:06:15.12,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A PHOTO, SAID
+Dialogue: 3,0:06:15.14,0:06:16.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TO BE FROM
+Dialogue: 3,0:06:16.10,0:06:17.17,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}1975, OF TWO
+Dialogue: 3,0:06:17.19,0:06:18.34,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MEN IN BRAZIL
+Dialogue: 3,0:06:18.36,0:06:19.64,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WHO LOOKED VERY
+Dialogue: 3,0:06:19.66,0:06:20.87,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MUCH LIKE JOHN
+Dialogue: 3,0:06:20.89,0:06:22.03,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND CLARENCE.
+Dialogue: 1,0:06:22.30,0:06:34.69,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE LETTER
+Dialogue: 3,0:06:22.05,0:06:23.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AND IN 2013,
+Dialogue: 3,0:06:23.10,0:06:24.45,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE SAN FRANCISCO
+Dialogue: 3,0:06:24.47,0:06:25.82,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}POLICE RECEIVED A
+Dialogue: 3,0:06:25.84,0:06:27.33,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}LETTER THAT CLAIMED
+Dialogue: 3,0:06:27.35,0:06:28.24,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TO BE FROM
+Dialogue: 3,0:06:28.26,0:06:29.81,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}JOHN ANGLIN HIMSELF.
+Dialogue: 3,0:06:29.83,0:06:30.86,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IT SAID THAT
+Dialogue: 3,0:06:30.88,0:06:31.91,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ALL THREE OF
+Dialogue: 3,0:06:31.93,0:06:32.95,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEM MADE IT
+Dialogue: 3,0:06:32.97,0:06:34.20,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THAT NIGHT… BUT
+Dialogue: 3,0:06:34.22,0:06:34.92,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BARELY.
+Dialogue: 1,0:06:35.19,0:06:46.96,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}COULD IT WORK?
+Dialogue: 3,0:06:34.94,0:06:36.16,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}EXPERTS TESTED THE
+Dialogue: 3,0:06:36.18,0:06:37.24,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}LETTER, BUT THE
+Dialogue: 3,0:06:37.26,0:06:38.93,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}RESULTS WERE INCONCLUSIVE.
+Dialogue: 3,0:06:38.95,0:06:40.46,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SCIENTISTS STUDYING THE
+Dialogue: 3,0:06:40.48,0:06:41.59,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TIDES FOUND THAT
+Dialogue: 3,0:06:41.61,0:06:42.38,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IF THE MEN
+Dialogue: 3,0:06:42.40,0:06:43.23,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}LEFT AT THE
+Dialogue: 3,0:06:43.25,0:06:44.31,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}RIGHT TIME, THE
+Dialogue: 3,0:06:44.33,0:06:45.61,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CURRENTS COULD HAVE
+Dialogue: 3,0:06:45.63,0:06:46.68,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CARRIED THEM TO
+Dialogue: 3,0:06:46.70,0:06:47.19,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}LAND.
+Dialogue: 1,0:06:47.46,0:07:00.38,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}A LEGEND
+Dialogue: 3,0:06:47.21,0:06:48.62,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THEIR STORY BECAME
+Dialogue: 3,0:06:48.64,0:06:49.80,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SO FAMOUS THAT
+Dialogue: 3,0:06:49.82,0:06:51.30,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HOLLYWOOD TURNED IT
+Dialogue: 3,0:06:51.32,0:06:52.34,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}INTO A MOVIE
+Dialogue: 3,0:06:52.36,0:06:54.16,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}STARRING CLINT EASTWOOD.
+Dialogue: 3,0:06:54.18,0:06:55.60,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TODAY, ALCATRAZ IS
+Dialogue: 3,0:06:55.62,0:06:56.70,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A MUSEUM, AND
+Dialogue: 3,0:06:56.72,0:06:58.14,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}VISITORS CAN STILL
+Dialogue: 3,0:06:58.16,0:06:59.25,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SEE THE HOLES
+Dialogue: 3,0:06:59.27,0:07:00.61,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BEHIND THE VENTS.
+Dialogue: 1,0:07:00.88,0:07:16.28,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}WHAT DO YOU THINK?
+Dialogue: 3,0:07:00.63,0:07:01.65,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SO, DID FRANK
+Dialogue: 3,0:07:01.67,0:07:02.74,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MORRIS AND THE
+Dialogue: 3,0:07:02.76,0:07:04.26,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ANGLIN BROTHERS DROWN
+Dialogue: 3,0:07:04.28,0:07:05.35,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THAT NIGHT… OR
+Dialogue: 3,0:07:05.37,0:07:06.39,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DID THEY PULL
+Dialogue: 3,0:07:06.41,0:07:07.60,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OFF THE GREATEST
+Dialogue: 3,0:07:07.62,0:07:08.94,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ESCAPE IN HISTORY?
+Dialogue: 3,0:07:08.96,0:07:09.79,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TELL ME IN
+Dialogue: 3,0:07:09.81,0:07:11.07,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}THE COMMENTS, AND
+Dialogue: 3,0:07:11.09,0:07:12.40,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SUBSCRIBE FOR MORE
+Dialogue: 3,0:07:12.42,0:07:14.11,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}INCREDIBLE TRUE STORIES.
