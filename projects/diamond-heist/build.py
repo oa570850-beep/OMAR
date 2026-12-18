@@ -182,7 +182,7 @@ def make_hook():
         return 0.0
     import make_script as M
     intro = os.path.join(DIR, "audio", "intro.wav")
-    dur = round(max(3.0, duration(intro) + 0.9), 2) if os.path.exists(intro) else 3.0
+    dur = round(min(2.0, max(1.5, duration(intro) + 0.05)), 2) if os.path.exists(intro) else 1.8  # مقدمة قصيرة: ثانية إلى ثانيتين
     sfx = os.path.join(DIR, "audio", "hook_sfx.wav")
     sh(["python3", os.path.join(DIR, "hook_sfx.py")], env=dict(os.environ, HOOK_DUR=str(dur)))
     ass = os.path.join(DIR, "hook.ass")
@@ -310,7 +310,7 @@ def main():
         k += 1
         if has_intro:
             ins += ["-i", intro]
-            fc.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.25,adelay=450|450[iv]")
+            fc.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.25,adelay=10|10[iv]")
             mix.append("[iv]")
             k += 1
     if have_audio:
