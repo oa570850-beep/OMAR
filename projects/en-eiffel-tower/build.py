@@ -140,15 +140,10 @@ def motion(n, dur):
 
 
 def animate(n, dur, fade_in=False, fade_out=False):
-    src = os.path.join(DIR, "images", f"scene_{n:02d}.png")
+    """Character animation, frame by frame (anim.py)."""
     dst = os.path.join(DIR, "scenes", f"scene_{n:02d}.mp4")
-    vf = motion(n, dur)
-    if fade_in:
-        vf += ",fade=in:st=0:d=0.4"
-    if fade_out:
-        vf += f",fade=out:st={dur - 0.5}:d=0.5"
-    sh(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-framerate", str(FPS), "-i", src, "-vf", vf + ",format=yuv420p",
-        "-t", f"{dur:.3f}", "-r", str(FPS), "-c:v", "libx264", "-crf", "19", "-preset", "veryfast", "-pix_fmt", "yuv420p", dst])
+    cmd = ["python3", os.path.join(DIR, "anim.py"), str(n), f"{dur:.3f}", dst]
+    sh(cmd + (["--fade-in"] if fade_in else []) + (["--fade-out"] if fade_out else []))
     return n
 
 
