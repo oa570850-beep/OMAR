@@ -79,7 +79,7 @@ def render(proj, n, dur, outdir, walk=False):
     os.chdir(proj)
     import lib
     import scenes
-    fn = ([scenes.s00] + scenes.ALL)[n]
+    fn = ([getattr(scenes, "s00", None)] + scenes.ALL)[n]
     w = wrap(lib._C.character, lib.closed_eye)
     for mod in (scenes, lib, lib._C):
         mod.character = w

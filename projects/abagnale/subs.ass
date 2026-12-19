@@ -1,0 +1,72 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Noto Kufi Arabic,62,&H0078D7FF,&H0078D7FF,&H00201814,&H64140E0A,1,0,0,0,100,100,0,0,3,16,0,8,60,60,230,178
+Style: Chapter,Noto Kufi Arabic,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,178
+Style: ChapterBox,Noto Kufi Arabic,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,178
+Style: Cap,Noto Kufi Arabic,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,9,5,2,60,60,560,178
+Style: CapC,Noto Kufi Arabic,92,&H0045C8FF,&H0045C8FF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,9,5,2,60,60,560,178
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.30,0:00:12.10,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏فرانك - ١٦ عامًا‏
+Dialogue: 1,0:00:12.60,0:00:18.75,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏زيٌّ جديد‏
+Dialogue: 1,0:00:19.25,0:00:25.23,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏يا كابتن!‏
+Dialogue: 1,0:00:25.73,0:00:29.81,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏رحلات مجانية‏
+Dialogue: 1,0:00:30.31,0:00:37.79,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏في البنك‏
+Dialogue: 1,0:00:38.29,0:00:42.20,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏المطاردة‏
+Dialogue: 1,0:00:42.70,0:00:50.16,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏مكالمة جريئة‏
+Dialogue: 1,0:00:50.66,0:00:58.52,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏انتهت اللعبة‏
+Dialogue: 1,0:00:59.02,0:01:05.78,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏فرصة ثانية؟‏
+Dialogue: 1,0:01:06.28,0:01:11.38,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏تابعونا‏
+Dialogue: 3,0:00:00.00,0:00:02.22,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أمريكا، الستينيات‏
+Dialogue: 3,0:00:02.22,0:00:03.91,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏فرانك، شاب في‏
+Dialogue: 3,0:00:03.91,0:00:05.48,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏السادسة عشرة‏
+Dialogue: 3,0:00:05.48,0:00:07.56,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏عنده فكرة مجنونة‏
+Dialogue: 3,0:00:07.86,0:00:09.23,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏سأصبح طيارا‏
+Dialogue: 3,0:00:09.23,0:00:10.35,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏من غير أن‏
+Dialogue: 3,0:00:10.35,0:00:12.09,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أتعلم الطيران!‏
+Dialogue: 3,0:00:12.51,0:00:13.78,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لقد ضاع زيي‏
+Dialogue: 3,0:00:13.78,0:00:15.52,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أحتاج زيا جديدا‏
+Dialogue: 3,0:00:15.82,0:00:17.40,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏تفضل يا كابتن‏
+Dialogue: 3,0:00:17.40,0:00:18.74,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏وقع هنا فقط‏
+Dialogue: 3,0:00:19.16,0:00:20.43,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أهلا يا كابتن!‏
+Dialogue: 3,0:00:20.43,0:00:21.60,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏هل ستطير معنا‏
+Dialogue: 3,0:00:21.60,0:00:22.14,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏اليوم؟‏
+Dialogue: 3,0:00:22.44,0:00:24.08,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏نعم لكن كراكب‏
+Dialogue: 3,0:00:24.08,0:00:25.22,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏هذه المرة‏
+Dialogue: 3,0:00:25.64,0:00:27.47,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏وسافر مجانا إلى‏
+Dialogue: 3,0:00:27.47,0:00:28.82,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏عشرات المدن‏
+Dialogue: 3,0:00:28.82,0:00:29.80,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏بزي مزيف‏
+Dialogue: 3,0:00:30.22,0:00:31.88,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏اصرف لي هذا‏
+Dialogue: 3,0:00:31.88,0:00:33.83,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏الشيك من فضلك‏
+Dialogue: 3,0:00:34.13,0:00:35.57,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏بكل سرور يا‏
+Dialogue: 3,0:00:35.57,0:00:37.78,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏كابتن، لحظة واحدة‏
+Dialogue: 3,0:00:38.20,0:00:39.83,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏اسم جديد كل‏
+Dialogue: 3,0:00:39.83,0:00:41.30,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏شهر من هذا‏
+Dialogue: 3,0:00:41.30,0:00:42.19,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏الشاب؟‏
+Dialogue: 3,0:00:42.61,0:00:44.34,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أنا من تبحث‏
+Dialogue: 3,0:00:44.34,0:00:46.39,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏عنه لن تمسكني‏
+Dialogue: 3,0:00:46.39,0:00:47.17,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أبدا!‏
+Dialogue: 3,0:00:47.47,0:00:48.42,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏سأمسك بك يا‏
+Dialogue: 3,0:00:48.42,0:00:49.72,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏فرانك، مهما طال‏
+Dialogue: 3,0:00:49.72,0:00:50.15,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏الوقت‏
+Dialogue: 3,0:00:50.57,0:00:51.88,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏انتهت اللعبة يا‏
+Dialogue: 3,0:00:51.88,0:00:52.32,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏فرانك‏
+Dialogue: 3,0:00:52.62,0:00:53.78,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏كنت أعرف أنك‏
+Dialogue: 3,0:00:53.78,0:00:54.95,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏ستصل يوما ما‏
+Dialogue: 3,0:00:55.25,0:00:56.93,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏والآن ستعمل معنا‏
+Dialogue: 3,0:00:56.93,0:00:58.51,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لكشف المحتالين!‏
+Dialogue: 3,0:00:58.93,0:01:00.30,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏من محتال إلى‏
+Dialogue: 3,0:01:00.30,0:01:00.87,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏خبير!‏
+Dialogue: 3,0:01:00.87,0:01:02.58,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏برأيك، هل يستحق‏
+Dialogue: 3,0:01:02.58,0:01:03.83,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏فرصة ثانية؟‏
+Dialogue: 3,0:01:03.83,0:01:05.77,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏اكتب في التعليقات‏
+Dialogue: 3,0:01:06.19,0:01:07.73,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لا تنسوا متابعة‏
+Dialogue: 3,0:01:07.73,0:01:10.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏القناة، لتدعمونا ونستمر‏

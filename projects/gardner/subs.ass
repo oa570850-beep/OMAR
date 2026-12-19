@@ -1,0 +1,68 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Noto Kufi Arabic,62,&H0078D7FF,&H0078D7FF,&H00201814,&H64140E0A,1,0,0,0,100,100,0,0,3,16,0,8,60,60,230,178
+Style: Chapter,Noto Kufi Arabic,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,178
+Style: ChapterBox,Noto Kufi Arabic,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,178
+Style: Cap,Noto Kufi Arabic,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,9,5,2,60,60,560,178
+Style: CapC,Noto Kufi Arabic,92,&H0045C8FF,&H0045C8FF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,9,5,2,60,60,560,178
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.30,0:00:10.57,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏بوسطن - ١٩٩٠‏
+Dialogue: 1,0:00:11.07,0:00:15.93,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏أنت مطلوب!‏
+Dialogue: 1,0:00:16.43,0:00:20.73,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏المتحف لهما‏
+Dialogue: 1,0:00:21.23,0:00:26.64,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏رامبرانت‏
+Dialogue: 1,0:00:27.14,0:00:32.41,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏بسرعة!‏
+Dialogue: 1,0:00:32.91,0:00:39.77,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١٣ قطعة‏
+Dialogue: 1,0:00:40.27,0:00:47.18,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏في الصباح‏
+Dialogue: 1,0:00:47.68,0:00:56.76,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏نصف مليار‏
+Dialogue: 1,0:00:57.26,0:01:03.90,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏أين اللوحات؟‏
+Dialogue: 1,0:01:04.40,0:01:09.50,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏تابعونا‏
+Dialogue: 3,0:00:00.00,0:00:02.28,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏بوسطن، الساعة الواحدة‏
+Dialogue: 3,0:00:02.28,0:00:02.72,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏ليلا‏
+Dialogue: 3,0:00:03.02,0:00:04.06,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏افتح الباب!‏
+Dialogue: 3,0:00:04.06,0:00:05.10,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏نحن الشرطة!‏
+Dialogue: 3,0:00:05.40,0:00:06.71,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏ممنوع أن أفتح‏
+Dialogue: 3,0:00:06.71,0:00:08.12,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لأحد في الليل!‏
+Dialogue: 3,0:00:08.42,0:00:09.56,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏افتح فورا‏
+Dialogue: 3,0:00:09.56,0:00:10.56,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏هذا أمر!‏
+Dialogue: 3,0:00:10.98,0:00:12.76,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أنت مطلوب للشرطة‏
+Dialogue: 3,0:00:12.76,0:00:13.76,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏تعال معنا‏
+Dialogue: 3,0:00:14.06,0:00:14.68,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أنا؟!‏
+Dialogue: 3,0:00:14.68,0:00:15.92,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏ماذا فعلت؟‏
+Dialogue: 3,0:00:16.34,0:00:18.11,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أنزلوا الحارسين إلى‏
+Dialogue: 3,0:00:18.11,0:00:19.70,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏القبو وصار المتحف‏
+Dialogue: 3,0:00:19.70,0:00:20.73,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لهما وحدهما‏
+Dialogue: 3,0:00:21.14,0:00:22.84,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏انظر هذه لوحة‏
+Dialogue: 3,0:00:22.84,0:00:24.01,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏رامبرانت!‏
+Dialogue: 3,0:00:24.31,0:00:25.90,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏خذها، ولا تضع‏
+Dialogue: 3,0:00:25.90,0:00:26.63,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏الوقت!‏
+Dialogue: 3,0:00:27.05,0:00:28.32,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏الإطار ثقيل‏
+Dialogue: 3,0:00:28.32,0:00:30.06,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أخرج اللوحة منه‏
+Dialogue: 3,0:00:30.36,0:00:31.56,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏حسنا، حسنا‏
+Dialogue: 3,0:00:31.56,0:00:32.41,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏انتهيت!‏
+Dialogue: 3,0:00:32.83,0:00:34.86,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏ثلاث عشرة قطعة‏
+Dialogue: 3,0:00:34.86,0:00:35.59,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏تكفي!‏
+Dialogue: 3,0:00:35.89,0:00:37.83,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏هيا، قبل أن‏
+Dialogue: 3,0:00:37.83,0:00:39.77,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏يطلع الصباح‏
+Dialogue: 3,0:00:40.19,0:00:41.31,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أين الحراس؟!‏
+Dialogue: 3,0:00:41.61,0:00:43.95,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏هنا في القبو!‏
+Dialogue: 3,0:00:43.95,0:00:47.17,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏كانوا شرطة مزيفين!‏
+Dialogue: 3,0:00:47.59,0:00:50.02,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏نصف مليار دولار‏
+Dialogue: 3,0:00:50.02,0:00:52.13,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏اختفى في ليلة‏
+Dialogue: 3,0:00:52.13,0:00:53.10,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏واحدة!‏
+Dialogue: 3,0:00:53.40,0:00:55.08,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏بدوا مثل شرطة‏
+Dialogue: 3,0:00:55.08,0:00:56.75,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏حقيقية تماما!‏
+Dialogue: 3,0:00:57.17,0:00:58.85,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏وما زالت الإطارات‏
+Dialogue: 3,0:00:58.85,0:01:00.33,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏فارغة حتى اليوم‏
+Dialogue: 3,0:01:00.33,0:01:02.21,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏برأيك، أين اللوحات؟‏
+Dialogue: 3,0:01:02.21,0:01:03.89,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏اكتب في التعليقات‏
+Dialogue: 3,0:01:04.31,0:01:05.85,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لا تنسوا متابعة‏
+Dialogue: 3,0:01:05.85,0:01:08.20,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏القناة، لتدعمونا ونستمر‏

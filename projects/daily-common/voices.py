@@ -7,7 +7,7 @@
 ويكتب في <مشروع>/audio: intro.wav و ch0.wav و cuts0.json (حدود المشاهد) و lines.json (توقيت كل جملة).
 
 يُتحقّق من كل جملة بتفريغها نصًّا (faster-whisper)، وتُعاد إن خرجت مشوّهة.
-الاستعمال (بيئة cb): HF_HUB_DISABLE_XET=1 python voices.py <مجلد المشروع> [--only 3,5]
+الاستعمال (بيئة cb): HF_HUB_DISABLE_XET=1 python voices.py <مجلد المشروع> [--only 3,5] [--redo-voice deep2]
 """
 import difflib
 import json
@@ -25,19 +25,21 @@ SR = 24000
 PAUSE_LINE, PAUSE_SCENE = 0.3, 0.42
 STYLE = {"narrator": dict(exaggeration=0.5, cfg_weight=0.5)}
 CHAR_STYLE = dict(exaggeration=0.75, cfg_weight=0.4)
-POST_PITCH = {"young": 1.12}  # رفع خفيف بعد التوليد ليتميّز الصوت أكثر عن الراوي
+POST_PITCH = {"young": (1.12, "preserved"),  # رفع خفيف بعد التوليد ليتميّز الصوت أكثر عن الراوي
+              "deep2": (0.84, "shifted")}   # صوت عميق واضح: يُولَّد بمرجع الراوي ثم يُخفَض مع تغيير الطابع
+VOICE_REF = {"deep2": "narrator"}
 
 
 def post(x, voice):
-    f = POST_PITCH.get(voice)
-    if not f:
+    if voice not in POST_PITCH:
         return x
+    f, formant = POST_PITCH[voice]
     import subprocess
     import tempfile
     with tempfile.TemporaryDirectory() as d:
         a, b = os.path.join(d, "a.wav"), os.path.join(d, "b.wav")
         sf.write(a, x, SR)
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", a, "-af", f"rubberband=pitch={f}:formant=preserved", b], check=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", a, "-af", f"rubberband=pitch={f}:formant={formant}", b], check=True)
         return sf.read(b)[0]
 
 TASH = re.compile("[\u064B-\u0652\u0670ـ]")
@@ -80,8 +82,8 @@ class Gen:
         return difflib.SequenceMatcher(None, a, b).ratio(), got
 
     def line(self, text, voice, tries=4):
-        ref = None if voice == "default" else os.path.join(REFS, voice + ".wav")
-        st = STYLE.get(voice, CHAR_STYLE)
+        ref = None if voice == "default" else os.path.join(REFS, VOICE_REF.get(voice, voice) + ".wav")
+        st = CHAR_STYLE if voice in VOICE_REF else STYLE.get(voice, CHAR_STYLE)
         best = None
         words = len(text.split())
         for k in range(tries):
@@ -104,6 +106,7 @@ class Gen:
 def main():
     proj = os.path.abspath(sys.argv[1])
     only = None
+    redo = sys.argv[sys.argv.index("--redo-voice") + 1] if "--redo-voice" in sys.argv else None
     if "--only" in sys.argv:
         only = {int(v) for v in sys.argv[sys.argv.index("--only") + 1].split(",")}
     D = json.load(open(os.path.join(proj, "dialogue.json"), encoding="utf-8"))
@@ -121,8 +124,9 @@ def main():
             sf.write(p, G["g"].line(text, voice), SR)
         return post(sf.read(p)[0], voice)
 
-    hook = get("hook", D["hook"], "narrator", only is not None and 0 in only)
-    sf.write(os.path.join(out, "intro.wav"), hook, SR)
+    if D.get("hook"):  # جملة المقدمة (اختيارية: بلا مقدمة لا يُكتب intro.wav)
+        hook = get("hook", D["hook"], "narrator", only is not None and 0 in only)
+        sf.write(os.path.join(out, "intro.wav"), hook, SR)
     parts, lines, cuts, t = [], [], [], 0.0
     for si, scene in enumerate(D["scenes"], 1):
         if si > 1:
@@ -133,7 +137,7 @@ def main():
             who, text = ln[0], ln[1]
             idx = ln[2] if len(ln) > 2 else None
             voice = D["voices"][who]
-            x = get(f"s{si:02d}_{li}", text, voice, only is not None and si in only)
+            x = get(f"s{si:02d}_{li}", text, voice, (only is not None and si in only) or voice == redo)
             if li:
                 parts.append(np.zeros(int(PAUSE_LINE * SR)))
                 t += PAUSE_LINE
