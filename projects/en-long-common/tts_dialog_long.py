@@ -1,7 +1,7 @@
 """Voices a dialogue-only long video: every line with its own character's Kokoro voice (no narrator).
 python3 ../en-long-common/tts_dialog_long.py PROJECT_DIR      (KOKORO_DIR = folder with kokoro-v1.0.onnx + voices-v1.0.bin)
 make_script.py: S = [(chapter, [(speaker, line), ...], title, scene key)], VOICES = {speaker: (voice, speed, pitch, fx)},
-HOOK_VOICE = (speaker, line).
+HOOK_VOICE = (speaker, line) or None (no intro).
 Writes audio/intro.wav, audio/ch{c}.wav + audio/cuts{c}.json (scene cuts) and audio/lines.json (per scene: speaker,
 local start/end, loudness per frame for lip sync)."""
 import json
@@ -44,8 +44,9 @@ def envelope(a, sr):
 
 
 os.makedirs(os.path.join(DIR, "audio"), exist_ok=True)
-a, sr = voice(*M.HOOK_VOICE)
-sf.write(os.path.join(DIR, "audio", "intro.wav"), a, sr)
+if getattr(M, "HOOK_VOICE", None):   # no hook voice = video without an intro
+    a, sr = voice(*M.HOOK_VOICE)
+    sf.write(os.path.join(DIR, "audio", "intro.wav"), a, sr)
 allines, total, n = {}, 0.0, 0
 for c in sorted({x[0] for x in M.S}):
     items = [x for x in M.S if x[0] == c]

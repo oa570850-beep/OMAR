@@ -1,0 +1,81 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Noto Sans,62,&H00181414,&H00181414,&H0028C4FF,&H64000000,1,0,0,0,100,100,0,0,3,16,0,8,60,60,230,1
+Style: Chapter,Noto Sans,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,1
+Style: Cap,Noto Sans,86,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,1,9,5,2,70,70,520,1
+Style: ChapterBox,Noto Sans,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.30,0:00:10.34,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}LONDON, 2015
+Dialogue: 3,0:00:00.00,0:00:01.25,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}LADS, IT'S EASTER.
+Dialogue: 3,0:00:01.27,0:00:02.29,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}THE VAULT WILL
+Dialogue: 3,0:00:02.31,0:00:03.27,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}BE CLOSED FOR
+Dialogue: 3,0:00:03.29,0:00:04.64,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}FOUR WHOLE DAYS.
+Dialogue: 3,0:00:04.84,0:00:06.79,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}BRIAN, YOU'RE SEVENTY-SIX!
+Dialogue: 3,0:00:06.99,0:00:09.12,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}EXACTLY. NOBODY SUSPECTS
+Dialogue: 3,0:00:09.14,0:00:10.42,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}A GRANDPA.
+Dialogue: 1,0:00:10.84,0:00:15.64,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE LIFT SHAFT
+Dialogue: 3,0:00:10.87,0:00:11.69,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H6060FF&}I'M IN! COME
+Dialogue: 3,0:00:11.71,0:00:12.91,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H6060FF&}ON, GRANDDADS, DOWN
+Dialogue: 3,0:00:12.93,0:00:14.13,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H6060FF&}THE LIFT SHAFT!
+Dialogue: 3,0:00:14.33,0:00:15.71,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}MIND MY BACK!
+Dialogue: 1,0:00:16.14,0:00:20.52,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}DRILLING
+Dialogue: 3,0:00:16.16,0:00:16.97,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}THIS WALL IS
+Dialogue: 3,0:00:16.99,0:00:17.80,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}HALF A METER
+Dialogue: 3,0:00:17.82,0:00:18.84,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}OF CONCRETE!
+Dialogue: 3,0:00:19.04,0:00:20.59,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}THEN KEEP DRILLING!
+Dialogue: 1,0:00:21.02,0:00:27.64,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}BLOCKED!
+Dialogue: 3,0:00:21.04,0:00:22.15,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}IT'S BLOCKED! THERE'S
+Dialogue: 3,0:00:22.17,0:00:23.01,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}A STEEL CABINET
+Dialogue: 3,0:00:23.03,0:00:23.86,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}BEHIND IT!
+Dialogue: 3,0:00:24.06,0:00:25.06,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}THAT'S IT. I'M
+Dialogue: 3,0:00:25.08,0:00:25.91,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}TOO OLD FOR
+Dialogue: 3,0:00:25.93,0:00:26.99,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}THIS. I'M GOING
+Dialogue: 3,0:00:27.01,0:00:27.72,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}HOME.
+Dialogue: 1,0:00:28.14,0:00:33.10,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}FOLLOW US
+Dialogue: 3,0:00:28.17,0:00:29.35,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}WAIT, WAIT! BEFORE
+Dialogue: 3,0:00:29.37,0:00:30.28,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}WE TRY AGAIN…
+Dialogue: 3,0:00:30.30,0:00:31.53,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}FOLLOW THE CHANNEL.
+Dialogue: 3,0:00:31.55,0:00:32.57,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}IT REALLY HELPS
+Dialogue: 3,0:00:32.59,0:00:33.17,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}US!
+Dialogue: 1,0:00:33.60,0:00:38.74,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}ROUND TWO
+Dialogue: 3,0:00:33.62,0:00:34.59,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}TWO NIGHTS LATER,
+Dialogue: 3,0:00:34.61,0:00:35.43,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}THEY CAME BACK
+Dialogue: 3,0:00:35.45,0:00:36.23,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}WITH A BIGGER
+Dialogue: 3,0:00:36.25,0:00:37.02,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}MACHINE.
+Dialogue: 3,0:00:37.22,0:00:38.81,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}PUSH! IT'S MOVING!
+Dialogue: 1,0:00:39.24,0:00:44.40,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}£14 MILLION
+Dialogue: 3,0:00:39.26,0:00:40.03,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}LOOK AT ALL
+Dialogue: 3,0:00:40.05,0:00:41.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}THIS GOLD! WE'RE
+Dialogue: 3,0:00:41.10,0:00:41.78,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}RICH!
+Dialogue: 3,0:00:41.98,0:00:42.87,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}FILL THE BAGS,
+Dialogue: 3,0:00:42.89,0:00:43.79,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}LADS! FILL THE
+Dialogue: 3,0:00:43.81,0:00:44.47,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}BAGS!
+Dialogue: 1,0:00:44.90,0:00:51.72,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}BUGGED
+Dialogue: 3,0:00:44.92,0:00:45.97,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}BEST JOB EVER!
+Dialogue: 3,0:00:45.99,0:00:47.15,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}NOBODY WILL EVER
+Dialogue: 3,0:00:47.17,0:00:48.14,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}CATCH US!
+Dialogue: 3,0:00:48.34,0:00:49.25,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}BUT THE POLICE
+Dialogue: 3,0:00:49.27,0:00:50.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}HAD HIDDEN A
+Dialogue: 3,0:00:50.10,0:00:51.16,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}MICROPHONE IN HIS
+Dialogue: 3,0:00:51.18,0:00:51.79,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}CAR.
+Dialogue: 1,0:00:52.22,0:00:56.48,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}CAUGHT!
+Dialogue: 3,0:00:52.24,0:00:53.49,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HD0A0FF&}MORNING, GRANDPA. YOU'RE
+Dialogue: 3,0:00:53.51,0:00:54.49,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HD0A0FF&}UNDER ARREST!
+Dialogue: 3,0:00:54.69,0:00:55.58,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}NOT BEFORE MY
+Dialogue: 3,0:00:55.60,0:00:56.56,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}BREAKFAST!
+Dialogue: 1,0:00:56.98,0:01:04.98,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}FOLLOW FOR MORE
+Dialogue: 3,0:00:57.01,0:00:57.88,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}WOULD YOU HAVE
+Dialogue: 3,0:00:57.90,0:00:58.83,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}CAUGHT US? TELL
+Dialogue: 3,0:00:58.85,0:00:59.47,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}US IN THE
+Dialogue: 3,0:00:59.49,0:01:00.67,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}COMMENTS, AND FOLLOW
+Dialogue: 3,0:01:00.69,0:01:01.51,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}FOR MORE TRUE
+Dialogue: 3,0:01:01.53,0:01:02.33,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}STORIES.
