@@ -1,0 +1,75 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Noto Kufi Arabic,62,&H0078D7FF,&H0078D7FF,&H00201814,&H64140E0A,1,0,0,0,100,100,0,0,3,16,0,8,60,60,230,178
+Style: Chapter,Noto Kufi Arabic,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,178
+Style: ChapterBox,Noto Kufi Arabic,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,178
+Style: Cap,Noto Kufi Arabic,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,9,5,2,60,60,560,178
+Style: CapC,Noto Kufi Arabic,92,&H0045C8FF,&H0045C8FF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,9,5,2,60,60,560,178
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.30,0:00:11.43,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏لندن - ٢٠١٥‏
+Dialogue: 1,0:00:11.93,0:00:19.67,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏بئر المصعد‏
+Dialogue: 1,0:00:20.17,0:00:27.66,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏الجدار‏
+Dialogue: 1,0:00:28.16,0:00:34.20,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏عائق!‏
+Dialogue: 1,0:00:34.70,0:00:39.22,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏الليلة الثانية‏
+Dialogue: 1,0:00:39.72,0:00:48.20,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏الكنز‏
+Dialogue: 1,0:00:48.70,0:00:56.72,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏في المقهى‏
+Dialogue: 1,0:00:57.22,0:01:04.43,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏نسمع كل شيء‏
+Dialogue: 1,0:01:04.93,0:01:12.92,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏أين الكنز؟‏
+Dialogue: 1,0:01:13.42,0:01:18.52,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏تابعونا‏
+Dialogue: 3,0:00:00.00,0:00:00.81,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏يا رجال‏
+Dialogue: 3,0:00:00.81,0:00:02.44,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏الخزنة تحت هذا‏
+Dialogue: 3,0:00:02.44,0:00:04.77,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏المبنى والعطلة أربعة‏
+Dialogue: 3,0:00:04.77,0:00:05.23,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أيام‏
+Dialogue: 3,0:00:05.53,0:00:06.57,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏يا براين‏
+Dialogue: 3,0:00:06.57,0:00:08.53,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏عمرك ستة وسبعون‏
+Dialogue: 3,0:00:08.53,0:00:09.18,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏عاما!‏
+Dialogue: 3,0:00:09.48,0:00:11.42,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏والخبرة لا تشيخ!‏
+Dialogue: 3,0:00:11.84,0:00:14.01,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏ظهري يؤلمني‏
+Dialogue: 3,0:00:14.01,0:00:16.18,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أين المصعد؟‏
+Dialogue: 3,0:00:16.48,0:00:18.00,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏المصعد معطل‏
+Dialogue: 3,0:00:18.00,0:00:19.66,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏انزل بالحبل!‏
+Dialogue: 3,0:00:20.08,0:00:21.56,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏الجدار سميك‏
+Dialogue: 3,0:00:21.56,0:00:22.23,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏احفر!‏
+Dialogue: 3,0:00:22.53,0:00:23.81,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏انتهيت!‏
+Dialogue: 3,0:00:23.81,0:00:26.37,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لكن خلفه خزانة‏
+Dialogue: 3,0:00:26.37,0:00:27.65,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏حديدية!‏
+Dialogue: 3,0:00:28.07,0:00:29.18,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لا تتحرك!‏
+Dialogue: 3,0:00:29.18,0:00:30.79,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏إنها مثبتة في‏
+Dialogue: 3,0:00:30.79,0:00:31.53,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏الأرض!‏
+Dialogue: 3,0:00:31.83,0:00:33.64,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏نعود غدا بآلة‏
+Dialogue: 3,0:00:33.64,0:00:34.19,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أقوى‏
+Dialogue: 3,0:00:34.61,0:00:36.23,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏وفي الليلة التالية‏
+Dialogue: 3,0:00:36.23,0:00:36.68,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏عادوا‏
+Dialogue: 3,0:00:36.98,0:00:37.64,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏سقطت!‏
+Dialogue: 3,0:00:37.64,0:00:39.21,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏هيا، ادخلوا!‏
+Dialogue: 3,0:00:39.63,0:00:41.49,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏ذهب وألماس‏
+Dialogue: 3,0:00:41.49,0:00:42.80,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏ملايين!‏
+Dialogue: 3,0:00:43.10,0:00:45.20,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏خذوا ما تقدرون‏
+Dialogue: 3,0:00:45.20,0:00:47.29,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏عليه، وهيا قبل‏
+Dialogue: 3,0:00:47.29,0:00:48.19,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏الصباح‏
+Dialogue: 3,0:00:48.61,0:00:50.43,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أكبر سرقة في‏
+Dialogue: 3,0:00:50.43,0:00:51.94,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏تاريخ لندن‏
+Dialogue: 3,0:00:51.94,0:00:53.60,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏ونحن عجائز!‏
+Dialogue: 3,0:00:53.91,0:00:56.15,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏مستحيل لن يمسكنا‏
+Dialogue: 3,0:00:56.15,0:00:56.72,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أحد!‏
+Dialogue: 3,0:00:57.13,0:00:58.58,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لكن الشرطة كانت‏
+Dialogue: 3,0:00:58.58,0:00:59.64,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏تسجل حديثهم‏
+Dialogue: 3,0:00:59.94,0:01:02.18,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏تكلموا كما تشاؤون‏
+Dialogue: 3,0:01:02.18,0:01:03.76,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏فنحن نسمع كل‏
+Dialogue: 3,0:01:03.76,0:01:04.42,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏كلمة!‏
+Dialogue: 3,0:01:04.84,0:01:05.89,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏قبض عليهم‏
+Dialogue: 3,0:01:05.89,0:01:07.53,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لكن معظم الكنز‏
+Dialogue: 3,0:01:07.53,0:01:08.93,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لم يعثر عليه‏
+Dialogue: 3,0:01:08.93,0:01:10.92,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏برأيك، أين خبؤوه؟‏
+Dialogue: 3,0:01:10.92,0:01:12.91,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏اكتب في التعليقات‏
+Dialogue: 3,0:01:13.33,0:01:14.87,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لا تنسوا متابعة‏
+Dialogue: 3,0:01:14.87,0:01:17.22,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏القناة، لتدعمونا ونستمر‏

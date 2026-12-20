@@ -1,0 +1,75 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Noto Kufi Arabic,62,&H0078D7FF,&H0078D7FF,&H00201814,&H64140E0A,1,0,0,0,100,100,0,0,3,16,0,8,60,60,230,178
+Style: Chapter,Noto Kufi Arabic,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,178
+Style: ChapterBox,Noto Kufi Arabic,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,178
+Style: Cap,Noto Kufi Arabic,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,9,5,2,60,60,560,178
+Style: CapC,Noto Kufi Arabic,92,&H0045C8FF,&H0045C8FF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,9,5,2,60,60,560,178
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.30,0:00:10.49,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏باريس - ١٩٢٥‏
+Dialogue: 1,0:00:10.99,0:00:21.27,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏صفقة سرّية‏
+Dialogue: 1,0:00:21.77,0:00:27.84,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٧٠٠٠ طن‏
+Dialogue: 1,0:00:28.34,0:00:39.16,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏رشوة صغيرة‏
+Dialogue: 1,0:00:39.66,0:00:44.01,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏البرج لك!‏
+Dialogue: 1,0:00:44.51,0:00:52.66,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏إلى فيينا‏
+Dialogue: 1,0:00:53.16,0:00:55.86,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏لم يبلّغ أحد‏
+Dialogue: 1,0:00:56.36,0:01:04.17,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏مرّةً ثانية؟‏
+Dialogue: 1,0:01:04.67,0:01:11.29,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏هل كنت ستصدّقه؟‏
+Dialogue: 1,0:01:11.79,0:01:16.89,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏تابعونا‏
+Dialogue: 3,0:00:00.00,0:00:01.70,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏اسمع يا كولينز‏
+Dialogue: 3,0:00:01.70,0:00:03.40,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏برج إيفل يحتاج‏
+Dialogue: 3,0:00:03.40,0:00:05.10,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏إلى إصلاح مكلف‏
+Dialogue: 3,0:00:05.10,0:00:05.47,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏جدا‏
+Dialogue: 3,0:00:05.77,0:00:09.17,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏وماذا في ذلك؟‏
+Dialogue: 3,0:00:09.47,0:00:10.48,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏سنبيعه!‏
+Dialogue: 3,0:00:10.90,0:00:12.02,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أيها السادة‏
+Dialogue: 3,0:00:12.02,0:00:13.64,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏قررت الحكومة بيع‏
+Dialogue: 3,0:00:13.64,0:00:15.47,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏البرج حديدا للخردة‏
+Dialogue: 3,0:00:15.77,0:00:17.03,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏برج إيفل؟!‏
+Dialogue: 3,0:00:17.03,0:00:18.54,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏هذا سر كبير!‏
+Dialogue: 3,0:00:18.84,0:00:20.72,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لذلك لا تخبروا‏
+Dialogue: 3,0:00:20.72,0:00:21.26,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أحدا‏
+Dialogue: 3,0:00:21.68,0:00:23.12,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏سبعة آلاف طن‏
+Dialogue: 3,0:00:23.12,0:00:24.19,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏من الحديد‏
+Dialogue: 3,0:00:24.19,0:00:25.51,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏صفقة العمر!‏
+Dialogue: 3,0:00:25.81,0:00:27.83,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏العرض الأعلى يفوز‏
+Dialogue: 3,0:00:28.25,0:00:30.20,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لكن لماذا تستعجل‏
+Dialogue: 3,0:00:30.20,0:00:30.93,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏البيع؟‏
+Dialogue: 3,0:00:31.23,0:00:32.84,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏راتبي صغير‏
+Dialogue: 3,0:00:32.84,0:00:34.60,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏وأنت تفهمني‏
+Dialogue: 3,0:00:34.90,0:00:36.00,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏آه، فهمت!‏
+Dialogue: 3,0:00:36.00,0:00:37.09,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏يريد رشوة‏
+Dialogue: 3,0:00:37.09,0:00:38.43,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏إذن هو موظف‏
+Dialogue: 3,0:00:38.43,0:00:39.15,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏حقيقي!‏
+Dialogue: 3,0:00:39.57,0:00:40.55,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏خذ المال‏
+Dialogue: 3,0:00:40.55,0:00:41.77,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏والبرج لي!‏
+Dialogue: 3,0:00:42.07,0:00:43.36,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏مبروك عليك‏
+Dialogue: 3,0:00:43.36,0:00:44.00,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏هو لك‏
+Dialogue: 3,0:00:44.42,0:00:45.32,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏نجحنا!‏
+Dialogue: 3,0:00:45.32,0:00:48.18,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏حقيبة مليئة بالمال!‏
+Dialogue: 3,0:00:48.48,0:00:49.87,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏إلى فيينا‏
+Dialogue: 3,0:00:49.87,0:00:51.72,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏قبل أن يكتشف‏
+Dialogue: 3,0:00:51.72,0:00:52.65,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏الخدعة‏
+Dialogue: 3,0:00:53.07,0:00:54.36,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لن أخبر الشرطة‏
+Dialogue: 3,0:00:54.36,0:00:55.85,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏سيضحك الناس علي!‏
+Dialogue: 3,0:00:56.27,0:00:58.09,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لم يبلغ أحد؟‏
+Dialogue: 3,0:00:58.09,0:01:00.20,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏إذن سنبيعه مرة‏
+Dialogue: 3,0:01:00.20,0:01:01.11,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏ثانية!‏
+Dialogue: 3,0:01:01.41,0:01:02.85,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏مرة ثانية؟!‏
+Dialogue: 3,0:01:02.85,0:01:04.17,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أنت مجنون!‏
+Dialogue: 3,0:01:04.58,0:01:06.20,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏وحاول فعلا بيعه‏
+Dialogue: 3,0:01:06.20,0:01:07.28,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏مرة ثانية!‏
+Dialogue: 3,0:01:07.28,0:01:08.69,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏برأيك، هل كنت‏
+Dialogue: 3,0:01:08.69,0:01:09.44,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏ستصدقه؟‏
+Dialogue: 3,0:01:09.44,0:01:11.28,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏اكتب في التعليقات‏
+Dialogue: 3,0:01:11.70,0:01:13.23,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لا تنسوا متابعة‏
+Dialogue: 3,0:01:13.23,0:01:15.59,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏القناة، لتدعمونا ونستمر‏

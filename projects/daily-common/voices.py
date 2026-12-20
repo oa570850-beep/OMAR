@@ -79,7 +79,10 @@ class Gen:
         segs, _ = self.asr.transcribe(y, language="ar", beam_size=1)
         got = " ".join(s.text for s in segs)
         a, b = "".join(norm(text)), "".join(w for w in norm(got))
-        return difflib.SequenceMatcher(None, a, b).ratio(), got
+        sc = difflib.SequenceMatcher(None, a, b).ratio()
+        if len(b) > 1.2 * len(a) + 2:  # كلمات زائدة مكرّرة في آخر الجملة
+            sc -= 0.3
+        return sc, got
 
     def line(self, text, voice, tries=4):
         ref = None if voice == "default" else os.path.join(REFS, VOICE_REF.get(voice, voice) + ".wav")
@@ -114,9 +117,19 @@ def main():
     cache = os.path.join(out, "lines")
     os.makedirs(cache, exist_ok=True)
     G = {}
+    old = {}  # ملفات الجمل بالتسمية القديمة (المشهد_الترتيب) تُعاد تسميتها إن لم يتغيّر نصّها
+    lp = os.path.join(out, "lines.json")
+    if os.path.exists(lp):
+        seen = {}
+        for l in json.load(open(lp, encoding="utf-8")):
+            li = seen.get(l["scene"], 0)
+            seen[l["scene"]] = li + 1
+            old[(l["scene"], l["text"], l["who"])] = os.path.join(cache, f"s{l['scene']:02d}_{li}.wav")
 
-    def get(key, text, voice, force):
+    def get(key, text, voice, force, legacy=None):
         p = os.path.join(cache, key + ".wav")
+        if not os.path.exists(p) and legacy and os.path.exists(legacy):
+            os.replace(legacy, p)
         if force or not os.path.exists(p):
             if "g" not in G:
                 G["g"] = Gen()
@@ -137,7 +150,10 @@ def main():
             who, text = ln[0], ln[1]
             idx = ln[2] if len(ln) > 2 else None
             voice = D["voices"][who]
-            x = get(f"s{si:02d}_{li}", text, voice, (only is not None and si in only) or voice == redo)
+            import hashlib
+            h = hashlib.md5((voice + "|" + text).encode()).hexdigest()[:8]
+            x = get(f"s{si:02d}_{h}", text, voice, (only is not None and si in only) or voice == redo,
+                    legacy=old.get((si, text, who)))
             if li:
                 parts.append(np.zeros(int(PAUSE_LINE * SR)))
                 t += PAUSE_LINE
