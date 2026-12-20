@@ -1,0 +1,85 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Noto Sans,62,&H00181414,&H00181414,&H0028C4FF,&H64000000,1,0,0,0,100,100,0,0,3,16,0,8,60,60,230,1
+Style: Chapter,Noto Sans,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,1
+Style: Cap,Noto Sans,86,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,1,9,5,2,70,70,520,1
+Style: ChapterBox,Noto Sans,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.30,0:00:05.37,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THAILAND, 2018
+Dialogue: 3,0:00:00.00,0:00:00.85,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}OKAY TEAM, ONE
+Dialogue: 3,0:00:00.87,0:00:01.86,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}QUICK LOOK INSIDE
+Dialogue: 3,0:00:01.88,0:00:02.73,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}THE CAVE… THEN
+Dialogue: 3,0:00:02.75,0:00:03.67,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}WE GO HOME.
+Dialogue: 3,0:00:03.87,0:00:04.67,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}COME ON, COACH!
+Dialogue: 3,0:00:04.69,0:00:05.44,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}LET'S GO!
+Dialogue: 1,0:00:05.87,0:00:11.20,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}TRAPPED
+Dialogue: 3,0:00:05.89,0:00:06.98,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H60B0FF&}COACH! THE WATER
+Dialogue: 3,0:00:07.00,0:00:08.14,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H60B0FF&}IS COMING IN!
+Dialogue: 3,0:00:08.34,0:00:09.32,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}GO DEEPER! CLIMB
+Dialogue: 3,0:00:09.34,0:00:10.41,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}UP! EVERYBODY STAY
+Dialogue: 3,0:00:10.43,0:00:11.27,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}TOGETHER!
+Dialogue: 1,0:00:11.70,0:00:19.59,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}DAY 5
+Dialogue: 3,0:00:11.72,0:00:12.58,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}I'M HUNGRY… AND
+Dialogue: 3,0:00:12.60,0:00:13.58,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}IT'S SO DARK.
+Dialogue: 3,0:00:13.78,0:00:14.97,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H60B0FF&}COACH… WILL ANYONE
+Dialogue: 3,0:00:14.99,0:00:16.13,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H60B0FF&}EVER FIND US?
+Dialogue: 3,0:00:16.33,0:00:17.02,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}SIT WITH ME.
+Dialogue: 3,0:00:17.04,0:00:18.03,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}BREATHE SLOWLY. IN…
+Dialogue: 3,0:00:18.05,0:00:18.69,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}AND OUT. WE
+Dialogue: 3,0:00:18.71,0:00:19.66,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}WILL BE OKAY.
+Dialogue: 1,0:00:20.09,0:00:26.40,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE SEARCH
+Dialogue: 3,0:00:20.11,0:00:21.29,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}OUTSIDE, THE WHOLE
+Dialogue: 3,0:00:21.31,0:00:22.54,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}WORLD WAS SEARCHING
+Dialogue: 3,0:00:22.56,0:00:23.46,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}FOR THEM.
+Dialogue: 3,0:00:23.66,0:00:24.38,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HD0A0FF&}WE NEED THE
+Dialogue: 3,0:00:24.40,0:00:25.37,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HD0A0FF&}BEST CAVE DIVERS
+Dialogue: 3,0:00:25.39,0:00:26.47,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HD0A0FF&}ON EARTH. NOW!
+Dialogue: 1,0:00:26.90,0:00:30.73,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}FOLLOW US
+Dialogue: 3,0:00:26.92,0:00:27.72,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}WILL THEY FIND
+Dialogue: 3,0:00:27.74,0:00:28.54,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}US? FOLLOW THE
+Dialogue: 3,0:00:28.56,0:00:29.40,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}CHANNEL TO SEE…
+Dialogue: 3,0:00:29.42,0:00:30.27,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}IT REALLY HELPS
+Dialogue: 3,0:00:30.29,0:00:30.81,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}US!
+Dialogue: 1,0:00:31.23,0:00:38.53,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}DAY 10: FOUND!
+Dialogue: 3,0:00:31.26,0:00:32.40,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}HELLO! HOW MANY
+Dialogue: 3,0:00:32.42,0:00:33.29,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}OF YOU?
+Dialogue: 3,0:00:33.49,0:00:34.38,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}THIRTEEN!
+Dialogue: 3,0:00:34.58,0:00:36.37,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}THIRTEEN? BRILLIANT!
+Dialogue: 3,0:00:36.57,0:00:37.57,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}THANK YOU! THANK
+Dialogue: 3,0:00:37.59,0:00:38.60,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}YOU SO MUCH!
+Dialogue: 1,0:00:39.03,0:00:45.60,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE ONLY WAY
+Dialogue: 3,0:00:39.05,0:00:39.97,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HE0C080&}THE ONLY WAY
+Dialogue: 3,0:00:39.99,0:00:40.91,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HE0C080&}OUT IS UNDER
+Dialogue: 3,0:00:40.93,0:00:42.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HE0C080&}THE WATER. HOURS
+Dialogue: 3,0:00:42.10,0:00:43.12,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HE0C080&}OF DIVING.
+Dialogue: 3,0:00:43.32,0:00:44.11,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}BUT THE BOYS…
+Dialogue: 3,0:00:44.13,0:00:45.02,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}THEY CAN'T EVEN
+Dialogue: 3,0:00:45.04,0:00:45.67,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}SWIM.
+Dialogue: 1,0:00:46.10,0:00:51.32,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}ONE BY ONE
+Dialogue: 3,0:00:46.12,0:00:47.03,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}SO THE DIVERS
+Dialogue: 3,0:00:47.05,0:00:48.17,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}CARRIED THEM OUT,
+Dialogue: 3,0:00:48.19,0:00:48.99,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ONE BY ONE,
+Dialogue: 3,0:00:49.01,0:00:50.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}THROUGH THE DARK
+Dialogue: 3,0:00:50.10,0:00:51.39,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}FLOODED TUNNELS.
+Dialogue: 1,0:00:51.82,0:00:55.61,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}ALL 13 SAFE!
+Dialogue: 3,0:00:51.84,0:00:52.61,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HD0A0FF&}THAT'S THE LAST
+Dialogue: 3,0:00:52.63,0:00:53.48,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HD0A0FF&}ONE! ALL THIRTEEN
+Dialogue: 3,0:00:53.50,0:00:54.20,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HD0A0FF&}ARE OUT!
+Dialogue: 3,0:00:54.40,0:00:55.68,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H60B0FF&}WE'RE FREE!
+Dialogue: 1,0:00:56.11,0:01:04.33,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}FOLLOW FOR MORE
+Dialogue: 3,0:00:56.13,0:00:56.88,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}COULD YOU STAY
+Dialogue: 3,0:00:56.90,0:00:57.51,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}CALM IN THE
+Dialogue: 3,0:00:57.53,0:00:58.19,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}DARK FOR TEN
+Dialogue: 3,0:00:58.21,0:00:58.91,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}DAYS? TELL US
+Dialogue: 3,0:00:58.93,0:00:59.76,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}IN THE COMMENTS,
+Dialogue: 3,0:00:59.78,0:01:00.53,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}AND FOLLOW FOR
+Dialogue: 3,0:01:00.55,0:01:01.68,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}MORE TRUE STORIES.
