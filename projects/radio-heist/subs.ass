@@ -1,0 +1,65 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Noto Kufi Arabic,62,&H0078D7FF,&H0078D7FF,&H00201814,&H64140E0A,1,0,0,0,100,100,0,0,3,16,0,8,60,60,230,178
+Style: Chapter,Noto Kufi Arabic,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,178
+Style: ChapterBox,Noto Kufi Arabic,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,178
+Style: Cap,Noto Kufi Arabic,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,9,5,2,60,60,560,178
+Style: CapC,Noto Kufi Arabic,92,&H0045C8FF,&H0045C8FF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,9,5,2,60,60,560,178
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.30,0:00:07.51,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏لندن - ١٩٧١‏
+Dialogue: 1,0:00:08.01,0:00:13.64,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏على السطح‏
+Dialogue: 1,0:00:14.14,0:00:21.94,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏صوتٌ غريب‏
+Dialogue: 1,0:00:22.44,0:00:29.61,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏لا نصدّقك!‏
+Dialogue: 1,0:00:30.11,0:00:34.69,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏سأسجّل كل شيء‏
+Dialogue: 1,0:00:35.19,0:00:40.30,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏أيّ بنك؟‏
+Dialogue: 1,0:00:40.80,0:00:49.40,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏فوقنا!‏
+Dialogue: 1,0:00:49.90,0:00:54.26,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏الخزنة فارغة‏
+Dialogue: 1,0:00:54.76,0:01:01.61,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏ماذا كنت ستفعل؟‏
+Dialogue: 1,0:01:02.11,0:01:07.22,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏تابعونا‏
+Dialogue: 3,0:00:00.00,0:00:01.39,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏نحن تحت البنك‏
+Dialogue: 3,0:00:01.39,0:00:03.22,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏الآن احفروا بهدوء‏
+Dialogue: 3,0:00:03.52,0:00:05.60,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏الشارع هادئ‏
+Dialogue: 3,0:00:05.60,0:00:07.50,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لا أحد هنا‏
+Dialogue: 3,0:00:07.92,0:00:09.04,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أنا متعب‏
+Dialogue: 3,0:00:09.04,0:00:10.71,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أريد أن أنام‏
+Dialogue: 3,0:00:11.01,0:00:12.20,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏ابق مكانك!‏
+Dialogue: 3,0:00:12.20,0:00:13.63,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏معنا ملايين!‏
+Dialogue: 3,0:00:14.05,0:00:15.18,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏ما هذا؟!‏
+Dialogue: 3,0:00:15.18,0:00:17.29,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لصوص يتكلمون في‏
+Dialogue: 3,0:00:17.29,0:00:18.14,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏جهازي!‏
+Dialogue: 3,0:00:18.44,0:00:20.45,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏إنهم يحفرون تحت‏
+Dialogue: 3,0:00:20.45,0:00:21.26,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏بنك ما‏
+Dialogue: 3,0:00:21.26,0:00:21.93,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏الآن!‏
+Dialogue: 3,0:00:22.35,0:00:24.67,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لصوص في الراديو؟‏
+Dialogue: 3,0:00:24.67,0:00:26.26,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏هذه مزحة يا‏
+Dialogue: 3,0:00:26.26,0:00:26.83,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏سيد!‏
+Dialogue: 3,0:00:27.13,0:00:28.04,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أقسم لك‏
+Dialogue: 3,0:00:28.04,0:00:29.60,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أسمعهم الآن!‏
+Dialogue: 3,0:00:30.02,0:00:32.54,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏سأسجل كل كلمة‏
+Dialogue: 3,0:00:32.54,0:00:34.68,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏حتى يصدقوني‏
+Dialogue: 3,0:00:35.10,0:00:36.87,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏صدقناك لكن في‏
+Dialogue: 3,0:00:36.87,0:00:39.20,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لندن مئات البنوك!‏
+Dialogue: 3,0:00:39.20,0:00:40.29,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أيها هو؟‏
+Dialogue: 3,0:00:40.71,0:00:42.68,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏الباب مغلق‏
+Dialogue: 3,0:00:42.68,0:00:44.85,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏كل شيء سليم‏
+Dialogue: 3,0:00:45.15,0:00:47.17,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏إنهم فوقنا‏
+Dialogue: 3,0:00:47.17,0:00:49.39,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لا تتحركوا!‏
+Dialogue: 3,0:00:49.81,0:00:51.87,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏الخزنة فارغة!‏
+Dialogue: 3,0:00:51.87,0:00:54.25,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏ونفق تحت الأرض!‏
+Dialogue: 3,0:00:54.67,0:00:56.38,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏هربوا بالملايين قبل‏
+Dialogue: 3,0:00:56.38,0:00:57.28,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أن يصل أحد‏
+Dialogue: 3,0:00:57.28,0:00:58.27,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لو كنت مكان‏
+Dialogue: 3,0:00:58.27,0:00:59.53,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏روبرت ماذا كنت‏
+Dialogue: 3,0:00:59.53,0:01:00.07,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏ستفعل؟‏
+Dialogue: 3,0:01:00.07,0:01:01.60,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏اكتب في التعليقات‏
+Dialogue: 3,0:01:02.02,0:01:03.56,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لا تنسوا متابعة‏
+Dialogue: 3,0:01:03.56,0:01:05.92,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏القناة، لتدعمونا ونستمر‏
