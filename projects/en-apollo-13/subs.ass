@@ -1,0 +1,83 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Noto Sans,62,&H00181414,&H00181414,&H0028C4FF,&H64000000,1,0,0,0,100,100,0,0,3,16,0,8,60,60,230,1
+Style: Chapter,Noto Sans,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,1
+Style: Cap,Noto Sans,86,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,1,9,5,2,70,70,520,1
+Style: ChapterBox,Noto Sans,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.30,0:00:04.27,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}APRIL 1970
+Dialogue: 3,0:00:00.00,0:00:01.47,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}READY, BOYS? NEXT
+Dialogue: 3,0:00:01.49,0:00:03.04,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}STOP… THE MOON!
+Dialogue: 3,0:00:03.24,0:00:04.34,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}LET'S GO!
+Dialogue: 1,0:00:04.77,0:00:12.68,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}BANG!
+Dialogue: 3,0:00:04.79,0:00:05.94,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}OKAY, HOUSTON… WE'VE
+Dialogue: 3,0:00:05.96,0:00:06.76,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}HAD A PROBLEM
+Dialogue: 3,0:00:06.78,0:00:07.42,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}HERE.
+Dialogue: 3,0:00:07.62,0:00:08.63,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HE0C080&}THIS IS HOUSTON.
+Dialogue: 3,0:00:08.65,0:00:09.99,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HE0C080&}SAY AGAIN, PLEASE?
+Dialogue: 3,0:00:10.19,0:00:11.61,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}HOUSTON, WE'VE HAD
+Dialogue: 3,0:00:11.63,0:00:12.75,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}A PROBLEM.
+Dialogue: 1,0:00:13.18,0:00:17.98,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}FORGET THE MOON
+Dialogue: 3,0:00:13.21,0:00:14.11,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H6060FF&}THEIR OXYGEN IS
+Dialogue: 3,0:00:14.13,0:00:15.24,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H6060FF&}LEAKING INTO SPACE.
+Dialogue: 3,0:00:15.26,0:00:16.22,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H6060FF&}FORGET THE MOON.
+Dialogue: 3,0:00:16.24,0:00:17.15,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H6060FF&}WE ARE BRINGING
+Dialogue: 3,0:00:17.17,0:00:18.05,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H6060FF&}THEM HOME.
+Dialogue: 1,0:00:18.48,0:00:24.38,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE LIFEBOAT
+Dialogue: 3,0:00:18.50,0:00:19.80,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}EVERYBODY INTO THE
+Dialogue: 3,0:00:19.82,0:00:21.11,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}LUNAR MODULE! IT'S
+Dialogue: 3,0:00:21.13,0:00:22.58,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}OUR LIFEBOAT NOW.
+Dialogue: 3,0:00:22.78,0:00:23.78,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}IT'S FREEZING IN
+Dialogue: 3,0:00:23.80,0:00:24.45,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}HERE…
+Dialogue: 1,0:00:24.88,0:00:28.67,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}FOLLOW US
+Dialogue: 3,0:00:24.90,0:00:25.54,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}WILL WE MAKE
+Dialogue: 3,0:00:25.56,0:00:26.31,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}IT HOME? FOLLOW
+Dialogue: 3,0:00:26.33,0:00:27.05,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}THE CHANNEL TO
+Dialogue: 3,0:00:27.07,0:00:27.71,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}FIND OUT… IT
+Dialogue: 3,0:00:27.73,0:00:28.74,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}REALLY HELPS US!
+Dialogue: 1,0:00:29.17,0:00:35.58,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}BAD AIR
+Dialogue: 3,0:00:29.19,0:00:29.81,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}THE AIR IS
+Dialogue: 3,0:00:29.83,0:00:30.58,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}GOING BAD. WE
+Dialogue: 3,0:00:30.60,0:00:31.48,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}CAN'T BREATHE IN
+Dialogue: 3,0:00:31.50,0:00:32.65,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}HERE MUCH LONGER.
+Dialogue: 3,0:00:32.85,0:00:33.66,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HD0A0FF&}THEIR AIR FILTER
+Dialogue: 3,0:00:33.68,0:00:34.40,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HD0A0FF&}IS SQUARE… BUT
+Dialogue: 3,0:00:34.42,0:00:35.02,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HD0A0FF&}THE HOLE IS
+Dialogue: 3,0:00:35.04,0:00:35.65,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HD0A0FF&}ROUND!
+Dialogue: 1,0:00:36.08,0:00:42.14,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}DUCT TAPE
+Dialogue: 3,0:00:36.10,0:00:37.13,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HD0A0FF&}TAPE, PLASTIC BAGS
+Dialogue: 3,0:00:37.15,0:00:38.23,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HD0A0FF&}AND CARDBOARD… THIS
+Dialogue: 3,0:00:38.25,0:00:39.11,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HD0A0FF&}WILL WORK!
+Dialogue: 3,0:00:39.31,0:00:40.44,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HE0C080&}OKAY, APOLLO 13.
+Dialogue: 3,0:00:40.46,0:00:41.48,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HE0C080&}GRAB YOUR DUCT
+Dialogue: 3,0:00:41.50,0:00:42.21,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HE0C080&}TAPE.
+Dialogue: 1,0:00:42.64,0:00:48.43,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}AROUND THE MOON
+Dialogue: 3,0:00:42.66,0:00:43.69,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}THEY FLEW AROUND
+Dialogue: 3,0:00:43.71,0:00:44.57,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}THE MOON… AND
+Dialogue: 3,0:00:44.59,0:00:45.72,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}TURNED BACK TOWARD
+Dialogue: 3,0:00:45.74,0:00:46.47,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}EARTH.
+Dialogue: 3,0:00:46.66,0:00:47.52,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}LOOK AT IT…
+Dialogue: 3,0:00:47.54,0:00:48.50,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}SO CLOSE.
+Dialogue: 1,0:00:48.93,0:00:55.27,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}SPLASHDOWN
+Dialogue: 3,0:00:48.95,0:00:50.02,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HE0C080&}APOLLO 13, DO
+Dialogue: 3,0:00:50.04,0:00:51.29,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HE0C080&}YOU READ? APOLLO
+Dialogue: 3,0:00:51.31,0:00:51.96,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HE0C080&}13?
+Dialogue: 3,0:00:52.16,0:00:53.66,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}OKAY, JOE!
+Dialogue: 3,0:00:53.86,0:00:54.48,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H6060FF&}THEY MADE IT!
+Dialogue: 3,0:00:54.50,0:00:55.35,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H6060FF&}THEY MADE IT!
+Dialogue: 1,0:00:55.77,0:01:03.91,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}FOLLOW FOR MORE
+Dialogue: 3,0:00:55.80,0:00:56.54,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}WOULD YOU GO
+Dialogue: 3,0:00:56.56,0:00:57.39,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}TO SPACE AFTER
+Dialogue: 3,0:00:57.41,0:00:58.20,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}THIS? TELL US
+Dialogue: 3,0:00:58.22,0:00:59.14,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}IN THE COMMENTS,
+Dialogue: 3,0:00:59.16,0:00:60.00,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}AND FOLLOW FOR
+Dialogue: 3,0:01:00.02,0:01:01.26,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}MORE TRUE STORIES.
