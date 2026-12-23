@@ -474,13 +474,27 @@ def main():
             fc.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.25,adelay=10|10[iv]")
             mix.append("[iv]")
             k += 1
+    sfxj = os.path.join(DIR, "sfx.json")
+    if os.path.exists(sfxj) and have_audio:
+        sh(["python3", os.path.join(DIR, "..", "daily-common", "sfx.py"), DIR])
+    use_sfx = os.path.exists(sfxj) and have_audio
     if have_audio:
         for c in sorted(starts):
             ms = int((starts[c] + hook) * 1000)
             ins += ["-i", os.path.join(DIR, "audio", f"ch{c}.wav")]
             fc.append(f"[{k}:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,adelay={ms}|{ms}[c{c}]")
+            if use_sfx and c == 0:
+                fc[-1] = fc[-1][:-len("[c0]")] + ",asplit=2[c0][sc0]"
             mix.append(f"[c{c}]")
             k += 1
+    if use_sfx:
+        ms = int(hook * 1000)
+        ins += ["-i", os.path.join(DIR, "audio", "sfx.wav")]
+        # تُخفَض المؤثرات تلقائيًا تحت صوت الشخصيات
+        fc.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={ms}|{ms},volume=0.9[sfxr]")
+        fc.append("[sfxr][sc0]sidechaincompress=threshold=0.02:ratio=5:attack=15:release=350:makeup=1[sfxd]")
+        mix.append("[sfxd]")
+        k += 1
     for c in sorted(starts):
         if c == 0:
             continue
