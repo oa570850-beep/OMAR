@@ -368,6 +368,39 @@ def drip():
     return fade(sine(lambda t: 900 + 1400 * np.exp(-t * 25), d) * env_ad(d, 0.001, 22), 0, 0.05) * 0.7
 
 
+def tune(d=3.2, cut=None):
+    """A short catchy music-box motif that loops (the earworm); cut= stops it early, unfinished."""
+    motif = [76, 79, 81, 79, 76, 74, 76, 72]
+    out = np.zeros(int(d * SR))
+    k = 0
+    while k * 0.2 < d:
+        if cut is not None and (k % 8) >= cut:
+            k += 1
+            continue
+        m = motif[k % 8]
+        f = 440 * 2 ** ((m - 69) / 12)
+        nd = 0.35
+        x = (sine(f, nd) + 0.3 * sine(2 * f, nd) + 0.1 * sine(3 * f, nd)) * env_ad(nd, 0.003, 7)
+        mix_at(out, x, int(k * 0.2 * SR))
+        k += 1
+    return norm(out, 0.7)
+
+
+def chew(d=2.5, rate=3.2):
+    out = np.zeros(int(d * SR))
+    k = 0
+    while k / rate < d - 0.1:
+        mix_at(out, band(noise(0.07), 300, 2500) * env_ad(0.07, 0.003, 50), int(k / rate * SR))
+        k += 1
+    return norm(out, 0.6)
+
+
+def scribble(d=2.0):
+    t = tt(d)
+    x = band(noise(d), 2500, 8000) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 6 * t)))
+    return norm(fade(x, 0.05, 0.2), 0.5)
+
+
 # ---------- background beds (looped noise, quiet) ----------
 def bed(name, d):
     t = tt(d)
@@ -404,6 +437,14 @@ def bed(name, d):
         return clack(d)
     if name == "drill":
         return drill(d)
+    if name == "tune":
+        return tune(d)
+    if name == "tune_cut":
+        return tune(d, cut=5)
+    if name == "chew":
+        return chew(d)
+    if name == "scribble":
+        return scribble(d)
     if name == "winch":
         return winch(d)
     if name == "engine":
@@ -426,7 +467,7 @@ ONESHOTS = {
     "tense": sting_tense, "win": sting_win, "mystery": sting_mystery, "cheer": cheer, "steps": steps, "creak": creak,
     "clang": clang, "cell": cell_door, "horn": train_horn, "screech": screech, "cash": cash, "rustle": rustle,
     "dice": dice, "engine": engine, "winch": winch, "tape": tape, "splash": splash, "launch": launch, "shiver": shiver,
-    "heartbeat": heartbeat, "drip": drip, "thud": lambda: thud(0.6, 55),
+    "heartbeat": heartbeat, "drip": drip, "tune": tune, "chew": chew, "scribble": scribble, "thud": lambda: thud(0.6, 55),
 }
 
 
