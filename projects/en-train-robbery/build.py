@@ -362,6 +362,13 @@ def main():
         fc.append(f"[{k}:a]volume=0.8,adelay={ms}|{ms}[w{c}]")
         mix.append(f"[w{c}]")
         k += 1
+    if os.path.exists(os.path.join(DIR, "sfx_cues.py")):   # sound effects for every shot (sfx_cues.py)
+        sh(["python3", os.path.join(DIR, "..", "en-long-common", "sfx.py"), DIR])
+        ms = int(hook * 1000)
+        ins += ["-i", os.path.join(DIR, "audio", "sfx.wav")]
+        fc.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.9,adelay={ms}|{ms}[sfx]")
+        mix.append("[sfx]")
+        k += 1
     fc.insert(0, f"[0:v]ass={ass}[v]")
     fc.append("".join(mix) + f"amix=inputs={len(mix)}:duration=longest:normalize=0,"
               f"loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000:async=1:first_pts=0,"
