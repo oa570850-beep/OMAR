@@ -1,0 +1,64 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Noto Kufi Arabic,62,&H0078D7FF,&H0078D7FF,&H00201814,&H64140E0A,1,0,0,0,100,100,0,0,3,16,0,8,60,60,230,178
+Style: Chapter,Noto Kufi Arabic,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,178
+Style: ChapterBox,Noto Kufi Arabic,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,178
+Style: Cap,Noto Kufi Arabic,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,9,5,2,60,60,560,178
+Style: CapC,Noto Kufi Arabic,92,&H0045C8FF,&H0045C8FF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,9,5,2,60,60,560,178
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.30,0:00:08.35,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏لندن - ١٩٦٦‏
+Dialogue: 1,0:00:08.85,0:00:13.37,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏الفدية‏
+Dialogue: 1,0:00:13.87,0:00:18.92,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏خطّة المحقق‏
+Dialogue: 1,0:00:19.42,0:00:24.66,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏اللقاء‏
+Dialogue: 1,0:00:25.16,0:00:30.85,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏أين الكأس؟‏
+Dialogue: 1,0:00:31.35,0:00:38.50,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏بيكلز‏
+Dialogue: 1,0:00:39.00,0:00:43.40,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏تحت الشجيرة‏
+Dialogue: 1,0:00:43.90,0:00:50.19,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏البطل الحقيقي‏
+Dialogue: 1,0:00:50.69,0:00:58.52,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏من سرقها؟‏
+Dialogue: 1,0:00:59.02,0:01:04.13,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏تابعونا‏
+Dialogue: 3,0:00:00.00,0:00:01.30,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏الكأس اختفت!‏
+Dialogue: 3,0:00:01.30,0:00:03.04,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏والخزانة مفتوحة!‏
+Dialogue: 3,0:00:03.34,0:00:05.06,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏قبل أشهر من‏
+Dialogue: 3,0:00:05.06,0:00:06.62,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏كأس العالم‏
+Dialogue: 3,0:00:06.62,0:00:08.34,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏يا للفضيحة!‏
+Dialogue: 3,0:00:08.76,0:00:10.12,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أريد خمسة عشر‏
+Dialogue: 3,0:00:10.12,0:00:10.96,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏ألف جنيه‏
+Dialogue: 3,0:00:10.96,0:00:12.21,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏وإلا لن تروا‏
+Dialogue: 3,0:00:12.21,0:00:13.36,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏الكأس أبدا!‏
+Dialogue: 3,0:00:13.78,0:00:15.06,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏سأذهب متنكرا‏
+Dialogue: 3,0:00:15.06,0:00:17.10,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏والحقيبة فيها أوراق‏
+Dialogue: 3,0:00:17.10,0:00:18.91,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏بيضاء تحت النقود!‏
+Dialogue: 3,0:00:19.33,0:00:21.49,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏المال معك؟‏
+Dialogue: 3,0:00:21.79,0:00:22.97,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏معي لكن أين‏
+Dialogue: 3,0:00:22.97,0:00:23.61,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏الكأس؟‏
+Dialogue: 3,0:00:23.91,0:00:24.65,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏اتبعني!‏
+Dialogue: 3,0:00:25.07,0:00:26.20,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏قبضنا عليك!‏
+Dialogue: 3,0:00:26.20,0:00:27.75,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أين خبأت الكأس؟‏
+Dialogue: 3,0:00:28.05,0:00:28.98,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لا أعرف‏
+Dialogue: 3,0:00:28.98,0:00:30.84,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏رجل آخر أخذها!‏
+Dialogue: 3,0:00:31.26,0:00:32.56,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏هيا يا بيكلز‏
+Dialogue: 3,0:00:32.56,0:00:33.75,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏نزهة قصيرة!‏
+Dialogue: 3,0:00:34.05,0:00:36.72,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏ماذا تشم تحت‏
+Dialogue: 3,0:00:36.72,0:00:38.49,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏الشجيرة؟‏
+Dialogue: 3,0:00:38.91,0:00:40.41,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏صحيفة ملفوفة‏
+Dialogue: 3,0:00:40.41,0:00:41.40,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لا أصدق!‏
+Dialogue: 3,0:00:41.40,0:00:43.39,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏إنها كأس العالم!‏
+Dialogue: 3,0:00:43.81,0:00:47.37,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏أنت من وجدها؟‏
+Dialogue: 3,0:00:47.67,0:00:49.15,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لا كلبي بيكلز‏
+Dialogue: 3,0:00:49.15,0:00:50.18,CapC,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏هو البطل!‏
+Dialogue: 3,0:00:50.60,0:00:52.58,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏وفازت إنجلترا بالكأس‏
+Dialogue: 3,0:00:52.58,0:00:53.76,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏في ذلك الصيف‏
+Dialogue: 3,0:00:53.76,0:00:55.25,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏وصار بيكلز نجما‏
+Dialogue: 3,0:00:55.25,0:00:56.83,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏برأيك، من سرقها؟‏
+Dialogue: 3,0:00:56.83,0:00:58.52,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏اكتب في التعليقات‏
+Dialogue: 3,0:00:58.94,0:01:00.47,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏لا تنسوا متابعة‏
+Dialogue: 3,0:01:00.47,0:01:02.83,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}‏القناة، لتدعمونا ونستمر‏
