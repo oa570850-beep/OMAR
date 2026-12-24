@@ -1,0 +1,81 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Noto Kufi Arabic,58,&H0078D7FF,&H0078D7FF,&H00201814,&H64140E0A,1,0,0,0,100,100,0,0,3,16,0,8,80,80,50,178
+Style: Chapter,Noto Kufi Arabic,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,178
+Style: ChapterBox,Noto Kufi Arabic,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,178
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:04.39,0:00:13.57,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏صيف ١٩٥٤‏
+Dialogue: 1,0:00:22.94,0:00:31.29,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏ماذا حدث؟‏
+Dialogue: 1,0:00:31.79,0:00:37.39,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏من يراقبهم؟‏
+Dialogue: 2,0:00:49.97,0:00:52.97,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل الأول: سؤالٌ عن الكراهية‏
+Dialogue: 1,0:00:53.07,0:00:59.89,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏مظفّر شريف‏
+Dialogue: 1,0:01:00.39,0:01:07.85,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏جيرانٌ صاروا أعداء‏
+Dialogue: 1,0:01:14.86,0:01:24.27,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏لماذا نكره؟‏
+Dialogue: 1,0:01:24.77,0:01:32.95,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏الموقف لا الطباع‏
+Dialogue: 2,0:01:40.21,0:01:43.21,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل الثاني: المخيّم‏
+Dialogue: 1,0:01:43.31,0:01:49.20,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏كهف اللصوص‏
+Dialogue: 1,0:01:49.70,0:01:56.38,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏٢٢ صبيًّا - ١١ سنة‏
+Dialogue: 1,0:01:56.88,0:02:04.25,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏بلا مشكلات‏
+Dialogue: 1,0:02:12.14,0:02:18.50,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏مخيّمٌ عاديّ؟‏
+Dialogue: 1,0:02:19.00,0:02:27.68,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏المشرفون باحثون‏
+Dialogue: 2,0:02:28.08,0:02:31.08,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل الثالث: قبيلتان‏
+Dialogue: 1,0:02:31.18,0:02:39.04,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١١ + ١١‏
+Dialogue: 1,0:02:39.54,0:02:44.31,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏لا أحد يعلم‏
+Dialogue: 1,0:02:55.32,0:03:00.11,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏الأفاعي‏
+Dialogue: 1,0:03:00.61,0:03:02.79,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏النسور‏
+Dialogue: 1,0:03:03.29,0:03:10.04,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏رايةٌ وأرض‏
+Dialogue: 1,0:03:10.54,0:03:19.58,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏دخلاء!‏
+Dialogue: 2,0:03:19.98,0:03:22.98,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل الرابع: الحرب‏
+Dialogue: 1,0:03:23.08,0:03:29.21,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏البطولة‏
+Dialogue: 1,0:03:29.71,0:03:39.23,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏للفائز فقط‏
+Dialogue: 1,0:03:45.10,0:03:53.18,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏غشّاشون!‏
+Dialogue: 1,0:03:53.68,0:04:00.47,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏أحرقوا الراية!‏
+Dialogue: 1,0:04:00.97,0:04:06.88,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏الانتقام‏
+Dialogue: 1,0:04:07.38,0:04:13.90,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏غارةٌ ليلية‏
+Dialogue: 1,0:04:14.40,0:04:21.15,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏حرب!‏
+Dialogue: 1,0:04:21.65,0:04:25.59,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏توقّفوا!‏
+Dialogue: 1,0:04:26.09,0:04:36.66,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏نحن أبطال وهم أشرار‏
+Dialogue: 2,0:04:37.06,0:04:40.06,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل الخامس: هل يكفي اللقاء؟‏
+Dialogue: 1,0:04:40.16,0:04:41.54,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏كيف نطفئها؟‏
+Dialogue: 1,0:04:42.04,0:04:47.40,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏مجرّد اللقاء‏
+Dialogue: 1,0:04:47.90,0:04:53.55,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏حرب الطعام‏
+Dialogue: 1,0:04:54.05,0:04:59.37,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏لا فائدة‏
+Dialogue: 1,0:05:05.91,0:05:11.76,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏اللقاء لا يكفي‏
+Dialogue: 2,0:05:12.16,0:05:15.16,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل السادس: العطش‏
+Dialogue: 1,0:05:15.26,0:05:17.93,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏هدفٌ أكبر‏
+Dialogue: 1,0:05:18.43,0:05:22.11,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏انقطع الماء!‏
+Dialogue: 1,0:05:22.61,0:05:31.32,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏مخرّبون؟‏
+Dialogue: 1,0:05:36.80,0:05:44.33,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏معًا‏
+Dialogue: 1,0:05:44.83,0:05:47.67,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏عاد الماء!‏
+Dialogue: 1,0:05:48.17,0:05:57.10,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏خطوةٌ واحدة لا تكفي‏
+Dialogue: 2,0:05:57.50,0:06:00.50,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل السابع: حبلٌ واحد‏
+Dialogue: 1,0:06:00.60,0:06:05.74,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏جزيرة الكنز‏
+Dialogue: 1,0:06:06.24,0:06:11.60,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏دفعوا معًا‏
+Dialogue: 1,0:06:12.10,0:06:18.29,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏الشاحنة معطّلة‏
+Dialogue: 1,0:06:18.79,0:06:24.85,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏الحبل نفسه‏
+Dialogue: 1,0:06:25.35,0:06:32.48,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏نجحنا!‏
+Dialogue: 1,0:06:32.98,0:06:38.52,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏أصدقاء‏
+Dialogue: 1,0:06:39.02,0:06:43.22,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏حافلةٌ واحدة‏
+Dialogue: 1,0:06:43.72,0:06:49.91,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏حليبٌ للجميع‏
+Dialogue: 2,0:06:50.31,0:06:53.31,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الفصل الثامن: السرّ المدفون‏
+Dialogue: 1,0:06:53.41,0:06:57.02,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏لكن…‏
+Dialogue: 1,0:06:57.52,0:07:06.02,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏جينا بيري‏
+Dialogue: 1,0:07:06.52,0:07:14.54,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏١٩٥٣‏
+Dialogue: 1,0:07:15.04,0:07:22.55,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏رفضوا القتال‏
+Dialogue: 1,0:07:23.05,0:07:31.53,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏محاولةٌ فاشلة‏
+Dialogue: 1,0:07:32.03,0:07:39.56,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏أُخفيت‏
+Dialogue: 1,0:07:48.01,0:07:55.78,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏مراقبون أم صانعون؟‏
+Dialogue: 2,0:07:56.18,0:07:59.18,ChapterBox,,0,0,0,,{\fad(300,300)\fscx85\fscy85\t(0,300,\fscx100\fscy100)}‏الخاتمة‏
+Dialogue: 1,0:07:59.28,0:08:03.84,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏العداوة تُصنع‏
+Dialogue: 1,0:08:04.34,0:08:11.73,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏هدفٌ مشترك‏
+Dialogue: 1,0:08:12.23,0:08:21.64,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏الصداقة أقوى‏
+Dialogue: 1,0:08:22.14,0:08:32.13,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}‏شاركنا رأيك‏
