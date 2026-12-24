@@ -214,9 +214,29 @@ Style: Title,Noto Kufi Arabic,58,&H0078D7FF,&H0078D7FF,&H00201814,&H64140E0A,1,0
 Style: Chapter,Noto Kufi Arabic,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,178
 Style: ChapterBox,Noto Kufi Arabic,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,178
 
+Style: Talk,Noto Kufi Arabic,56,&H00FFFFFF,&H00FFFFFF,&H00101010,&H96000000,1,0,0,0,100,100,0,0,1,6,3,2,120,120,46,178
+
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
+
+
+def talk_ass(durs, offset):
+    from dialogue import VOICES
+    talk = json.load(open(os.path.join(DIR, "audio", "talk.json"), encoding="utf-8"))
+    import make_script as M
+    out = []
+    for c in sorted(M.CHAPTERS):
+        idx = [i for i, s in enumerate(M.S) if s[0] == c]
+        base = offset + sum(durs[:idx[0]])
+        for l in talk:
+            if l["chapter"] == c and l["who"] != "N":
+                col = VOICES[l["who"]][2]
+                name = l["who"].rstrip("123")
+                name = {"ر": "الأفاعي", "ن": "النسور", "ط": "طفل"}.get(name, name)
+                out.append(f"Dialogue: 3,{ts(base + l['t0'])},{ts(base + l['t1'] + 0.2)},Talk,,0,0,0,,"
+                           f"{{\\c&H{col}&\\fad(100,80)}}{rtl(name + ': ' + l['text'])}\n")
+    return out
 
 
 def ts(t):
@@ -244,6 +264,7 @@ def build_ass(ch, titles, names, durs, offset=0.0):
             lines.append(f"Dialogue: 1,{ts(show_from)},{ts(end - 0.2)},Title,,0,0,0,,{pop}{rtl(ttl)}\n")
         prev = c
         t = end
+    lines += talk_ass(durs, offset)
     path = os.path.join(DIR, "subs.ass")
     open(path, "w", encoding="utf-8").write("".join(lines))
     return path
@@ -284,10 +305,7 @@ def main():
         sel = list(range(lo, hi + 1))
     os.makedirs(os.path.join(DIR, "scenes"), exist_ok=True)
     if not a.no_animate:
-        first_of_ch = {min(i for i, x in enumerate(ch) if x == c) + 1 for c in set(ch)}
-        with ThreadPoolExecutor(4) as ex:
-            for n in ex.map(lambda n: animate(n, durs[n - 1], fade_in=(n == 1), fade_out=(n == N)), sel):
-                print("scene", n, f"{durs[n - 1]:.1f}s", flush=True)
+        sh(["python3", os.path.join(DIR, "anim_rc.py")] + [str(n) for n in sel])
     if a.only:
         return
     hook = make_hook()
