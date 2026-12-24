@@ -1,0 +1,53 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Noto Kufi Arabic,58,&H00181414,&H00181414,&H0028C4FF,&H64000000,1,0,0,0,100,100,0,0,3,16,0,8,60,60,230,1
+Style: Chapter,Noto Kufi Arabic,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,1
+Style: Cap,Noto Kufi Arabic,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,1,9,5,2,70,70,520,1
+Style: ChapterBox,Noto Kufi Arabic,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 3,0:00:01.62,0:00:03.46,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}تشعر بهاتفك يهتز
+Dialogue: 3,0:00:03.48,0:00:05.12,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}في جيبك فتخرجه
+Dialogue: 3,0:00:05.14,0:00:06.83,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ولا تجد شيئا
+Dialogue: 1,0:00:07.18,0:00:14.77,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}الاهتزاز الوهمي
+Dialogue: 3,0:00:07.13,0:00:08.70,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}يسمى هذا الاهتزاز
+Dialogue: 3,0:00:08.72,0:00:10.22,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}الوهمي وفي دراسة
+Dialogue: 3,0:00:10.24,0:00:11.74,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}على طلاب جامعيين
+Dialogue: 3,0:00:11.76,0:00:12.88,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}شعر به تسعة
+Dialogue: 3,0:00:12.90,0:00:13.94,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}من كل عشرة
+Dialogue: 3,0:00:13.96,0:00:14.92,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}تقريبا
+Dialogue: 1,0:00:15.27,0:00:20.71,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}دماغٌ يترقّب
+Dialogue: 3,0:00:15.22,0:00:16.63,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}والسبب أن دماغك
+Dialogue: 3,0:00:16.65,0:00:18.30,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ينتظر الرسائل طوال
+Dialogue: 3,0:00:18.32,0:00:19.66,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}الوقت فيبقى في
+Dialogue: 3,0:00:19.68,0:00:20.86,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}حالة ترقب
+Dialogue: 3,0:00:21.16,0:00:22.60,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}فأي حركة صغيرة
+Dialogue: 3,0:00:22.62,0:00:24.38,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}كاحتكاك الملابس أو
+Dialogue: 3,0:00:24.40,0:00:26.16,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}رجفة العضلة يفسرها
+Dialogue: 3,0:00:26.18,0:00:27.84,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}على أنها إشعار
+Dialogue: 1,0:00:28.19,0:00:34.07,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}١. غيّر مكانه
+Dialogue: 3,0:00:28.14,0:00:29.82,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}والحل؟ أولا: غير
+Dialogue: 3,0:00:29.84,0:00:31.36,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}مكان هاتفك ضعه
+Dialogue: 3,0:00:31.38,0:00:32.81,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}في الحقيبة أو
+Dialogue: 3,0:00:32.83,0:00:34.22,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}في جيب آخر
+Dialogue: 1,0:00:34.57,0:00:40.70,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}٢. أطفئ الاهتزاز
+Dialogue: 3,0:00:34.52,0:00:36.80,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ثانيا: أطفئ الاهتزاز
+Dialogue: 3,0:00:36.82,0:00:38.72,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}بضعة أيام ليتعلم
+Dialogue: 3,0:00:38.74,0:00:40.85,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}دماغك ألا ينتظره
+Dialogue: 1,0:00:41.20,0:00:46.53,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}٣. أوقاتٌ محدّدة
+Dialogue: 3,0:00:41.15,0:00:43.32,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}وثالثا: تفقد رسائلك
+Dialogue: 3,0:00:43.34,0:00:45.03,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}في أوقات محددة
+Dialogue: 3,0:00:45.05,0:00:46.68,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}لا كل دقيقة
+Dialogue: 3,0:00:46.98,0:00:48.01,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}واكتب لي في
+Dialogue: 3,0:00:48.03,0:00:49.47,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}التعليقات: كم مرة
+Dialogue: 3,0:00:49.49,0:00:51.16,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}خدعك هاتفك اليوم؟
+Dialogue: 3,0:00:51.46,0:00:53.04,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ولا تنسوا متابعة
+Dialogue: 3,0:00:53.06,0:00:55.33,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}القناة لتدعمونا ونستمر
