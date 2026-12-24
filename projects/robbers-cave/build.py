@@ -24,7 +24,7 @@ import numpy as np
 DIR = os.path.dirname(os.path.abspath(__file__))
 W, H, FPS, UP = 1920, 1080, 30, 2
 RATE = 1.95          # كلمة/ثانية (من صوت الفيديو السابق) للتقدير قبل وصول الصوت
-GAP = 0.9            # فاصل بين الفصول (ث)
+GAP = 0.6            # فاصل بين الفصول (ث)
 RLM = "‏"
 
 
@@ -364,7 +364,7 @@ def main():
     out = os.path.join(DIR, "final.mp4")
     sh(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst] + ins +
        ["-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[aout]",
-        "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-pix_fmt", "yuv420p",
+        "-c:v", "libx264", "-crf", "22", "-preset", "medium", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], cwd=DIR)
     print(out, f"{total:.1f}s", "audio" if have_audio else "no-voice")
 

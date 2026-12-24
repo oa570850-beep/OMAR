@@ -58,8 +58,8 @@ for c in sorted(M.CHAPTERS):
 
     for k, n in enumerate(idx):
         if k:
-            cuts.append(round(t + 0.25, 3))
-            add(np.zeros(int(0.5 * V.SR)))
+            cuts.append(round(t + 0.15, 3))
+            add(np.zeros(int(0.3 * V.SR)))
         else:
             add(np.zeros(int(0.1 * V.SR)))
         for j, (who, text, char) in enumerate(D[n]):
