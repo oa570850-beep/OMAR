@@ -1,0 +1,85 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Noto Sans,62,&H00181414,&H00181414,&H0028C4FF,&H64000000,1,0,0,0,100,100,0,0,3,16,0,8,60,60,230,1
+Style: Chapter,Noto Sans,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,1
+Style: Cap,Noto Sans,86,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,1,9,5,2,70,70,520,1
+Style: ChapterBox,Noto Sans,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.30,0:00:07.63,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}PARIS, 1968
+Dialogue: 3,0:00:00.00,0:00:00.93,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}TWO GIANT TOWERS
+Dialogue: 3,0:00:00.95,0:00:01.70,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}IN NEW YORK?
+Dialogue: 3,0:00:01.72,0:00:02.51,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}ONE DAY, I'LL
+Dialogue: 3,0:00:02.53,0:00:03.78,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}WALK BETWEEN THEM.
+Dialogue: 3,0:00:03.98,0:00:05.00,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}MONSIEUR, THEY ARE
+Dialogue: 3,0:00:05.02,0:00:05.85,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}NOT EVEN BUILT
+Dialogue: 3,0:00:05.87,0:00:06.44,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H8EE08E&}YET!
+Dialogue: 3,0:00:06.64,0:00:07.16,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}THEN I WILL
+Dialogue: 3,0:00:07.18,0:00:07.71,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}WAIT.
+Dialogue: 1,0:00:08.13,0:00:14.03,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE CREW
+Dialogue: 3,0:00:08.16,0:00:09.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}PHILIPPE, THE DOORS
+Dialogue: 3,0:00:09.10,0:00:09.90,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}ARE GUARDED. HOW
+Dialogue: 3,0:00:09.92,0:00:10.43,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}DO WE GET
+Dialogue: 3,0:00:10.45,0:00:11.30,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}TO THE ROOF?
+Dialogue: 3,0:00:11.50,0:00:12.31,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}EASY. WE DRESS
+Dialogue: 3,0:00:12.33,0:00:13.33,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}UP AS CONSTRUCTION
+Dialogue: 3,0:00:13.35,0:00:14.10,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}WORKERS.
+Dialogue: 1,0:00:14.53,0:00:18.49,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE NIGHT BEFORE
+Dialogue: 3,0:00:14.55,0:00:15.76,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H6060FF&}HELLO? IS SOMEBODY
+Dialogue: 3,0:00:15.78,0:00:16.70,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H6060FF&}UP THERE?
+Dialogue: 3,0:00:16.90,0:00:17.69,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}DON'T MOVE. DON'T
+Dialogue: 3,0:00:17.71,0:00:18.56,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}EVEN BREATHE.
+Dialogue: 1,0:00:18.99,0:00:23.71,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}ONE ARROW
+Dialogue: 3,0:00:19.01,0:00:19.53,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}HOW DO WE
+Dialogue: 3,0:00:19.55,0:00:20.15,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}GET A STEEL
+Dialogue: 3,0:00:20.17,0:00:21.02,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}CABLE ACROSS THAT
+Dialogue: 3,0:00:21.04,0:00:21.57,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFB070&}GAP?
+Dialogue: 3,0:00:21.77,0:00:22.26,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}A BOW, AN
+Dialogue: 3,0:00:22.28,0:00:22.89,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}ARROW, AND A
+Dialogue: 3,0:00:22.91,0:00:23.78,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}FISHING LINE!
+Dialogue: 1,0:00:24.21,0:00:28.19,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}FOLLOW US
+Dialogue: 3,0:00:24.23,0:00:24.98,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}BEFORE I TAKE
+Dialogue: 3,0:00:25.00,0:00:25.84,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}THE FIRST STEP,
+Dialogue: 3,0:00:25.86,0:00:26.87,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}FOLLOW THE CHANNEL.
+Dialogue: 3,0:00:26.89,0:00:27.73,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}IT REALLY HELPS
+Dialogue: 3,0:00:27.75,0:00:28.27,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}US!
+Dialogue: 1,0:00:28.69,0:00:36.09,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}NO NET
+Dialogue: 3,0:00:28.72,0:00:30.69,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}AUGUST SEVENTH, 1974.
+Dialogue: 3,0:00:30.71,0:00:32.69,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}OVER THIRTEEN HUNDRED
+Dialogue: 3,0:00:32.71,0:00:33.89,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}FEET UP. NO
+Dialogue: 3,0:00:33.91,0:00:34.75,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}NET.
+Dialogue: 3,0:00:34.95,0:00:36.17,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}NOW… OR NEVER.
+Dialogue: 1,0:00:36.59,0:00:38.67,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE STREET
+Dialogue: 3,0:00:36.62,0:00:37.34,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HD0A0FF&}LOOK! THERE'S A
+Dialogue: 3,0:00:37.36,0:00:38.05,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HD0A0FF&}MAN WALKING IN
+Dialogue: 3,0:00:38.07,0:00:38.74,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HD0A0FF&}THE SKY!
+Dialogue: 1,0:00:39.17,0:00:47.02,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}45 MINUTES
+Dialogue: 3,0:00:39.19,0:00:40.23,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HF0E68C&}GET OFF THAT
+Dialogue: 3,0:00:40.25,0:00:41.77,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HF0E68C&}WIRE! RIGHT NOW!
+Dialogue: 3,0:00:41.97,0:00:42.60,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}COME AND GET
+Dialogue: 3,0:00:42.62,0:00:43.48,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}ME, OFFICER!
+Dialogue: 3,0:00:43.68,0:00:44.73,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}HE CROSSED EIGHT
+Dialogue: 3,0:00:44.75,0:00:45.70,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}TIMES. HE EVEN
+Dialogue: 3,0:00:45.72,0:00:46.50,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}LAY DOWN ON
+Dialogue: 3,0:00:46.52,0:00:47.09,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}IT.
+Dialogue: 1,0:00:47.52,0:00:51.96,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}THE SENTENCE
+Dialogue: 3,0:00:47.54,0:00:48.46,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HB0B0FF&}YOUR PUNISHMENT: A
+Dialogue: 3,0:00:48.48,0:00:49.18,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HB0B0FF&}FREE SHOW FOR
+Dialogue: 3,0:00:49.20,0:00:49.99,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HB0B0FF&}THE CHILDREN OF
+Dialogue: 3,0:00:50.01,0:00:50.77,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HB0B0FF&}NEW YORK.
+Dialogue: 3,0:00:50.97,0:00:52.03,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}WITH PLEASURE!
+Dialogue: 1,0:00:52.46,0:01:00.15,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}FOLLOW FOR MORE
+Dialogue: 3,0:00:52.48,0:00:53.25,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}WOULD YOU DARE
+Dialogue: 3,0:00:53.27,0:00:53.91,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}TO TAKE ONE
+Dialogue: 3,0:00:53.93,0:00:54.65,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}STEP? TELL US
+Dialogue: 3,0:00:54.67,0:00:55.53,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}IN THE COMMENTS,
+Dialogue: 3,0:00:55.55,0:00:56.32,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}AND FOLLOW FOR
+Dialogue: 3,0:00:56.34,0:00:57.50,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&H28C4FF&}MORE TRUE STORIES.
