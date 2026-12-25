@@ -303,7 +303,7 @@ def buzz_act(cv, t, d):
                       look=(0, 1) if not took else (0.8, -0.3))
     if not took:
         buzz_lines(cv, 600, 1560, t, r=60)
-        big_title(cv, "بززز", 560, 130 * pop(t, 0.2))
+        big_title(cv, "هززز", 560, 130 * pop(t, 0.2))
     else:
         phone_v(cv, 790, 720, w=260, h=460, screen=(40, 44, 58), glow=False)
         text(cv, 790, 720, "لا إشعارات", 36, color=(220, 220, 230))
