@@ -418,7 +418,11 @@ def bed_tension(d):
     return tension(d) * 0.35 + bed_room(d) * 0.6
 
 
-SHORT = {"hoof": lambda: thump(0.14, 120), k: v for k, v in globals().items() if callable(v) and not k.startswith(("bed_", "_"))}
+def hoof():
+    return thump(0.14, 120)
+
+
+SHORT = {k: v for k, v in globals().items() if callable(v) and not k.startswith(("bed_", "_"))}
 
 
 # ---------- نسخ محسّنة (تحلّ محل الأولى) ----------
