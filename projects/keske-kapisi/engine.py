@@ -4,7 +4,7 @@ import numpy as np
 from functools import lru_cache
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 H0=os.path.dirname(os.path.abspath(__file__)); TAU=math.tau
-INK=(.09,.13,.22); CREAM=(.99,.95,.86); BLUE=(.10,.33,.72); BRASS=(.93,.68,.22); CORAL=(.94,.40,.32); TEAL=(.09,.55,.55)
+INK=(.11,.02,.34); CREAM=(.99,.95,.86); BLUE=(.10,.33,.72); BRASS=(.93,.68,.22); CORAL=(.94,.40,.32); TEAL=(.09,.55,.55)
 GY=960  # zemin
 SOUL=dict(dz=(1,.60,.16),bb=(.22,.72,.95),el=(.98,.45,.62),an=(.45,.82,.52),tk=(.98,.80,.30),pt=(.80,.80,.85),og=(.78,.62,.95),cn=(.62,.85,.35))
 NAME=dict(dz="DENİZ",bb="BABA",el="ELİF",an="ANNE",tk="TOKMAK",pt="PATRON",og="ÖĞRETMEN",cn="CAN")
@@ -32,10 +32,25 @@ def text(c,x,y,s,size,col=INK,font="Lalezar",stroke=0,scol=INK,rot=0,alpha=1,q=2
 
 # ---------- kalem ----------
 class Pen:
-    def __init__(s,c,lw=6,edge=False): s.c,s.lw,s.edge=c,lw,edge
+    def __init__(s,c,lw=6,edge=False,soft=False): s.c,s.lw,s.edge,s.soft=c,lw,edge,soft
     def _done(s,fill,lw,shade,ink):
         c=s.c; c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_line_cap(cairo.LINE_CAP_ROUND)
         if s.edge: c.set_source_rgb(*CREAM); c.set_line_width(24); c.stroke_preserve(); c.fill(); return
+        if s.soft: # dekor: kontursuz, yumuşak gölgeli, 3B hissi
+            pt=c.copy_path(); w=s.lw if lw is None else lw; c.new_path()
+            if fill and w:
+                c.save(); c.translate(7,12); c.append_path(pt); c.restore()
+                for k in(44,30,18,8): c.set_source_rgba(.13,.06,.05,.055); c.set_line_width(k); c.stroke_preserve()
+                c.fill()
+            c.append_path(pt)
+            if fill:
+                c.set_source_rgba(*fill); c.fill_preserve(); x0,y0,x1,y1=c.path_extents(); g=cairo.LinearGradient(x0,y0,x0+(x1-x0)*.4,y1); g.add_color_stop_rgba(0,1,.96,.86,.22); g.add_color_stop_rgba(.5,0,0,0,0); g.add_color_stop_rgba(1,.18,.07,.08,.26)
+                if w: c.set_source(g); c.fill_preserve()
+                if w: c.set_source_rgba(*mix(fill[:3],(.16,.07,.08),.45),.55); c.set_line_width(2); c.stroke()
+                else: c.new_path()
+            elif w: c.set_source_rgba(*mix(ink[:3],(.3,.16,.14),.5),.45); c.set_line_width(w*.7); c.stroke()
+            else: c.new_path()
+            return
         if fill:
             c.set_source_rgba(*fill); c.fill_preserve()
             if shade:
@@ -66,7 +81,11 @@ class Pen:
             if len(p)==3: a,b,d=p; c.curve_to(a[0]+(b[0]-a[0])*.8,a[1]+(b[1]-a[1])*.8,d[0]+(b[0]-d[0])*.8,d[1]+(b[1]-d[1])*.8,*d)
             else: [c.line_to(*q) for q in p[1:]]
         if s.edge: pth(); c.set_source_rgb(*CREAM); c.set_line_width(lw+out*2+16); c.stroke(); return
-        if out: pth(); c.set_source_rgb(*INK); c.set_line_width(lw+out*2); c.stroke()
+        if s.soft:
+            c.save(); c.translate(5,9); pth(); c.restore()
+            for k in(24,12): c.set_source_rgba(.13,.06,.05,.07); c.set_line_width(lw+k); c.stroke_preserve()
+            c.new_path(); col=(.35,.20,.18,.6) if col==INK else col
+        elif out: pth(); c.set_source_rgb(*INK); c.set_line_width(lw+out*2); c.stroke()
         pth(); c.set_source_rgba(*col); c.set_line_width(lw); c.stroke()
 def grad(c,x,y,w,h,a,b,horiz=False):
     g=cairo.LinearGradient(x,y,x+w if horiz else x,y if horiz else y+h)
@@ -75,149 +94,157 @@ def grad(c,x,y,w,h,a,b,horiz=False):
 def glow(c,x,y,r,col,a=.6):
     g=cairo.RadialGradient(x,y,0,x,y,r); g.add_color_stop_rgba(0,*col,a); g.add_color_stop_rgba(1,*col,0); c.set_source(g); c.arc(x,y,r,0,TAU); c.fill()
 
-# ---------- karakterler ----------
-SK=dict(dz=(.90,.66,.47),el=(.93,.70,.52),an=(.90,.67,.50),bb=(.84,.60,.43),pt=(.93,.68,.58),og=(.72,.48,.34),cn=(.97,.78,.62))
+# ---------- karakterler: yuvarlak beyaz kafa, kalın çivit kontur, iri koyu yarı kapalı gözler ----------
+WHITE=(.985,.98,1); LAV=(.74,.72,.90); EYE=(.13,.01,.37)
+SK={k:WHITE for k in("dz","el","an","bb","pt","og","cn")}
 CH=dict( # bacak, gövde yük., gövde gen., kafa yarı gen./yük.
- dz=(105,165,150,112,112),el=(150,190,160,108,122),an=(190,225,185,108,124),bb=(215,250,205,104,140),pt=(165,270,290,130,122),og=(190,235,180,106,124),cn=(105,160,150,118,106))
-TOP=dict(dz=(.98,.74,.22),el=CORAL,an=(.30,.60,.42),bb=(.93,.94,.95),pt=(.36,.38,.47),og=(.50,.36,.66),cn=(.36,.64,.86))
-LEG=dict(dz=(.13,.45,.50),el=(.24,.28,.50),an=(.55,.36,.30),bb=(.24,.27,.36),pt=(.28,.30,.38),og=(.30,.24,.38),cn=(.62,.42,.26))
+ dz=(82,142,132,130,124),el=(118,168,136,128,124),an=(165,205,158,122,120),bb=(185,238,192,124,120),pt=(150,255,272,142,130),og=(168,215,160,122,120),cn=(80,138,132,128,120))
+TOP=dict(dz=(1,.72,.12),el=(.95,.30,.28),an=(.16,.62,.44),bb=(.90,.92,.98),pt=(.36,.36,.52),og=(.52,.32,.74),cn=(.22,.60,.92))
+LEG=dict(dz=(.04,.47,.56),el=(.20,.26,.56),an=(.50,.28,.34),bb=(.20,.22,.38),pt=(.24,.24,.40),og=(.28,.20,.42),cn=(.62,.40,.24))
+SHOE=dict(dz=(.90,.24,.24),cn=(.90,.24,.24),el=(.98,.98,1),an=(.34,.16,.24),bb=(.30,.18,.18),pt=(.16,.14,.22),og=(.34,.16,.24))
+HAIR=dict(dz=(.24,.15,.16),el=(.58,.20,.12),an=(.17,.13,.24),bb=(.33,.25,.25),og=(.17,.11,.12),cn=(.86,.46,.14),pt=(.60,.58,.64))
 def head_y(w): l,th,tw,hw,hh=CH[w]; return GY-(l+th+hh-14)
-def squircle(hw,hh,n=3.0,m=28): return [(math.copysign(abs(math.cos(a))**(2/n),math.cos(a))*hw,math.copysign(abs(math.sin(a))**(2/n),math.sin(a))*hh) for a in [TAU*i/m for i in range(m)]]
-POSE=dict(neutral=((62,60),(48,150)),happy=((120,-70),(-30,130)),angry=((150,-10),(12,95)),worry=((40,40),(62,55)),shock=((118,-60),(-100,-55)),sad=((30,170),(10,170)),sly=((60,70),(8,100)))
-def character(c,w,x,y=GY,d=1,t=0,mouth=0,emo="neutral",soul=None,talk=False,walk=0,look=0,s=1.0,headonly=False,seed=0):
-    soul=soul or w; swapped=soul!=w; l,th,tw,hw,hh=CH[w]; q=math.floor(t*12)/12  # stop-motion adımı
-    br=math.sin(q*2.4+seed)*2.5; bob=(math.sin(q*9)*3+mouth*-7) if talk else 0
-    hop=abs(math.sin(q*9))*14 if walk else 0
-    c.save(); c.translate(x,y-hop); c.scale(d*s,s)
-    if not headonly:
-        c.save(); c.scale(1,.16); c.set_source_rgba(*INK,.30); c.arc(12,hop*6,tw*.72,0,TAU); c.fill(); c.restore()
-    for edge in (True,False):
-        p=Pen(c,6,edge); hyp=-(l+th); top=TOP[w]
-        def arm(front):
-            hx,hyy=POSE[emo][0 if front else 1]; k=tw/170
-            sx=(-1 if not front else 1)*tw*.36 if front else -tw*.36
-            sx=tw*.30 if front else -tw*.40; sy=hyp+38+br
-            wob=(math.sin(q*8+seed)*16*(.4+mouth) if talk and front else math.sin(q*2+seed)*3)
-            if emo=="shock" and not front: hx=-85
-            ax,ay=sx+hx*k*(.95 if w in("dz","cn") else 1.1)+(0 if front else -14),sy+hyy*(.72 if w in("dz","cn") else 1)+wob
-            ex=(sx+ax)/2+(34 if front else -40); ey=max(sy,ay)*.55+min(sy,ay)*.45+26
-            sl=dark(top,.06) if w!="dz" else top
-            p.line([(sx,sy),(ex,ey),(ax,ay)],lw=tw*.20,col=(*sl,1),out=5)
-            p.ell(ax,ay,tw*.135,tw*.13,fill=(*SK[w],1),lw=5)
-            if not edge:
-                p.line([(ax+4,ay-tw*.03),(ax+tw*.09,ay-tw*.05)],lw=4); p.line([(ax+5,ay+tw*.03),(ax+tw*.10,ay+tw*.03)],lw=4)
-                if emo=="angry" and front: p.line([(ax+tw*.08,ay-8),(ax+tw*.26,ay-16)],lw=tw*.075,col=(*SK[w],1),out=4)
-        if not headonly:
-            arm(False)
-            for sg in(-1,1): # bacaklar
-                st=math.sin(q*14)*38*sg if walk else 0
-                p.line([(sg*tw*.2,-l-10),(sg*tw*.22+st,-22)],lw=tw*.23,col=(*LEG[w],1),out=5)
-                p.smooth([(sg*tw*.2+st-22,-26),(sg*tw*.2+st+24,-28),(sg*tw*.2+st+50,-6),(sg*tw*.2+st+40,2),(sg*tw*.2+st-24,2)],fill=(*((.85,.30,.26) if w in("dz","cn") else (.20,.16,.20)),1),lw=5)
-            if w in("an","og"): p.smooth([(-tw*.40,-l-70),(tw*.40,-l-70),(tw*.58,-l+72),(-tw*.58,-l+72)],fill=(*LEG[w],1),shade=True,k=.06)
-            b=br; bod=[(-tw*.34,hyp+b),(tw*.34,hyp+b),(tw*.47,hyp+40+b),(tw*(.50 if w!="pt" else .60),-l-30),(tw*.42,-l+14),(-tw*.42,-l+14),(-tw*(.50 if w!="pt" else .60),-l-30),(-tw*.47,hyp+40+b)]
-            p.smooth(bod,fill=(*top,1),shade=True,k=.12)
-            if not edge: # giysi ayrıntıları
-                if w=="dz":
-                    for i in range(3): p.line([(-tw*.42,hyp+42+i*34+b),(tw*.44,hyp+42+i*34+b)],lw=9,col=(.96,.50,.20,1))
-                    p.rr(-tw*.30,hyp+78+b,tw*.64,th-70,18,fill=(*LEG[w],1),lw=5,shade=True); p.line([(-tw*.26,hyp+84+b),(-tw*.30,hyp+8+b)],lw=15,col=(*LEG[w],1),out=3); p.line([(tw*.28,hyp+84+b),(tw*.30,hyp+8+b)],lw=15,col=(*LEG[w],1),out=3)
-                    p.rr(-tw*.10,hyp+102+b,tw*.26,34,6,fill=(*dark(LEG[w],.2),1),lw=3); p.ell(tw*.2,hyp+128+b,7,9,fill=(*CORAL,1),lw=0)
-                elif w=="el":
-                    p.poly([(-tw*.12,hyp+b),(tw*.16,hyp+b),(tw*.12,-l+8),(-tw*.08,-l+8)],fill=(*CREAM,1),lw=4); p.ell(tw*.03,hyp+92+b,13,13,fill=(*TEAL,1),lw=3)
-                elif w=="an":
-                    p.poly([(-tw*.14,hyp+b),(tw*.2,hyp+b),(tw*.03,hyp+88+b)],fill=(*CREAM,1),lw=4); [p.ell(tw*.03,hyp+118+i*36+b,6,6,fill=(*BRASS,1),lw=2) for i in range(3)]
-                elif w=="bb":
-                    p.poly([(-tw*.18,hyp+b),(tw*.22,hyp+b),(tw*.02,hyp+44+b)],fill=(*SK[w],1),lw=4)
-                    p.poly([(-6,hyp+36+b),(24,hyp+36+b),(32,hyp+150+b),(10,hyp+184+b),(-14,hyp+150+b)],fill=(.60,.16,.24,1),lw=5)
-                    p.line([(-tw*.45,-l-4),(tw*.45,-l-4)],lw=20,col=(.36,.22,.16,1),out=3); p.rr(-6,-l-17,34,26,4,fill=(*BRASS,1),lw=3)
-                elif w=="pt":
-                    p.poly([(-tw*.16,hyp+b),(tw*.2,hyp+b),(tw*.03,hyp+140+b)],fill=(*CREAM,1),lw=5); p.poly([(-4,hyp+18+b),(22,hyp+18+b),(26,hyp+104+b),(9,hyp+124+b),(-8,hyp+104+b)],fill=(.16,.45,.36,1),lw=4)
-                elif w=="og":
-                    p.smooth([(-tw*.3,hyp+4+b),(tw*.3,hyp+4+b),(tw*.2,hyp+46+b),(-tw*.2,hyp+46+b)],fill=(*BRASS,1),lw=4)
-                elif w=="cn": p.poly([(0,hyp+40+b),(12,hyp+70+b),(44,hyp+72+b),(18,hyp+92+b),(28,hyp+124+b),(0,hyp+104+b),(-28,hyp+124+b),(-18,hyp+92+b),(-44,hyp+72+b),(-12,hyp+70+b)],fill=(*BRASS,1),lw=4)
-            p.line([(0,hyp+12+b),(0,hyp-16+b)],lw=46,col=(*dark(SK[w],.12),1),out=5)
-        # kafa
-        c.save(); c.translate(6,(hyp-hh+14+br+bob) if not headonly else 0)
-        tilt=dict(sad=.07,worry=-.05,sly=.06,shock=-.04).get(emo,0)+(math.sin(q*6+seed)*.022 if talk else 0); c.rotate(tilt)
-        _head(p,w,hw,hh,q,mouth,emo,soul,swapped,look,seed); c.restore()
-        if not headonly: arm(True)
-    c.restore()
-HAIR=dict(dz=(.20,.13,.12),el=(.42,.17,.13),an=(.13,.12,.18),bb=(.27,.22,.22),og=(.15,.10,.10),cn=(.83,.44,.16),pt=(.62,.60,.60))
-def _head(p,w,hw,hh,q,mouth,emo,soul,swapped,look,seed):
-    e=p.edge; sk=(*SK[w],1); hr=(*HAIR[w],1); hl=(*lite(HAIR[w],.22),1); fx=hw*.20+look*8
-    # arka saç
-    if w=="el": p.smooth([(-hw*.8,-hh*.75),(hw*.4,-hh*1.1),(hw*1.0,-hh*.2),(hw*.8,hh*.9),(hw*.3,hh*1.0),(-hw*.6,hh*1.65),(-hw*1.35,hh*1.5),(-hw*1.22,hh*.4),(-hw*1.2,-hh*.3)],fill=hr,shade=True)
-    if w=="an": p.smooth([(-hw*.9,-hh*.8),(0,-hh*1.2),(hw*.95,-hh*.7),(hw*1.05,hh*.5),(hw*.7,hh*.82),(-hw*.9,hh*.86),(-hw*1.3,hh*.6),(-hw*1.2,-hh*.1)],fill=hr,shade=True)
-    if w=="og": p.ell(-hw*.55,-hh*1.12,hw*.48,hw*.46,fill=hr,shade=True)
-    if w!="pt" and w!="cn": p.ell(-hw*.98,hh*.12,hw*.17,hh*.17,fill=sk,lw=5)
-    else: p.ell(-hw*.99,hh*.05,hw*.19,hh*.2,fill=sk,lw=5)
-    n=dict(dz=3.4,bb=4.0,cn=2.6,pt=2.5).get(w,2.7); pts=squircle(hw,hh,n)
-    if w=="pt": pts=[(x*(1+.16*(y/hh)),y) for x,y in pts]
-    if w in("el","an","og"): pts=[(x*(1-.10*max(0,y/hh)),y) for x,y in pts]
-    p.smooth(pts,fill=sk,shade=True,k=.17)
-    # ön saç
-    if w=="dz": p.smooth([(-hw*1.04,hh*.02),(-hw*1.1,-hh*.7),(-hw*.72,-hh*1.12),(-hw*.5,-hh*1.42),(-hw*.12,-hh*1.16),(hw*.22,-hh*1.5),(hw*.42,-hh*1.14),(hw*.9,-hh*1.18),(hw*1.06,-hh*.55),(hw*.76,-hh*.62),(hw*.5,-hh*.36),(hw*.18,-hh*.66),(-hw*.18,-hh*.36),(-hw*.5,-hh*.62),(-hw*.8,-hh*.2)],fill=hr,shade=True,k=.13)
-    if w=="el":
-        p.smooth([(-hw*1.04,hh*.35),(-hw*1.08,-hh*.6),(-hw*.4,-hh*1.13),(hw*.5,-hh*1.08),(hw*1.03,-hh*.5),(hw*1.04,-hh*.1),(hw*.62,-hh*.52),(hw*.05,-hh*.60),(-hw*.5,-hh*.36),(-hw*.84,hh*.1)],fill=hr,shade=True)
-        p.line([(-hw*.98,-hh*.62),(-hw*.2,-hh*1.16),(hw*.74,-hh*.92)],lw=20,col=(*BRASS,1),out=5)
-    if w=="an":
-        p.smooth([(-hw*1.06,hh*.5),(-hw*1.1,-hh*.5),(-hw*.5,-hh*1.12),(hw*.5,-hh*1.12),(hw*1.06,-hh*.5),(hw*1.05,hh*.2),(hw*.84,-hh*.2),(hw*.5,-hh*.62),(-hw*.1,-hh*.5),(-hw*.74,-hh*.2)],fill=hr,shade=True)
-        p.ell(-hw*.98,hh*.40,10,15,fill=(*BRASS,1),lw=4)
-    if w=="bb":
-        p.smooth([(-hw*1.06,hh*.02),(-hw*1.10,-hh*.62),(-hw*.75,-hh*1.10),(-hw*.05,-hh*1.17),(hw*.62,-hh*1.13),(hw*1.0,-hh*.84),(hw*.94,-hh*.62),(hw*.40,-hh*.80),(-hw*.25,-hh*.66),(-hw*.72,-hh*.52),(-hw*.80,-hh*.02)],fill=hr,shade=True,k=.14)
-        p.smooth([(-hw*1.05,hh*.05),(-hw*1.07,-hh*.34),(-hw*.84,-hh*.36),(-hw*.80,hh*.05)],fill=(.62,.62,.66,1),lw=4)
-    if w=="og": p.smooth([(-hw*1.05,hh*.1),(-hw*1.05,-hh*.65),(-hw*.4,-hh*1.10),(hw*.5,-hh*1.08),(hw*1.03,-hh*.4),(hw*.6,-hh*.62),(-hw*.2,-hh*.68),(-hw*.76,-hh*.3)],fill=hr,shade=True)
-    if w=="pt" : p.smooth([(-hw*1.08,hh*.12),(-hw*1.02,-hh*.42),(-hw*.76,-hh*.40),(-hw*.80,hh*.10)],fill=hr,lw=5)
-    if w=="cn":
-        p.smooth([(-hw*1.05,hh*.2),(-hw*1.0,-hh*.4),(-hw*.7,-hh*.4),(-hw*.76,hh*.15)],fill=hr,lw=5)
-        p.smooth([(-hw*1.06,-hh*.36),(-hw*.86,-hh*1.05),(0,-hh*1.32),(hw*.84,-hh*1.0),(hw*1.02,-hh*.40),(0,-hh*.52)],fill=(.30,.62,.34,1),shade=True)
-        p.smooth([(hw*.1,-hh*.54),(hw*1.0,-hh*.50),(hw*1.62,-hh*.30),(hw*1.5,-hh*.16),(hw*.8,-hh*.30)],fill=(.22,.50,.28,1),lw=6)
-    if e: return
-    # yüz
-    ey=hh*(.02 if w!="cn" else .10); dx=hw*.36; er=hw*.205; eh=er*1.18
-    bl=((q*1.0+seed*1.7)%3.1)<.13; op=dict(shock=1.22,sly=.62,sad=.74,angry=.80,worry=1.02).get(emo,1.0)
-    for sg in(-1,1): p.ell(fx+sg*hw*.56,hh*.40,hw*.17,hh*.10,fill=(*CORAL,.30),lw=0)
-    for sg in(-1,1):
-        X=fx+sg*dx*(1 if sg<0 else .94)
-        if bl: p.line([(X-er*.9,ey+4),(X,ey+er*.4),(X+er*.9,ey+4)],lw=7); continue
-        p.c.save(); p.ell(X,ey,er,eh,fill=(1,.99,.96,1),lw=5)
-        p.c.new_path(); p.c.save(); p.c.translate(X,ey); p.c.scale(er-2,eh-2); p.c.arc(0,0,1,0,TAU); p.c.restore(); p.c.clip()
-        ir=er*(.62 if emo!="shock" else .46); ix=X+er*.24+look*er*.3; iy=ey+(er*.18 if emo=="sad" else 0)
-        if swapped: glow(p.c,ix,iy,ir*1.7,SOUL[soul],.55); p.ell(ix,iy,ir,ir,fill=(*SOUL[soul],1),lw=3); p.ell(ix,iy,ir*.5,ir*.5,fill=(*INK,1),lw=0)
-        else: p.ell(ix,iy,ir,ir,fill=(*((.30,.18,.12)),1),lw=0); p.ell(ix,iy,ir*.62,ir*.62,fill=(*INK,1),lw=0)
-        p.ell(ix+ir*.32,iy-ir*.36,ir*.26,ir*.26,fill=(1,1,1,1),lw=0)
-        if op<.95:
-            cut=ey-eh+2*eh*(1-op); sl=(sg*(-10) if emo=="angry" else sg*8 if emo=="sad" else 0)
-            p.poly([(X-er-6,ey-eh-6),(X+er+6,ey-eh-6),(X+er+6,cut+sl),(X-er-6,cut-sl)],fill=(*dark(SK[w],.10),1),lw=5)
-        p.c.restore()
-        if w in("el","an","og"): p.line([(X+sg*er*.75,ey-eh*.7),(X+sg*er*1.35,ey-eh*1.02)],lw=6)
-        by=ey-eh-hh*.13; tl,li=dict(angry=(15,12),sad=(-13,2),worry=(-15,-4),shock=(-4,-20),happy=(-3,-8),sly=(10 if sg>0 else -8,4 if sg>0 else -8)).get(emo,(0,0))
-        th=dict(pt=17,bb=13,dz=11).get(w,8); p.line([(X-er*.95,by+li+(-sg*tl if 1 else 0)*(1)+0),(X,by+li-5),(X+er*.95,by+li+sg*tl*-1*-1 if 0 else by+li+(-sg*tl)*-1)] if 0 else [(X-sg*er*.95,by+li+tl),(X,by+li-3),(X+sg*er*.95,by+li-tl)],lw=th,col=(*(dark(HAIR[w],.2) if w!="cn" else HAIR[w]),1))
-    if w=="bb":
-        for sg in(-1,1): p.rr(fx+sg*dx-er*1.28,ey-eh*1.08,er*2.56,eh*2.2,10,fill=(.8,.95,1,.13),lw=6,ink=(.16,.17,.22))
-        p.line([(fx-dx+er*1.28,ey-4),(fx+dx-er*1.28,ey-4)],lw=6); p.line([(fx-dx-er*1.28,ey-6),(-hw*.95,ey-10)],lw=6)
-    # burun
-    nx=fx+hw*.16; ny=ey+hh*.30
-    if w=="bb": p.line([(nx-8,ny-24),(nx+24,ny+10),(nx-6,ny+14)],lw=6)
-    elif w=="pt": p.ell(nx+4,ny,24,19,fill=(*mix(SK[w],CORAL,.35),1),lw=5)
-    else: p.line([(nx-7,ny-8),(nx+12,ny+4),(nx-5,ny+7)],lw=5)
-    if w=="cn": [p.ell(fx+a*hw,ey+hh*.33+b,4,4,fill=(.78,.42,.22,1),lw=0) for a,b in((-.62,0),(-.48,8),(-.54,-9),(.60,0),(.72,7),(.68,-9))]
-    if w=="dz": p.smooth([(fx-hw*.72,hh*.36),(fx-hw*.52,hh*.30),(fx-hw*.44,hh*.42),(fx-hw*.62,hh*.50)],fill=(*BLUE,.9),lw=0)
-    if w=="el" or w=="an" : pass
-    # ağız
-    mx=fx+hw*.10; my=hh*(.62 if w!="bb" else .60); m=mouth
-    if m>.10:
-        rw=hw*(.20+.12*m)*(1.25 if emo in("happy","angry") else .95); rh=hh*(.05+.21*m)
-        c=p.c; p.smooth([(mx-rw,my-rh*.35),(mx,my-rh*(.62 if emo!="happy" else .30)),(mx+rw,my-rh*.35),(mx+rw*.72,my+rh*.75),(mx,my+rh),(mx-rw*.72,my+rh*.75)],fill=(.36,.08,.13,1),lw=6)
-        c.save(); c.rectangle(mx-rw*.95,my-rh*.6,rw*1.9,rh*1.55); c.clip()
-        if m>.3: p.ell(mx,my+rh*.95,rw*.55,rh*.55,fill=(.92,.42,.42,1),lw=0)
-        p.rr(mx-rw*.62,my-rh*.42,rw*1.24,max(3,rh*.34),4,fill=(1,1,.97,1),lw=0); c.restore()
+# el hedefleri: (arka kol, ön kol) gövde genişliği oranında, omuzdan; el biçimi
+POSE=dict(neutral=((-.10,.92,"open"),(.10,.80,"fist")),happy=((-.42,-.40,"open"),(.55,-.46,"open")),angry=((-.12,.72,"fist"),(.62,.10,"point")),worry=((.30,.46,"fist"),(.16,.40,"fist")),shock=((-.52,-.28,"open"),(.58,-.24,"open")),sad=((-.02,1.0,"open"),(.12,.62,"open")),sly=((-.10,.70,"fist"),(.36,-.02,"point")))
+def _hand(p,x,y,r,kind,ang):
+    c=p.c; c.save(); c.translate(x,y); c.rotate(ang); w=(*WHITE,1)
+    if kind=="open":
+        for a in(-.62,-.12,.38): p.line([(0,0),(math.cos(a)*r*1.62,math.sin(a)*r*1.62)],lw=r*.58,col=w,out=4)
+        p.line([(0,0),(math.cos(-1.55)*r*1.35,math.sin(-1.55)*r*1.35)],lw=r*.56,col=w,out=4)
+    elif kind=="point": p.line([(0,-r*.25),(r*2.0,-r*.45)],lw=r*.56,col=w,out=4)
+    p.ell(0,0,r,r*.94,fill=w,lw=5,shade=True)
+    if kind=="open": p.ell(r*.32,0,r*.72,r*.74,fill=w,lw=0)
     else:
-        k=dict(happy=16,sad=-12,angry=-9,worry=-6,sly=9,shock=0).get(emo,5); r=hw*.24
-        if emo=="shock": p.ell(mx,my,hw*.09,hh*.08,fill=(.36,.08,.13,1),lw=5)
-        elif emo=="sly": p.line([(mx-r*.8,my+2),(mx+r*.4,my+6),(mx+r*1.1,my-13)],lw=7)
-        else: p.line([(mx-r,my-k*.4),(mx,my+k),(mx+r,my-k*.4)],lw=7)
-    if emo=="sad" : p.ell(fx-dx+2,ey+eh+16+((q*30+seed*9)%34),6,9,fill=(.55,.85,1,.95),lw=3)
-    if emo=="worry": p.smooth([(-hw*.78,-hh*.40),(-hw*.66,-hh*.18),(-hw*.76,-hh*.06),(-hw*.88,-hh*.18)],fill=(.6,.88,1,1),lw=4)
+        for i in range(3): p.ell(r*.62,-r*.42+i*r*.46,r*.42,r*.30,fill=w,lw=4)
+        p.ell(r*.05,-r*.62,r*.46,r*.32,fill=w,lw=4)
+    c.restore()
+def character(c,w,x,y=GY,d=1,t=0,mouth=0,emo="neutral",soul=None,talk=False,walk=0,look=0,s=1.0,headonly=False,seed=0):
+    soul=soul or w; swapped=soul!=w; l,th,tw,hw,hh=CH[w]; q=math.floor(t*12)/12
+    br=math.sin(q*2.4+seed)*2.5; bob=(math.sin(q*9)*3+mouth*-7) if talk else 0; hop=abs(math.sin(q*9))*14 if walk else 0
+    c.save(); c.translate(x,y-hop); c.scale(d*s,s); p=Pen(c,6); hyp=-(l+th); top=TOP[w]; kid=w in("dz","cn","el"); b=br
+    if not headonly: # zemin gölgesi ve arkadaki yumuşak gölge
+        c.save(); c.scale(1,.16); glow(c,12,hop*6,tw*1.05,(.10,.04,.16),.75); c.restore(); glow(c,-26,hyp-hh*.55,hw*1.75,(.16,.08,.10),.42); glow(c,-14,hyp*.45,tw*1.05,(.16,.08,.10),.30)
+    def arm(front):
+        hx,hy,kind=POSE[emo][1 if front else 0]; sx=tw*.33 if front else -tw*.37; sy=hyp+tw*.20+b; R=tw*(.165 if kid else .14); L=th*.86
+        wob=(math.sin(q*8+seed)*.10*(.4+mouth) if talk and front else math.sin(q*2+seed)*.015)
+        ax=sx+hx*tw*1.05+(tw*.10 if front else -tw*.10); ay=sy+(hy+wob)*L*.80
+        dx,dy=ax-sx,ay-sy; D=math.hypot(dx,dy)+1e-6; seg=max(L*.50,D*.53); h=math.sqrt(max(0,seg*seg-D*D/4)); sg=1 if front else -1
+        n1,n2=(-dy/D,dx/D),(dy/D,-dx/D); n=n1 if n1[0]*sg>=n2[0]*sg else n2; ex,ey=(sx+ax)/2+n[0]*h,(sy+ay)/2+n[1]*h; an=math.atan2(ay-ey,ax-ex); lw=tw*.205; sl=top if front else dark(top,.16); wr=(ax-math.cos(an)*R*.9,ay-math.sin(an)*R*.9)
+        cx_,cy_=ex+(wr[0]-ex)*.62,ey+(wr[1]-ey)*.62
+        if not kid or w=="el": # bilek, manşet
+            p.line([(ex,ey),wr],lw=lw*.72,col=(*WHITE,1),out=5)
+        else: cx_,cy_=wr
+        _hand(p,ax,ay,R,kind,an if kind!="fist" else an*.6)
+        p.line([(ex,ey),(cx_,cy_)],lw=lw*.94,col=(*sl,1),out=5); u=(math.cos(an+TAU/4)*lw*.50,math.sin(an+TAU/4)*lw*.50)
+        p.line([(cx_-u[0],cy_-u[1]),(cx_+u[0],cy_+u[1])],lw=tw*.07,col=(*dark(top,.14),1),out=4)
+        p.line([(sx,sy),(ex,ey)],lw=lw,col=(*sl,1),out=5); p.line([(sx-lw*.12,sy),(ex-lw*.16,ey)],lw=lw*.16,col=(*lite(top,.35),.7))
+    if not headonly:
+        arm(False)
+        for sg in(-1,1):
+            st=math.sin(q*14)*32*sg if walk else 0; X=sg*tw*.21
+            p.line([(X,-l-12),(X+st,-24)],lw=tw*.27,col=(*(LEG[w] if sg>0 else dark(LEG[w],.18)),1),out=5)
+            f=X+st; p.smooth([(f-tw*.15,-34),(f+tw*.13,-34),(f+tw*.30,-14),(f+tw*.30,0),(f-tw*.17,0)],fill=(*SHOE[w],1),lw=5,shade=True,k=.13); p.line([(f-tw*.15,-4),(f+tw*.29,-4)],lw=5,col=(*dark(SHOE[w],.45),1))
+        if w in("an","og"): p.smooth([(-tw*.38,-l-66),(tw*.38,-l-66),(tw*.54,-l+70),(-tw*.54,-l+70)],fill=(*LEG[w],1),shade=True,k=.06); [p.line([(a*tw*.7,-l-20),(a*tw,-l+62)],lw=3,col=(*dark(LEG[w],.5),1)) for a in(-.3,0,.3)]
+        wd=.62 if w=="pt" else .48; p.smooth([(-tw*.30,hyp+b),(tw*.30,hyp+b),(tw*.46,hyp+tw*.20+b),(tw*wd,-l-26),(tw*.40,-l+12),(-tw*.40,-l+12),(-tw*wd,-l-26),(-tw*.46,hyp+tw*.20+b)],fill=(*top,1),shade=True,k=.14)
+        if w=="dz":
+            for i in range(2): p.line([(-tw*.40,hyp+36+i*28+b),(tw*.42,hyp+36+i*28+b)],lw=9,col=(.98,.48,.12,1))
+            for a in(-.27,.29): p.line([(tw*a,hyp+76+b),(tw*a*1.05,hyp+8+b)],lw=13,col=(*LEG[w],1),out=4)
+            p.rr(-tw*.34,hyp+66+b,tw*.70,th-56,18,fill=(*LEG[w],1),lw=5,shade=True); p.rr(-tw*.13,hyp+84+b,tw*.30,28,7,fill=(*dark(LEG[w],.22),1),lw=4); [p.ell(tw*a,hyp+76+b,6,6,fill=(*BRASS,1),lw=3) for a in(-.26,.28)]
+        elif w=="el":
+            p.poly([(-tw*.12,hyp+b),(tw*.17,hyp+b),(tw*.13,-l+6),(-tw*.08,-l+6)],fill=(1,.95,.86,1),lw=4); p.ell(tw*.03,hyp+78+b,11,11,fill=(*TEAL,1),lw=4); [p.line([(tw*a,hyp+6+b),(tw*a,hyp+60+b)],lw=5,col=(1,.86,.40,1),out=2) for a in(-.17,.23)]
+        elif w=="an":
+            p.poly([(-tw*.15,hyp+b),(tw*.21,hyp+b),(tw*.03,hyp+76+b)],fill=(1,.95,.86,1),lw=4); p.line([(tw*.03,hyp+76+b),(tw*.03,-l+8)],lw=4); [p.ell(tw*.10,hyp+100+i*34+b,6,6,fill=(*BRASS,1),lw=3) for i in range(3)]
+        elif w=="bb":
+            p.poly([(-6,hyp+20+b),(24,hyp+20+b),(32,hyp+140+b),(10,hyp+172+b),(-14,hyp+140+b)],fill=(.74,.14,.26,1),lw=5); p.poly([(-tw*.22,hyp-4+b),(6,hyp+34+b),(-tw*.10,hyp+50+b)],fill=(*WHITE,1),lw=4); p.poly([(tw*.27,hyp-4+b),(12,hyp+34+b),(tw*.18,hyp+50+b)],fill=(*WHITE,1),lw=4)
+            p.line([(-tw*.43,-l-4),(tw*.43,-l-4)],lw=18,col=(.40,.22,.16,1),out=4); p.rr(-6,-l-16,32,24,4,fill=(*BRASS,1),lw=4)
+        elif w=="pt": p.poly([(-tw*.16,hyp+b),(tw*.2,hyp+b),(tw*.03,hyp+130+b)],fill=(*WHITE,1),lw=5); p.poly([(-4,hyp+18+b),(22,hyp+18+b),(26,hyp+100+b),(9,hyp+120+b),(-8,hyp+100+b)],fill=(.10,.50,.38,1),lw=4)
+        elif w=="og": p.smooth([(-tw*.3,hyp+2+b),(tw*.3,hyp+2+b),(tw*.2,hyp+44+b),(-tw*.2,hyp+44+b)],fill=(*BRASS,1),lw=5)
+        elif w=="cn": p.poly([(0,hyp+34+b),(11,hyp+60+b),(40,hyp+62+b),(17,hyp+80+b),(26,hyp+110+b),(0,hyp+92+b),(-26,hyp+110+b),(-17,hyp+80+b),(-40,hyp+62+b),(-11,hyp+60+b)],fill=(*BRASS,1),lw=4)
+        p.line([(0,hyp+6+b),(0,hyp-14+b)],lw=30,col=(*LAV,1),out=4)
+        if emo in("angry","neutral"): arm(True)
+    c.save(); c.translate(4,(hyp-hh+14+br+bob) if not headonly else 0)
+    c.rotate(dict(sad=.07,worry=-.05,sly=.06,shock=-.04).get(emo,0)+(math.sin(q*6+seed)*.022 if talk else 0)); _head(p,w,hw,hh,q,mouth,emo,soul,swapped,look,seed); c.restore()
+    if not headonly and emo not in("angry","neutral"): arm(True)
+    c.restore()
+def _hairp(p,pts,col,k=.16,root=(0,-1),n=11,seed=1):
+    """saç kütlesi + tel dokusu + parlama"""
+    c=p.c; p.smooth(pts,fill=(*col,1),shade=True,k=k); m=len(pts); c.save(); c.new_path(); c.move_to(*pts[0])
+    for i in range(m):
+        a,b,d,e=pts[i-1],pts[i],pts[(i+1)%m],pts[(i+2)%m]; c.curve_to(b[0]+(d[0]-a[0])*k,b[1]+(d[1]-a[1])*k,d[0]-(e[0]-b[0])*k,d[1]-(e[1]-b[1])*k,*d)
+    c.close_path(); c.clip(); rnd=random.Random(seed); x0=min(q[0] for q in pts); x1=max(q[0] for q in pts); y1=max(q[1] for q in pts)
+    for i in range(n):
+        u=(i+.5)/n; X=x0+(x1-x0)*u+rnd.uniform(-6,6); lt=rnd.random()<.28; p.line([root,(X+(X-root[0])*.22,root[1]+(y1-root[1])*.30),(X,y1+10)],lw=3 if not lt else 6,col=(*(lite(col,.38) if lt else dark(col,.55)),.55 if not lt else .45))
+    c.restore(); p.smooth(pts,k=k)
+def _arc(hw,hh,a0,a1,n,r=1.05,spike=None): 
+    o=[]
+    for i in range(n+1): a=math.radians(a0+(a1-a0)*i/n); q=r+(spike if spike and i%2 else 0); o.append((math.cos(a)*hw*q,math.sin(a)*hh*q))
+    return o
+def _head(p,w,hw,hh,q,mouth,emo,soul,swapped,look,seed):
+    c=p.c; H=HAIR[w]; fx=hw*.20+look*7; P=lambda *a:[(x*hw,y*hh) for x,y in a]; root=(-hw*.1,-hh*1.12)
+    if w=="el": _hairp(p,P((-.7,-.8),(.4,-1.0),(1.0,-.2),(.92,.7),(.60,1.12),(-.2,1.5),(-.72,1.72),(-1.22,1.45),(-1.24,.5),(-1.12,-.3)),H,root=root,seed=3,n=15)
+    if w=="an": _hairp(p,P((-.9,-.7),(0,-1.1),(.95,-.6),(1.10,.4),(.92,.92),(.3,.98),(-.9,1.02),(-1.26,.86),(-1.20,0)),H,root=root,seed=4,n=13)
+    if w=="og": _hairp(p,[(x-hw*.62,y-hh*1.05) for x,y in _arc(hw*.42,hh*.42,0,330,9)],H,root=(-hw*.6,-hh*1.5),n=6)
+    c.new_path(); c.save(); c.scale(hw,hh); c.arc(0,0,1,0,TAU); c.restore() # kafa
+    g=cairo.RadialGradient(hw*.20,-hh*.25,hw*.35,hw*.05,-hh*.08,hw*1.18); g.add_color_stop_rgb(0,1,1,1); g.add_color_stop_rgb(.62,*WHITE); g.add_color_stop_rgb(1,*LAV); c.set_source(g); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(7); c.stroke()
+    if w!="el" and w!="an": p.ell(-hw*.99,hh*.14,hw*.13,hh*.16,fill=(*WHITE,1),lw=5,shade=True); 
+    # ön saç
+    if w=="dz": _hairp(p,P((-1.03,.10),(-1.12,-.22),(-1.06,-.44))+_arc(hw,hh,212,338,8,1.06,.20)+P((.74,-.50),(.52,-.74),(.34,-.44),(.10,-.72),(-.14,-.40),(-.40,-.66),(-.62,-.22),(-.80,-.12)),H,k=.07,root=root,seed=5)
+    if w=="el":
+        _hairp(p,_arc(hw,hh,158,352,9,1.06)+P((.86,-.36),(.52,-.66),(.18,-.80),(-.24,-.50),(-.62,-.10),(-.82,.26)),H,root=(hw*.18,-hh*1.1),seed=6)
+        p.line([(-hw*.98,-hh*.56),(-hw*.25,-hh*1.19),(hw*.70,-hh*.84)],lw=19,col=(*BRASS,1),out=5); p.line([(-hw*.72,-hh*.84),(-hw*.4,-hh*1.06)],lw=5,col=(1,.95,.7,1))
+    if w=="an": _hairp(p,_arc(hw,hh,150,378,10,1.06)+P((.82,-.02),(.70,-.42),(.30,-.56),(-.20,-.50),(-.62,-.40),(-.80,.16)),H,root=root,seed=7); p.ell(-hw*.93,hh*.52,9,13,fill=(*BRASS,1),lw=4)
+    if w=="bb": _hairp(p,_arc(hw,hh,176,322,8,1.05,.05)+P((.50,-.68),(.10,-.60),(-.36,-.62),(-.70,-.30),(-.78,.02)),H,k=.12,root=root,seed=8); p.smooth(P((-1.05,.04),(-1.04,-.26),(-.80,-.28),(-.78,.06)),fill=(.66,.64,.72,1),lw=4)
+    if w=="og": _hairp(p,_arc(hw,hh,165,345,9,1.05)+P((.60,-.60),(-.10,-.70),(-.66,-.34),(-.82,.06)),H,root=(-hw*.6,-hh*.9),seed=9)
+    if w=="pt": _hairp(p,P((-1.08,.24),(-1.10,-.20),(-.90,-.52),(-.72,-.40),(-.80,.16)),H,root=root,n=5); p.ell(hw*.12,-hh*.72,hw*.24,hh*.08,fill=(1,1,1,1),lw=0)
+    if w=="cn":
+        _hairp(p,P((-1.05,.24),(-1.04,-.30),(-.60,-.42),(-.2,-.30),(-.62,-.12),(-.78,.20)),H,root=root,n=6)
+        p.smooth(_arc(hw,hh,198,342,7,1.08)+P((.4,-.46),(-.4,-.46)),fill=(.20,.66,.36,1),shade=True); p.smooth(P((.0,-.50),(.95,-.48),(1.58,-.28),(1.46,-.14),(.7,-.30)),fill=(.14,.52,.28,1),lw=6)
+    # yüz
+    ey=hh*.06; dx=hw*.39; er=hw*.205; eh=hh*.275
+    bl=((q*1.0+seed*1.7)%3.1)<.13; op=dict(shock=1.0,sly=.52,sad=.62,angry=.60,worry=.78,happy=.84).get(emo,.66); 
+    if emo=="shock": eh*=1.12
+    tilt=dict(angry=.24,sad=-.24,worry=-.18,sly=.05).get(emo,.02)
+    for sg in(-1,1):
+        X=fx+sg*dx*(1 if sg<0 else .92)+look*er*.35; Y=ey
+        glow(c,X+sg*er*.9,ey+eh*1.10,hw*.24,(1,.45,.62),.34)
+        for i in range(3): x_=X+sg*er*.75+(i-1)*hw*.055; p.line([(x_-4,ey+eh*1.16),(x_+4,ey+eh*.98)],lw=3,col=(1,.42,.58,.75))
+        lashed=w in("el","an","og")
+        if bl or(emo=="happy" and mouth<=.1 and (q+seed)%4<1.2):
+            up=-1 if not bl else 1; p.line([(X-er*1.05,Y+er*.25),(X,Y+up*er*.45+er*.25),(X+er*1.05,Y+er*.25)],lw=8,col=(*EYE,1))
+            if lashed: p.line([(X+sg*er*1.0,Y+er*.2),(X+sg*er*1.4,Y)],lw=6,col=(*EYE,1))
+        else:
+            cut=Y+eh-2*eh*op; sl=tilt*er*sg*-1
+            c.save(); c.new_path(); c.move_to(X-er*2,cut-sl*2); c.line_to(X+er*2,cut+sl*2); c.line_to(X+er*2,Y+eh*2); c.line_to(X-er*2,Y+eh*2); c.close_path(); c.clip()
+            p.ell(X,Y,er,eh,fill=(*EYE,1),lw=0); c.new_path(); c.save(); c.translate(X,Y); c.scale(er,eh); c.arc(0,0,1,0,TAU); c.restore(); c.clip()
+            if swapped: glow(c,X,Y+eh*.55,er*1.35,SOUL[soul],1); glow(c,X,Y+eh*.75,er*.9,lite(SOUL[soul],.4),.9); p.ell(X,Y-eh*.02,er*.44,eh*.40,fill=(*EYE,1),lw=0)
+            else: glow(c,X-er*.1,Y+eh*.80,er*1.1,(.62,.36,.92),.75)
+            if emo in("shock","happy","sad","worry") or swapped: p.ell(X+er*.34,cut+eh*.42,er*.20,eh*.17,fill=(1,1,1,.95),lw=0)
+            c.restore()
+            if emo!="shock":
+                e_=1.18; p.line([(X-er*e_,cut-sl*e_),(X,cut-2),(X+er*e_,cut+sl*e_)],lw=9,col=(*EYE,1))
+                if lashed: p.line([(X+sg*er*1.12,cut+sl*sg*1.1),(X+sg*er*1.55,cut+sl*sg-er*.42)],lw=7,col=(*EYE,1))
+            elif lashed: p.line([(X+sg*er*.8,Y-eh*.72),(X+sg*er*1.4,Y-eh*1.05)],lw=7,col=(*EYE,1))
+        top_=Y+eh-2*eh*op; by=min(top_,Y-eh*.30)-hh*(.17 if w!='bb' else .30); tl,li=dict(angry=(13,10),sad=(-13,-2),worry=(-14,-5),shock=(-4,-14),happy=(-3,-8),sly=(9 if sg>0 else -7,4 if sg>0 else -10)).get(emo,(1,0))
+        p.line([(X-sg*er*1.0,by+li+tl),(X,by+li-5),(X+sg*er*1.0,by+li-tl)],lw=dict(pt=17,bb=14,dz=13,cn=12).get(w,10),col=(*EYE,1))
+        if w=="bb": p.rr(X-er*1.42,Y-eh*1.05,er*2.84,eh*2.2,18,lw=8,ink=(.08,.44,.60)); 
+    if w=="bb": p.line([(fx-dx+er*1.42,ey-4),(fx+dx*.92-er*1.42,ey-4)],lw=8,col=(.08,.44,.60,1)); p.line([(fx-dx-er*1.42,ey-6),(-hw*.92,ey-2)],lw=8,col=(.08,.44,.60,1))
+    if w=="pt": p.ell(fx+hw*.10,hh*.38,20,15,fill=(1,.72,.76,1),lw=5)
+    if w=="cn": [p.ell(fx+a*hw,hh*.50+b_,3.6,3.6,fill=(.86,.50,.30,1),lw=0) for a,b_ in((-.62,0),(-.50,9),(-.54,-9),(.50,0),(.62,8),(.58,-9))]
+    if w=="dz": p.smooth([(fx-hw*.80,hh*.50),(fx-hw*.62,hh*.44),(fx-hw*.52,hh*.55),(fx-hw*.68,hh*.63)],fill=(.10,.44,.95,1),lw=4)
+    mx=fx+hw*.06; my=hh*.60; m=mouth
+    if m>.10:
+        rw=hw*(.13+.11*m)*(1.25 if emo in("happy","angry") else 1); rh=hh*(.05+.17*m); up=emo=="happy"
+        pts=[(mx-rw,my-rh*.45),(mx,my-rh*(.30 if up else .70)),(mx+rw,my-rh*.45),(mx+rw*.74,my+rh*.70),(mx,my+rh),(mx-rw*.74,my+rh*.70)]
+        p.smooth(pts,fill=(*EYE,1),lw=6,ink=EYE); c.save(); c.rectangle(mx-rw,my-rh*.5,rw*2,rh*1.45); c.clip()
+        if m>.3: p.ell(mx,my+rh*.95,rw*.60,rh*.55,fill=(.93,.36,.52,1),lw=0)
+        p.rr(mx-rw*.58,my-rh*.40,rw*1.16,max(3,rh*.30),4,fill=(1,1,1,1),lw=0); c.restore()
+    else:
+        k=dict(happy=13,sad=-10,angry=-8,worry=-6,sly=6).get(emo,2); r=hw*.15
+        if emo=="shock": p.ell(mx,my,hw*.07,hh*.075,fill=(*EYE,1),lw=0)
+        elif emo=="sly": p.line([(mx-r,my+2),(mx+r*.4,my+6),(mx+r*1.5,my-10)],lw=8,col=(*EYE,1))
+        else: p.line([(mx-r,my-k*.4),(mx,my+k),(mx+r,my-k*.4)],lw=8,col=(*EYE,1))
+    if emo=="sad": p.ell(fx-dx-er*.5,ey+eh+10+((q*30+seed*9)%30),6,10,fill=(.55,.85,1,.95),lw=3)
+    if emo=="worry": p.smooth(P((-.60,-.44),(-.50,-.22),(-.58,-.10),(-.70,-.22)),fill=(.6,.88,1,1),lw=4)
 
 # ---------- kapı ve Tokmak ----------
 def tokmak(c,x,y,s=1,t=0,mouth=0,emo="neutral"):
@@ -292,11 +319,11 @@ def _plant(p,x,y,s=1):
         X,Y=x+math.sin(a)*110*s,y-60*s-math.cos(a)*150*s; p.smooth([(x,y-50*s),((x+X)/2-22*s,(y+Y)/2-26*s),(X,Y),((x+X)/2+22*s,(y+Y)/2-12*s)],fill=(*mix((.16,.48,.36),(.40,.68,.38),i/6),1),shade=True,lw=5)
     p.poly([(x-48*s,y-62*s),(x+48*s,y-62*s),(x+34*s,y+10*s),(x-34*s,y+10*s)],fill=(*CORAL,1),shade=True)
 def bg_salon(c,p):
-    grad(c,0,0,1920,900,(.18,.50,.52),(.32,.63,.60))
+    grad(c,0,0,1920,900,(.84,.66,.50),(.70,.50,.38))
     for x in range(0,1920,96):
         c.set_source_rgba(1,1,1,.05); c.rectangle(x,0,48,890); c.fill()
-        for y in range(40+(x//96%2)*60,700,120): p.smooth([(x+48,y-15),(x+60,y),(x+48,y+15),(x+36,y)],fill=(*BRASS,.32),lw=0)
-    p.rr(-10,720,1940,170,0,fill=(*CREAM,1),shade=True); [p.rr(x+14,740,150,128,6,lw=4,ink=dark(CREAM,.35)) for x in range(-20,1920,178)]
+        for y in range(40+(x//96%2)*60,700,120): p.smooth([(x+48,y-15),(x+60,y),(x+48,y+15),(x+36,y)],fill=(.95,.80,.62,.30),lw=0)
+    p.rr(-10,720,1940,170,0,fill=(.88,.80,.68,1),shade=True); [p.rr(x+14,740,150,128,6,lw=4,ink=dark(CREAM,.35)) for x in range(-20,1920,178)]
     _window(c,p,1180,150,360,360,((.98,.62,.42),(.99,.86,.60)))
     for sx in(1120,1540): p.smooth([(sx,110),(sx+70,110),(sx+62,400),(sx+90,690),(sx-14,690),(sx+10,400)],fill=(*CORAL,1),shade=True)
     p.line([(1090,112),(1640,112)],lw=13,col=(*BRASS,1),out=4)
@@ -316,9 +343,9 @@ def bg_hall(c,p):
     _floor(c,p,(.36,.27,.38)); p.poly([(120,960),(1720,960),(1820,1050),(40,1050)],fill=(.55,.20,.30,1)); p.poly([(170,972),(1670,972),(1745,1036),(112,1036)],lw=4,ink=BRASS)
     p.rr(1590,640,250,40,6,fill=(.45,.30,.26,1),shade=True); p.rr(1610,680,24,220,3,fill=(.45,.30,.26,1)); p.rr(1796,680,24,220,3,fill=(.45,.30,.26,1)); _plant(p,1715,630,.8)
 def bg_kitchen(c,p):
-    grad(c,0,0,1920,900,(.99,.86,.62),(.98,.92,.78))
+    grad(c,0,0,1920,900,(.86,.76,.54),(.80,.70,.52))
     for x in range(0,1920,80):
-        for y in range(400,680,70): p.rr(x+(y//70%2)*40-40,y,76,66,5,fill=(*mix((.55,.80,.78),(1,1,1),random.Random(x*y+3).random()*.4),1),lw=2,ink=(.45,.62,.62))
+        for y in range(400,680,70): p.rr(x+(y//70%2)*40-40,y,76,66,5,fill=(*mix((.50,.70,.66),(.90,.88,.78),random.Random(x*y+3).random()*.4),1),lw=2,ink=(.45,.62,.62))
     _window(c,p,760,90,420,270)
     for x in(120,420,1290): p.rr(x,70,270,280,10,fill=(.20,.50,.55,1),shade=True); p.rr(x+18,88,112,244,8,lw=4); p.rr(x+140,88,112,244,8,lw=4); p.ell(x+122,220,7,7,fill=(*BRASS,1),lw=3); p.ell(x+150,220,7,7,fill=(*BRASS,1),lw=3)
     p.rr(-10,660,1430,34,4,fill=(*CREAM,1),shade=True); p.rr(-10,694,1430,200,0,fill=(.20,.50,.55,1),shade=True); [p.rr(x,714,190,160,8,fill=(.25,.57,.60,1),lw=4) for x in range(20,1400,215)]
@@ -371,16 +398,26 @@ def bg_roof(c,p):
     p.line([(180,330),(940,430),(1700,330)],lw=4); [p.ell(180+i*152,330+92*math.sin(math.pi*i/10),13,17,fill=(1,.88,.48,1),lw=3) for i in range(1,10)]; [glow(c,180+i*152,330+92*math.sin(math.pi*i/10),62,(1,.86,.5),.5) for i in range(1,10)]
     p.rr(-10,800,1940,70,0,fill=(.80,.48,.42,1),shade=True); p.rr(-10,786,1940,24,4,fill=(.93,.64,.50,1)); _floor(c,p,(.70,.44,.42),"tile",868); _plant(p,110,900,1.2)
 LOCS=dict(salon=bg_salon,hall=bg_hall,kitchen=bg_kitchen,office=bg_office,school=bg_school,street=bg_street,roof=bg_roof)
+def _light(c,loc):
+    """pencereden duvara vuran sıcak ışık"""
+    X=dict(salon=640,kitchen=560,school=560,office=900).get(loc)
+    if X is None: return
+    c.set_operator(cairo.OPERATOR_SOFT_LIGHT)
+    for k in range(8):
+        for i in(0,1):
+            for j in(0,1): x,y=X+i*190-j*50,250+j*200+i*38; g=16-k*4; c.move_to(x-g,y-g); c.line_to(x+165+g,y+32-g); c.line_to(x+120+g,y+205+g); c.line_to(x-45-g,y+172+g); c.close_path()
+        c.set_source_rgba(1,.93,.62,.17); c.fill()
+    c.set_operator(cairo.OPERATOR_OVER); glow(c,X+100,430,760,(1,.86,.55),.20)
 @lru_cache(None)
 def background(loc,blur):
     os.makedirs(f"{H0}/build_bg",exist_ok=True); pth=f"{H0}/build_bg/{loc}_{blur}.png"
     if os.path.exists(pth): return cairo.ImageSurface.create_from_png(pth)
-    s=cairo.ImageSurface(cairo.FORMAT_RGB24,3840,2160); c=cairo.Context(s); c.scale(2,2); LOCS[loc](c,Pen(c,5))
-    g=cairo.RadialGradient(960,500,500,960,540,1200); g.add_color_stop_rgba(0,0,0,0,0); g.add_color_stop_rgba(1,*INK,.42); c.set_source(g); c.paint(); s.flush()
+    s=cairo.ImageSurface(cairo.FORMAT_RGB24,3840,2160); c=cairo.Context(s); c.scale(2,2); LOCS[loc](c,Pen(c,5,soft=True)); _light(c,loc)
+    g=cairo.RadialGradient(960,500,500,960,540,1200); g.add_color_stop_rgba(0,0,0,0,0); g.add_color_stop_rgba(1,.12,.06,.08,.50); c.set_source(g); c.paint(); s.flush()
     a=np.ndarray((2160,3840,4),np.uint8,s.get_data())[...,2::-1].astype(np.int16)
     n=np.random.default_rng(1); g=n.normal(0,1,(540,960)); g=np.asarray(Image.fromarray(g.astype(np.float32)).resize((3840,2160),3))*5+n.normal(0,3.0,(2160,3840))
     im=Image.fromarray(np.clip(a+g[...,None],0,255).astype(np.uint8))
-    if blur: im=im.filter(ImageFilter.GaussianBlur(blur))
+    im=im.filter(ImageFilter.GaussianBlur(blur+1.6))
     o=surf(im); tmp=pth+f".{os.getpid()}"; o.write_to_png(tmp); os.replace(tmp,pth); return o
 @lru_cache(None)
 def vignette(W,H):

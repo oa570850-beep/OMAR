@@ -64,7 +64,7 @@ def cam_for(s,l,t,it,li):
         for q in vis:
             if q not in pair: pair.append(q)
         px=[cast[q][0] for q in pair[:2]]; span=max(px)-min(px)+430
-        z=min(1.55,1920/span); return sum(px)/len(px),top+540/z if LONG else 600,z if LONG else 1.78
+        z=min(1.55,1920/span); return sum(px)/len(px),top+540/z if LONG else 600,z if LONG else 2.0
     if dr: xs=xs+[doorx(s)]
     span=max(xs)-min(xs)+620; z=max(1.0,min(1.4,1920/span)) if LONG else 1.78
     return (min(xs)+max(xs))/2,top+540/z if LONG else 540,z

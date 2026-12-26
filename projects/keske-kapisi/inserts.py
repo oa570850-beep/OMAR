@@ -21,7 +21,7 @@ def art(p,k=0,s=1):
         [p.line([(-90+i*18,-160),(-110+i*40,-215)],lw=8,col=(.45,.75,1,1)) for i in range(3)]; p.ell(280,-220,44,44,fill=(*BRASS,1),lw=6)
     elif k==1:
         p.line([(-330,200),(0,60),(330,200)],lw=14,col=(.35,.6,.4,1)); 
-        for x,h,col in((-60,250,(.93,.94,.95)),(70,150,BRASS)): p.line([(x-14,150),(x-14,95)],lw=9); p.line([(x+14,150),(x+14,95)],lw=9); p.rr(x-34,150-h*.62,68,h*.36,10,fill=(*col,1),lw=6); p.ell(x,150-h*.62-34,38,40,fill=(.90,.66,.47,1),lw=6); p.ell(x-12,150-h*.62-38,4,5,fill=(*INK,1),lw=0); p.ell(x+12,150-h*.62-38,4,5,fill=(*INK,1),lw=0)
+        for x,h,col in((-60,250,(.93,.94,.95)),(70,150,BRASS)): p.line([(x-14,150),(x-14,95)],lw=9); p.line([(x+14,150),(x+14,95)],lw=9); p.rr(x-34,150-h*.62,68,h*.36,10,fill=(*col,1),lw=6); p.ell(x,150-h*.62-34,38,40,fill=(.98,.97,1,1),lw=6); p.ell(x-12,150-h*.62-38,4,5,fill=(*INK,1),lw=0); p.ell(x+12,150-h*.62-38,4,5,fill=(*INK,1),lw=0)
         p.line([(-28,60),(40,95)],lw=10); p.line([(-74,-22),(-60,-14),(-46,-22)],lw=5); p.line([(58,34),(70,30),(82,34)],lw=5); p.ell(230,-170,52,52,fill=(*BRASS,1),lw=6); [p.line([(230+math.cos(a)*70,-170+math.sin(a)*70),(230+math.cos(a)*98,-170+math.sin(a)*98)],lw=7,col=(*BRASS,1)) for a in [TAU*i/9 for i in range(9)]]
     elif k==2: p.poly([(-130,150),(-130,-30),(0,-140),(130,-30),(130,150)],fill=(*CORAL,1),lw=8); p.rr(-35,40,70,110,4,fill=(*BLUE,1),lw=6); p.rr(-100,-10,50,50,3,fill=(*BRASS,1),lw=5); p.rr(50,-10,50,50,3,fill=(*BRASS,1),lw=5)
     elif k==3: p.smooth([(-120,60),(-60,-90),(60,-90),(120,60),(60,120),(-60,120)],fill=(*TEAL,1),lw=8); p.ell(-40,-10,20,24,fill=(1,1,1,1),lw=5); p.ell(40,-10,20,24,fill=(1,1,1,1),lw=5); p.line([(-50,60),(0,90),(50,60)],lw=8)
@@ -99,7 +99,7 @@ def insert(c,W,H,name,t,p01,mouth=0,emo="neutral"):
 def swap(c,W,H,t,p01,a,b):
     rays(c,W,H,t*9,BLUE,lite(BLUE,.16),18); c.save(); box(c,W,H); glow(c,0,0,520,(1,.92,.6),.9); th=ease(p01)*TAU*1.5
     for k,ph in((a,0),(b,TAU/2)):
-        c.save(); an=th+ph+TAU/2; c.translate(math.cos(an)*340,math.sin(an)*250); c.rotate(math.sin(t*22)*.18); s=1.12+.16*math.sin(an); c.scale(s,s); character(c,k,0,0,emo="shock",mouth=.9,t=t,headonly=True,d=1 if math.cos(an)<0 else -1,soul=b if (k==a) == (p01>.5) else a); c.restore()
+        c.save(); an=th+ph+TAU/2; c.translate(math.cos(an)*340,math.sin(an)*250); c.rotate(math.sin(t*22)*.18); s=(1.12+.16*math.sin(an))*(1 if W>H else 1.55); c.scale(s,s); character(c,k,0,0,emo="shock",mouth=.9,t=t,headonly=True,d=1 if math.cos(an)<0 else -1,soul=b if (k==a) == (p01>.5) else a); c.restore()
     rnd=random.Random(2)
     for i in range(46):
         an=rnd.random()*TAU+t*2; r=(rnd.random()+p01*1.3)%1.3*620; c.save(); c.translate(math.cos(an)*r,math.sin(an)*r); c.rotate(t*5+i); c.set_source_rgb(*[BRASS,CORAL,CREAM,TEAL][i%4]); c.rectangle(-13,-9,26,18); c.fill(); c.restore()
