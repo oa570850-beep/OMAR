@@ -100,9 +100,10 @@ def world(c,s,l,li,it,t):
                 emo={"angry":"worry","shock":"shock" if i%2 else "worry","sad":"sad","happy":"happy","sly":"neutral","worry":"neutral","neutral":emo if emo in("sad","worry") else "neutral"}[l[3]]
                 if (spx-x)*d<0 and (tk or m!="M"): d=-d
             mv=mouth_at(l,it,t) if sp else 0
-            character(c,w,x,d=d,t=t,mouth=mv,emo=emo,soul=soul,talk=sp and it["v0"]<t<it["v1"],walk=walk,seed=sum(map(ord,w)),look=0 if sp else .5)
+            character(c,w,x,d=d,t=t,mouth=mv,emo=emo,soul=soul,talk=sp and it["v0"]<t<it["v1"] and not it.get("think"),walk=walk,seed=sum(map(ord,w)),look=0 if sp else .5)
     c.restore()
 def mouth_at(l,it,t):
+    if it.get("think"): return 0
     e=env(l[0],l[2]); i=int((math.floor(t*12)/12+.02-it["v0"])*FPS); return float(e[i]) if 0<=i<len(e) and t<it["v1"] else 0
 def chunks(s,n):
     w=s.split(); o=[]; cur=[]
@@ -121,8 +122,17 @@ def caption(c,l,it,t):
     dt=(u-a)*(it["v1"]-it["v0"]); k=1+.10*max(0,1-dt/.10) if dt>=0 else 1; col=SOUL[l[1]]; nm=NAME[l[1]]+(f"  ({BED_OF[l[0]+l[1]]} bedeninde)" if l[0]!=l[1] else "")
     if not LONG: x=x.replace("i","İ").upper()
     size=66 if LONG else 92; y=H-92 if LONG else 1350 if l[4]=="M" else 1270
-    c.save(); c.translate(W/2,y); wd=text(c,-9999,0,x,size,(1,1,1),"Baloo",stroke=9,q=1); k*=min(1,(W-70)/wd); c.scale(k,k); text(c,0,0,x,size,(1,1,1),"Baloo",stroke=9 if LONG else 12); c.restore()
+    th=it.get("think"); c.save(); c.translate(W/2,y); wd=text(c,-9999,0,x,size,(1,1,1),"Baloo",stroke=9,q=1); k*=min(1,(W-(170 if th else 70))/wd); c.scale(k,k)
+    if th: # düşünce bulutu
+        p=Pen(c,7); n=max(3,int(wd/110)); q=math.floor(t*6)
+        for a,f in((0,None),(1,1)):
+            for i in range(n+1):
+                for sg in(-1,1): X=-wd/2+wd*i/n; r=58+7*math.sin(i*2.1+sg+q); p.ell(X,sg*26,r+12,r,fill=(1,1,1,1),lw=9 if not a else 0)
+        for X,Y,r in((70,-128,20),(100,-176,13),(120,-216,8)): p.ell(X,Y,r,r,fill=(1,1,1,1),lw=6)
+        text(c,0,0,x,size,(.30,.16,.62),"Baloo")
+    else: text(c,0,0,x,size,(1,1,1),"Baloo",stroke=9 if LONG else 12); c.restore()
     nm=nm.replace("i","İ").upper() if l[0]!=l[1] else nm
+    if th: return
     p=Pen(c,5); tw=_txt(nm,72,INK,"Baloo",0,INK).get_width()/2; yy=y-70 if LONG else y-98; p.rr(W/2-tw/2-22,yy-25,tw+44,50,25,fill=(*col,1),lw=5); text(c,W/2,yy,nm,36,INK,"Baloo")
 from engine import _txt
 BED_OF=dict(bbdz="babasının",dzbb="oğlunun",eldz="ablasının",dzel="kardeşinin")
@@ -163,7 +173,12 @@ def audio(T):
     for it in T:
         d=it["t1"]-it["t0"]
         if it["kind"]=="line":
-            l=M.SCENES[it["s"]]["lines"][it["l"]]; loc=M.SCENES[it["s"]]["loc"]; x,_=sf.read(VOK(l[0],l[2])); x=np.interp(np.arange(0,len(x),V.SR/SR),np.arange(len(x)),x); put(v,x,it["v0"],1.0)
+            l=M.SCENES[it["s"]]["lines"][it["l"]]; loc=M.SCENES[it["s"]]["loc"]; x,_=sf.read(VOK(l[0],l[2])); x=np.interp(np.arange(0,len(x),V.SR/SR),np.arange(len(x)),x)
+            if it.get("think"): # iç ses: hafif yankı
+                y=np.concatenate([x,np.zeros(int(.3*SR))]); z=y.copy()
+                for d_,g_ in((.045,.42),(.09,.30),(.15,.20),(.23,.12)): k_=int(d_*SR); z[k_:]+=y[:-k_]*g_
+                x=z*.85
+            put(v,x,it["v0"],1.0)
             n,g=BED[loc]; 
             if g and (it["l"]==0): 
                 e=[q for q in T if q.get("s")==it["s"] and q["kind"]=="line"][-1]["t1"]; y=clip(n); L=int((e-it["t0"])*SR); y=np.tile(y,L//len(y)+1)[:L].copy(); f=min(L//3,SR//2); y[:f]*=np.linspace(0,1,f); put(bd,y,it["t0"],g)

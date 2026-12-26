@@ -13,7 +13,7 @@
 | `filigran.png` | 150×150 شفافة | العلامة المائية |
 | `karakterler.png` | 1920×1080 | بطاقة الشخصيات |
 | `kapak_uzun.png` | 1280×720 | الصورة المصغّرة للفيديو الطويل |
-| `kapak_kisa.png`، `kapak_kisa2.png` | 1080×1920 | غلافا الريلزين |
+| `kapak_kisa.png`، `kapak_kisa2.png`، `kapak_kisa3.png` | 1080×1920 | أغلفة الريلزات |
 
 ## قواعد العالم الثابتة
 
@@ -27,14 +27,20 @@
 
 الخطوات والنصوص التركية ومواعيد النشر في [`YOUTUBE.md`](YOUTUBE.md).
 
-## أفكار الحلقات التالية
+## القصص التالية
 
-| الطويلة | القصيرة |
-|---|---|
-| Ya Baban Hiç Geri Dönmediyse? (سرّ الأب والباب) | Ya Öğretmeninle Yer Değiştirseydin? |
-| Ya Herkes Seni Bir Günlüğüne Unutsaydı? | Ya Bir Gün Hiç Yalan Söyleyemeseydin? |
-| Ya Bir Günlüğüne Evin En Büyüğü Sen Olsaydın? | Ya Herkes Düşünceni Duysaydı? |
-| Tokmak Kapıya Dönüşmeden Önce Kimdi? | Ya Annenin Bir Gününü Yaşasaydın? |
+لا تتكرّر الفكرة: تبديل الأجساد قصة من قصص كثيرة، ولكل حلقة أمنية مختلفة ينفّذها الباب بطريقة غير متوقّعة.
+
+| الأمنية | ما يحدث | النوع |
+|---|---|---|
+| Keşke zaman dursa! | يتوقف الزمن للجميع إلا دنيز، ثم يشتاق إلى صوت أهله | قصيرة |
+| Keşke hiç yalan söylenmese! | لا أحد يستطيع الكذب يومًا كاملًا، حتى البائع والمدير | قصيرة |
+| Keşke ödevler kendini yapsa! | تصير الواجبات حيّة وتطالب بحقوقها | قصيرة |
+| Keşke kedim konuşsa! | تتكلم القطة، فتكشف أسرار البيت كلّه | قصيرة |
+| Keşke herkes beni unutsa! | تستيقظ إليف فلا يعرفها أحد، وعليها أن تجعل أهلها يتذكّرونها قبل الغروب | طويلة |
+| Keşke dünü tekrar yaşasam! | يعيد Can اليوم نفسه حتى يفهم ما الذي كسر صداقته | طويلة |
+| Keşke hemen büyüsem! | سرّ الأب: مرّ من الباب وعمره عشر سنوات ولم يعد | طويلة |
+| Tokmak eskiden kimdi? | من كان Tokmak قبل أن يصير مقبضًا؟ | طويلة |
 
 ## إعادة الإنتاج
 

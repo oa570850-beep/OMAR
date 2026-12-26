@@ -33,4 +33,13 @@ def thumb():
         character(c,w1,330,y=1640,s=z,d=1,emo="shock",mouth=.9,soul=s1,t=1); character(c,w2,800,y=1640,s=1.75,d=-1,emo="angry",mouth=.7,soul=s2,t=1)
         for i,(l,q,k) in enumerate(((L,190,(1,.93,.35)),("YER DEĞİŞTİRDİM!",128,CREAM))): text(c,540,330+i*170,l,q,k,stroke=16)
         s.write_to_png(K+fn+".png")
-dict(a=lambda:(logo(),sheet_()),b=lambda:(banner(),thumb()))[sys.argv[1]]()
+def thumb3():
+    s,c=new(1080,1920); rays(c,1080,1920,.2,(.42,.24,.72),(.50,.32,.80),16); glow(c,540,1150,800,(1,.85,.55),.55); character(c,"og",250,y=1660,s=1.45,d=1,emo="angry",mouth=.8,t=1); character(c,"dz",770,y=1680,s=1.9,d=-1,emo="shock",mouth=0,t=1)
+    for i,(l,q,k) in enumerate((("DÜŞÜNCEMİ",165,(1,.93,.35)),("HERKES DUYUYOR!",122,CREAM))): text(c,540,230+i*165,l,q,k,stroke=16)
+    p=Pen(c,9)
+    for a in(0,1):
+        for i in range(7):
+            for sg in(-1,1): p.ell(420+i*82,640+sg*44,92,80,fill=(1,1,1,1),lw=11 if not a else 0)
+    for X,Y,r in((770,800,28),(790,858,18)): p.ell(X,Y,r,r,fill=(1,1,1,1),lw=8)
+    text(c,666,640,"Soğana benziyor...",74,(.30,.16,.62),"Baloo"); s.write_to_png(K+"kapak_kisa3.png")
+dict(a=lambda:(logo(),sheet_()),b=lambda:(banner(),thumb()),c=thumb3)[sys.argv[1]]()

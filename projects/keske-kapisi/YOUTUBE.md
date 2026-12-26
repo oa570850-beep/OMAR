@@ -60,15 +60,16 @@ Ya Yer Değiştirseydin? | Kısa Videolar
 
 | اليوم | الفيديو | الملف | الغلاف |
 |---|---|---|---|
-| 1 | ريلز 1: الأخت | `final_short.mp4` | `kapak_kisa.png` |
-| 3 | ريلز 2: الأب | `final_short2.mp4` | `kapak_kisa2.png` |
-| 5 | الحلقة الأولى الطويلة | `final_long.mp4` | `kapak_uzun.png` |
+| 1 | ريلز: الأخت والمزهرية | `final_short.mp4` | `kapak_kisa.png` |
+| 3 | ريلز: الجميع يسمع أفكاري | `final_short3.mp4` | `kapak_kisa3.png` |
+| 5 | الحلقة الأولى الطويلة: الأب وابنه | `final_long.mp4` | `kapak_uzun.png` |
+| 7 | ريلز: إعلان قصير للحلقة الطويلة | `final_short2.mp4` | `kapak_kisa2.png` |
 
-اربط الريلزين بالحلقة الطويلة من خانة **الفيديو ذو الصلة** بعد نشرها. جرّب النشر مساءً بتوقيت تركيا، ثم عدّل الوقت بحسب إحصاءات جمهورك.
+الريلز `final_short2.mp4` يلخّص قصة الحلقة الطويلة نفسها، فاستعمله إعلانًا لها واربطه بها من خانة **الفيديو ذو الصلة**.
 
 ## 6. نصوص الفيديوهات
 
-### ريلز 1
+### ريلز الأخت والمزهرية: `final_short.mp4`
 **العنوان:**
 ```
 Ablamla Yer Değiştirdim! 😱 #shorts
@@ -84,7 +85,7 @@ Vazoyu kim kırdı? Gerçek ortaya çıkınca kapı açıldı. Sen kiminle yer d
 Sen kiminle yer değiştirirdin? 👇
 ```
 
-### ريلز 2
+### إعلان الحلقة الطويلة: `final_short2.mp4`
 **العنوان:**
 ```
 Babamla Yer Değiştirdim ve Sırrını Öğrendim 🥺 #shorts
@@ -98,6 +99,22 @@ Deniz, babasının çekmecesinde ne buldu? Bazı cümleler hiç söylenmez, ta k
 **تعليق مثبّت:**
 ```
 Babana ne söylemek isterdin? ❤️
+```
+
+### ريلز الجميع يسمع أفكاري: `final_short3.mp4`
+**العنوان:**
+```
+Herkes Düşüncemi Duyuyor! 😳 #shorts
+```
+**الوصف:**
+```
+Deniz herkesin düşüncesini duymak istedi. Ama kapı bozuktu ve herkes onunkini duydu!
+
+#KeşkeKapısı #komikanimasyon #animasyon #shorts
+```
+**تعليق مثبّت:**
+```
+Hangi düşünceni kimse duymasın isterdin? 😅
 ```
 
 ### الحلقة الأولى
