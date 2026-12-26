@@ -3,7 +3,7 @@ TITLE = "Ya Babanla Yer Değiştirseydin?"
 PAIR = ("bb", "dz")
 SCENES = [
  dict(loc="salon", cast=dict(bb=(840,1), dz=(1120,-1)), lines=[
-  ("bb","bb","Resim karın doyurmaz! Ders çalış!","angry","C"),
+  ("bb","bb","Resim karın doyurmaz! Kaldır şunu.","angry","C"),
   ("dz","dz","Keşke bir gün benim yerimde olsan!","angry","C"),
   ("tk","tk","Keşke mi? Duydum! Yer değiştirin!","happy","I:tokmak",dict(flash=1))]),
  dict(loc="kitchen", cast=dict(bb=(840,1), dz=(1120,-1)), lines=[

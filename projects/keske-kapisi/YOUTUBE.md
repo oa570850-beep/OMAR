@@ -1,0 +1,130 @@
+# قناة يوتيوب «Keşke Kapısı»: دليل الإنشاء خطوة بخطوة
+
+انسخ النصوص التركية كما هي. الصور كلها في مجلد `kanal/`.
+
+## 1. إنشاء القناة
+
+1. ادخل إلى `youtube.com` بحساب Google المخصّص للقناة، ثم اضغط صورتك واختر **إنشاء قناة**.
+2. **الاسم:**
+```
+Keşke Kapısı
+```
+3. **المعرّف (Handle):** جرّب بالترتيب، وخذ أوّل المتاح:
+```
+KeskeKapisi
+KeskeKapisiTR
+KeskeKapisiCizgi
+```
+
+## 2. الشكل: YouTube Studio ← التخصيص
+
+| الخانة | الملف |
+|---|---|
+| الصورة الشخصية | `logo.png` |
+| صورة البانر | `banner.png` |
+| العلامة المائية (وقت العرض: الفيديو كاملًا) | `filigran.png` |
+
+**وصف القناة:**
+```
+Hiç "keşke onun yerinde olsam" dedin mi? Dikkat et, kapı seni duyabilir.
+
+Keşke Kapısı'nda Deniz, Elif ve ailesi, her bölümde bir dileğin içine düşüyor: beden değiştirmeler, tuhaf kurallar ve gün batımına kadar çözülmesi gereken sırlar. Kapının bekçisi Tokmak ise hiçbir şeyi kolaylaştırmıyor!
+
+🚪 Uzun bölümler ve kısa videolar
+🔔 Abone ol, bir sonraki kapıyı kaçırma.
+```
+
+## 3. الإعدادات: YouTube Studio ← الإعدادات
+
+- **القناة ← المعلومات الأساسية:** البلد: تركيا إن كنت مقيمًا فيها، وإلا فبلدك الحقيقي.
+- **الكلمات المفتاحية:**
+```
+keşke kapısı, çizgi film, animasyon, türkçe animasyon, beden değiştirme, ya olsaydı, aile, komik animasyon, kısa film
+```
+- **الإعدادات التلقائية للتحميل:** اللغة: التركية. الفئة: أفلام ورسوم متحركة (Film ve Animasyon).
+- **أهلية الميزات:** وثّق رقم هاتفك لتتمكّن من رفع الصورة المصغّرة المخصّصة.
+
+### قراران لا بدّ منهما
+
+- **الجمهور (مخصّص للأطفال؟):** القرار لك، لأنه إقرار قانوني. القصص عائلية وأبطالها أطفال، فإن كان جمهورك المقصود هو الأطفال فاختر «نعم». عندها تتوقّف التعليقات والإعلانات المخصّصة. وإن كان جمهورك العائلة والمراهقين فاختر «لا، ليس مخصّصًا للأطفال». وقد يغيّر يوتيوب اختيارك إن رأى خلافه.
+- **المحتوى المعدَّل أو الاصطناعي:** الأصوات مولَّدة بالذكاء الاصطناعي، والرسوم كرتونية غير واقعية. اقرأ السؤال عند الرفع وأجب بصدق.
+
+## 4. قوائم التشغيل
+
+```
+Keşke Kapısı | Tüm Bölümler
+Ya Yer Değiştirseydin? | Kısa Videolar
+```
+
+## 5. ترتيب النشر المقترح
+
+| اليوم | الفيديو | الملف | الغلاف |
+|---|---|---|---|
+| 1 | ريلز 1: الأخت | `final_short.mp4` | `kapak_kisa.png` |
+| 3 | ريلز 2: الأب | `final_short2.mp4` | `kapak_kisa2.png` |
+| 5 | الحلقة الأولى الطويلة | `final_long.mp4` | `kapak_uzun.png` |
+
+اربط الريلزين بالحلقة الطويلة من خانة **الفيديو ذو الصلة** بعد نشرها. جرّب النشر مساءً بتوقيت تركيا، ثم عدّل الوقت بحسب إحصاءات جمهورك.
+
+## 6. نصوص الفيديوهات
+
+### ريلز 1
+**العنوان:**
+```
+Ablamla Yer Değiştirdim! 😱 #shorts
+```
+**الوصف:**
+```
+Vazoyu kim kırdı? Gerçek ortaya çıkınca kapı açıldı. Sen kiminle yer değiştirirdin?
+
+#KeşkeKapısı #animasyon #shorts
+```
+**تعليق مثبّت:**
+```
+Sen kiminle yer değiştirirdin? 👇
+```
+
+### ريلز 2
+**العنوان:**
+```
+Babamla Yer Değiştirdim ve Sırrını Öğrendim 🥺 #shorts
+```
+**الوصف:**
+```
+Deniz, babasının çekmecesinde ne buldu? Bazı cümleler hiç söylenmez, ta ki kapı açılana kadar.
+
+#KeşkeKapısı #babaoğul #animasyon #shorts
+```
+**تعليق مثبّت:**
+```
+Babana ne söylemek isterdin? ❤️
+```
+
+### الحلقة الأولى
+**العنوان:**
+```
+Ya Bir Günlüğüne Babanın Yerine Geçseydin? | Keşke Kapısı 1. Bölüm
+```
+**الوصف:**
+```
+Deniz ve babası aynı anda "keşke" dedi. Şimdi birbirlerinin bedenindeler ve gün batımına kadar, birbirlerine hiç söylemedikleri o cümleyi bulmak zorundalar.
+
+0:00 Keşke
+1:24 Yanlış Beden
+2:05 Babanın Günü
+3:18 Oğlunun Günü
+4:00 Gün Batımı
+4:46 Kapının Altı
+
+Sen bir günlüğüne kimin yerine geçmek isterdin? Yorumlara yaz!
+
+#KeşkeKapısı #çizgifilm #animasyon
+```
+**الوسوم:**
+```
+keşke kapısı, beden değiştirme, çizgi film, animasyon, baba oğul, türkçe animasyon, aile, ya olsaydı
+```
+**تعليق مثبّت:**
+```
+Sence Kemal o kapıdan geçince ne oldu? 👀
+```

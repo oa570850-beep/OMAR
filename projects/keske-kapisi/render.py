@@ -120,7 +120,7 @@ def caption(c,l,it,t):
         a=b
     dt=(u-a)*(it["v1"]-it["v0"]); k=1+.10*max(0,1-dt/.10) if dt>=0 else 1; col=SOUL[l[1]]; nm=NAME[l[1]]+(f"  ({BED_OF[l[0]+l[1]]} bedeninde)" if l[0]!=l[1] else "")
     if not LONG: x=x.replace("i","İ").upper()
-    size=66 if LONG else 92; y=H-92 if LONG else 1270
+    size=66 if LONG else 92; y=H-92 if LONG else 1350 if l[4]=="M" else 1270
     c.save(); c.translate(W/2,y); wd=text(c,-9999,0,x,size,(1,1,1),"Baloo",stroke=9,q=1); k*=min(1,(W-70)/wd); c.scale(k,k); text(c,0,0,x,size,(1,1,1),"Baloo",stroke=9 if LONG else 12); c.restore()
     nm=nm.replace("i","İ").upper() if l[0]!=l[1] else nm
     p=Pen(c,5); tw=_txt(nm,72,INK,"Baloo",0,INK).get_width()/2; yy=y-70 if LONG else y-98; p.rr(W/2-tw/2-22,yy-25,tw+44,50,25,fill=(*col,1),lw=5); text(c,W/2,yy,nm,36,INK,"Baloo")

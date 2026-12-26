@@ -11,15 +11,15 @@ def banner():
     s,c=new(2560,1440); bgd(c,"roof",2560,1440,2.4,960,780); c.set_source_rgba(*INK,.18); c.paint()
     c.save(); c.translate(1280,0); z=.62; c.scale(z,z); gy=930/z  # güvenli alan 1546x423 ortada
     c.restore()
+    door(c,2400,960,t=1,s=.66,emo="happy",mouth=.5)
     for x,w,d,e,m,sc,so in((640,"bb",1,"shock",.6,.62,"dz"),(810,"dz",1,"shock",.7,.62,"bb"),(1775,"el",-1,"sly",0,.62,None),(1975,"an",-1,"neutral",.0,.62,None)): character(c,w,x,y=960,d=d,emo=e,mouth=m,s=sc,soul=so,t=1)
     for x,w,d,e in((300,"pt",1,"angry"),(120,"og",1,"happy"),(2190,"cn",-1,"happy")): character(c,w,x,y=960,d=d,emo=e,mouth=.5,s=.62,t=1)
-    door(c,2400,960,t=1,s=.66,emo="happy",mouth=.5)
     wordmark(c,1310,662,.74); text(c,1310,900,"Dilek tut. Kapıyı aç. Yer değiştir.",46,CREAM,"Baloo",stroke=7); s.write_to_png(K+"banner.png")
 def sheet_():
-    s,c=new(1920,1080); bgd(c,"salon",1920,1080,1,blur=7); 
+    s,c=new(1920,1080); bgd(c,"salon",1920,1080,1,blur=7); door(c,1770,930,t=1,s=.84,emo="happy",mouth=.4)
     for i,(w,e) in enumerate(dict(bb="angry",dz="happy",el="sly",an="happy",pt="angry",og="happy",cn="shock").items()):
-        x=130+i*228; character(c,w,x,y=930,emo=e,t=1,mouth=.5 if e!="sly" else 0,s=.82); p=Pen(c,5); p.rr(x-100,966,200,54,27,fill=(*SOUL[w],1)); text(c,x,993,NAME[w],36 if len(NAME[w])<8 else 30,INK,"Baloo")
-    door(c,1770,930,t=1,s=.84,emo="happy",mouth=.4); p=Pen(c,5); p.rr(1670,966,200,54,27,fill=(*SOUL["tk"],1)); text(c,1770,993,"TOKMAK",38,INK,"Baloo"); wordmark(c,960,100,.42) ; s.write_to_png(K+"karakterler.png")
+        x=142+i*226; character(c,w,x,y=930,emo=e,t=1,mouth=.5 if e!="sly" else 0,s=.76); p=Pen(c,5); p.rr(x-100,966,200,54,27,fill=(*SOUL[w],1)); text(c,x,993,NAME[w],36 if len(NAME[w])<8 else 30,INK,"Baloo")
+    p=Pen(c,5); p.rr(1670,966,200,54,27,fill=(*SOUL["tk"],1)); text(c,1770,993,"TOKMAK",38,INK,"Baloo"); wordmark(c,960,100,.42) ; s.write_to_png(K+"karakterler.png")
 def thumb():
     s,c=new(1280,720); rays(c,1280,720,.2,(.94,.35,.28),(.98,.48,.34),16); glow(c,640,430,560,(1,.9,.5),.75)
     c.save(); c.translate(330,0); character(c,"bb",0,y=985,s=1.15,d=1,emo="shock",mouth=.9,soul="dz",t=1); c.restore(); character(c,"dz",960,y=900,s=1.42,d=-1,emo="angry",mouth=.8,soul="bb",t=1)
@@ -28,7 +28,9 @@ def thumb():
         c.save(); c.translate(652,y); c.scale(sg,1); p.poly([(-95,-20),(30,-20),(30,-52),(98,4),(30,60),(30,28),(-95,28)],fill=(*(SOUL["dz"] if sg>0 else SOUL["bb"]),1)); c.restore()
     for x,l,k in((300,"OĞLU",SOUL["dz"]),(985,"BABASI",SOUL["bb"])): c.save(); c.translate(x,655); c.rotate(-.03); w=text(c,0,-9999,l,84); p.rr(-w/2-30,-56,w+60,108,24,fill=(*k,1),lw=9); text(c,0,0,l,84,INK); c.restore()
     text(c,650,66,"BABAMIN BEDENİNDEYİM!",104,(1,.93,.35),stroke=13); s.write_to_png(K+"kapak_uzun.png")
-    s,c=new(1080,1920); rays(c,1080,1920,.2,(.10,.34,.74),(.16,.42,.82),16); glow(c,540,1050,800,(1,.85,.55),.6); character(c,"el",330,y=1640,s=1.75,d=1,emo="shock",mouth=.9,soul="dz",t=1); character(c,"dz",800,y=1640,s=1.75,d=-1,emo="angry",mouth=.7,soul="el",t=1)
-    for i,(l,z,k) in enumerate((("ABLAMLA",190,(1,.93,.35)),("YER DEĞİŞTİRDİM!",128,CREAM))): text(c,540,330+i*170,l,z,k,stroke=16)
-    s.write_to_png(K+"kapak_kisa.png")
+    for fn,(w1,s1),(w2,s2),L,k1,k2 in(("kapak_kisa",("el","dz"),("dz","el"),"ABLAMLA",(.10,.34,.74),(.16,.42,.82)),("kapak_kisa2",("bb","dz"),("dz","bb"),"BABAMLA",(.90,.34,.26),(.96,.46,.32))):
+        s,c=new(1080,1920); rays(c,1080,1920,.2,k1,k2,16); glow(c,540,1050,800,(1,.85,.55),.6); z=1.75 if w1=="el" else 1.52
+        character(c,w1,330,y=1640,s=z,d=1,emo="shock",mouth=.9,soul=s1,t=1); character(c,w2,800,y=1640,s=1.75,d=-1,emo="angry",mouth=.7,soul=s2,t=1)
+        for i,(l,q,k) in enumerate(((L,190,(1,.93,.35)),("YER DEĞİŞTİRDİM!",128,CREAM))): text(c,540,330+i*170,l,q,k,stroke=16)
+        s.write_to_png(K+fn+".png")
 dict(a=lambda:(logo(),sheet_()),b=lambda:(banner(),thumb()))[sys.argv[1]]()
