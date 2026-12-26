@@ -51,4 +51,9 @@ def thumb4():
     s,c=new(1080,1920); rays(c,1080,1920,.2,(.04,.52,.54),(.08,.62,.62),16); glow(c,540,1100,820,(.8,1,.95),.6); character(c,"dz",235,y=1690,s=1.5,d=1,emo="shock",mouth=.5,t=1); character(c,"ps",690,y=1760,s=2.5,d=-1,emo="sly",mouth=.8,t=1)
     for i,(l,q,k) in enumerate((("KEDİM",210,(1,.93,.35)),("KONUŞUYOR!",165,CREAM))): text(c,540,250+i*185,l,q,k,stroke=17)
     s.write_to_png(K+"kapak_kisa4.png")
-dict(d=thumb4,p=profil,a=lambda:(logo(),sheet_()),b=lambda:(banner(),thumb()),c=thumb3)[sys.argv[1]]()
+def thumb5():
+    s,c=new(1280,720); rays(c,1280,720,.2,(.30,.20,.62),(.38,.27,.72),16); glow(c,930,430,520,(.95,.70,1),.7)
+    for w,x,y,z in(("bb",112,875,.88),("an",322,870,.92),("dz",532,790,.98)): character(c,w,x,y=y,d=1,emo="shock" if w=="dz" else "worry",mouth=.5 if w=="dz" else 0,t=1,s=z); text(c,x+12,{"bb":225,"an":255,"dz":318}[w],"?",120,(1,.93,.35),stroke=11)
+    character(c,"el",945,y=905,d=-1,emo="sad",mouth=.6,t=1,s=1.42)
+    text(c,640,84,"HERKES BENİ UNUTTU!",122,(1,.93,.35),stroke=14); s.write_to_png(K+"kapak_uzun2.png")
+dict(e=thumb5,d=thumb4,p=profil,a=lambda:(logo(),sheet_()),b=lambda:(banner(),thumb()),c=thumb3)[sys.argv[1]]()

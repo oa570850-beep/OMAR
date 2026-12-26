@@ -49,13 +49,14 @@ def watch(c,W,H,t,p01,h):
     rays(c,W,H,t,(.99,.76,.40),(.99,.82,.50)) if h==12 else rays(c,W,H,t*3,(.90,.36,.30),(.96,.46,.36)); box(c,W,H,True); p=Pen(c,10); sh=math.sin(t*46)*9 if h==10 else 0; c.translate(sh,0)
     p.rr(-130,-520,260,1040,30,fill=(.40,.24,.17,1),shade=True); p.ell(0,0,352,352,fill=(*BRASS,1),shade=True); p.ell(0,0,302,302,fill=(*CREAM,1),shade=True)
     for i in range(12): a=TAU*i/12; p.line([(math.sin(a)*262,-math.cos(a)*262),(math.sin(a)*(226 if i%3==0 else 244),-math.cos(a)*(226 if i%3==0 else 244))],lw=14 if i%3==0 else 8)
-    a1,a2=(TAU*7/12,0) if h==12 else (TAU*6.8/12,TAU*50/60)
+    a1,a2=(TAU*6/12,0) if h==1 else (TAU*7/12,0) if h==12 else (TAU*6.8/12,TAU*50/60)
     if h==10: c.set_source_rgba(*CORAL,.4); c.move_to(0,0); c.arc(0,0,262,-TAU/4+a2,-TAU/4+TAU); c.fill()
     a2+=ease(p01)*.12; p.line([(0,0),(math.sin(a1)*140,-math.cos(a1)*140)],lw=24); p.line([(0,0),(math.sin(a2)*214,-math.cos(a2)*214)],lw=16); s=math.floor(t*4)/4*2.2; p.line([(0,0),(math.sin(s)*236,-math.cos(s)*236)],lw=6,col=(*CORAL,1)); p.ell(0,0,18,18,fill=(*CORAL,1),lw=6)
-    p.rr(-165,92,330,84,42,fill=(*INK,1),lw=0); text(c,0,134,"12 SAAT" if h==12 else "10 DAKİKA",62,CREAM)
+    p.rr(-165,92,330,84,42,fill=(*INK,1),lw=0); text(c,0,134,"1 SAAT" if h==1 else "12 SAAT" if h==12 else "10 DAKİKA",62,CREAM)
 def insert(c,W,H,name,t,p01,mouth=0,emo="neutral"):
     c.save(); e=ease(p01*4)
-    if name=="drawing":
+    if name in("f1","f2","f3","borek","corner","photo","plates","bike","watch1","family","sunset","oldphoto"): insert2(c,W,H,name,t,p01)
+    elif name=="drawing":
         table(c,W,H); box(c,W,H,True); p=Pen(c,7); sheet(p,-450,-340,900,640,-.03); c.save(); c.rotate(-.03); art(p,0,1.12); c.restore(); hand(p,-410,300,"dz",1,.35); hand(p,430,310,"dz",-1,-.35)
     elif name=="rule1": plate(c,W,H,t,p01,1,["Gün batımına kadar","yer değiştirirsiniz"],ic_sun)
     elif name=="rule2": plate(c,W,H,t,p01,2,["Kimseye","söyleyemezsiniz"],ic_hush)
@@ -95,6 +96,75 @@ def insert(c,W,H,name,t,p01,mouth=0,emo="neutral"):
     elif name=="msg":
         rays(c,W,H,t,(.93,.42,.50),(.97,.50,.56)); box(c,W,H,True); p=Pen(c,9); c.rotate(.04); hand(p,-40,440,"el",1,.1); p.rr(-300,-480,600,960,56,fill=(.13,.15,.22,1),shade=True); p.rr(-272,-440,544,880,34,fill=(.93,.95,.98,1),lw=4); text(c,0,-380,"Okul Müdürü",56,INK)
         a=ease(p01*4); p.rr(-190,-290,440,240,34,fill=(.55,.85,.62,1),lw=6); text(c,30,-220,"Naber kral!",52,INK,"Baloo"); text(c,30,-130,"Yarın tatil mi olsa?",44,INK,"Baloo",alpha=a); p.rr(-250,0,440,150,34,fill=(1,1,1,1),lw=6); text(c,-30,74,"Elif?!?!",64,CORAL,"Baloo",alpha=ease(p01*4-1.2))
+    c.restore()
+def fam(c,p,a,who=(("bb",-300,.86),("an",-110,.86),("el",95,.95),("dz",290,.95)),y=300,hole="el",t=0,emo="happy"):
+    """aile fotoğrafı; hole kişisi a saydamlığında"""
+    for w,x,s in who:
+        c.push_group(); character(c,w,x,y,d=1 if x<0 else -1,t=t,emo=emo,s=s); c.pop_group_to_source(); c.paint_with_alpha(a if w==hole else 1)
+    if a<.99:
+        x=[q[1] for q in who if q[0]==hole][0]; c.save(); c.set_dash([16,14]); c.set_line_width(6); c.set_source_rgba(1,1,1,.75*(1-a)); c.translate(x,y-300); c.scale(1,1.12); c.arc(0,0,92,0,TAU); c.restore(); c.stroke()
+def photo(c,p,a,t,title="AİLEMİZ",col=BRASS):
+    p.rr(-520,-420,1040,840,20,fill=(*col,1),shade=True); c.save(); p.rr(-470,-370,940,740,8,lw=6); c.rectangle(-470,-370,940,740); c.clip(); grad(c,-470,-370,940,740,(.99,.82,.55),(.93,.56,.44)); fam(c,p,a,t=t,y=345); c.restore(); p.rr(-470,-370,940,740,8,lw=6)
+    p.rr(-170,378,340,70,16,fill=(*CREAM,1),lw=6); text(c,0,413,title,50,INK)
+def borek(p,x,y,s=1,corner=True,rest=True):
+    c=p.c; c.save(); c.translate(x,y); c.scale(s,s); G=(.93,.66,.28)
+    if rest: p.rr(-430,-270,860,540,36,fill=(.42,.45,.55,1),shade=True)
+    for i in range(4):
+        for j in range(3):
+            if (i,j)==(3,0):
+                if not corner: continue
+            elif not rest: continue
+            X,Y=-395+i*200,-238+j*162; p.rr(X,Y,186,148,16,fill=(*mix(G,(.80,.44,.18),((i*7+j*5)%4)/8),1),shade=True,lw=6); [p.ell(X+30+(k*53)%130,Y+28+(k*37)%92,7,4,fill=(*CREAM,1),lw=2) for k in range(7)]
+    c.restore()
+def ic_forget(c,p,t):
+    c.save(); c.translate(0,-50); c.scale(.86,.86); c.push_group(); character(c,"el",0,0,emo="worry",t=t,headonly=True); c.pop_group_to_source(); c.paint_with_alpha(.35+.3*math.sin(t*3)); c.restore(); [text(c,sg*280,-20,"?",230,CORAL,stroke=10) for sg in(-1,1)]
+def ic_name(c,p,t):
+    p.smooth([(-270,-110),(0,-150),(270,-110),(280,30),(40,70),(-10,125),(-40,70),(-280,30)],fill=(*CREAM,1),lw=8); text(c,0,-35,"E _ _ _",120,INK); p.line([(-250,80),(250,-130)],lw=22,col=(*CORAL,1),out=5)
+def ic_call(c,p,t):
+    ic_sun(c,p,t); p.smooth([(150,-150),(260,-170),(370,-150),(375,-60),(270,-40),(215,-5),(215,-42),(150,-60)],fill=(*CREAM,1),lw=7); text(c,262,-104,"Elif!",62,INK)
+def insert2(c,W,H,name,t,p01):
+    p=Pen(c,8); e=ease(p01*4)
+    if name=="f1": plate(c,W,H,t,p01,1,["Seni tanıyan herkes","seni unutur"],ic_forget)
+    elif name=="f2": plate(c,W,H,t,p01,2,["Adını kimseye","söyleyemezsin"],ic_name)
+    elif name=="f3": plate(c,W,H,t,p01,3,["Gün batımından önce","biri adını söylemeli"],ic_call)
+    elif name in("borek","corner"):
+        table(c,W,H,(.72,.50,.32)); box(c,W,H,True)
+        if name=="borek":
+            borek(p,0,30,1.12); k=1+.05*math.sin(t*8); x,y=430,-300; c.save(); c.translate(x,y); c.scale(k,k); p.poly([(40,-60),(-60,30),(-20,34),(-90,96),(8,60),(24,92),(74,-30)],fill=(*CORAL,1)); c.restore(); text(c,520,-395,"KÖŞE!",96,CREAM,stroke=9)
+        else: p.ell(0,20,400,330,fill=(*CREAM,1),shade=True); p.ell(0,20,300,240,lw=5,ink=dark(CREAM,.3)); borek(p,-485,260,1.6,rest=False); p.line([(-560,-190),(-560,260)],lw=26,col=(.80,.84,.90,1),out=6); [p.line([(-600+i*40,-260),(-600+i*40,-170)],lw=12,col=(.80,.84,.90,1),out=5) for i in range(3)]
+        for i in range(3): c.set_source_rgba(1,1,1,.35); c.set_line_width(14); X=-140+i*140; c.move_to(X,-250); c.curve_to(X+40*math.sin(t*3+i),-310,X-40*math.sin(t*3+i),-350,X+20,-420); c.stroke()
+    elif name=="photo": fill(c,W,H,(.80,.60,.45),(.62,.42,.34)); box(c,W,H,True); c.translate(0,-45); c.scale(.9,.9); c.rotate(-.02); photo(c,p,0,t)
+    elif name=="plates":
+        table(c,W,H,(.72,.50,.32)); box(c,W,H,True)
+        for i in range(4):
+            X=-510+i*340; q=i==3
+            if q: glow(c,X,0,300,(1,.95,.6),.6+.2*math.sin(t*5))
+            p.ell(X,0,150,150,fill=(*CREAM,1),shade=True); p.ell(X,0,104,104,lw=5,ink=[BLUE,TEAL,BRASS,CORAL][i]); p.line([(X-150,170),(X+150,170)],lw=14,col=(.80,.84,.90,1),out=5)
+            text(c,X,-250,["Selin","Kemal","Deniz","???"][i],66,CREAM if not q else (1,.93,.35),stroke=8)
+    elif name=="bike":
+        fill(c,W,H,(.99,.80,.50),(.95,.58,.42)); box(c,W,H,True); p.rr(-1500,330,3000,900,0,fill=(.55,.50,.62,1)); d=math.sin(t*7)*5; c.translate(0,d)
+        for X in(-190,230): p.ell(X,240,120,120,lw=16); a=t*6; [p.line([(X,240),(X+math.cos(a+k*TAU/6)*112,240+math.sin(a+k*TAU/6)*112)],lw=4) for k in range(6)]
+        p.line([(-190,240),(-60,60),(150,60),(20,240),(-190,240)],lw=18,col=(*CORAL,1)); p.line([(-60,60),(20,240)],lw=18,col=(*CORAL,1)); p.line([(230,240),(150,60),(130,-20),(200,-40)],lw=16,col=(*CORAL,1))
+        character(c,"cn",-20,190,d=1,t=t,emo="happy",mouth=.5,s=1.35)
+        c.push_group(); character(c,"el",-420,330,d=1,t=t,emo="happy",s=1.45,walk=1); c.pop_group_to_source(); c.paint_with_alpha(.30+.08*math.sin(t*4))
+    elif name=="watch1": watch(c,W,H,t,p01,1)
+    elif name=="family":
+        table(c,W,H); box(c,W,H,True); sheet(p,-500,-370,1000,700,-.02); c.rotate(-.02); p.line([(-460,270),(460,270)],lw=16,col=(.4,.68,.4,1),out=0); p.ell(370,-250,56,56,fill=(*BRASS,1),lw=6)
+        for w,x,h in(("bb",-330,1.15),("an",-130,1.05),("dz",290,.8)):
+            c.save(); c.translate(x,262); c.scale(h,h); top=TOP[w]; [p.line([(q,0),(q,-90)],lw=12) for q in(-22,22)]; p.poly([(-52,-90),(52,-90),(36,-230),(-36,-230)],fill=(*top,1),lw=7); p.line([(-40,-205),(-92,-150)],lw=10); p.line([(40,-205),(92,-150)],lw=10); p.ell(0,-292,60,62,fill=(1,1,1,1),lw=7); [p.ell(q,-296,6,8,fill=(*INK,1),lw=0) for q in(-20,20)]; p.line([(-22,-272),(0,-260),(22,-272)],lw=6); p.smooth([(-60,-310),(-46,-366),(0,-378),(46,-366),(60,-310),(0,-340)],fill=(*HAIR[w][:3],1) if not isinstance(HAIR[w][0],tuple) else (*INK,1),lw=6); c.restore()
+        c.save(); c.set_dash([18,14]); c.set_line_width(7); c.set_source_rgba(*INK,.55); c.arc(85,-30,62,0,TAU); c.stroke(); c.move_to(85,34); c.line_to(85,180); c.stroke(); c.restore(); a=ease(p01*2.2); p.line([(120,-84),(150,-84+70*a),(140,-84+150*a+.1)],lw=16,col=(.86,.22,.14,1),out=0); hand(p,-440,330,"dz",1,.35)
+    elif name=="sunset":
+        fill(c,W,H,(.36,.18,.50),(.98,.50,.30)); box(c,W,H,True); y=40+170*p01; glow(c,0,y,700,(1,.80,.40),.9); p.ell(0,y,210,210,fill=(1,.72,.26,1),lw=0); rnd=random.Random(4); X=-1500
+        while X<1500: w=rnd.uniform(130,240); h=rnd.uniform(60,210); p.rr(X,230-h*.4,w+6,1200,0,fill=(.17,.08,.30,1),lw=0); [p.rr(X+w*.3,270+k*80,26,34,3,fill=(1,.8,.4,1),lw=0) for k in range(2)]; X+=w
+        k=1+.06*math.sin(t*16); c.save(); c.translate(0,-330); c.scale(k,k); text(c,0,0,"SON SANİYELER!",130,CREAM,stroke=12); c.restore()
+    elif name=="oldphoto":
+        table(c,W,H,(.50,.34,.27)); box(c,W,H,True); c.rotate(.03); p.rr(-420,-430,840,900,10,fill=(.96,.90,.76,1),shade=True); c.save(); c.rectangle(-370,-380,740,660); c.clip(); c.push_group(); grad(c,-370,-380,740,660,(.86,.76,.56),(.70,.55,.38)); door(c,235,250,t=0,s=.74); character(c,"dz",-190,240,d=1,emo="happy",s=1.25); character(c,"og",25,240,d=-1,emo="happy",s=.88); c.set_operator(cairo.OPERATOR_HSL_COLOR); c.set_source_rgba(.80,.60,.36,.85); c.paint(); c.pop_group_to_source(); c.paint(); c.restore(); p.rr(-370,-380,740,660,4,lw=7); hand(p,-430,430,"el",1,.35)
+        text(c,0,370,"Kemal ve ...",74,(.40,.26,.20),"Baloo")
+def forget(c,W,H,t,p01,back=False):
+    rays(c,W,H,t*(3 if back else 1),(.30,.22,.48) if not back else BLUE,(.36,.27,.55) if not back else lite(BLUE,.12)); c.save(); box(c,W,H); p=Pen(c,8); a=ease((p01-.12)/.7); a=a if back else 1-a; c.scale(1.02,1.02); photo(c,p,a,t)
+    c.new_path(); rnd=random.Random(3); u=ease((p01-.12)/.7)
+    for i in range(60):
+        q=(rnd.random()+p01*1.2)%1; an=rnd.random()*TAU; r=q*420 if not back else (1-q)*420; c.set_source_rgba(1,.93,.6,(1-q)*min(1,u*6)*(1 if p01<.95 else .3)); c.arc(95+math.cos(an)*r,40+math.sin(an)*r,rnd.uniform(4,11),0,TAU); c.fill()
     c.restore()
 def swap(c,W,H,t,p01,a,b):
     rays(c,W,H,t*9,BLUE,lite(BLUE,.16),18); c.save(); box(c,W,H); glow(c,0,0,520,(1,.92,.6),.9); th=ease(p01)*TAU*1.5

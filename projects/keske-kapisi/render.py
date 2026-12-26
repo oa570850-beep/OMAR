@@ -3,7 +3,7 @@ import sys, json, os, subprocess, re
 from inserts import *
 import soundfile as sf
 import voice as V
-kind=sys.argv[1]; M=__import__("script_"+kind); LONG=kind=="long"
+kind=sys.argv[1]; M=__import__("script_"+kind); LONG=kind.startswith("long")
 W,H=(1920,1080) if LONG else (1080,1920); FPS=24; SR=48000; OUT=f"{H0}/build_{kind}"; os.makedirs(OUT,exist_ok=True)
 def VOK(b,t):
     q=f"{H0}/ses_final/{V.key(b,t)}.wav"; return q if os.path.exists(q) else V.path(b,t)
@@ -25,7 +25,7 @@ def timeline():
             if li==len(s["lines"])-1 and LONG and not ex.get("flash"): post+=.45
             if s.get("end") and li==len(s["lines"])-1: post=1.6 if LONG else .8
             add(pre+d+post,kind="line",s=si,l=li,v0=t+pre,v1=t+pre+d,**ex)
-            if ex.get("flash"): add(2.0 if LONG else 1.15,kind="swap",s=si)
+            if ex.get("flash"): add(2.8 if hasattr(M,"SWAP") else 2.0 if LONG else 1.15,kind="swap",s=si)
         if LONG and si==0: add(2.6,kind="title")
     return T
 def load(): return json.load(open(f"{OUT}/timeline.json"))
@@ -140,6 +140,7 @@ def frame(T,t):
     s=cairo.ImageSurface(cairo.FORMAT_RGB24,W,H); c=cairo.Context(s); it=next((x for x in T if x["t0"]<=t<x["t1"]),T[-1]); p=(t-it["t0"])/(it["t1"]-it["t0"]); cap=None
     if it["kind"]=="title": title(c,W,H,t,p)
     elif it["kind"]=="chapter": chapter(c,W,H,t,p,it["n"],it["name"])
+    elif it["kind"]=="swap" and hasattr(M,"SWAP"): forget(c,W,H,t,p,back=it["s"]>5)
     elif it["kind"]=="swap": swap(c,W,H,t,p,*getattr(M,"PAIR",("bb","dz") if LONG else ("el","dz")))
     else:
         S=M.SCENES[it["s"]]; l=S["lines"][it["l"]]; cap=l
@@ -158,8 +159,8 @@ def frame(T,t):
     s.flush(); return s
 SFX=f"{H0}/../daily-common/sfx_lib/"
 BED=dict(hall=("amb_night",.10),kitchen=("amb_birds",.07),street=("car_idle",.03),roof=("amb_wind",.09),school=("hushed_crowd",.05),office=("rotary_dial",.0),salon=("amb_birds",.03))
-INS=dict(drawing=("paper",.4),doorfar=("creak",.4),rule1=("latch",.45),rule2=("latch",.45),rule3=("latch",.45),milk=("glass_clink",.5),watch12=("alarm_bell",.18),watch10=("alarm_bell",.28),phone=("pop",.5),drawer=("latch",.5),notebook=("paper",.45),carving=("creak",.35),vase=("impact",.6),msg=("ringtone",.22),tokmak=("sparkle",.4))
-KEY={"Dokundum bile!":("lever",.5),"Baba!":("steps_concrete",.35),"Hay aksi!":("pop",.5),"Dün burada kapı yoktu!":("stinger",.25),"Kapının altına bak.":("tension",.16),"Ama o, geri":("stinger",.3),"Geçti. Ama o, geri dönmedi.":("stinger",.30),"İşte, o cümle.":("sparkle",.4),"Bu kapı... Ben bu kapıyı... Hayır, olamaz.":("heartbeat",.5),"Deniz, okuldan aradılar! Resmin yarışmaya katılmış!":("tada",.3),"Kemal! Rapor nerede?":("paper",.5),"Şey... Tokmak! Kapıyı aç!":("steps_wood",.35),"Deniz! Bu ne?":("steps_wood",.35),"Ben bu aileye neden normal diyorum ki?":("pop",.4),"Neden kendine babam diyorsun?":("pop",.45),"Anneciğim mi?":("pop",.45),"Seni seviyorum!":("pop",.4),"Boya parası mı? Ama boyaları annem almıştı.":("heartbeat",.35)}
+INS=dict(f1=("latch",.45),f2=("latch",.45),f3=("latch",.45),borek=("glass_clink",.4),corner=("glass_clink",.4),photo=("tension",.16),plates=("glass_clink",.5),bike=("whoosh",.2),watch1=("alarm_bell",.2),family=("paper",.45),sunset=("alarm_bell",.22),oldphoto=("paper",.45),drawing=("paper",.4),doorfar=("creak",.4),rule1=("latch",.45),rule2=("latch",.45),rule3=("latch",.45),milk=("glass_clink",.5),watch12=("alarm_bell",.18),watch10=("alarm_bell",.28),phone=("pop",.5),drawer=("latch",.5),notebook=("paper",.45),carving=("creak",.35),vase=("impact",.6),msg=("ringtone",.22),tokmak=("sparkle",.4))
+KEY={"Elif!":("steps_concrete",.35),"Elif! Benim kızım Elif!":("heartbeat",.45),"Hâlâ kapının arkasında bekliyor.":("stinger",.30),"Hangi kız? Ben tek çocuktum.":("tension",.16),"Adım... Misafir!":("pop",.45),"Günaydın canım. Sen kimsin?":("pop",.45),"Yarın sunumum var! Beni dinler misiniz?":("steps_wood",.35),"Köşe!":("pop",.4),"Dokundum bile!":("lever",.5),"Baba!":("steps_concrete",.35),"Hay aksi!":("pop",.5),"Dün burada kapı yoktu!":("stinger",.25),"Kapının altına bak.":("tension",.16),"Ama o, geri":("stinger",.3),"Geçti. Ama o, geri dönmedi.":("stinger",.30),"İşte, o cümle.":("sparkle",.4),"Bu kapı... Ben bu kapıyı... Hayır, olamaz.":("heartbeat",.5),"Deniz, okuldan aradılar! Resmin yarışmaya katılmış!":("tada",.3),"Kemal! Rapor nerede?":("paper",.5),"Şey... Tokmak! Kapıyı aç!":("steps_wood",.35),"Deniz! Bu ne?":("steps_wood",.35),"Ben bu aileye neden normal diyorum ki?":("pop",.4),"Neden kendine babam diyorsun?":("pop",.45),"Anneciğim mi?":("pop",.45),"Seni seviyorum!":("pop",.4),"Boya parası mı? Ama boyaları annem almıştı.":("heartbeat",.35)}
 SC={}
 def clip(n):
     if n not in SC:

@@ -65,6 +65,7 @@ Ya Yer Değiştirseydin? | Kısa Videolar
 | 5 | الحلقة الأولى الطويلة: الأب وابنه | `final_long.mp4` | `kapak_uzun.png` |
 | 7 | ريلز: القطة المتكلمة | `final_short4.mp4` | `kapak_kisa4.png` |
 | 9 | ريلز: إعلان قصير للحلقة الطويلة | `final_short2.mp4` | `kapak_kisa2.png` |
+| 12 | الحلقة الثانية الطويلة: الجميع نسي إليف (الصوت قيد الإعداد) | `final_long2.mp4` | `kapak_uzun2.png` |
 
 الريلز `final_short2.mp4` يلخّص قصة الحلقة الطويلة نفسها، فاستعمله إعلانًا لها واربطه بها من خانة **الفيديو ذو الصلة**.
 
@@ -161,4 +162,26 @@ keşke kapısı, beden değiştirme, çizgi film, animasyon, baba oğul, türkç
 **تعليق مثبّت:**
 ```
 Sence Kemal o kapıdan geçince ne oldu? 👀
+```
+
+### الحلقة الثانية: `final_long2.mp4`
+**العنوان:**
+```
+Ya Herkes Seni Unutsaydı? | Keşke Kapısı 2. Bölüm
+```
+**الوصف** (تُضاف أوقات الفصول بعد إخراج الفيديو):
+```
+Elif, "keşke herkes beni unutsa" dedi. Ertesi sabah annesi ona "sen kimsin?" diye sordu. Gün batımına kadar biri adını hatırlamazsa, sonsuza kadar unutulacak!
+
+Seni kim hiç unutmaz? Adını yorumlara yaz!
+
+#KeşkeKapısı #çizgifilm #animasyon
+```
+**الوسوم:**
+```
+keşke kapısı, herkes beni unuttu, çizgi film, animasyon, anne kız, türkçe animasyon, aile, ya olsaydı
+```
+**تعليق مثبّت:**
+```
+Sence fotoğraftaki kız kimdi? 👀
 ```
