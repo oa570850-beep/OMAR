@@ -51,9 +51,37 @@ def thumb4():
     s,c=new(1080,1920); rays(c,1080,1920,.2,(.04,.52,.54),(.08,.62,.62),16); glow(c,540,1100,820,(.8,1,.95),.6); character(c,"dz",235,y=1690,s=1.5,d=1,emo="shock",mouth=.5,t=1); character(c,"ps",690,y=1760,s=2.5,d=-1,emo="sly",mouth=.8,t=1)
     for i,(l,q,k) in enumerate((("KEDİM",210,(1,.93,.35)),("KONUŞUYOR!",165,CREAM))): text(c,540,250+i*185,l,q,k,stroke=17)
     s.write_to_png(K+"kapak_kisa4.png")
+def sticker(c,W,H,draw,w=9,fade=None,halo=(1,1,1)):
+    """çizimi beyaz çıkartma konturu ve gölgeyle basar; fade: x'e göre silinme (x0,x1)"""
+    from PIL import ImageFilter, ImageChops
+    s=cairo.ImageSurface(cairo.FORMAT_ARGB32,W*2,H*2); k=cairo.Context(s); k.scale(2,2); draw(k); s.flush()
+    a=np.ndarray((H*2,W*2,4),np.uint8,s.get_data()).astype(float); al=a[...,3]/255
+    if fade is not None: m=fade(np.arange(W*2)[None,:]/2,np.arange(H*2)[:,None]/2); a*=m[...,None]
+    solid=Image.fromarray(((al>.75)*255).astype(np.uint8)); r=w*4+1; o=solid.filter(ImageFilter.GaussianBlur(w)); o=np.clip((np.asarray(o)/255-.10)*9,0,1)
+    if fade is not None: o=o*m
+    def put(A,col,alpha,dx=0,dy=0):
+        q=np.zeros((H*2,W*2,4),np.uint8); A=A*alpha
+        for n,v in enumerate(col[::-1]): q[...,n]=(A*v*255).astype(np.uint8)
+        q[...,3]=(A*255).astype(np.uint8); z=cairo.ImageSurface.create_for_data(q,cairo.FORMAT_ARGB32,W*2,H*2); c.save(); c.scale(.5,.5); c.set_source_surface(z,dx,dy); c.paint(); c.restore()
+    put(np.asarray(Image.fromarray((o*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(22)))/255,(.10,.02,.25),.55,16,22); put(o,halo,1)
+    q=a.clip(0,255).astype(np.uint8).copy(); z=cairo.ImageSurface.create_for_data(q,cairo.FORMAT_ARGB32,W*2,H*2); c.save(); c.scale(.5,.5); c.set_source_surface(z); c.paint(); c.restore()
 def thumb5():
-    s,c=new(1280,720); rays(c,1280,720,.2,(.30,.20,.62),(.38,.27,.72),16); glow(c,930,430,520,(.95,.70,1),.7)
-    for w,x,y,z in(("bb",112,875,.88),("an",322,870,.92),("dz",532,790,.98)): character(c,w,x,y=y,d=1,emo="shock" if w=="dz" else "worry",mouth=.5 if w=="dz" else 0,t=1,s=z); text(c,x+12,{"bb":225,"an":255,"dz":318}[w],"?",120,(1,.93,.35),stroke=11)
-    character(c,"el",945,y=905,d=-1,emo="sad",mouth=.6,t=1,s=1.42)
-    text(c,640,84,"HERKES BENİ UNUTTU!",122,(1,.93,.35),stroke=14); s.write_to_png(K+"kapak_uzun2.png")
+    W,H=1280,720; s=cairo.ImageSurface(cairo.FORMAT_RGB24,W*2,H*2); c=cairo.Context(s); c.scale(2,2); p=Pen(c,8)
+    # sıcak / soğuk karşıtlığı
+    def side(pts,a,b,cx,cy,r1,r2,n):
+        c.save(); c.move_to(*pts[0]); [c.line_to(*q) for q in pts[1:]]; c.close_path(); c.clip(); g=cairo.RadialGradient(cx,cy,40,cx,cy,820); g.add_color_stop_rgb(0,*a); g.add_color_stop_rgb(1,*b); c.set_source(g); c.paint()
+        for i in range(n): x=TAU*i/n; c.set_source_rgba(*r1,r2); c.move_to(cx,cy); c.line_to(cx+math.cos(x)*1500,cy+math.sin(x)*1500); c.line_to(cx+math.cos(x+TAU/n/2)*1500,cy+math.sin(x+TAU/n/2)*1500); c.fill()
+        c.restore()
+    side([(0,0),(600,0),(500,720),(0,720)],(1,.86,.22),(1,.42,.12),250,400,(1,1,.75),.20,18)
+    side([(600,0),(1280,0),(1280,720),(500,720)],(.10,.78,.95),(.30,.10,.72),900,400,(.75,1,1),.13,20)
+    glow(c,900,400,430,(.75,1,1),.55); p.line([(604,-20),(496,740)],lw=16,col=(1,1,1,1),out=0)
+    sticker(c,W,H,lambda k:character(k,"an",262,y=1190,d=1,emo="shock",mouth=.75,t=1,s=1.62))
+    rnd=random.Random(8); f=lambda x,y:np.clip((1085-x+(y-380)*.10)/150,0,1)*np.ones_like(y+x)
+    sticker(c,W,H,lambda k:character(k,"el",885,y=1035,d=-1,emo="sad",mouth=.95,t=1,s=1.80),fade=f)
+    for i in range(150): # silinen parçalar
+        u=rnd.random(); x=985+u*285; y=rnd.gauss(400,165); r=rnd.uniform(5,17)*(1.15-u*.75); col=rnd.choice([(.86,.30,.14),(.98,.36,.28),(1,.80,.25),(1,1,1),(1,.93,.55)]); c.save(); c.translate(x,y); c.rotate(rnd.random()*TAU); c.set_source_rgba(*col,1-.5*u); c.rectangle(-r,-r,2*r,2*r); c.fill(); c.restore()
+    # balon
+    c.save(); c.translate(292,104); c.rotate(-.05); c.scale(.92,.86); p.smooth([(-270,-60),(-180,-92),(180,-92),(270,-60),(278,40),(190,78),(30,82),(-8,140),(-52,82),(-190,78),(-278,40)],fill=(1,1,1,1),lw=11,k=.13); text(c,0,-6,"SEN KİMSİN?",96,(.90,.10,.22)); c.restore()
+    c.save(); c.translate(598,634); c.rotate(-.025); [text(c,0,0,"BENİ UNUTTULAR!",142,(1,.92,.16),stroke=q) for q in(19,8)]; c.restore()
+    s.flush(); im=Image.fromarray(np.ndarray((H*2,W*2,4),np.uint8,s.get_data())[...,2::-1].copy()).resize((W,H),Image.LANCZOS); im.save(K+"kapak_uzun2.png")
 dict(e=thumb5,d=thumb4,p=profil,a=lambda:(logo(),sheet_()),b=lambda:(banner(),thumb()),c=thumb3)[sys.argv[1]]()
