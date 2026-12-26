@@ -5,7 +5,8 @@ import soundfile as sf
 import voice as V
 kind=sys.argv[1]; M=__import__("script_"+kind); LONG=kind=="long"
 W,H=(1920,1080) if LONG else (1080,1920); FPS=24; SR=48000; OUT=f"{H0}/build_{kind}"; os.makedirs(OUT,exist_ok=True)
-VOK=lambda b,t: V.path(b,t)
+def VOK(b,t):
+    q=f"{H0}/audio/v2/{V.key(b,t)}.wav"; return q if os.path.exists(q) else V.path(b,t)
 def timeline():
     T=[]; t=0; ch=0
     def add(d,**k):
