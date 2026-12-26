@@ -42,4 +42,7 @@ def thumb3():
             for sg in(-1,1): p.ell(420+i*82,640+sg*44,92,80,fill=(1,1,1,1),lw=11 if not a else 0)
     for X,Y,r in((770,800,28),(790,858,18)): p.ell(X,Y,r,r,fill=(1,1,1,1),lw=8)
     text(c,666,640,"Soğana benziyor...",74,(.30,.16,.62),"Baloo"); s.write_to_png(K+"kapak_kisa3.png")
-dict(a=lambda:(logo(),sheet_()),b=lambda:(banner(),thumb()),c=thumb3)[sys.argv[1]]()
+def profil():
+    s,c=new(1600,1600); c.scale(2,2); rays(c,800,800,.1,(.08,.36,.86),(.16,.48,.96),14); glow(c,400,400,430,(1,.90,.50),.9)
+    character(c,"dz",392,y=1032,s=1.92,d=1,emo="happy",mouth=.75,t=.5); s.write_to_png(K+"profil.png")
+dict(p=profil,a=lambda:(logo(),sheet_()),b=lambda:(banner(),thumb()),c=thumb3)[sys.argv[1]]()
