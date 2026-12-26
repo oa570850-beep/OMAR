@@ -8,7 +8,7 @@ import numpy as np, soundfile as sf
 VO=dict(dz=("tr_g",1.16,.7), el=("tr_g",1.0,.55), an=("tr_w",1.02,.45), og=("fr_f1",1.0,.45),
         bb=("dfki",1.0,.6), tk=("tr_m",.80,.8), pt=("dfki",.84,.75), cn=("tr_g",1.32,.75))
 SR=24000; C=os.path.join(H,"audio","lines"); os.makedirs(C,exist_ok=True)
-def key(b,t): return hashlib.md5((repr(VO[b])+t).encode()).hexdigest()[:12]
+def key(b,t): return hashlib.md5((repr(VO.get(b,b))+t).encode()).hexdigest()[:12]
 def path(b,t): return os.path.join(C,key(b,t)+".wav")
 def lines():
     seen={}

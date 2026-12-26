@@ -47,4 +47,8 @@ def thumb3():
 def profil():
     s,c=new(1600,1600); c.scale(2,2); rays(c,800,800,.1,(.08,.36,.86),(.16,.48,.96),14); glow(c,400,400,430,(1,.90,.50),.9)
     character(c,"dz",392,y=1032,s=1.92,d=1,emo="happy",mouth=.75,t=.5); s.write_to_png(K+"profil.png")
-dict(p=profil,a=lambda:(logo(),sheet_()),b=lambda:(banner(),thumb()),c=thumb3)[sys.argv[1]]()
+def thumb4():
+    s,c=new(1080,1920); rays(c,1080,1920,.2,(.04,.52,.54),(.08,.62,.62),16); glow(c,540,1100,820,(.8,1,.95),.6); character(c,"dz",235,y=1690,s=1.5,d=1,emo="shock",mouth=.5,t=1); character(c,"ps",690,y=1760,s=2.5,d=-1,emo="sly",mouth=.8,t=1)
+    for i,(l,q,k) in enumerate((("KEDİM",210,(1,.93,.35)),("KONUŞUYOR!",165,CREAM))): text(c,540,250+i*185,l,q,k,stroke=17)
+    s.write_to_png(K+"kapak_kisa4.png")
+dict(d=thumb4,p=profil,a=lambda:(logo(),sheet_()),b=lambda:(banner(),thumb()),c=thumb3)[sys.argv[1]]()

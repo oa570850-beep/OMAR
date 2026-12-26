@@ -63,7 +63,8 @@ Ya Yer Değiştirseydin? | Kısa Videolar
 | 1 | ريلز: الأخت والمزهرية | `final_short.mp4` | `kapak_kisa.png` |
 | 3 | ريلز: الجميع يسمع أفكاري | `final_short3.mp4` | `kapak_kisa3.png` |
 | 5 | الحلقة الأولى الطويلة: الأب وابنه | `final_long.mp4` | `kapak_uzun.png` |
-| 7 | ريلز: إعلان قصير للحلقة الطويلة | `final_short2.mp4` | `kapak_kisa2.png` |
+| 7 | ريلز: القطة المتكلمة | `final_short4.mp4` | `kapak_kisa4.png` |
+| 9 | ريلز: إعلان قصير للحلقة الطويلة | `final_short2.mp4` | `kapak_kisa2.png` |
 
 الريلز `final_short2.mp4` يلخّص قصة الحلقة الطويلة نفسها، فاستعمله إعلانًا لها واربطه بها من خانة **الفيديو ذو الصلة**.
 
@@ -115,6 +116,22 @@ Deniz herkesin düşüncesini duymak istedi. Ama kapı bozuktu ve herkes onunkin
 **تعليق مثبّت:**
 ```
 Hangi düşünceni kimse duymasın isterdin? 😅
+```
+
+### ريلز القطة المتكلمة: `final_short4.mp4`
+**العنوان:**
+```
+Kedim Konuşmaya Başladı! 🐱 #shorts
+```
+**الوصف:**
+```
+Paşa on yıldır susuyordu. Bir konuştu, evde sır kalmadı!
+
+#KeşkeKapısı #kedi #komikanimasyon #shorts
+```
+**تعليق مثبّت:**
+```
+Senin kedin konuşsa ne anlatırdı? 🐾
 ```
 
 ### الحلقة الأولى

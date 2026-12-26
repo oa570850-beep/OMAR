@@ -6,8 +6,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 H0=os.path.dirname(os.path.abspath(__file__)); TAU=math.tau
 INK=(.11,.02,.34); CREAM=(.99,.95,.86); BLUE=(.10,.33,.72); BRASS=(.93,.68,.22); CORAL=(.94,.40,.32); TEAL=(.09,.55,.55)
 GY=960  # zemin
-SOUL=dict(dz=(1,.60,.16),bb=(.22,.72,.95),el=(.98,.45,.62),an=(.45,.82,.52),tk=(.98,.80,.30),pt=(.80,.80,.85),og=(.78,.62,.95),cn=(.62,.85,.35))
-NAME=dict(dz="DENİZ",bb="BABA",el="ELİF",an="ANNE",tk="TOKMAK",pt="PATRON",og="ÖĞRETMEN",cn="CAN")
+SOUL=dict(dz=(1,.60,.16),bb=(.22,.72,.95),el=(.98,.45,.62),an=(.45,.82,.52),tk=(.98,.80,.30),pt=(.80,.80,.85),og=(.78,.62,.95),cn=(.62,.85,.35),ps=(.78,.74,1))
+NAME=dict(ps="PAŞA",dz="DENİZ",bb="BABA",el="ELİF",an="ANNE",tk="TOKMAK",pt="PATRON",og="ÖĞRETMEN",cn="CAN")
 def mix(a,b,t): return tuple(x+(y-x)*t for x,y in zip(a,b))
 def dark(c,k=.25): return mix(c,INK,k)
 def lite(c,k=.25): return mix(c,(1,1,1),k)
@@ -96,13 +96,13 @@ def glow(c,x,y,r,col,a=.6):
 
 # ---------- karakterler: yuvarlak beyaz kafa, kalın çivit kontur, iri koyu yarı kapalı gözler ----------
 WHITE=(.985,.98,1); LAV=(.74,.72,.90); EYE=(.13,.01,.37)
-SK={k:WHITE for k in("dz","el","an","bb","pt","og","cn")}
+SK={k:WHITE for k in("ps","dz","el","an","bb","pt","og","cn")}
 CH=dict( # bacak, gövde yük., gövde gen., kafa yarı gen./yük.
- dz=(82,142,132,130,124),el=(118,168,136,128,124),an=(165,205,158,122,120),bb=(185,238,192,124,120),pt=(150,255,272,142,130),og=(168,215,160,122,120),cn=(80,138,132,128,120))
+ dz=(82,142,132,130,124),el=(118,168,136,128,124),an=(165,205,158,122,120),bb=(185,238,192,124,120),pt=(150,255,272,142,130),og=(168,215,160,122,120),cn=(80,138,132,128,120),ps=(188,112,150,116,100)) # ps: 188 = puf yüksekliği
 TOP=dict(dz=(1,.72,.12),el=(.95,.30,.28),an=(.16,.62,.44),bb=(.90,.92,.98),pt=(.36,.36,.52),og=(.52,.32,.74),cn=(.22,.60,.92))
 LEG=dict(dz=(.04,.47,.56),el=(.20,.26,.56),an=(.50,.28,.34),bb=(.20,.22,.38),pt=(.24,.24,.40),og=(.28,.20,.42),cn=(.62,.40,.24))
 SHOE=dict(dz=(.90,.24,.24),cn=(.90,.24,.24),el=(.98,.98,1),an=(.34,.16,.24),bb=(.30,.18,.18),pt=(.16,.14,.22),og=(.34,.16,.24))
-HAIR=dict(dz=(.24,.15,.16),el=(.58,.20,.12),an=(.17,.13,.24),bb=(.33,.25,.25),og=(.17,.11,.12),cn=(.86,.46,.14),pt=(.60,.58,.64))
+HAIR=dict(ps=(.45,.46,.60),dz=(.24,.15,.16),el=(.58,.20,.12),an=(.17,.13,.24),bb=(.33,.25,.25),og=(.17,.11,.12),cn=(.86,.46,.14),pt=(.60,.58,.64))
 def head_y(w): l,th,tw,hw,hh=CH[w]; return GY-(l+th+hh-14)
 # el hedefleri: (arka kol, ön kol) gövde genişliği oranında, omuzdan; el biçimi
 POSE=dict(neutral=((-.10,.92,"open"),(.10,.80,"fist")),happy=((-.42,-.40,"open"),(.55,-.46,"open")),angry=((-.12,.72,"fist"),(.62,.10,"point")),worry=((.30,.46,"fist"),(.16,.40,"fist")),shock=((-.52,-.28,"open"),(.58,-.24,"open")),sad=((-.02,1.0,"open"),(.12,.62,"open")),sly=((-.10,.70,"fist"),(.36,-.02,"point")))
@@ -118,7 +118,30 @@ def _hand(p,x,y,r,kind,ang):
         for i in range(3): p.ell(r*.62,-r*.42+i*r*.46,r*.42,r*.30,fill=w,lw=4)
         p.ell(r*.05,-r*.62,r*.46,r*.32,fill=w,lw=4)
     c.restore()
+def _cat(c,x,y,d,t,mouth,emo,talk,look,s,headonly,seed):
+    """Paşa: pufunda oturan kedi"""
+    l,th,tw,hw,hh=CH["ps"]; q=math.floor(t*12)/12; br=math.sin(q*2.2+seed)*2; G=HAIR["ps"]; p=Pen(c,6); c.save(); c.translate(x,y); c.scale(d*s,s); bob=(math.sin(q*9)*2.5-mouth*5) if talk else 0; R=(.80,.16,.28)
+    if not headonly:
+        c.save(); c.scale(1,.16); glow(c,10,0,180,(.10,.04,.16),.8); c.restore(); glow(c,-24,-l-150,210,(.16,.08,.10),.40)
+        for a in(-86,86): p.line([(a,-34),(a*1.12,-4)],lw=17,col=(.50,.30,.20,1),out=4)
+        p.rr(-122,-l+34,244,l-62,34,fill=(*R,1),shade=True); [p.line([(a,-l+62),(a*1.04,-38)],lw=4,col=(*dark(R,.45),1)) for a in(-62,0,62)]; p.rr(-134,-l+4,268,48,24,fill=(*lite(R,.18),1),shade=True); [p.ell(a,-l+30,6,6,fill=(*BRASS,1),lw=3) for a in(-96,-32,32,96)]
+        w=math.sin(q*2.6+seed)*26; T=[(-52,-l-14),(-150,-l-6),(-142+w,-l-140)]; p.line(T,lw=34,col=(*G,1),out=5); p.line([(-141+w*.98,-l-128),(-142+w,-l-140)],lw=34,col=(*WHITE,1),out=0)
+        p.smooth([(-34,-l-th-22+br),(34,-l-th-22+br),(66,-l-62),(76,-l-6),(40,-l+8),(-46,-l+8),(-80,-l-10),(-66,-l-66)],fill=(*G,1),shade=True)
+        p.smooth([(-14,-l-th-4+br),(40,-l-th-4+br),(48,-l-58),(28,-l-20),(-6,-l-24),(-22,-l-60)],fill=(*WHITE,1),lw=0)
+        up=emo in("sly","angry","happy","shock"); lift=(math.sin(q*8)*7*(.4+mouth) if talk else 0)
+        p.line([(2,-l-52),(4,-l-6)],lw=30,col=(*G,1),out=5); p.ell(10,-l,24,14,fill=(*WHITE,1),lw=5)
+        if up: p.line([(50,-l-66),(96,-l-60),(106,-l-104+lift)],lw=28,col=(*G,1),out=5); p.ell(107,-l-112+lift,19,18,fill=(*WHITE,1),lw=5); [p.ell(100+i*8,-l-119+lift+abs(i-1)*2,3,4,fill=(1,.55,.66,1),lw=0) for i in range(3)]
+        else: p.line([(44,-l-52),(46,-l-6)],lw=30,col=(*G,1),out=5); p.ell(52,-l,24,14,fill=(*WHITE,1),lw=5)
+    c.save(); c.translate(6,(-(l+th)-hh+18+br+bob) if not headonly else 0); c.rotate(dict(sad=.07,worry=-.05,sly=.06,shock=-.04).get(emo,0)+(math.sin(q*6)*.02 if talk else 0))
+    tw_=.10 if (q*.9+seed)%2.7<.14 else 0
+    for sg in(-1,1):
+        c.save(); c.translate(sg*hw*.62,-hh*.66); c.rotate(sg*(.20+tw_)+(.25*sg if emo in("sad","worry") else 0)); p.poly([(-36,24),(0,-74),(36,24)],fill=(*G,1),shade=True,lw=7); p.poly([(-18,14),(0,-42),(18,14)],fill=(1,.62,.72,1),lw=0); c.restore()
+    _head(p,"ps",hw,hh,q,mouth,emo,"ps",False,look,seed); c.restore()
+    if not headonly: # papyon
+        Y=-(l+th)+20+br; [p.poly([(8,Y),(8+sg*38,Y-19),(8+sg*38,Y+19)],fill=(*BRASS,1),lw=5) for sg in(-1,1)]; p.ell(8,Y,11,11,fill=(*lite(BRASS,.3),1),lw=5)
+    c.restore()
 def character(c,w,x,y=GY,d=1,t=0,mouth=0,emo="neutral",soul=None,talk=False,walk=0,look=0,s=1.0,headonly=False,seed=0):
+    if w=="ps": return _cat(c,x,y,d,t,mouth,emo,talk,look,s,headonly,seed)
     soul=soul or w; swapped=soul!=w; l,th,tw,hw,hh=CH[w]; q=math.floor(t*12)/12
     br=math.sin(q*2.4+seed)*2.5; bob=(math.sin(q*9)*3+mouth*-7) if talk else 0; hop=abs(math.sin(q*9))*14 if walk else 0
     c.save(); c.translate(x,y-hop); c.scale(d*s,s); p=Pen(c,6); hyp=-(l+th); top=TOP[w]; kid=w in("dz","cn","el"); b=br
@@ -186,7 +209,7 @@ def _head(p,w,hw,hh,q,mouth,emo,soul,swapped,look,seed):
     if w=="og": _hairp(p,[(x-hw*.62,y-hh*1.05) for x,y in _arc(hw*.42,hh*.42,0,330,9)],H,root=(-hw*.6,-hh*1.5),n=6)
     c.new_path(); c.save(); c.scale(hw,hh); c.arc(0,0,1,0,TAU); c.restore() # kafa
     g=cairo.RadialGradient(hw*.20,-hh*.25,hw*.35,hw*.05,-hh*.08,hw*1.18); g.add_color_stop_rgb(0,1,1,1); g.add_color_stop_rgb(.62,*WHITE); g.add_color_stop_rgb(1,*LAV); c.set_source(g); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(7); c.stroke()
-    if w!="el" and w!="an": p.ell(-hw*.99,hh*.14,hw*.13,hh*.16,fill=(*WHITE,1),lw=5,shade=True); 
+    if w not in("el","an","ps"): p.ell(-hw*.99,hh*.14,hw*.13,hh*.16,fill=(*WHITE,1),lw=5,shade=True); 
     # ön saç
     if w=="dz": _hairp(p,P((-1.03,.10),(-1.12,-.22),(-1.06,-.44))+_arc(hw,hh,212,338,8,1.06,.20)+P((.74,-.50),(.52,-.74),(.34,-.44),(.10,-.72),(-.14,-.40),(-.40,-.66),(-.62,-.22),(-.80,-.12)),H,k=.07,root=root,seed=5)
     if w=="el":
@@ -199,6 +222,10 @@ def _head(p,w,hw,hh,q,mouth,emo,soul,swapped,look,seed):
     if w=="cn":
         _hairp(p,P((-1.05,.24),(-1.04,-.30),(-.60,-.42),(-.2,-.30),(-.62,-.12),(-.78,.20)),H,root=root,n=6)
         p.smooth(_arc(hw,hh,198,342,7,1.08)+P((.4,-.46),(-.4,-.46)),fill=(.20,.66,.36,1),shade=True); p.smooth(P((.0,-.50),(.95,-.48),(1.58,-.28),(1.46,-.14),(.7,-.30)),fill=(.14,.52,.28,1),lw=6)
+    if w=="ps": # tüy maskesi, bıyık, burun
+        _hairp(p,_arc(hw,hh,172,368,12,1.0)+P((.80,-.06),(.62,-.44),(.34,-.60),(.20,-.20),(.04,-.60),(-.34,-.52),(-.68,-.24),(-.84,.10)),H,root=(hw*.18,-hh*1.2),seed=11,n=9); [p.line([(hw*(.18+a),-hh*.92),(hw*(.18+a*.8),-hh*.66)],lw=8,col=(*dark(H,.5),1)) for a in(-.20,0,.20)]
+        for sg in(-1,1): [p.line([(fx+sg*hw*.52,hh*(.50+k*.09)),(fx+sg*hw*(1.12 if sg>0 else 1.36),hh*(.42+k*.17))],lw=4) for k in(0,1,2)]
+        p.poly([(fx-hw*.02,hh*.34),(fx+hw*.16,hh*.34),(fx+hw*.07,hh*.44)],fill=(1,.52,.64,1),lw=5)
     # yüz
     ey=hh*.06; dx=hw*.39; er=hw*.205; eh=hh*.275
     bl=((q*1.0+seed*1.7)%3.1)<.13; op=dict(shock=1.0,sly=.52,sad=.62,angry=.60,worry=.78,happy=.84).get(emo,.66); 
