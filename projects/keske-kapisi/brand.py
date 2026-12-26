@@ -8,13 +8,15 @@ def logo():
     s,c=new(800,800); rays(c,800,800,.1,(.08,.42,.46),(.11,.50,.53),12); c.save(); c.translate(400,400); glow(c,0,0,420,(1,.85,.45),.5); c.save(); c.scale(1.18,1.18); door(c,0,560,emo="happy",mouth=0,t=1); c.restore(); c.restore(); s.write_to_png(K+"logo.png")
     s,c=new(150,150,cairo.FORMAT_ARGB32); c.translate(75,66); tokmak(c,0,0,.60,1,0,"happy"); s.write_to_png(K+"filigran.png")
 def banner():
-    s,c=new(2560,1440); bgd(c,"roof",2560,1440,2.4,960,780); c.set_source_rgba(*INK,.18); c.paint()
-    c.save(); c.translate(1280,0); z=.62; c.scale(z,z); gy=930/z  # güvenli alan 1546x423 ortada
-    c.restore()
-    door(c,2400,960,t=1,s=.66,emo="happy",mouth=.5)
-    for x,w,d,e,m,sc,so in((640,"bb",1,"shock",.6,.62,"dz"),(810,"dz",1,"shock",.7,.62,"bb"),(1775,"el",-1,"sly",0,.62,None),(1975,"an",-1,"neutral",.0,.62,None)): character(c,w,x,y=960,d=d,emo=e,mouth=m,s=sc,soul=so,t=1)
-    for x,w,d,e in((300,"pt",1,"angry"),(120,"og",1,"happy"),(2190,"cn",-1,"happy")): character(c,w,x,y=960,d=d,emo=e,mouth=.5,s=.62,t=1)
-    wordmark(c,1310,662,.74); text(c,1310,900,"Dilek tut. Kapıyı aç. Yer değiştir.",46,CREAM,"Baloo",stroke=7); s.write_to_png(K+"banner.png")
+    s,c=new(2560,1440); rays(c,2560,1440,.1,(.08,.36,.86),(.16,.48,.96),22); glow(c,1280,720,1000,(.62,.86,1),.75)
+    rnd=random.Random(6); p=Pen(c,7)
+    for i in range(70): # yıldızlar, konfeti
+        x,y=rnd.uniform(0,2560),rnd.uniform(20,470); r=rnd.uniform(5,13); c.save(); c.translate(x,y); c.rotate(rnd.random()*3); c.set_source_rgba(*[BRASS,CORAL,CREAM,(.45,.85,.80)][i%4],.9); c.rectangle(-r,-r*.6,r*2,r*1.2); c.fill(); c.restore()
+    p.smooth([(-200,985),(400,935),(1280,915),(2160,935),(2760,985),(2760,1600),(-200,1600)],fill=(.36,.20,.66,1),lw=9,k=.16)
+    p.smooth([(-200,1130),(700,1060),(1280,1050),(1860,1060),(2760,1130),(2760,1600),(-200,1600)],fill=(.29,.14,.57,1),lw=0,k=.16)
+    door(c,2395,972,t=1,s=.66,emo="happy",mouth=.5)
+    for x,w,d,e,m in((135,"og",1,"happy",.5),(325,"pt",1,"neutral",.5),(2212,"cn",-1,"happy",.5),(690,"bb",1,"happy",.6),(880,"dz",1,"happy",.75),(1890,"an",-1,"happy",.4),(1715,"el",-1,"sly",0)): character(c,w,x,y=962,d=d,emo=e,mouth=m,s=.62,t=.5)
+    wordmark(c,1298,655,.74); text(c,1298,893,"Dilek tut. Kapıyı aç. Hazır ol!",50,CREAM,"Baloo",stroke=8); s.write_to_png(K+"banner.png")
 def sheet_():
     s,c=new(1920,1080); bgd(c,"salon",1920,1080,1,blur=7); door(c,1770,930,t=1,s=.84,emo="happy",mouth=.4)
     for i,(w,e) in enumerate(dict(bb="angry",dz="happy",el="sly",an="happy",pt="angry",og="happy",cn="shock").items()):
