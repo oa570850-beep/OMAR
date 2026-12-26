@@ -66,6 +66,7 @@ Ya Yer Değiştirseydin? | Kısa Videolar
 | 7 | ريلز: القطة المتكلمة | `final_short4.mp4` | `kapak_kisa4.png` |
 | 9 | ريلز: إعلان قصير للحلقة الطويلة | `final_short2.mp4` | `kapak_kisa2.png` |
 | 12 | الحلقة الثانية الطويلة: الجميع نسي إليف | `final_long2.mp4` | `kapak_uzun2.png` |
+| 14 | ريلز: الجار الغاضب (أسلوب «أنت») | `final_short5.mp4` | `kapak_kisa5.png` |
 
 الريلز `final_short2.mp4` يلخّص قصة الحلقة الطويلة نفسها، فاستعمله إعلانًا لها واربطه بها من خانة **الفيديو ذو الصلة**.
 
@@ -133,6 +134,22 @@ Paşa on yıldır susuyordu. Bir konuştu, evde sır kalmadı!
 **تعليق مثبّت:**
 ```
 Senin kedin konuşsa ne anlatırdı? 🐾
+```
+
+### ريلز الجار الغاضب: `final_short5.mp4`
+**العنوان:**
+```
+Huysuz Komşunun Bedeninde Uyandın! 😱 #shorts
+```
+**الوصف:**
+```
+Bütün mahalle ondan korkuyordu. Ama evindeki on iki top başka bir şey anlatıyordu.
+
+#KeşkeKapısı #animasyon #komşu #shorts
+```
+**تعليق مثبّت:**
+```
+Sen hangi komşunun kapısını çalardın? 🚪
 ```
 
 ### الحلقة الأولى

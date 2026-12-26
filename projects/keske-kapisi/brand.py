@@ -84,4 +84,12 @@ def thumb5():
     c.save(); c.translate(292,104); c.rotate(-.05); c.scale(.92,.86); p.smooth([(-270,-60),(-180,-92),(180,-92),(270,-60),(278,40),(190,78),(30,82),(-8,140),(-52,82),(-190,78),(-278,40)],fill=(1,1,1,1),lw=11,k=.13); text(c,0,-6,"SEN KİMSİN?",96,(.90,.10,.22)); c.restore()
     c.save(); c.translate(598,634); c.rotate(-.025); [text(c,0,0,"BENİ UNUTTULAR!",142,(1,.92,.16),stroke=q) for q in(19,8)]; c.restore()
     s.flush(); im=Image.fromarray(np.ndarray((H*2,W*2,4),np.uint8,s.get_data())[...,2::-1].copy()).resize((W,H),Image.LANCZOS); im.save(K+"kapak_uzun2.png")
-dict(e=thumb5,d=thumb4,p=profil,a=lambda:(logo(),sheet_()),b=lambda:(banner(),thumb()),c=thumb3)[sys.argv[1]]()
+def thumb6():
+    W,H=1080,1920; s=cairo.ImageSurface(cairo.FORMAT_RGB24,W*2,H*2); c=cairo.Context(s); c.scale(2,2); rays(c,W,H,.2,(1,.52,.14),(1,.70,.20),18); glow(c,540,1000,820,(1,.96,.55),.8)
+    c.save(); c.translate(0,1590); c.rectangle(0,0,W,400); c.set_source_rgb(.20,.10,.42); c.fill(); c.restore()
+    sticker(c,W,H,lambda k:character(k,"rz",545,y=1905,d=1,emo="shock",mouth=.6,t=1,s=2.15),w=11)
+    for x,y,r,k in((150,1610,135,0),(925,1650,150,1),(545,1770,140,2)): sticker(c,W,H,lambda q:ball(Pen(q,8),x,y,r,BALLC[k*3+(k>0)],k!=1,.3+k,k),w=7)
+    c.translate(540,250); c.rotate(-.03)
+    for i,(l,q,k) in enumerate((("BU YAŞLI ADAM",138,(1,1,1)),("BENİM!",270,(1,.92,.16)))): [text(c,0,i*215,l,q,k,stroke=w_) for w_ in(20,8)]
+    s.flush(); Image.fromarray(np.ndarray((H*2,W*2,4),np.uint8,s.get_data())[...,2::-1].copy()).resize((W,H),Image.LANCZOS).save(K+"kapak_kisa5.png")
+dict(f=thumb6,e=thumb5,d=thumb4,p=profil,a=lambda:(logo(),sheet_()),b=lambda:(banner(),thumb()),c=thumb3)[sys.argv[1]]()

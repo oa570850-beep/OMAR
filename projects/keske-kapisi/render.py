@@ -43,7 +43,7 @@ def seg(l,it):
     return it["v1"]-it["v0"]>3.3 and l[4]=="C"
 def doorx(s): return 1250 if s["loc"]=="hall" else s.get("door",1560)
 def cam_for(s,l,t,it,li):
-    cast=s["cast"]; m=l[4]; who=l[0]; f=1 if LONG else 1.0
+    cast=s["cast"]; m=l[4]; who=(l[5] if len(l)>5 else {}).get("f",l[0]); f=1 if LONG else 1.0
     vis=[k for k in cast if li>=s.get("late",{}).get(k,0)]
     def face(w,z):
         if w=="tk": return doorx(s)+0,GY-KN+30,(3.1 if LONG else 3.3)
@@ -99,6 +99,7 @@ def world(c,s,l,li,it,t):
             if not sp:
                 emo={"angry":"worry","shock":"shock" if i%2 else "worry","sad":"sad","happy":"happy","sly":"neutral","worry":"neutral","neutral":emo if emo in("sad","worry") else "neutral"}[l[3]]
                 if (spx-x)*d<0 and (tk or m!="M"): d=-d
+            if it.get("f")==w: emo=l[3]; d=s["cast"][w][1]
             mv=mouth_at(l,it,t) if sp else 0
             character(c,w,x,d=d,t=t,mouth=mv,emo=emo,soul=soul,talk=sp and it["v0"]<t<it["v1"] and not it.get("think"),walk=walk,seed=sum(map(ord,w)),look=0 if sp else .5)
     c.restore()
@@ -132,7 +133,7 @@ def caption(c,l,it,t):
         text(c,0,0,x,size,(.30,.16,.62),"Baloo")
     else: text(c,0,0,x,size,(1,1,1),"Baloo",stroke=9 if LONG else 12); c.restore()
     nm=nm.replace("i","İ").upper() if l[0]!=l[1] else nm
-    if th: return
+    if th or not nm: return
     p=Pen(c,5); tw=_txt(nm,72,INK,"Baloo",0,INK).get_width()/2; yy=y-70 if LONG else y-98; p.rr(W/2-tw/2-22,yy-25,tw+44,50,25,fill=(*col,1),lw=5); text(c,W/2,yy,nm,36,INK,"Baloo")
 from engine import _txt
 BED_OF=dict(bbdz="babasının",dzbb="oğlunun",eldz="ablasının",dzel="kardeşinin")
@@ -158,8 +159,8 @@ def frame(T,t):
     if t>T[-1]["t1"]-.5: c.set_source_rgba(0,0,0,ease((t-T[-1]["t1"]+.5)/.5)); c.paint()
     s.flush(); return s
 SFX=f"{H0}/../daily-common/sfx_lib/"
-BED=dict(hall=("amb_night",.10),kitchen=("amb_birds",.07),street=("car_idle",.03),roof=("amb_wind",.09),school=("hushed_crowd",.05),office=("rotary_dial",.0),salon=("amb_birds",.03))
-INS=dict(f1=("latch",.45),f2=("latch",.45),f3=("latch",.45),borek=("glass_clink",.4),corner=("glass_clink",.4),photo=("tension",.16),plates=("glass_clink",.5),bike=("whoosh",.2),watch1=("alarm_bell",.2),family=("paper",.45),sunset=("alarm_bell",.22),oldphoto=("paper",.45),drawing=("paper",.4),doorfar=("creak",.4),rule1=("latch",.45),rule2=("latch",.45),rule3=("latch",.45),milk=("glass_clink",.5),watch12=("alarm_bell",.18),watch10=("alarm_bell",.28),phone=("pop",.5),drawer=("latch",.5),notebook=("paper",.45),carving=("creak",.35),vase=("impact",.6),msg=("ringtone",.22),tokmak=("sparkle",.4))
+BED=dict(oda=("amb_wind",.05),hall=("amb_night",.10),kitchen=("amb_birds",.07),street=("car_idle",.03),roof=("amb_wind",.09),school=("hushed_crowd",.05),office=("rotary_dial",.0),salon=("amb_birds",.03))
+INS=dict(povball=("heartbeat",.5),plate=("creak",.35),shelf=("latch",.4),patch=("pop",.4),note=("paper",.45),tea=("glass_clink",.5),cal1=("paper",.4),cal2=("paper",.4),cal3=("scroll",.35),write=("paper",.4),dawn=("stinger",.28),balls=("creak",.35),f1=("latch",.45),f2=("latch",.45),f3=("latch",.45),borek=("glass_clink",.4),corner=("glass_clink",.4),photo=("tension",.16),plates=("glass_clink",.5),bike=("whoosh",.2),watch1=("alarm_bell",.2),family=("paper",.45),sunset=("alarm_bell",.22),oldphoto=("paper",.45),drawing=("paper",.4),doorfar=("creak",.4),rule1=("latch",.45),rule2=("latch",.45),rule3=("latch",.45),milk=("glass_clink",.5),watch12=("alarm_bell",.18),watch10=("alarm_bell",.28),phone=("pop",.5),drawer=("latch",.5),notebook=("paper",.45),carving=("creak",.35),vase=("impact",.6),msg=("ringtone",.22),tokmak=("sparkle",.4))
 KEY={"Elif!":("steps_concrete",.35),"Elif! Benim kızım Elif!":("heartbeat",.45),"Hâlâ kapının arkasında bekliyor.":("stinger",.30),"Hangi kız? Ben tek çocuktum.":("tension",.16),"Adım... Misafir!":("pop",.45),"Günaydın canım. Sen kimsin?":("pop",.45),"Yarın sunumum var! Beni dinler misiniz?":("steps_wood",.35),"Köşe!":("pop",.4),"Dokundum bile!":("lever",.5),"Baba!":("steps_concrete",.35),"Hay aksi!":("pop",.5),"Dün burada kapı yoktu!":("stinger",.25),"Kapının altına bak.":("tension",.16),"Ama o, geri":("stinger",.3),"Geçti. Ama o, geri dönmedi.":("stinger",.30),"İşte, o cümle.":("sparkle",.4),"Bu kapı... Ben bu kapıyı... Hayır, olamaz.":("heartbeat",.5),"Deniz, okuldan aradılar! Resmin yarışmaya katılmış!":("tada",.3),"Kemal! Rapor nerede?":("paper",.5),"Şey... Tokmak! Kapıyı aç!":("steps_wood",.35),"Deniz! Bu ne?":("steps_wood",.35),"Ben bu aileye neden normal diyorum ki?":("pop",.4),"Neden kendine babam diyorsun?":("pop",.45),"Anneciğim mi?":("pop",.45),"Seni seviyorum!":("pop",.4),"Boya parası mı? Ama boyaları annem almıştı.":("heartbeat",.35)}
 SC={}
 def clip(n):
