@@ -65,7 +65,7 @@ Ya Yer Değiştirseydin? | Kısa Videolar
 | 5 | الحلقة الأولى الطويلة: الأب وابنه | `final_long.mp4` | `kapak_uzun.png` |
 | 7 | ريلز: القطة المتكلمة | `final_short4.mp4` | `kapak_kisa4.png` |
 | 9 | ريلز: إعلان قصير للحلقة الطويلة | `final_short2.mp4` | `kapak_kisa2.png` |
-| 12 | الحلقة الثانية الطويلة: الجميع نسي إليف (الصوت قيد الإعداد) | `final_long2.mp4` | `kapak_uzun2.png` |
+| 12 | الحلقة الثانية الطويلة: الجميع نسي إليف | `final_long2.mp4` | `kapak_uzun2.png` |
 
 الريلز `final_short2.mp4` يلخّص قصة الحلقة الطويلة نفسها، فاستعمله إعلانًا لها واربطه بها من خانة **الفيديو ذو الصلة**.
 
@@ -169,9 +169,16 @@ Sence Kemal o kapıdan geçince ne oldu? 👀
 ```
 Ya Herkes Seni Unutsaydı? | Keşke Kapısı 2. Bölüm
 ```
-**الوصف** (تُضاف أوقات الفصول بعد إخراج الفيديو):
+**الوصف:**
 ```
 Elif, "keşke herkes beni unutsa" dedi. Ertesi sabah annesi ona "sen kimsin?" diye sordu. Gün batımına kadar biri adını hatırlamazsa, sonsuza kadar unutulacak!
+
+0:00 Keşke
+1:14 Harika Sabah
+2:05 Listede Yok
+2:53 Boş Tabak
+3:42 Kırmızı Kalem
+4:26 Köşe
 
 Seni kim hiç unutmaz? Adını yorumlara yaz!
 

@@ -61,7 +61,7 @@ SCENES = [
   ("el","el","Can, benim! Sana bisiklete binmeyi ben öğrettim!","worry","C"),
   ("cn","cn","Sen mi? Ben kendim öğrendim sanıyordum.","shock","C"),
   ("cn","cn","Ama biri arkamdan tutuyordu. Korkma, bırakmam, diyordu.","neutral","I:bike"),
-  ("el","el","Kimdi o?","sad","C"),
+  ("el","el","Peki, o kişi kimdi?","sad","C"),
   ("cn","cn","Bilmiyorum. Yüzünü hatırlamıyorum. Ama sesi içimi ısıtıyor.","sad","C"),
   ("tk","tk","Bir saat kaldı küçük hanım!","shock","I:watch1"),
   ("el","el","Kimse benden bir şey istemesin demiştim.","sad","C"),
