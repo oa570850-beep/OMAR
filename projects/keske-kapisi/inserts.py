@@ -34,7 +34,7 @@ def hand(p,x,y,w,flip=1,r=0):
 def plate(c,W,H,t,p01,n,title,icon):
     fill(c,W,H,dark(BLUE,.1),dark(BLUE,.5)); box(c,W,H,True); p=Pen(c,8); k=1+.03*(1-ease(p01*5)); c.scale(k,k)
     p.rr(-520,-400,1040,800,60,fill=(*BRASS,1),shade=True); p.rr(-484,-364,968,728,40,lw=6,ink=dark(BRASS,.5)); [p.ell(x,y,17,17,fill=(*dark(BRASS,.2),1),lw=5) for x in(-450,450) for y in(-330,330)]
-    text(c,0,-285,f"KURAL {n}",96,INK); c.save(); c.translate(0,-10); a=ease(p01*3); c.scale(a,a); icon(c,p,t); c.restore()
+    text(c,0,-285,f"KURAL {n}",96,INK); c.save(); c.translate(0,-10); a=max(.05,ease(p01*3)); c.scale(a,a); icon(c,p,t); c.restore()
     for i,l in enumerate(title): text(c,0,212+i*76,l,70,dark((.5,.2,.1),.3),alpha=ease(p01*3-.4*i))
 def ic_sun(c,p,t):
     for i in range(12): a=TAU*i/12+t*.5; p.line([(math.cos(a)*112,-30+math.sin(a)*112),(math.cos(a)*150,-30+math.sin(a)*150)],lw=16,col=(*CORAL,1),out=4)
