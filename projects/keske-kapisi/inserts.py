@@ -1,7 +1,7 @@
 """Ayrıntı çekimleri, bölüm kartları, beden değiştirme geçişi ve logo."""
 from engine import *
 def box(c,W,H,ins=False):
-    c.translate(W/2,H/2-(62 if ins and W>H else 0)); k=min(W/1200,H/1000)*(.88 if ins and W>H else 1); c.scale(k,k); return k
+    c.translate(W/2,H/2-((62 if W>H else 250) if ins else 0)); k=min(W/1200,H/1000)*((.88 if W>H else 1.08) if ins else 1); c.scale(k,k); return k
 def fill(c,W,H,a,b): grad(c,0,0,W,H,a,b)
 def rays(c,W,H,t,a,b,n=14):
     c.set_source_rgb(*a); c.paint(); c.save(); c.translate(W/2,H/2); c.set_source_rgb(*b); R=math.hypot(W,H)
@@ -28,7 +28,7 @@ def art(p,k=0,s=1):
     c.restore()
 def hand(p,x,y,w,flip=1,r=0):
     c=p.c; c.save(); c.translate(x,y); c.rotate(r); c.scale(flip,1); sk=(*SK[w],1); top=TOP[w]
-    p.line([(0,40),(0,420)],lw=130,col=(*top,1),out=7); p.rr(-78,40,156,46,16,fill=(*dark(top,.12),1),lw=7); p.smooth([(-66,50),(-74,-40),(-30,-84),(44,-78),(72,-20),(62,50)],fill=sk,shade=True,lw=7)
+    p.line([(0,40),(0,1500)],lw=130,col=(*top,1),out=7); p.rr(-78,40,156,46,16,fill=(*dark(top,.12),1),lw=7); p.smooth([(-66,50),(-74,-40),(-30,-84),(44,-78),(72,-20),(62,50)],fill=sk,shade=True,lw=7)
     for i in range(3): p.line([(-22+i*32,-78+abs(i-1)*8),(-20+i*32,-40)],lw=6)
     p.smooth([(-70,0),(-112,-46),(-92,-76),(-48,-34)],fill=sk,lw=7); c.restore()
 def plate(c,W,H,t,p01,n,title,icon):

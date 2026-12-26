@@ -129,7 +129,7 @@ def frame(T,t):
     s=cairo.ImageSurface(cairo.FORMAT_RGB24,W,H); c=cairo.Context(s); it=next((x for x in T if x["t0"]<=t<x["t1"]),T[-1]); p=(t-it["t0"])/(it["t1"]-it["t0"]); cap=None
     if it["kind"]=="title": title(c,W,H,t,p)
     elif it["kind"]=="chapter": chapter(c,W,H,t,p,it["n"],it["name"])
-    elif it["kind"]=="swap": swap(c,W,H,t,p,*(("bb","dz") if LONG else ("el","dz")))
+    elif it["kind"]=="swap": swap(c,W,H,t,p,*getattr(M,"PAIR",("bb","dz") if LONG else ("el","dz")))
     else:
         S=M.SCENES[it["s"]]; l=S["lines"][it["l"]]; cap=l
         if l[4].startswith("I:") and l[4] not in("I:doorfar","I:tokmak"): insert(c,W,H,l[4][2:],t,p)

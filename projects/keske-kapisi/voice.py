@@ -11,9 +11,8 @@ SR=24000; C=os.path.join(H,"audio","lines"); os.makedirs(C,exist_ok=True)
 def key(b,t): return hashlib.md5((repr(VO[b])+t).encode()).hexdigest()[:12]
 def path(b,t): return os.path.join(C,key(b,t)+".wav")
 def lines():
-    import script_long, script_short
     seen={}
-    for M in (script_short,script_long):
+    for M in [__import__('script_'+k) for k in os.environ.get('EPS','short,short2,long').split(',')]:
         for s in M.SCENES:
             for l in s["lines"]: seen[path(l[0],l[2])]=(l[0],l[2])
     return seen
