@@ -619,4 +619,7 @@ LANG.de = {
 "أمسك العابس": "Fang den Griesgram",
 "المس العابسين بسرعة، والذهبي بثلاث نقاط. لا تلمس أصدقاءك!": "Tippe die Griesgrame schnell an, der goldene bringt drei Punkte. Tippe nicht deine Freunde an!",
 "مركزك في السباق: {0}": "Dein Platz im Rennen: {0}",
+"معك أداة! اضغط الزر البنفسجي لتستعملها.": "Du hast ein Extra! Drücke den lila Knopf, um es zu benutzen.",
+"صاروخ قادم من: {0}": "Rakete im Anflug von: {0}",
+"أصابك برق من: {0}": "Blitz abbekommen von: {0}",
 };

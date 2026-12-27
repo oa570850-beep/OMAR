@@ -47,8 +47,12 @@ async function spriteOf(c, wear) {
 // ===== الشاشة =====
 const cv = $('cv'), g = cv.getContext('2d'), FW = 400, INK = '#120c10';
 let S = 1, VW = 400, VH = 720, ox = 0; // كل القياسات بوحدة واحدة: عرض الهاتف ٤٠٠. FW ساحة السلة والفقاعات، وox إزاحتها عن الحافة
+// سباق السيارات بالعرض دائمًا: إن كان الهاتف قائمًا أدرنا اللعبة كلها ربع دورة، فلا حاجة إلى إذن من النظام ولا إلى فتح قفل الدوران
+let turned = false;
+const spot = e => turned ? [e.clientY / S, (innerWidth - e.clientX) / S] : [e.clientX / S, e.clientY / S];
 function resize() {
-  const w = innerWidth || 400, h = innerHeight || 720, d = Math.min(devicePixelRatio || 1, 2);
+  let w = innerWidth || 400, h = innerHeight || 720; turned = G?.id === 'gp' && h > w && matchMedia('(any-pointer:coarse)').matches; const P = $('play'); P.classList.toggle('turn', turned); if (turned) [w, h] = [h, w]; P.style.width = turned ? w + 'px' : ''; P.style.height = turned ? h + 'px' : '';
+  const d = Math.min(devicePixelRatio || 1, 2);
   S = Math.min(h / 720, w / FW); VW = w / S; VH = h / S; ox = (VW - FW) / 2; cv.width = w * d; cv.height = h * d; g.setTransform(S * d, 0, 0, S * d, 0, 0);
 }
 
@@ -172,17 +176,17 @@ function draw() { g.lineCap = g.lineJoin = 'round'; if (G) { g.save(); PLAY[G.id
 // ===== الواجهة =====
 function playMode(m) {
   mode = m; $('play').hidden = m === 'off'; $('play').classList.toggle('free', !!G?.lv.free); $('play').classList.toggle('race', !!G?.race && m !== 'off'); $('jPause').hidden = m !== 'pause'; $('over').hidden = m !== 'over'; $('bPause').hidden = m !== 'play';
-  if (G) $('play').dataset.g = G.id; hitDraw(); if (m !== 'play') $('toast').className = ''; if (m === 'pause') $('jHow').textContent = G.lv.game.how; if (m === 'off') G = null; if (m === 'play') { resize(); lag = 0; } else { keys = {}; fingers.clear(); }
+  if (G) $('play').dataset.g = G.id; hitDraw(); if (m !== 'play') $('toast').className = ''; if (m === 'pause') $('jHow').textContent = G.lv.game.how; if (m === 'off') { G = null; resize(); } if (m === 'play') { resize(); lag = 0; } else { keys = {}; fingers.clear(); }
 }
 function drawHud() { $('hM').textContent = score(); $('hS').textContent = num(G.stars); $('hH').innerHTML = Array.from({ length: G.max }, (_, i) => `<svg class="${i < G.hearts ? '' : 'gone'}" viewBox="0 0 24 24"><use href="#heart"/></svg>`).join(''); }
 $('bPause').onclick = () => G?.race ? quitRace() : playMode('pause');
 $('bResume').onclick = () => { audio(); playMode('play'); };
 
 const live = () => mode === 'play' && G && !G.race?.hold, tell = (k, ...a) => { if (live()) PLAY[G.id][k]?.(...a); };
-cv.addEventListener('pointerdown', e => { audio(); const x = e.clientX / S, y = e.clientY / S; fingers.set(e.pointerId, { x, y, x0: x, y0: y }); tell('down', x, y, fingers.get(e.pointerId)); try { cv.setPointerCapture(e.pointerId); } catch { } });
-cv.addEventListener('pointermove', e => { const x = e.clientX / S, y = e.clientY / S, f = fingers.get(e.pointerId); if (f) { f.x = x; f.y = y; } if (f || e.pointerType === 'mouse') tell('move', x, y, f); });
+cv.addEventListener('pointerdown', e => { audio(); const [x, y] = spot(e); fingers.set(e.pointerId, { x, y, x0: x, y0: y }); tell('down', x, y, fingers.get(e.pointerId)); try { cv.setPointerCapture(e.pointerId); } catch { } });
+cv.addEventListener('pointermove', e => { const [x, y] = spot(e), f = fingers.get(e.pointerId); if (f) { f.x = x; f.y = y; } if (f || e.pointerType === 'mouse') tell('move', x, y, f); });
 for (const t of ['pointerup', 'pointercancel']) cv.addEventListener(t, e => { const f = fingers.get(e.pointerId); if (!f) return; fingers.delete(e.pointerId); if (t === 'pointerup') tell('up', f.x, f.y, f); });
-const KEYS = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', ArrowUp: 'u', KeyW: 'u', Space: 'u', ArrowDown: 'd', KeyS: 'd' };
+const KEYS = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', ArrowUp: 'u', KeyW: 'u', Space: 'u', ArrowDown: 'd', KeyS: 'd', KeyE: 'e' };
 addEventListener('keydown', e => {
   const k = KEYS[e.code]; if (k && mode === 'play') { keys[k] = 1; if (!e.repeat) tell('key', k); e.preventDefault(); }
   if ((e.code === 'Escape' || e.code === 'KeyP') && !e.repeat) { if (mode === 'play') $('bPause').click(); else if (mode === 'pause') playMode('play'); }

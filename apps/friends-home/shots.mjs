@@ -17,7 +17,7 @@ const scenes = [
 await Promise.all(Object.entries(sizes).map(async ([dir, [w, h, k]]) => {
   mkdirSync(`${root}store/${dir}`, { recursive: true });
   for (const [name, save0, act] of scenes) {
-    const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: k, locale: process.argv[2] || 'ar' }), p = await c.newPage(); p.on('pageerror', e => console.log(dir, name, e.message));
+    const c = await b.newContext({ viewport: name === '7-race' ? { width: h, height: w } : { width: w, height: h }, deviceScaleFactor: k, locale: process.argv[2] || 'ar' }), p = await c.newPage(); p.on('pageerror', e => console.log(dir, name, e.message));
     if (save0) await p.addInitScript(d => localStorage.setItem('friends-home-1', JSON.stringify(d)), save0);
     await p.goto('file://' + root + 'www/index.html'); await p.waitForTimeout(600); await p.evaluate(`(${act})()`); await p.waitForTimeout(name === '6-sleep' ? 3200 : 1100);
     await p.screenshot({ path: `${root}store/${dir}/${name}.png` }); await c.close();

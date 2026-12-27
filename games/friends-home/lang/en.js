@@ -619,4 +619,7 @@ LANG.en = {
 "أمسك العابس": "Catch the grump",
 "المس العابسين بسرعة، والذهبي بثلاث نقاط. لا تلمس أصدقاءك!": "Tap the grumps quickly; the golden one gives three points. Don't tap your friends!",
 "مركزك في السباق: {0}": "Your place in the race: {0}",
+"معك أداة! اضغط الزر البنفسجي لتستعملها.": "You have a tool! Press the purple button to use it.",
+"صاروخ قادم من: {0}": "Rocket coming from: {0}",
+"أصابك برق من: {0}": "Lightning hit you from: {0}",
 };

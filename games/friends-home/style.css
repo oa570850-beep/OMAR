@@ -269,3 +269,4 @@ body:has(#play:not([hidden])) #toast{top:118px}body:has(#play.race:not([hidden])
 
 #bHit{position:absolute;top:70px;left:8px;width:64px;height:64px;background:conic-gradient(#ffc928 calc(var(--c,0)*360deg),#fffaf0 0)}#bHit:disabled{opacity:.75}#bHit:not(:disabled){animation:grew .4s infinite alternate}#bHit[hidden]{display:none}#play[data-g=pop] #bHit{top:auto;bottom:120px}#play[data-g=gp]:not(.free) #hH{display:none}
 .cup{padding:8px 12px;border:3px solid var(--ink);border-radius:18px;background:#fff3c4}.cup.end{background:var(--sun)}.cup p{display:flex;justify-content:center;gap:14px;margin:4px 0 0}.cup span{display:inline-flex;align-items:center;gap:4px;font-weight:800;font-size:20px}.cup img{height:34px}
+#play.turn{inset:0 auto auto 100%;transform:rotate(90deg);transform-origin:0 0}body:has(#play.turn:not([hidden])) #toast{top:50%;left:calc(100% - 130px);max-width:70vh;transform:translate(-50%,-50%) rotate(90deg)}

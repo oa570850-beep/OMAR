@@ -619,4 +619,7 @@ LANG.es = {
 "أمسك العابس": "Atrapa al gruñón",
 "المس العابسين بسرعة، والذهبي بثلاث نقاط. لا تلمس أصدقاءك!": "Toca rápido a los gruñones; el dorado da tres puntos. ¡No toques a tus amigos!",
 "مركزك في السباق: {0}": "Tu puesto en la carrera: {0}",
+"معك أداة! اضغط الزر البنفسجي لتستعملها.": "¡Tienes un objeto! Pulsa el botón morado para usarlo.",
+"صاروخ قادم من: {0}": "Viene un cohete de: {0}",
+"أصابك برق من: {0}": "Te cayó un rayo de: {0}",
 };

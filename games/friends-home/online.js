@@ -55,7 +55,7 @@ async function roomNet({ size, code, quick, a }, hear, tries = 0) {
     }
   }
   const off = chan.onPeers(c => {
-    for (const p of c.updated) if (!p.sameTab && phase === 'race' && ids.includes(p.peer) && Array.isArray(p.presence.s) && p.presence.s[5] === heatId) { const [x, y, v, f, done] = p.presence.s; if (done > 0) times.set(p.peer, int(done, 1, 600000)); const h = Math.max(heights.get(p.peer) || 0, int(-y / 10, 0, 20000)); heights.set(p.peer, h); hear({ t: 'p', i: p.peer, x: int(x, -1000, 1000), y: int(y, -200000, 500), v: int(v, -2000, 2000), f: int(f, 0, 3), h }); }
+    for (const p of c.updated) if (!p.sameTab && phase === 'race' && ids.includes(p.peer) && Array.isArray(p.presence.s) && p.presence.s[5] === heatId) { const [x, y, v, f, done] = p.presence.s; if (done > 0) times.set(p.peer, int(done, 1, 600000)); const h = Math.max(heights.get(p.peer) || 0, int(-y / 10, 0, 20000)); heights.set(p.peer, h); hear({ t: 'p', i: p.peer, x: int(x, -1000, 1000), y: int(y, -200000, 500), v: int(v, 0, 1e6), f: int(f, 0, 3), h }); }
     for (const p of c.left) hear({ t: 'left', i: p.peer }); look();
   }, () => { if (!dead) { shut(); hear({ t: 'no', why: 'lost' }); } });
   // فُتحت غرفتان عامتان في اللحظة نفسها: ينتقل كل لاعب من الغرفة الأصغر إلى الأكبر
@@ -133,12 +133,15 @@ function raceTick(dt) {
     $('hR').innerHTML = `<li><b>${_('الوقت: {0}', num(s))}</b></li>` + L.map(o => `<li><span><i style="background:${o.col}"></i>${o.me ? `<b>${o.n}</b>` : o.n}</span><span>${num(o.h)}</span></li>`).join('');
   }
 }
-// ----- التحدي: كل خمس نجوم كرة كريمة نرميها على المتقدم. رقمها: عدد الرميات × ١٠ + مقعد من أصابته، ويُرسل مع الموضع -----
+// ----- التحدي: كل خمس نجوم كرة كريمة نرميها على المتقدم. رقم الرمية: عددها × ١٠٠٠ + نوعها × ١٠ + مقعد من أصابته (9 للجميع)، ويُرسل مع الموضع. النوع 0 كريمة، والباقي من g-tools.js -----
+function hitSend(kind, i) { const R = G.race; R.hits++; R.shot = R.hits * 1000 + kind * 10 + (i ? R.seats.indexOf(i) : 9); R.send?.(); }
 function hitCharge() { const R = G.race; if (R.charge < 5 && ++R.charge === 5) { sfx.friend(); toast(_('معك كرة كريمة! ارمها على من يسبقك.')); } hitDraw(); }
 function hitDraw() { const R = G?.race, b = $('bHit'); b.hidden = !R; if (R) { b.disabled = R.charge < 5; b.style.setProperty('--c', R.charge / 5); } }
-$('bHit').onclick = () => { const R = G?.race; if (!R || R.charge < 5 || R.hold) return; const l = [...R.others].sort((a, b) => b[1].h - a[1].h)[0]; if (!l) return; R.charge = 0; R.hits++; R.shot = R.hits * 10 + R.seats.indexOf(l[0]); R.send?.(); sfx.spring(); toast(_('رميت الكريمة على: {0}', byId[l[1].a].name)); hitDraw(); };
+$('bHit').onclick = () => { const R = G?.race; if (!R || R.charge < 5 || R.hold) return; const l = [...R.others].sort((a, b) => b[1].h - a[1].h)[0]; if (!l) return; R.charge = 0; hitSend(0, l[0]); sfx.spring(); toast(_('رميت الكريمة على: {0}', byId[l[1].a].name)); hitDraw(); };
 function hitHear(o, v) {
-  const R = G?.race; if (!v || v === o.shot) return; o.shot = v; if (v % 10 !== R.mine || R.hold) return;
+  const R = G?.race; if (!v || v === o.shot) return; o.shot = v; const kind = Math.floor(v % 1000 / 10); if (R.hold) return;
+  if (G.id === 'gp' && kind === 3) return void (o.td * GP.M > G.p.d - 200 && gpDrop(o.tx, o.td * GP.M - 90)); if (G.id === 'gp' && kind === 2) { G.flash = .5; toast(_('أصابك برق من: {0}', byId[o.a].name)); return gpHit(); }
+  if (v % 10 !== R.mine) return; if (kind === 1) { if (G.id === 'gp') { G.inc = 1.1; tone(900, 900, .12, 'square', .05); tone(900, 900, .12, 'square', .05, .25); toast(_('صاروخ قادم من: {0}', byId[o.a].name)); } return; }
   if (G.shield) { G.shield = false; sfx.pop(); return toast(_('حماك الدرع!')); } G.splat = 3; G.stun = Math.max(G.stun, .7); G.blobs = Array.from({ length: 7 }, (x, i) => [rnd(.08, .92), rnd(.2, .72), rnd(34, 74), i]); sfx.crack(); sfx.hit(); toast(_('رمى عليك الكريمة: {0}', byId[o.a].name));
 }
 function drawSplat() { if (!(G.splat > 0) || !G.blobs) return; g.globalAlpha = Math.min(1, G.splat); for (const [x, y, r, i] of G.blobs) { const X = x * VW, Y = y * VH + (3 - G.splat) * 22; shape(() => { for (let k = 0; k <= 9; k++) { const a = k * .698, q = r * (.82 + (k % 9 + i) % 3 * .12); if (!k) g.moveTo(X + Math.cos(a) * q, Y + Math.sin(a) * q); else g.quadraticCurveTo(X + Math.cos(a - .349) * r * 1.35, Y + Math.sin(a - .349) * r * 1.35, X + Math.cos(a) * q, Y + Math.sin(a) * q); } g.closePath(); }, i % 2 ? '#fff' : '#ffe3ee', 4); disc(X - r * .25, Y - r * .25, r * .16, '#ffb3c9'); } g.globalAlpha = 1; }

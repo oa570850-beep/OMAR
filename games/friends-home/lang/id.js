@@ -619,4 +619,7 @@ LANG.id = {
 "أمسك العابس": "Tangkap si cemberut",
 "المس العابسين بسرعة، والذهبي بثلاث نقاط. لا تلمس أصدقاءك!": "Sentuh si cemberut dengan cepat; yang emas bernilai tiga poin. Jangan sentuh temanmu!",
 "مركزك في السباق: {0}": "Posisimu di balapan: {0}",
+"معك أداة! اضغط الزر البنفسجي لتستعملها.": "Kamu punya alat! Tekan tombol ungu untuk memakainya.",
+"صاروخ قادم من: {0}": "Roket datang dari: {0}",
+"أصابك برق من: {0}": "Kamu disambar petir dari: {0}",
 };

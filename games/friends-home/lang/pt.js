@@ -619,4 +619,7 @@ LANG.pt = {
 "أمسك العابس": "Pegue o rabugento",
 "المس العابسين بسرعة، والذهبي بثلاث نقاط. لا تلمس أصدقاءك!": "Toque rápido nos rabugentos; o dourado vale três pontos. Não toque nos seus amigos!",
 "مركزك في السباق: {0}": "Sua posição na corrida: {0}",
+"معك أداة! اضغط الزر البنفسجي لتستعملها.": "Você tem um item! Aperte o botão roxo para usar.",
+"صاروخ قادم من: {0}": "Foguete vindo de: {0}",
+"أصابك برق من: {0}": "Raio lançado por: {0}",
 };

@@ -619,4 +619,7 @@ LANG.it = {
 "أمسك العابس": "Acchiappa il brontolone",
 "المس العابسين بسرعة، والذهبي بثلاث نقاط. لا تلمس أصدقاءك!": "Tocca in fretta i brontoloni; quello dorato vale tre punti. Non toccare i tuoi amici!",
 "مركزك في السباق: {0}": "Il tuo posto in gara: {0}",
+"معك أداة! اضغط الزر البنفسجي لتستعملها.": "Hai un oggetto! Premi il pulsante viola per usarlo.",
+"صاروخ قادم من: {0}": "Razzo in arrivo da: {0}",
+"أصابك برق من: {0}": "Fulmine lanciato da: {0}",
 };

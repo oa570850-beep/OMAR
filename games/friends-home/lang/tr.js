@@ -619,4 +619,7 @@ LANG.tr = {
 "أمسك العابس": "Somurtkanı yakala",
 "المس العابسين بسرعة، والذهبي بثلاث نقاط. لا تلمس أصدقاءك!": "Somurtkanlara hızlıca dokun; altın olan üç puan verir. Arkadaşlarına dokunma!",
 "مركزك في السباق: {0}": "Yarıştaki sıran: {0}",
+"معك أداة! اضغط الزر البنفسجي لتستعملها.": "Bir aracın var! Kullanmak için mor düğmeye bas.",
+"صاروخ قادم من: {0}": "Roket geliyor, atan: {0}",
+"أصابك برق من: {0}": "Sana yıldırım gönderen: {0}",
 };
