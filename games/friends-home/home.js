@@ -123,7 +123,7 @@ function drawTray() {
 function setTool(t) { tool = t; $('ghost').hidden = true; }
 $('tools').onclick = e => {
   const b = e.target.closest('button'); if (!b || busy) return; audio(); sfx.pop(); const t = b.dataset.t, p = pet();
-  if (t === 'sleep') return sleep();
+  if (t === 'sleep') return sleep(e.detail === 0);
   if (t === 'jump') { if (p.hp < 100) return toast(`${nameOf(save.cur)} ما زال يحتاج إلى الراحة. تبدأ النزهة بعد الشفاء.`.replace('ما زال يحتاج', byId[save.cur].f ? 'ما زالت تحتاج' : 'ما زال يحتاج'), 2600); return outing(); }
   if (t === 'wash' && !isBath()) { if (p.mud.every(v => v <= 0)) for (const k of ['rinse', 'dry']) if (p[BATH[k][0]].some(v => v > 0)) { setTool(k); return drawHome(); } if (cleanOf(p) >= 99) return toast('نظيف ولامع! لا حاجة إلى حمّام الآن.'); }
   setTool(tool === t || (t === 'wash' && isBath()) ? null : t); drawHome();
@@ -270,7 +270,7 @@ const feedAt = (e, on) => { if (!feed || feed.auto) return; feed.on = on; feed.x
 addEventListener('pointerdown', e => { if (!e.target.closest('button')) feedAt(e, true); });
 addEventListener('pointermove', e => { if (feed?.on) feedAt(e, true); });
 for (const t of ['pointerup', 'pointercancel']) addEventListener(t, e => { if (feed?.on) feedAt(e, false); });
-$('actX').onclick = () => { sfx.pop(); feed = null; };
+$('actX').onclick = () => { sfx.pop(); feed = tuck = null; };
 
 // الأكل: ست لقمات، وبعد كل لقمة مضغ
 async function meal(p, id, o) {
@@ -407,10 +407,53 @@ function left(p) {
   if (p.food < 60) l.push('الطعام'); if (!p.done.cuddle && !p.done.jump) l.push(p.hp < 100 ? 'مسح الرأس بحنان' : 'مسح الرأس أو النزهة'); return l;
 }
 const phase = p => { const n = left(p).length; return n === 0 ? 2 : n <= 2 && Object.keys(p.done).length ? 1 : 0; };
-async function sleep() {
+// النوم بيد اللاعب: يحمل الحيوان إلى السرير، ثم يشد البطانية، ثم يمسح على رأسه حتى يغفو
+let tuck = null;
+const blanket = k => $('blk').setAttribute('transform', `translate(0 ${72 * (1 - k)})`);
+const petAt = (x, y, s) => { $('petBox').style.transform = s === 1 ? '' : `translate(${x}px,${y}px) scale(${s})`; };
+const bedPt = (x, y) => { const r = $('stage').getBoundingClientRect(), P = $('stage').offsetHeight; return [r.left + x * P, r.bottom - y * P]; }; // نقطة على السرير بنسبة من حجم الحيوان
+function tuckStep(k) {
+  const me = tuck, f = byId[save.cur].f, box = $('petBox'); me.step = k; me.v = 0; me.on = false; me.t = performance.now();
+  $('actT').textContent = [`احمل ${nameOf(save.cur)} وضعه في السرير.`.replace('وضعه', f ? 'وضعها' : 'وضعه'), 'اسحب البطانية إلى الأعلى.', `امسح على ${f ? 'رأسها حتى تغفو' : 'رأسه حتى يغفو'}.`, ''][k];
+  $('say').textContent = ['احملني إلى سريري.', 'أشعر بالبرد، غطّني.', 'امسح على رأسي…', 'تصبح على خير…'][k]; $('actB').style.width = k / 3 * 100 + '%';
+  box.classList.toggle('lift', k === 0); if (k === 1) { box.classList.add('snap'); petAt(0, 0, 1); sfx.pop(); const [x, y] = bedPt(0, .7); fx('star', x, y, 4); } if (k > 1) sfx.star();
+}
+async function tuckIn() {
+  const me = tuck = { step: 0 }; let n = 0; const P = $('stage').offsetHeight; me.side = innerHeight <= 520 ? .46 : -.46; me.home = [P * me.side, P * .04]; // والهاتف بالعرض يبدأ الحيوان من اليمين بعيدًا عن الشريط
+  me.p = [...me.home]; petAt(...me.p, .62); blanket(0); act(' ', 1); $('actB').getAnimations().forEach(a => a.cancel()); $('actX').hidden = false; tuckStep(0);
+  while (tuck === me && me.step < 3) {
+    if (!me.on && performance.now() - me.t > 1100) { // مثال فقط: يد تبيّن الحركة
+      n++; const k = (1 - Math.cos(n / 15)) / 2, [a, b] = [[bedPt(me.side, .3), bedPt(0, .62)], [bedPt(.2, 0), bedPt(.2, .42)], [bedPt(-.22, .86), bedPt(.22, .86)]][me.step]; ghost('hand', lerp(a[0], b[0], k), lerp(a[1], b[1], k) + 26); $('ghost').classList.add('demo');
+    }
+    await wait(40);
+  }
+  $('ghost').hidden = true; $('ghost').classList.remove('demo'); $('actX').hidden = true; $('petBox').classList.remove('lift'); petAt(0, 0, 1); blanket(1); const ok = tuck === me; tuck = null; return ok;
+}
+addEventListener('pointerdown', e => {
+  if (!tuck || e.target.closest('button')) return; const r = $('petBox').getBoundingClientRect(), x = e.clientX, y = e.clientY, m = 36;
+  if (tuck.step === 0 && !(x > r.left - m && x < r.right + m && y > r.top - m && y < r.bottom + m)) return;
+  tuck.on = true; tuck.last = [x, y]; tuck.t = performance.now(); $('petBox').classList.remove('snap'); $('ghost').hidden = true; $('ghost').classList.remove('demo');
+});
+addEventListener('pointermove', e => {
+  const me = tuck; if (!me?.on) return; const P = $('stage').offsetHeight, dx = e.clientX - me.last[0], dy = e.clientY - me.last[1], t = performance.now(), dt = Math.min(.12, (t - me.t) / 1000); me.last = [e.clientX, e.clientY]; me.t = t;
+  if (me.step === 0) { me.p[0] += dx; me.p[1] += dy; petAt(...me.p, .62); if (Math.abs(me.p[0]) < P * .17 && me.p[1] < P * .12 && me.p[1] > -P * .75) tuckStep(1); return; }
+  if (me.step === 1) { me.v = clamp(me.v - dy / (P * .4), 0, 1); blanket(me.v); if (me.v >= 1) tuckStep(2); }
+  else if (me.step === 2) {
+    const q = overPet(e.clientX, e.clientY); if (!q || q.y > 270 || Math.hypot(dx, dy) < 1) return; me.v += dt / 2.2;
+    if (t > (me.n || 0)) { me.n = t + 380; const f = [392, 330, 294, 330][(me.i = (me.i || 0) + 1) % 4]; tone(f, f, .4, 'sine', .05); fx('heart', e.clientX, e.clientY, 1); }
+    if (me.v >= 1) return tuckStep(3);
+  }
+  $('actB').style.width = (me.step + me.v) / 3 * 100 + '%';
+});
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { const me = tuck; if (!me?.on) return; me.on = false; me.t = performance.now(); if (me.step === 0) { me.p = [...me.home]; $('petBox').classList.add('snap'); petAt(...me.p, .62); } });
+
+async function sleep(auto) {
   const p = pet(), rest = left(p); if (busy) return;
   if (rest.length) return toast(`لم يحن وقت النوم بعد. بقي: ${rest.join('، ')}.`, 3200);
-  busy = true; setTool(null); drawHome(); $('petBox').innerHTML = petSvg(save.cur, { ...p, wear: { hat: 'night' } }, { sleep: 1 }); $('home').classList.add('inBed', 'tall'); await slow(1400); $('say').textContent = 'تصبح على خير…';
+  busy = true; setTool(null); drawHome(); $('home').classList.remove('zoomed'); $('quick').firstElementChild.setAttribute('aria-pressed', false); $('toast').className = '';
+  const cap = o => { $('petBox').innerHTML = petSvg(save.cur, { ...p, wear: { hat: 'night' } }, o); }; cap({}); $('home').classList.add('inBed', 'tall');
+  if (!auto && !await tuckIn()) { act(); $('home').classList.remove('inBed'); busy = false; return drawHome(); }
+  cap({ sleep: 1 }); await slow(auto ? 1400 : 700); $('say').textContent = 'تصبح على خير…';
   const L = 14000 * night / pace; $('night').hidden = false; await wait(30); $('night').className = 'on'; $('moonN').animate([{ left: '88%', top: '34%' }, { left: '50%', top: '16%' }, { left: '10%', top: '34%' }], { duration: L * pace, fill: 'forwards' });
   act(`${nameOf(save.cur)} ${byId[save.cur].f ? 'نائمة' : 'نائم'} بهدوء…`, L);
   const song = [392, 330, 392, 330, 294, 330, 262]; // تهويدة قصيرة
