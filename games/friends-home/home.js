@@ -9,8 +9,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 // إيقاع اللعبة: كل المدد بالميلي ثانية، وpace يضربها كلها (أكبر = أبطأ)
 let pace = .28, night = .55; // night للنوم وحده
 const slow = ms => wait(ms * pace);
-// الحمّام كله عشر ثوانٍ من الفرك: [الطبقة، الأداة، الثواني]
-const BATH = { wash: ['mud', 'sponge', 4.5], rinse: ['foam', 'shower', 3], dry: ['wet', 'towel', 2.5] };
+// الحمّام كله نحو خمس ثوانٍ من الفرك: [الطبقة، الأداة، الثواني]
+const BATH = { wash: ['mud', 'sponge', 2.4], rinse: ['foam', 'shower', 1.6], dry: ['wet', 'towel', 1.4] };
 const bathTip = () => ({ wash: _('ضع إصبعك على الطين وافركه بنفسك.'), rinse: _('مرّر الماء بإصبعك على الرغوة.'), dry: _('مرّر المنشفة بإصبعك على القطرات.') })[tool];
 const isBath = () => !!BATH[tool];
 let view = 'street', tool = null, busy = false, streetId = null, tab = 'house';
@@ -193,12 +193,12 @@ scene.addEventListener('pointerdown', e => { audio(); bathT = performance.now();
 scene.addEventListener('pointermove', e => { if (isBath() && !busy) { bathT = performance.now(); $('ghost').classList.remove('demo'); ghost(BATH[tool][1], e.clientX, e.clientY); } if (lastP && (e.buttons || e.pointerType !== 'mouse')) move(e, 0); });
 for (const t of ['pointerup', 'pointercancel', 'pointerleave']) scene.addEventListener(t, () => { lastP = null; if (t === 'pointerleave' && !drag && !busy) $('ghost').hidden = true; });
 function move(e, base) {
-  const d = Math.hypot(e.clientX - lastP[0], e.clientY - lastP[1]) + base; lastP = [e.clientX, e.clientY];
+  const [px, py] = lastP, d = Math.hypot(e.clientX - px, e.clientY - py) + base; lastP = [e.clientX, e.clientY];
   if (busy) return; const q = overPet(e.clientX, e.clientY); if (!q) return;
-  if (isBath()) { // الفرك محدود بالزمن: السرعة في تحريك اليد لا تنهي الحمّام أسرع
-    const now = performance.now(), dt = Math.min(.12, (now - rubT) / 1000), most = 5 * dt / BATH[tool][2]; rubT = now;
-    const near = mudAt(byId[save.cur]).map(([x, y], i) => [Math.hypot(q.x - x, q.y - y), i]).filter(([k, i]) => k < 80 && pet()[BATH[tool][0]][i] > 0).sort((a, b) => a[0] - b[0])[0];
-    if (near) rub(near[1], Math.min(most, d / 90), e.clientX, e.clientY); return;
+  if (isBath()) { // الفرك محدود بالزمن: سرعة اليد تساعد قليلًا ولا تنهيه في لحظة
+    const now = performance.now(), dt = Math.min(.12, (now - rubT) / 1000), t = tool, [key, , sec] = BATH[t], hit = new Set(), n = Math.min(12, Math.ceil(d / 25)) || 1; rubT = now;
+    for (let k = 1; k <= n; k++) { const o = overPet(px + (e.clientX - px) * k / n, py + (e.clientY - py) * k / n); if (o) mudAt(byId[save.cur]).forEach(([x, y], i) => { if (pet()[key][i] > 0 && Math.hypot(o.x - x, o.y - y) < 95) hit.add(i); }); } // كل ما مرّت عليه اليد، ولو كانت سريعة
+    const most = Math.min(5 * dt / sec, d / 40) * (hit.size > 1 ? 1.6 / hit.size : 1); for (const i of hit) if (tool === t) rub(i, most, e.clientX, e.clientY); return;
   }
   if (tool) return;
   stroke += d; if (stroke > 160) { // المسح على الرأس
@@ -296,10 +296,10 @@ async function dose(p) {
   const sips = await feeding(N, async (i, x, y) => {
     mx = x; my = y; if (i === 1) $('say').textContent = _('طعمه مرّ قليلًا، لكنني سأشربه.');
     await glide(mx + 26, my + 16, 500); tone(420, 260, .22, 'sine', .07); $('ghost').firstElementChild.style.transform = 'rotate(-35deg)'; await slow(700);
-    $('ghost').firstElementChild.style.transform = ''; await glide(mx + 46, my + 44, 400); squish(1); setMeter(0, Math.min(99, p.hp + i)); await slow(700);
+    $('ghost').firstElementChild.style.transform = ''; await glide(mx + 46, my + 44, 400); squish(1); setMeter(0, Math.min(99, p.hp + i * 2)); await slow(700);
   });
   if (sips < N) return;
-  p.hp = Math.min(99, p.hp + N); reward('syrup', 12); sfx.star(); fx('star', mx, my, 6); toast(_('بطل! اكتمل دواء اليوم.'));
+  p.hp = Math.min(99, p.hp + N * 2); reward('syrup', 12); sfx.star(); fx('star', mx, my, 6); toast(_('بطل! اكتمل دواء اليوم.'));
 }
 async function measure(p) {
   const hot = p.hp < 40, T = hot ? 39.5 : p.hp < 80 ? 38.2 : 37, N = 13;
@@ -335,11 +335,13 @@ function drawClinic() {
   const { v, ill: I } = now(), k = cureStep(v), S = I.steps; $('clT').textContent = S[k][2] + ' ' + (cl.s === 't' ? _('حرّك إصبعك على الأسنان.') : _('حرّك إصبعك على الجرح.')); $('clSay').textContent = S[k][4];
   $('clSteps').innerHTML = S.map((s, i) => `<button data-c="${i}" class="${i < k ? 'ok' : ''}" ${i === k && cl.ready ? '' : 'disabled'}>${wrap(ICON[s[0]])}<span>${s[1]}${i < k ? ' ✓' : ''}</span></button>`).join(''); clBar();
 }
-function clBar() { const v = now().v; $('clB').style.width = v[cureStep(v)] * 100 + '%'; }
+function clBar() { const h = Math.round(pet().hp); $('clH').hidden = cl.s === 't'; $('clHb').style.width = h + '%'; $('clHn').textContent = num(h); const v = now().v; $('clB').style.width = v[cureStep(v)] * 100 + '%'; }
 // تنظيف الأسنان عشر ثوانٍ في كل السرعات، فلا يتبع pace
+const HEAL = { wound: 9, cut: 3 }; // كم تزيد الصحة بعد علاج المكان كله، وتوزَّع على خطواته الثلاث أثناء العلاج
 function cure(dt, x, y) {
-  if (!cl?.ready) return; const p = pet(), { v, ill: I } = now(), k = cureStep(v), s = I.steps[k];
+  if (!cl?.ready) return; const p = pet(), { v, ill: I } = now(), k = cureStep(v), s = I.steps[k], was = v[k];
   v[k] += dt / s[3] / (cl.s === 't' ? .28 : pace); if (v[k] > .985) v[k] = 1;
+  if (cl.s !== 't' && p.hp < 99) p.hp = Math.min(99, p.hp + (v[k] - was) / 3 * (cl.s < 0 ? HEAL.wound : HEAL.cut));
   $('clZoom').querySelector(`[data-s="${cl.s}"]`).outerHTML = soreSvg(byId[save.cur], p, cl.s, true); clBar();
   if (Math.random() < .08) { fx({ ice: 'drop', drops: 'drop', cotton: 'drop', cloth: 'drop', glass: 'drop', spray: 'drop', brush: 'bub', paste: 'bub', cream: 'bub', powder: 'bub', steam: 'bub' }[s[0]] || (k === 2 ? 'heart' : 'star'), x, y, 1); tone([520, 640, 360][k], [420, 760, 300][k], .1, 'sine', .035); }
   if (v[k] < 1) return;
@@ -347,7 +349,7 @@ function cure(dt, x, y) {
   cl.auto = false; $('ghost').hidden = true; sfx.star(); store(); drawClinic();
 }
 async function cured(p) {
-  cl.ready = cl.auto = false; busy = true; $('ghost').hidden = true; $('ghost').classList.remove('demo'); const I = now().ill, c = byId[save.cur]; if (cl.s < 0) { p.wound = false; reward('band', 15); } else if (cl.s === 't') { reward('teeth', 8); p.joy = Math.min(100, p.joy + 8); } else gain(4); store(); cl.s < 0 ? sfx.friend() : sfx.star();
+  cl.ready = cl.auto = false; busy = true; $('ghost').hidden = true; $('ghost').classList.remove('demo'); const I = now().ill, c = byId[save.cur]; p.hp = Math.round(p.hp); if (cl.s < 0) { p.wound = false; reward('band', 15); } else if (cl.s === 't') { reward('teeth', 8); p.joy = Math.min(100, p.joy + 8); } else gain(4); store(); cl.s < 0 ? sfx.friend() : sfx.star();
   $('clT').textContent = _('أحسنت! {0}', I.done); $('clSay').textContent = cl.s === 't' ? _('أسناني بيضاء ولامعة!') : _('شكرًا لك، لم تعد تؤلمني.'); $('clSteps').querySelectorAll('button').forEach(b => { b.disabled = true; b.className = 'ok'; });
   const r = $('clZoom').getBoundingClientRect(); fx('heart', r.left + r.width / 2, r.top + r.height / 2, 8); await slow(cl.s < 0 ? 2200 : 1300);
   const next = cl.s === 't' ? undefined : nextSore(p); if (next !== undefined) { // ينتقل المشهد وحده إلى الجرح التالي، والعلاج بيد اللاعب
