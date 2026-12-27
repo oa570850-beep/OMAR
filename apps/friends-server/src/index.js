@@ -6,8 +6,10 @@ import { account } from './account.js';
 import { site } from './site.js';
 export { Login, Account } from './account.js';
 import remove from '../../friends-home/store/delete.html'; // صفحة حذف الحساب التي يطلب غوغل بلاي رابطها: <العنوان>/delete
+import contact from '../../friends-home/store/contact.html'; // صفحة التواصل: <العنوان>/contact
+import inbox from './inbox.html'; // صندوق البلاغات والرسائل لصاحب اللعبة، يفتحه المفتاح INBOX_KEY
 import privacy from '../../friends-home/store/privacy.html'; // صفحة الخصوصية المطلوبة في المتجرين: <العنوان>/privacy
-export const RULES = { version: 1, levels: 600, perMap: 60, count: 3.5, fillWait: 15, silent: 20, pals: 30, keepDays: 180, maxMsg: 256, maxRate: 40, emotes: 8, acts: 6 }; // ثوانٍ
+export const RULES = { version: 1, levels: 600, perMap: 60, count: 3.5, fillWait: 15, silent: 20, pals: 30, keepDays: 180, maxMsg: 256, maxRate: 40, emotes: 8, acts: 6, reports: 3, muteDays: 7 }; // ثوانٍ
 // مدة السباق، المعادلة نفسها في levels.js، وcheck.mjs يقارنهما
 export const raceTime = n => { const i = n - 1, w = Math.floor(i / RULES.perMap), k = i % RULES.perMap; return Math.round(45 + (120 + k * 8 + w * 15) * .12); };
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*' } });
@@ -19,6 +21,13 @@ export default {
     const u = new URL(req.url), size = +u.searchParams.get('size'), okSize = [2, 3, 4].includes(size);
     const page = site(req, u.pathname); if (page) return page;
     if (u.pathname === '/privacy') return new Response(privacy, { headers: { 'content-type': 'text/html; charset=utf-8' } });
+    const html = { '/contact': contact, '/inbox': inbox }[u.pathname];
+    if (html && req.method === 'GET') return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'referrer-policy': 'no-referrer', 'x-frame-options': 'DENY', 'cache-control': 'no-store' } });
+    if (html && req.method === 'POST') {
+      const t = await req.text(); let b; try { b = t.length < 5000 && JSON.parse(t); } catch { } if (!b) return json({ error: 'bad' }, 400); const box = env.LOBBY.get(env.LOBBY.idFromName('inbox'));
+      if (html === contact) { const x = String(b.x || '').trim().slice(0, 1000), mail = String(b.mail || '').trim().slice(0, 120); return x ? json({ ok: await box.note({ k: 'msg', x, mail }) }) : json({ error: 'bad' }, 400); }
+      if (!env.INBOX_KEY || typeof b.key !== 'string' || await hash(b.key) !== await hash(env.INBOX_KEY)) return json({ error: 'key' }, 403); return json({ list: await box.notes(typeof b.del === 'string' ? b.del : '') });
+    }
     if (u.pathname === '/delete') return new Response(remove, { headers: { 'content-type': 'text/html; charset=utf-8', 'referrer-policy': 'no-referrer', 'x-frame-options': 'DENY' } });
     if (u.pathname.startsWith('/acc/')) return account(req, env, u);
     if (u.pathname === '/health') return json({ ok: true, version: RULES.version });
@@ -58,6 +67,16 @@ export class Lobby extends DurableObject {
     }
     const r = await this.create(size, true); if (r.code) this.open.set(r.code, { size, n: 1, at: now }); return r;
   }
+  // ----- صندوق البلاغات والرسائل (نسخة منفصلة اسمها inbox). يُحذف كل شيء بعد ٩٠ يومًا -----
+  async note(o) {
+    const now = Date.now(); if (o.k === 'msg') { this.hour = (this.hour || []).filter(t => now - t < 36e5); if (this.hour.length >= 40) return false; this.hour.push(now); }
+    const all = await this.ctx.storage.list({ prefix: 'n:' }); if (all.size >= 1000) await this.ctx.storage.delete([...all.keys()].slice(0, all.size - 999));
+    await this.ctx.storage.put(`n:${String(now).padStart(15, '0')}:${crypto.randomUUID().slice(0, 8)}`, { ...o, at: now }); if (!await this.ctx.storage.getAlarm()) await this.ctx.storage.setAlarm(now + 864e5); return true;
+  }
+  // بلاغ عن لاعب. الجواب: هل أبلغ عنه ثلاثة لاعبين مختلفين خلال ٣٠ يومًا؟
+  async report(by, c, why, x) { await this.note({ k: 'rep', by, c, why, x }); const who = new Set(); for (const o of (await this.ctx.storage.list({ prefix: 'n:' })).values()) if (o.k === 'rep' && o.c === c && Date.now() - o.at < 30 * 864e5) who.add(o.by); return who.size >= RULES.reports; }
+  async notes(del) { if (/^n:[0-9a-f:]+$/.test(del)) await this.ctx.storage.delete(del); return [...await this.ctx.storage.list({ prefix: 'n:', reverse: true, limit: 300 })].map(([id, o]) => ({ id, ...o })); }
+  async alarm() { const all = await this.ctx.storage.list({ prefix: 'n:' }), old = [...all].filter(([, o]) => Date.now() - o.at > 90 * 864e5).map(([k]) => k); for (let i = 0; i < old.length; i += 128) await this.ctx.storage.delete(old.slice(i, i + 128)); if (all.size > old.length) await this.ctx.storage.setAlarm(Date.now() + 864e5); }
   async update(code, size, n, waiting) { if (waiting && n > 0 && n < size) this.open.set(code, { size, n, at: Date.now() }); else this.open.delete(code); }
 }
 
@@ -179,12 +198,13 @@ export class Pal extends DurableObject {
     if (ok) this.send(this.pack(c, { a, on: true, ok: true })); else { this.d.asks = [...this.d.asks.filter(x => x.c !== c), { c, a }].slice(-20); await this.save(); this.send({ t: 'asks', asks: this.d.asks }); }
     return { ...this.me(), ok };
   }
+  async muted() { if (this.d) { this.d.mute = Date.now() + RULES.muteDays * 864e5; await this.save(); } }
   async dropped(c) { if (!this.d) return; this.d.list = this.d.list.filter(x => x !== c); this.d.asks = this.d.asks.filter(x => x.c !== c); delete this.d.s[c]; await this.save(); this.send({ t: 'bye', c }); }
   async invited(c, a, r, k) { if (!this.d?.list.includes(c) || !this.live().length) return false; this.send({ t: 'inv', c, a, r, k }); return true; }
   // رسالة من صديق: تُمرَّر ولا تُحفظ. الكتابة والصوت يعملان ما لم يوقفهما أحد الطرفين (d.chat)
   async said(c, o) { if (!this.d?.list.includes(c)) return 'gone'; if (!this.live().length) return 'away'; if ((o.t === 'vox' || o.k === 't') && !this.d.chat) return 'off'; this.send({ ...o, c }); return ''; }
   async webSocketMessage(ws, data) {
-    const d = this.d, now = Date.now(); if (!d || typeof data !== 'string' || data.length > (data.startsWith('{"t":"vox"') ? VOX + 200 : 700)) return;
+    const d = this.d, now = Date.now(); if (!d || typeof data !== 'string' || data.length > (data.startsWith('{"t":"vox"') ? VOX + 200 : data.startsWith('{"t":"rep"') ? 4000 : 700)) return;
     if (now - this.rate[0] > 10000) this.rate = [now, 0]; if (++this.rate[1] > 30) return; let m; try { m = JSON.parse(data); } catch { return; } const say = o => { try { ws.send(JSON.stringify(o)); } catch { } }, c = m?.c;
     if (m?.t === 'me' && typeof m.chat === 'boolean' && !!d.chat !== m.chat) { d.chat = m.chat; await this.save(); }
     if (m?.t === 'me' && ANIMAL(m.a) !== d.a) { d.a = ANIMAL(m.a); await this.save(); await this.tell(true); }
@@ -198,7 +218,11 @@ export class Pal extends DurableObject {
     if ((m.t === 'say' || m.t === 'vox') && Number.isInteger(m.n)) {
       let o = null; if (m.t === 'vox') { if (now - this.voxAt > 1500 && SOUND.test(m.m) && typeof m.d === 'string' && m.d.length <= VOX && B64.test(m.d)) { this.voxAt = now; o = { t: 'vox', m: m.m, d: m.d }; } }
       else if (m.k === 't' && typeof m.x === 'string') { const x = mask(m.x); if (x) o = { t: 'say', k: 't', x }; } else if ((m.k === 'e' || m.k === 'a') && Number.isInteger(m.x) && m.x >= 0 && m.x < (m.k === 'e' ? RULES.emotes : RULES.acts)) o = { t: 'say', k: m.k, x: m.x };
-      const why = !o ? 'bad' : !d.list.includes(c) ? 'gone' : (o.t === 'vox' || o.k === 't') && !d.chat ? 'mine' : await this.pal(c).said(d.c, o); say({ t: 'said', c, n: m.n, why, ...(o?.k === 't' ? { x: o.x } : {}) });
+      const why = !o ? 'bad' : !d.list.includes(c) ? 'gone' : (o.t === 'vox' || o.k === 't') && !d.chat ? 'mine' : (o.t === 'vox' || o.k === 't') && d.mute > now ? 'mute' : await this.pal(c).said(d.c, o); say({ t: 'said', c, n: m.n, why, ...(o?.k === 't' ? { x: o.x } : {}) });
+    }
+    if (m.t === 'rep' && d.list.includes(c) && [0, 1, 2, 3].includes(m.why)) {
+      const x = (Array.isArray(m.x) ? m.x : []).filter(s => typeof s === 'string').slice(-5).map(s => s.slice(0, 160)); if (await this.env.LOBBY.get(this.env.LOBBY.idFromName('inbox')).report(d.c, c, m.why, x)) await this.pal(c).muted();
+      say({ t: 'repd' }); await this.dropped(c); await this.pal(c).dropped(d.c);
     }
     if (m.t === 'del') { await this.dropped(c); await this.pal(c).dropped(d.c); }
     if (m.t === 'inv' && d.list.includes(c) && /^\d{5}$/.test(m.r) && !await this.pal(c).invited(d.c, d.a, m.r, ['home', 'ask'].includes(m.k) ? m.k : 'race')) say({ t: 'err', why: 'away' });

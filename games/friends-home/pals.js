@@ -45,7 +45,7 @@ function palHear(m) {
   if (m.t === 'say' || m.t === 'vox' || m.t === 'said') return chatHear(m);
   if (m.t === 'down') { palNet = null; palUp = false; for (const p of P.list) p.on = false; palWait = Math.min(60, palWait * 2 || 3); clearTimeout(palT); palT = setTimeout(palStart, palWait * 1000); return palDraw(); }
   if (m.t === 'taken') { palStop(); if (!P.reg) { save.pal = { ...newPal(), list: P.list }; palStart(); } return; } // الرمز لغيرك: نختار رمزًا جديدًا
-  if (m.t === 'pals') { palUp = true; palWait = 0; P.reg = true; P.list = m.list.filter(p => isPal(p.c)).slice(0, PAL_MAX).map(p => ({ c: p.c, a: animal(p.a), ok: !!p.ok, on: !!p.on, s: int(p.s, 0, 99999), n: palOf(p.c)?.n || '' })); palAsks = m.asks.filter(p => isPal(p.c)); if (SERVER) palNet?.say({ t: 'me', a: palA(), chat: chat.on }); }
+  if (m.t === 'pals') { palUp = true; palWait = 0; P.reg = true; P.list = m.list.filter(p => isPal(p.c)).slice(0, PAL_MAX).map(p => ({ c: p.c, a: animal(p.a), ok: !!p.ok, on: !!p.on, s: int(p.s, 0, 99999), n: palOf(p.c)?.n || '' })); palAsks = m.asks.filter(p => isPal(p.c)); if (SERVER) palNet?.say({ t: 'me', a: palA(), chat: chatOk() }); }
   if (m.t === 'pal' && isPal(m.c)) { let p = palOf(m.c); if (!p) P.list.push(p = { c: m.c, n: '' }); p.a = animal(m.a); p.ok = !!m.ok; p.on = !!m.on; p.s = int(m.s ?? p.s, 0, 99999); palAsks = palAsks.filter(x => x.c !== m.c); }
   if (m.t === 's' && palOf(m.c)) { const p = palOf(m.c); p.s = int(m.s, 0, 99999); if (ns) { (ns.fl ||= new Set()).add(m.c); if (ns.view === 'end' && !G?.race) drawNet(); } }
   if (m.t === 'asks') { if (m.asks.length > palAsks.length) sfx.star(); palAsks = m.asks.filter(p => isPal(p.c)); }

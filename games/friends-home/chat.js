@@ -1,13 +1,15 @@
 // ===== المحادثة بين صديقين: حركات وتعبيرات للجميع، وكتابة ورسائل صوتية يمكن إيقافها =====
 // تعمل مع الخادم وحده، وهو يمرّر الرسائل ولا يحفظها. المكتوب يبقى على هذا الجهاز، والصوت يُحذف عند إغلاق اللعبة
-// chat: {on: الكتابة والصوت يعملان، log: {رمز الصديق: [{m: أنا، k: t أو e أو a أو v، x، n، bad}]}، un: {رمز الصديق: لم يُقرأ}}
+// في نسخة المتجر (window.STORE) يُسأل اللاعب عن عمره قبل الكتابة والصوت: من ١٣ سنة فما فوق. لا يُحفظ العمر، بل الفئة، وعلى الجهاز وحده
+// chat: {on: الكتابة والصوت يعملان، age: k أقل من ١٣، t أكبر، log: {رمز الصديق: [{m: أنا، k: t أو e أو a أو v، x، n، bad}]}، un: {رمز الصديق: لم يُقرأ}}
 const CHAT_KEY = 'friends-home-chat', CHAT_MAX = 60, VOX_SEC = 15, VOX_TYPES = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus'];
-const chat = { on: true, log: {}, un: {}, c: null, duo: null, n: Date.now() % 1e9, rec: null, au: null, last: 0 };
-try { const s = JSON.parse(localStorage.getItem(CHAT_KEY)); if (s) { chat.on = s.on !== false; for (const c in s.log) if (isPal(c) && Array.isArray(s.log[c])) chat.log[c] = s.log[c].filter(o => o && 'tea'.includes(o.k)).slice(-CHAT_MAX); for (const c in s.un) if (isPal(c)) chat.un[c] = int(s.un[c], 0, 99); } } catch { }
-const chatKeep = () => { try { localStorage.setItem(CHAT_KEY, JSON.stringify({ on: chat.on, un: chat.un, log: Object.fromEntries(Object.entries(chat.log).map(([c, l]) => [c, l.filter(o => o.k !== 'v')])) })); } catch { } };
+const chat = { on: true, age: '', log: {}, un: {}, c: null, duo: null, n: Date.now() % 1e9, rec: null, au: null, last: 0 };
+try { const s = JSON.parse(localStorage.getItem(CHAT_KEY)); if (s) { chat.on = s.on !== false; if (s.age === 'k' || s.age === 't') chat.age = s.age; for (const c in s.log) if (isPal(c) && Array.isArray(s.log[c])) chat.log[c] = s.log[c].filter(o => o && 'tea'.includes(o.k)).slice(-CHAT_MAX); for (const c in s.un) if (isPal(c)) chat.un[c] = int(s.un[c], 0, 99); } } catch { }
+const chatKeep = () => { try { localStorage.setItem(CHAT_KEY, JSON.stringify({ on: chat.on, age: chat.age, un: chat.un, log: Object.fromEntries(Object.entries(chat.log).map(([c, l]) => [c, l.filter(o => o.k !== 'v')])) })); } catch { } };
 const chatNew = () => Object.values(chat.un).reduce((a, b) => a + b, 0), chatLog = c => chat.log[c] ||= [];
 function chatForget(c) { if (c) { delete chat.log[c]; delete chat.un[c]; if (chat.c === c) closeChat(); } else { chat.log = {}; chat.un = {}; chat.on = true; closeChat(); } chatKeep(); }
-const chatSet = on => { chat.on = on; chatKeep(); palNet?.say({ t: 'me', a: palA(), chat: on }); drawBar(); };
+const chatOk = () => chat.on && (!window.STORE || chat.age === 't');
+const chatSet = on => { chat.on = on; chatKeep(); palNet?.say({ t: 'me', a: palA(), chat: chatOk() }); drawBar(); };
 
 // ----- الإرسال والاستقبال -----
 function chatAdd(c, o) { const l = chatLog(c); l.push(o); if (l.length > CHAT_MAX) l.splice(0, l.length - CHAT_MAX); chatKeep(); if (chat.c === c) drawLog(); }
@@ -16,10 +18,11 @@ function chatSend(k, x, extra) {
   const n = ++chat.n; if (k === 'v') palNet.say({ t: 'vox', c, n, ...extra }); else palNet.say({ t: 'say', c, n, k, x }); chatAdd(c, { m: 1, k, x, n }); return true;
 }
 function chatHear(m) {
-  if (m.t === 'said') { const o = chat.log[m.c]?.find(o => o.n === m.n); if (o) { if (m.x) o.x = String(m.x); if (m.why) { o.bad = 1; toast(m.why === 'off' ? _('صديقك لم يشغّل الكتابة والصوت بعد.') : m.why === 'away' ? _('صديقك غير متصل الآن.') : _('انقطع الاتصال. حاول مرة أخرى.'), 2800); } chatKeep(); if (chat.c === m.c) drawLog(); } return; }
+  if (m.t === 'repd') return toast(_('وصل بلاغك، وحُظر هذا الصديق.'), 3000);
+  if (m.t === 'said') { const o = chat.log[m.c]?.find(o => o.n === m.n); if (o) { if (m.x) o.x = String(m.x); if (m.why) { o.bad = 1; toast(m.why === 'mute' ? _('الكتابة والصوت متوقفان عندك لأيام بسبب بلاغات.') : m.why === 'off' ? _('صديقك لم يشغّل الكتابة والصوت بعد.') : m.why === 'away' ? _('صديقك غير متصل الآن.') : _('انقطع الاتصال. حاول مرة أخرى.'), 2800); } chatKeep(); if (chat.c === m.c) drawLog(); } return; }
   const p = palOf(m.c); if (!p?.ok) return; let o;
-  if (m.t === 'vox') { if (!chat.on || !/^audio\/(mp4|webm|ogg|aac)$/.test(m.m)) return; try { o = { m: 0, k: 'v', x: URL.createObjectURL(new Blob([Uint8Array.from(atob(m.d), q => q.charCodeAt(0))], { type: m.m })) }; } catch { return; } }
-  else if (m.k === 't') { if (!chat.on || typeof m.x !== 'string') return; o = { m: 0, k: 't', x: m.x.slice(0, 160) }; }
+  if (m.t === 'vox') { if (!chatOk() || !/^audio\/(mp4|webm|ogg|aac)$/.test(m.m)) return; try { o = { m: 0, k: 'v', x: URL.createObjectURL(new Blob([Uint8Array.from(atob(m.d), q => q.charCodeAt(0))], { type: m.m })) }; } catch { return; } }
+  else if (m.k === 't') { if (!chatOk() || typeof m.x !== 'string') return; o = { m: 0, k: 't', x: m.x.slice(0, 160) }; }
   else if (m.k === 'e' ? EMOTES[m.x] : m.k === 'a' && ACTS[m.x]) o = { m: 0, k: m.k, x: m.x }; else return;
   chatAdd(m.c, o); if (chat.c === m.c) return chatShow(o, 1);
   chat.un[m.c] = Math.min(99, (chat.un[m.c] || 0) + 1); chatKeep(); palDraw(); if (mode !== 'play') { sfx.star(); toast(_('رسالة من: {0}', palName(p)), 2400); }
@@ -45,11 +48,13 @@ function drawLog() {
 }
 function drawBar() {
   if (!chat.c) return; if (!chat.on) { $('cBar').innerHTML = `<button class="btn go" data-r="on" style="width:100%">${_('شغّل الكتابة والصوت')}</button>`; return; }
+  if (!chatOk()) { $('cBar').innerHTML = chat.age ? `<p class="cTip">${_('يمكنك أن ترسل الحركات والتعبيرات.')}</p>` : `<form data-f="age" class="age"><label for="cAge">${_('كم عمرك؟')}</label><input id="cAge" inputmode="numeric" maxlength="3" autocomplete="off"><button class="btn go">${_('تابع')}</button></form>`; return; }
   const r = chat.rec; if (r) { $('cBar').innerHTML = `<div class="rec"><button class="btn" data-r="no">${_('ألغِ')}</button><b id="cSec">${num(0)}</b><button class="btn go" data-r="yes">${_('أرسل')}</button></div>`; return; }
   $('cBar').innerHTML = `<form><button type="button" class="round" data-r="mic" aria-label="${_('سجّل رسالة صوتية')}">${VOX_IC}</button><input id="cIn" maxlength="160" autocomplete="off" dir="auto" enterkeyhint="send" placeholder="${_('اكتب رسالة')}" aria-label="${_('اكتب رسالة')}"><button class="round" aria-label="${_('أرسل')}"><svg viewBox="0 0 24 24"><path d="M12 20V5M5 11l7-7 7 7"/></svg></button></form>`;
 }
 $('cBar').addEventListener('submit', e => {
   e.preventDefault(); audio();
+  if (e.target.dataset.f === 'age') { const n = +digits($('cAge').value); if (!Number.isInteger(n) || n < 1 || n > 120) return; chat.age = n < 13 ? 'k' : 't'; return chatSet(true); }
   const x = $('cIn').value.trim(); if (x && chatSend('t', x)) { $('cIn').value = ''; chatShow({ k: 't' }, 0); }
 });
 $('cBar').addEventListener('click', e => { const k = e.target.closest('[data-r]')?.dataset.r; if (k === 'on') chatSet(true); if (k === 'mic') voxStart(); if (k === 'yes') voxStop(true); if (k === 'no') voxStop(false); });
@@ -58,8 +63,12 @@ $('cActs').onclick = e => { const b = e.target.closest('button'); if (!b || chat
 $('cEmos').onclick = e => { const b = e.target.closest('button'); if (!b) return; audio(); const x = +b.dataset.e; if (chatSend('e', x)) chatShow({ k: 'e', x }, 0); };
 $('cLog').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; chat.au?.pause(); chat.au = new Audio(chatLog(chat.c)[+b.dataset.v].x); chat.au.play().catch(() => toast(_('انقطع الاتصال. حاول مرة أخرى.'))); };
 $('cX').onclick = () => { sfx.pop(); closeChat(); };
-$('cMore').onclick = () => { sfx.pop(); const m = $('cMenu'); m.hidden = !m.hidden; m.innerHTML = (chat.on ? `<button data-m="off">${_('أوقف الكتابة والصوت')}</button>` : '') + `<button data-m="clear">${_('امسح الرسائل')}</button><button data-m="block">${_('احظر هذا الصديق')}</button>`; };
-$('cMenu').onclick = e => { const k = e.target.closest('button')?.dataset.m, c = chat.c; if (!k) return; sfx.pop(); $('cMenu').hidden = true; if (k === 'off') chatSet(false); if (k === 'clear') { chat.log[c] = []; chatKeep(); drawLog(); } if (k === 'block') palNet?.say({ t: 'del', c }); };
+$('cMore').onclick = () => { sfx.pop(); const m = $('cMenu'); m.hidden = !m.hidden; m.innerHTML = (chatOk() ? `<button data-m="off">${_('أوقف الكتابة والصوت')}</button>` : '') + `<button data-m="clear">${_('امسح الرسائل')}</button><button data-m="block">${_('احظر هذا الصديق')}</button><button data-m="rep">${_('أبلغ عن هذا الصديق')}</button>`; };
+const REP = () => [_('كلام مسيء'), _('إزعاج'), _('طلب رقمي أو عنواني أو صورتي'), _('شيء آخر')]; // ترتيبها هو رقم السبب في الخادم
+$('cMenu').onclick = e => { const k = e.target.closest('button')?.dataset.m, c = chat.c; if (!k) return; sfx.pop();
+  if (k === 'rep') { $('cMenu').innerHTML = `<b>${_('ما المشكلة؟')}</b><small>${_('تُرسل آخر رسائله المكتوبة مع البلاغ، ثم يُحظر.')}</small>` + REP().map((t, i) => `<button data-m="r${i}">${t}</button>`).join(''); return; }
+  if (/^r\d$/.test(k)) { if (!palUp) return toast(_('انقطع الاتصال. حاول مرة أخرى.')); palNet.say({ t: 'rep', c, why: +k[1], x: chatLog(c).filter(o => !o.m && o.k === 't').slice(-5).map(o => o.x) }); }
+  $('cMenu').hidden = true; if (k === 'off') chatSet(false); if (k === 'clear') { chat.log[c] = []; chatKeep(); drawLog(); } if (k === 'block') palNet?.say({ t: 'del', c }); };
 
 // ----- الصوت: ضغطة تبدأ التسجيل، ثم «أرسل» أو «ألغِ». الحد ١٥ ثانية -----
 async function voxStart() {
