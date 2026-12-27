@@ -7,13 +7,14 @@ for (const f of files) {
   const s = read(f); try { new vm.Script(s, { filename: f }); } catch (e) { bad.push(`${f}: ${e.message}`); }
   for (const [, n] of s.matchAll(/^(?:const|let|(?:async )?function) (\w+)/gm)) { if (seen[n]) bad.push(`الاسم ${n} مكرر في ${seen[n]} و${f}`); seen[n] = f; }
 }
+try { new vm.Script(files.map(f => read(f)).join('\n;')); } catch (e) { bad.push('الملفات معًا: ' + e.message); } // يلتقط كل اسم مكرر، ومنها ما بعد الفاصلة
 for (const m of html.slice(html.indexOf('<body')).matchAll(/>([^<>]*)<|(?:aria-label|placeholder)="([^"]*)"/g)) add((m[1] || m[2] || '').trim());
 const code = f => read(f).replace(/(^|\s)\/\/.*$/gm, '');
-for (const f of ['home.js', 'jump.js', 'online.js', 'levels.js', 'settings.js']) {
+for (const f of ['home.js', 'jump.js', 'online.js', 'levels.js', 'maps.js', 'settings.js', 'pals.js', 'visit.js', 'account.js']) {
   let s = code(f); const fem = new Set([...s.matchAll(/_g\((?:[^()']|\([^()]*\))*?'[^']*', '([^']*)'/g)].map(m => m[1]));
   for (const [, q] of s.matchAll(/'([^'\n]*)'/g)) if (!fem.has(q)) add(q);
   s = s.replace(/_g\((?:[^()']|\([^()]*\))*?'[^']*', '[^']*'/g, '').replace(/_\('[^']*'/g, '');
-  for (const l of s.split('\n')) if (!l.startsWith('const WORLDS') && AR.test(l.replace(/\['(?:[^']*)'[^\]]*\]\[/g, ''))) bad.push(`${f}: نص بلا _('…'): ${l.trim().slice(0, 90)}`);
+  for (const l of s.split('\n')) if (!l.startsWith('  { name: ') && AR.test(l.replace(/\['(?:[^']*)'[^\]]*\]\[/g, ''))) bad.push(`${f}: نص بلا _('…'): ${l.trim().slice(0, 90)}`);
 }
 for (const f of ['data.js', 'ills.js']) for (const [, q] of code(f).matchAll(/'([^'\n]*)'/g)) add(q);
 for (const [, w] of code('data.js').matchAll(/\[\d+, [\d.]+, '[^']+', '([^']+)'\]/g)) need.delete(w); // صيغة المؤنث للعربية وحدها
@@ -26,4 +27,7 @@ for (const l of listed) {
   for (const s in T) if (!need.has(s)) bad.push(`${l}: ترجمة لم تعد مستخدمة: ${s}`);
 }
 for (const f of readdirSync(at('lang/'))) if (!listed.includes(f.replace('.js', ''))) bad.push(`lang/${f} غير مذكور في i18n.js`);
+{ // الخادم واللعبة يتفقان على عدد المراحل ومدة السباق
+  const v = code('../../apps/friends-server/src/index.js'), b = { }; vm.createContext(b); vm.runInContext(code('maps.js') + code('levels.js').split('const lvDone')[0] + v.match(/export (const RULES.*)/)[1] + v.match(/export (const raceTime.*)/)[1] + ';this.r = LEVELS.length === RULES.levels && LEVELS.every(l => l.time === raceTime(l.n))', b); if (!b.r) bad.push('عدد المراحل أو مدة السباق في الخادم لا يطابق levels.js');
+}
 console.log(bad.length ? bad.join('\n') : `سليم: ${files.length} ملفات، ${need.size} نصًا، ${listed.length + 1} لغة`); process.exit(bad.length ? 1 : 0);

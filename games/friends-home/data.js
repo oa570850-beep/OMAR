@@ -178,6 +178,7 @@ function adopt(d) {
   if (!d || typeof d !== 'object') return;
   for (const k of ['pts', 'best']) if (Number.isFinite(d[k])) save[k] = d[k];
   if (d.sound === false) save.sound = false;
+  if (d.pal && typeof d.pal === 'object' && /^\d{8}$/.test(d.pal.id) && Array.isArray(d.pal.list)) save.pal = { reg: false, no: [], ...d.pal, list: d.pal.list.map(p => ({ ...p, on: false })) };
   for (const k of ['own', 'food', 'decor', 'names', 'lv', 'set']) if (d[k] && typeof d[k] === 'object') save[k] = d[k];
   save.pets = {}; for (const c of CAST) if (d.pets?.[c.id]) save.pets[c.id] = { ...FRESH(), ...d.pets[c.id] };
   for (const p of Object.values(save.pets)) if (!Array.isArray(p.cure) || p.cure.length !== 3) p.cure = [0, 0, 0];
@@ -186,4 +187,4 @@ function adopt(d) {
   save.cur = save.pets[d.cur] ? d.cur : Object.keys(save.pets)[0] || null;
 }
 try { adopt(JSON.parse(localStorage.getItem(KEY))); } catch { }
-const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { } };
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { } if (typeof accTouch === 'function') accTouch(); };

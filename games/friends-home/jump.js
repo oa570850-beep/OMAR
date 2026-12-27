@@ -72,24 +72,24 @@ function startJump(c, race, lv) { // lv مرحلة من levels.js. race: {t0, en
 }
 
 function spawn() { // كل عشوائية هنا من G.rand، حتى يرى المتسابقون الغيوم نفسها
-  const rr = (a, b) => a + G.rand() * (b - a);
+  const rr = (a, b) => a + G.rand() * (b - a), T = G.lv?.map || {};
   while (G.gen > G.cam - 300) {
     if (G.lv && G.gen < -G.lv.goal * 10 - 700) return; const m = -G.gen / 10 + (G.lv?.hard || 0), hard = clamp(m / 1200, 0, 1);
     const y = G.gen -= rr(78, 100 + hard * 48), w = rr(84, 104) - hard * 24, x = rr(w / 2 + 6, FW - w / 2 - 6);
     const q = { x, x0: x, y, w, k: 'cloud', vx: 0 };
-    if (m > 120 && G.rand() < .12 + hard * .35) q.vx = rr(45, 80 + hard * 70) * (G.rand() < .5 ? -1 : 1);
+    if (m > 120 && G.rand() < (.12 + hard * .35) * (T.move || 1)) q.vx = rr(45, 80 + hard * 70) * (G.rand() < .5 ? -1 : 1);
     G.plats.push(q);
     // الغيوم الهشة زائدة دائمًا، فلا يعتمد الصعود عليها
-    if (m > 60 && G.rand() < .22 + hard * .15) G.plats.push({ x: (x + FW / 2 + rr(-30, 30)) % (FW - 70) + 35, y: y - rr(30, 50), w: 74, k: 'weak', vx: 0 });
+    if (m > 60 && G.rand() < (.22 + hard * .15) * (T.weak || 1)) G.plats.push({ x: (x + FW / 2 + rr(-30, 30)) % (FW - 70) + 35, y: y - rr(30, 50), w: 74, k: 'weak', vx: 0 });
     let used = true;
     if (y < G.giftAt) { G.items.push({ k: 'gift', x, y: y - 36, r: 28, on: q }); G.giftAt = y - rr(1800, 2800); }
     else if (y < G.rocketAt) { G.items.push({ k: 'rocket', x, y: y - 34, r: 26, on: q }); G.rocketAt = y - rr(3600, 5600); }
     else if (y < G.shieldAt) { G.items.push({ k: 'shield', x, y: y - 34, r: 24, on: q }); G.shieldAt = y - rr(4200, 6500); }
-    else if (G.rand() < .1) q.spring = rr(-18, 18);
+    else if (G.rand() < .1 * (T.spring || 1)) q.spring = rr(-18, 18);
     else used = false;
     if (!used && G.rand() < .5) G.items.push({ k: 'star', x, y: y - 34, r: 20, on: q });
-    else if (G.rand() < .28) { const sx = rr(50, FW - 50); for (let i = 0; i < 3; i++) G.items.push({ k: 'star', x: sx, y: y - 46 - i * 32, r: 20 }); }
-    if (y < G.foeAt) { G.foes.push({ x: rr(60, FW - 60), y: y - 48, vx: rr(35, 60 + hard * 60) * (G.rand() < .5 ? -1 : 1), a: rr(0, 6) }); G.foeAt = y - rr(900, 1900 - hard * 700); }
+    else if (G.rand() < .28 * (T.star || 1)) { const sx = rr(50, FW - 50); for (let i = 0; i < 3; i++) G.items.push({ k: 'star', x: sx, y: y - 46 - i * 32, r: 20 }); }
+    if (y < G.foeAt) { G.foes.push({ x: rr(60, FW - 60), y: y - 48, vx: rr(35, 60 + hard * 60) * (G.rand() < .5 ? -1 : 1), a: rr(0, 6) }); G.foeAt = y - rr(900, 1900 - hard * 700) / (T.foe || 1); }
   }
 }
 
@@ -108,11 +108,11 @@ function hurt() {
 }
 
 function step(dt) {
-  const p = G.p, W = G.pow; G.t += dt; if (G.out > 0) { G.out -= dt; return; }
+  const p = G.p, W = G.pow, T = G.lv?.map || {}; G.t += dt; if (G.out > 0) { G.out -= dt; return; }
   const top = 480 * (W.speed || 1), dir = (keys.r ? 1 : 0) - (keys.l ? 1 : 0);
   let want = dir * top;
   if (!dir && aim !== null) want = clamp((aim - p.x) * 11, -top, top);
-  p.vx += (want - p.vx) * Math.min(1, dt * (dir || aim !== null ? 13 : 7));
+  p.vx += (want - p.vx) * Math.min(1, dt * (dir || aim !== null ? (T.slip ? 6.5 : 13) : T.slip ? 1.6 : 7));
   p.x += p.vx * dt;
   if (p.x < -24) p.x += FW + 48; if (p.x > FW + 24) p.x -= FW + 48;
   p.inv = Math.max(0, p.inv - dt); p.sq = Math.max(0, p.sq - dt * 5);
@@ -120,7 +120,7 @@ function step(dt) {
   if (p.boost > 0) {
     p.boost -= dt; p.vy = -1150; if (p.boost <= 0) p.vy = -760;
     if (Math.random() < .5) G.bits.push({ x: p.x + rnd(-8, 8), y: p.y, vx: rnd(-40, 40), vy: rnd(60, 220), c: ['#ffc928', '#ff8a2b', '#fff'][Math.random() * 3 | 0], r: rnd(4, 9), t: .5 });
-  } else p.vy = Math.min(p.vy + GRAV * (p.vy > 0 && W.glide || 1) * dt, W.glide ? 560 : 900);
+  } else p.vy = Math.min(p.vy + GRAV * (T.grav || 1) * (p.vy > 0 && W.glide || 1) * dt, W.glide ? 560 : 900);
   p.y += p.vy * dt;
 
   for (const q of G.plats) {
@@ -202,7 +202,8 @@ function hill(base, amp, len, off, f) {
   g.beginPath(); g.moveTo(0, VH + 5); for (let x = 0; x <= VW + 12; x += 12) g.lineTo(x, base - Math.sin((x - VW / 2) / len + off) * amp); g.lineTo(VW + 12, VH + 5); g.fillStyle = f; g.fill();
 }
 function drawSky(cam) {
-  const m = Math.max(0, -(cam + VH * .72) / 10) + (G?.lv?.sky || 0); let i = 0; while (i < SKY.length - 2 && m > SKY[i + 1][0]) i++;
+  if (G?.lv) return drawMap(cam, G.lv.map, G.lv.goal);
+  const m = Math.max(0, -(cam + VH * .72) / 10); let i = 0; while (i < SKY.length - 2 && m > SKY[i + 1][0]) i++;
   const a = SKY[i], b = SKY[i + 1], t = clamp((m - a[0]) / (b[0] - a[0]), 0, 1), gr = g.createLinearGradient(0, 0, 0, VH);
   gr.addColorStop(0, mix(a[1], b[1], t)); gr.addColorStop(1, mix(a[2], b[2], t)); g.fillStyle = gr; g.fillRect(0, 0, VW, VH);
   const night = clamp((m - 600) / 250, 0, 1), rise = -(cam + VH * .72);
@@ -214,7 +215,6 @@ function drawSky(cam) {
   g.globalAlpha = .55 - night * .42;
   for (let k = 0; k < 6; k++) puff((k * .37 % 1) * VW, (k * 173 + rise * .16) % (VH + 160) - 90, 90 + k * 17 % 60, '#fff', 0);
   g.globalAlpha = 1;
-  if (G?.lv?.sky) return;
   if (rise * .3 < VH) hill(VH * .66 + rise * .3, 26, 95, .6, '#9ddfa0');
   if (rise * .5 < VH) hill(VH * .74 + rise * .5, 20, 70, 2.4, '#74cf7b');
 }
@@ -223,10 +223,10 @@ function drawChar(x, y, k = 1, sx = 1, sy = 1, rot = 0, s = sprite) {
   g.save(); g.translate(x, y); g.rotate(rot); g.scale(k * sx, k * sy); g.drawImage(s.im, -s.w / 2, -s.h + s.m, s.w, s.h); g.restore();
 }
 function drawPlat(q) {
-  const y = q.y + (q.dip || 0) * 7;
+  const y = q.y + (q.dip || 0) * 7, T = G?.lv?.map;
   if (q.k === 'ground') {
-    g.fillStyle = '#4fb85c'; g.fillRect(-ox - 9, y, VW + 18, 500); g.lineWidth = 5; g.strokeStyle = INK; g.strokeRect(-ox - 9, y, VW + 18, 500);
-    for (let i = 0; i < 9; i++) { const fx = -ox + VW * (i + .5) / 9, fy = y + 34 + i * 37 % 60; for (let a = 0; a < 5; a++) disc(fx + Math.cos(a * 1.257) * 5, fy + Math.sin(a * 1.257) * 5, 4, i % 2 ? '#fff' : '#ffb3c4'); disc(fx, fy, 3.5, '#ffc928'); }
+    g.fillStyle = T?.land[0] || '#4fb85c'; g.fillRect(-ox - 9, y, VW + 18, 500); g.lineWidth = 5; g.strokeStyle = INK; g.strokeRect(-ox - 9, y, VW + 18, 500);
+    for (let i = 0; i < 9; i++) { const fx = -ox + VW * (i + .5) / 9, fy = y + 34 + i * 37 % 60; for (let a = 0; a < 5; a++) disc(fx + Math.cos(a * 1.257) * 5, fy + Math.sin(a * 1.257) * 5, 4, i % 2 ? '#fff' : T?.land[1] || '#ffb3c4'); disc(fx, fy, 3.5, '#ffc928'); }
     return;
   }
   if (q.spring !== undefined) {
@@ -238,7 +238,7 @@ function drawPlat(q) {
     g.globalAlpha = q.fall ? clamp(1 - q.fall, 0, 1) : 1; puff(q.x, y - 3, q.w, '#ead7bb');
     g.beginPath(); g.moveTo(q.x - 6, y + 4); g.lineTo(q.x + 3, y + 9); g.lineTo(q.x - 4, y + 14); g.lineTo(q.x + 4, y + 20); g.lineWidth = 3; g.stroke(); g.globalAlpha = 1; return;
   }
-  puff(q.x, y - 3, q.w, q.vx ? '#bfe6ff' : '#fff');
+  if (T?.plat[0] === 'block') slab(q.x, y, q.w, T.plat[q.vx ? 2 : 1], T.plat[3]); else puff(q.x, y - 3, q.w, T ? T.plat[q.vx ? 2 : 1] : q.vx ? '#bfe6ff' : '#fff');
   disc(q.x - 9, y + 13, 2.6, INK); disc(q.x + 9, y + 13, 2.6, INK); g.beginPath(); g.arc(q.x, y + 14, 4, .3, 2.84); g.lineWidth = 2.4; g.stroke();
 }
 function drawItem(i) {
@@ -299,7 +299,7 @@ function draw() {
 function jumpMode(m) {
   mode = m; $('jump').hidden = m === 'off'; $('jump').classList.toggle('race', !!G?.race && m !== 'off'); $('jPause').hidden = m !== 'pause'; $('over').hidden = m !== 'over'; $('bPause').hidden = m !== 'play';
   if (m === 'off') G = null;
-  if (m === 'play') { resize(); acc = 0; } else { keys = {}; aim = null; }
+  if (m === 'play') { resize(); lag = 0; } else { keys = {}; aim = null; }
 }
 function drawHud() {
   $('hM').textContent = meters(); $('hS').textContent = num(G.stars);
@@ -323,11 +323,11 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && mod
 addEventListener('contextmenu', e => e.preventDefault());
 addEventListener('resize', resize);
 
-let last = 0, acc = 0;
+let last = 0, lag = 0;
 function frame(t) {
   const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
   if (G?.race) raceTick(dt);
-  if (mode === 'play' && !G.race?.hold) { clock += dt; acc += dt; while (acc >= 1 / 120 && mode === 'play') { step(1 / 120); acc -= 1 / 120; } }
+  if (mode === 'play' && !G.race?.hold) { clock += dt; lag += dt; while (lag >= 1 / 120 && mode === 'play') { step(1 / 120); lag -= 1 / 120; } }
   if (mode !== 'off') draw();
   requestAnimationFrame(frame);
 }

@@ -89,5 +89,14 @@
 	<true/>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.games</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.hayawanatlatifa.game</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

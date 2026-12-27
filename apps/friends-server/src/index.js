@@ -1,14 +1,22 @@
 // خادم اللعب الجماعي لـ«الحيوانات اللطيفة» على Cloudflare Workers
-// لا أسماء ولا دردشة ولا حسابات، ولا يُحفظ شيء عن اللاعبين: الغرفة تعيش في الذاكرة وتختفي بخروجهم
+// لا أسماء ولا دردشة. الغرفة تعيش في الذاكرة وتختفي بخروج اللاعبين.
+// من يفتح شاشة الأصدقاء يُحفظ له: رمز عشوائي، والحيوان المختار، ورموز أصدقائه، وعدد السباقات مع كل صديق. تُحذف بطلبه أو بعد ستة أشهر بلا دخول
 import { DurableObject } from 'cloudflare:workers';
+import { account } from './account.js';
+export { Login, Account } from './account.js';
 import privacy from '../../friends-home/store/privacy.html'; // صفحة الخصوصية المطلوبة في المتجرين: <العنوان>/privacy
-export const RULES = { version: 1, levels: 30, count: 3.5, fillWait: 15, silent: 20, maxMsg: 256, maxRate: 40 }; // ثوانٍ
+export const RULES = { version: 1, levels: 600, perMap: 60, count: 3.5, fillWait: 15, silent: 20, pals: 30, keepDays: 180, maxMsg: 256, maxRate: 40 }; // ثوانٍ
+// مدة السباق، المعادلة نفسها في levels.js، وcheck.mjs يقارنهما
+export const raceTime = n => { const i = n - 1, w = Math.floor(i / RULES.perMap), k = i % RULES.perMap; return Math.round(45 + (120 + k * 8 + w * 15) * .12); };
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*' } });
+
+const ids = (u, k) => (u.searchParams.get(k) || '').split(',').filter(x => /^[a-z]{2,12}$/.test(x)).slice(0, 8), pct = v => Number.isFinite(v) ? Math.max(0, Math.min(100, Math.round(v))) : 50;
 
 export default {
   async fetch(req, env) {
     const u = new URL(req.url), size = +u.searchParams.get('size'), okSize = [2, 3, 4].includes(size);
     if (u.pathname === '/privacy') return new Response(privacy, { headers: { 'content-type': 'text/html; charset=utf-8' } });
+    if (u.pathname.startsWith('/acc/')) return account(req, env, u);
     if (u.pathname === '/health') return json({ ok: true, version: RULES.version });
     if (+u.searchParams.get('v') !== RULES.version) return json({ error: 'version' }, 409);
     const lobby = env.LOBBY.get(env.LOBBY.idFromName('main'));
@@ -16,6 +24,11 @@ export default {
     if (u.pathname === '/create' && okSize) return json(await lobby.create(size, false));
     const m = u.pathname.match(/^\/room\/(\d{5})$/);
     if (m && req.headers.get('upgrade') === 'websocket') return env.ROOM.get(env.ROOM.idFromName(m[1])).fetch(req);
+    if (u.pathname === '/house/new') return json(await lobby.house({ h: ids(u, 'h')[0] || 'box', d: ids(u, 'd') }));
+    const hs = u.pathname.match(/^\/house\/(\d{5})$/);
+    if (hs && req.headers.get('upgrade') === 'websocket') return env.HOUSE.get(env.HOUSE.idFromName(hs[1])).fetch(req);
+    const c = u.pathname.match(/^\/pal\/([1-9]\d{7})$/);
+    if (c && req.headers.get('upgrade') === 'websocket') return env.PAL.get(env.PAL.idFromName(c[1])).fetch(req);
     return json({ error: 'not found' }, 404);
   },
 };
@@ -30,6 +43,7 @@ export class Lobby extends DurableObject {
     }
     return { error: 'busy' };
   }
+  async house(look) { for (let i = 0; i < 8; i++) { const code = String(10000 + crypto.getRandomValues(new Uint32Array(1))[0] % 90000); if (await this.env.HOUSE.get(this.env.HOUSE.idFromName(code)).open(code, look)) return { code }; } return { error: 'busy' }; }
   // طلب واحد في كل مرة، حتى لا تُفتح غرفة لكل لاعب إذا دخلوا في اللحظة نفسها
   quick(size) { return this.turn = (this.turn || Promise.resolve()).then(() => this.place(size)).catch(() => ({ error: 'busy' })); }
   async place(size) {
@@ -49,20 +63,20 @@ export class Room extends DurableObject {
     ctx.blockConcurrencyWhile(async () => { this.info = await ctx.storage.get('info') || null; }); }
   async init(code, size, pub) {
     if (this.info && (this.seats.some(Boolean) || Date.now() - this.info.at < 60000)) return false;
-    this.info = { code, size, pub, at: Date.now() }; this.seats = Array(size).fill(null); this.phase = 'wait'; this.level = pub ? 1 + Math.floor(Math.random() * 5) : 1;
+    this.info = { code, size, pub, at: Date.now() }; this.seats = Array(size).fill(null); this.phase = 'wait'; this.level = pub ? 1 + Math.floor(Math.random() * RULES.levels / RULES.perMap) * RULES.perMap + Math.floor(Math.random() * 5) : 1;
     await this.ctx.storage.put('info', this.info); await this.ctx.storage.setAlarm(Date.now() + 10 * 60000); return true;
   }
   async alarm() { if (this.seats.some(Boolean)) return this.ctx.storage.setAlarm(Date.now() + 10 * 60000); await this.close(); }
   async close() { for (const k in this.timers) clearTimeout(this.timers[k]); this.info = null; this.seats = []; this.phase = 'wait'; await this.ctx.storage.deleteAlarm(); await this.ctx.storage.deleteAll(); }
 
   async fetch(req) {
-    const [client, ws] = Object.values(new WebSocketPair()), animal = new URL(req.url).searchParams.get('a') || ''; ws.accept();
+    const [client, ws] = Object.values(new WebSocketPair()), u = new URL(req.url), animal = u.searchParams.get('a') || ''; ws.accept();
     const deny = why => { ws.send(JSON.stringify({ t: 'no', why })); ws.close(4000, why); return new Response(null, { status: 101, webSocket: client }); };
     if (!this.info) return deny('none');
     if (!this.seats.length) this.seats = Array(this.info.size).fill(null);
     if (this.phase !== 'wait') return deny('started');
     const i = this.seats.indexOf(null); if (i < 0) return deny('full');
-    const p = this.seats[i] = { ws, a: /^[a-z]{2,12}$/.test(animal) ? animal : 'panda', ready: true, h: 0, f: 0, seen: Date.now(), n: 0, at: 0 };
+    const p = this.seats[i] = { ws, a: /^[a-z]{2,12}$/.test(animal) ? animal : 'panda', ready: true, pal: CODE(u.searchParams.get('p')) ? u.searchParams.get('p') : '', h: 0, f: 0, seen: Date.now(), n: 0, at: 0 };
     ws.addEventListener('message', e => this.hear(i, p, e.data));
     const gone = () => this.leave(i, p); ws.addEventListener('close', gone); ws.addEventListener('error', gone);
     this.roster(); this.maybeStart(); this.watch(); return new Response(null, { status: 101, webSocket: client });
@@ -107,7 +121,7 @@ export class Room extends DurableObject {
   begin() {
     for (const { p, i } of this.list()) if (!p.ready && this.info.pub) { this.send(p, { t: 'no', why: 'idle' }); this.seats[i] = null; try { p.ws.close(); } catch { } }
     if (this.phase !== 'wait' || this.list().filter(({ p }) => p.ready).length < 2) return;
-    clearTimeout(this.timers.fill); this.phase = 'count'; for (const { p } of this.list()) { p.h = p.f = 0; p.ready = true; } const time = this.cut || 45 + (this.level - 1) * 3; this.roster(); // المدة نفسها في levels.js
+    clearTimeout(this.timers.fill); this.phase = 'count'; for (const { p } of this.list()) { p.h = p.f = 0; p.ready = true; } const time = this.cut || raceTime(this.level); this.roster();
     this.all({ t: 'go', l: this.level, wait: RULES.count, race: time, ps: this.list().map(({ p, i }) => ({ i, a: p.a })) });
     this.timers.go = setTimeout(() => { this.phase = 'race'; }, RULES.count * 1000 - 300);
     this.timers.end = setTimeout(() => this.finish(), (RULES.count + time) * 1000 + 700);
@@ -116,11 +130,89 @@ export class Room extends DurableObject {
     if (this.phase !== 'race') return; clearTimeout(this.timers.end); this.phase = 'wait';
     const better = (a, b) => a.f && b.f ? a.f < b.f : a.f ? true : b.f ? false : a.h > b.h, l = this.list().sort((a, b) => better(a.p, b.p) ? -1 : better(b.p, a.p) ? 1 : 0), rank = l.map(({ p, i }) => ({ i, a: p.a, h: p.h, f: p.f, r: 1 + l.filter(o => better(o.p, p)).length }));
     if (l.some(({ p }) => p.f)) this.level = Math.min(RULES.levels, this.level + 1); // المرحلة التالية معًا
-    for (const { p } of l) p.ready = false; this.all({ t: 'end', rank }); this.roster();
+    for (const { p } of l) p.ready = false; this.all({ t: 'end', rank });
+    const pals = [...new Set(l.map(({ p }) => p.pal).filter(Boolean))]; if (pals.length > 1) this.ctx.waitUntil(Promise.all(pals.map(c => this.env.PAL.get(this.env.PAL.idFromName(c)).played(pals.filter(x => x !== c)).catch(() => { })))); this.roster();
   }
   // من انقطع اتصاله دون إغلاق يُخرج بعد صمت طويل
   watch() {
     if (this.timers.watch) return;
     this.timers.watch = setInterval(() => { const now = Date.now(); for (const { p, i } of this.list()) if (now - p.seen > RULES.silent * 1000) this.leave(i, p); if (!this.list().length) { clearInterval(this.timers.watch); this.timers.watch = 0; } }, 5000);
+  }
+}
+
+// لاعب واحد وقائمة أصدقائه. الاتصال من نوع hibernation فلا يستهلك شيئًا وهو ساكن
+const ANIMAL = a => typeof a === 'string' && /^[a-z]{2,12}$/.test(a) ? a : 'panda', CODE = c => typeof c === 'string' && /^[1-9]\d{7}$/.test(c);
+const hash = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
+export class Pal extends DurableObject {
+  d = null; rate = [0, 0]; // d: {c, k, a, list, asks: [{c, a}], s: {رمز الصديق: عدد السباقات معًا}}
+  constructor(ctx, env) { super(ctx, env); ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('hi', 'ok')); ctx.blockConcurrencyWhile(async () => { this.d = await ctx.storage.get('d') || null; }); }
+  pal(c) { return this.env.PAL.get(this.env.PAL.idFromName(c)); }
+  save() { return this.ctx.storage.put('d', this.d); }
+  // من لم يرسل نبضة منذ ٧٠ ثانية يُعد غير متصل
+  live(but) { return this.ctx.getWebSockets().filter(w => w !== but && w.readyState === 1 && Date.now() - Math.max(this.ctx.getWebSocketAutoResponseTimestamp(w)?.getTime() || 0, w.deserializeAttachment()?.at || 0) < 70000); }
+  send(o, but) { const s = JSON.stringify(o); for (const w of this.live(but)) try { w.send(s); } catch { } }
+  async fetch(req) {
+    const u = new URL(req.url), key = req.headers.get('sec-websocket-protocol') || '', [client, ws] = Object.values(new WebSocketPair()), res = () => new Response(null, { status: 101, webSocket: client, headers: { 'sec-websocket-protocol': key } });
+    if (!/^k[0-9a-f]{32}$/.test(key)) return new Response(null, { status: 400 }); const k = await hash(key);
+    if (this.d && this.d.k !== k) { ws.accept(); ws.send('{"t":"taken"}'); ws.close(4000, 'taken'); return res(); }
+    this.d ||= { c: u.pathname.slice(5), k, list: [], asks: [], s: {} }; this.d.a = ANIMAL(u.searchParams.get('a')); await this.save(); await this.ctx.storage.setAlarm(Date.now() + RULES.keepDays * 864e5);
+    this.ctx.acceptWebSocket(ws); ws.serializeAttachment({ at: Date.now() }); const list = await this.tell(true); try { ws.send(JSON.stringify({ t: 'pals', list, asks: this.d.asks })); } catch { } return res();
+  }
+  // يخبر الأصدقاء بحالي ويعيد حالهم
+  tell(on) { const { c, a, list } = this.d; return Promise.all(list.map(async x => ({ c: x, a: 'panda', on: false, ok: false, s: this.d.s[x] || 0, ...await this.pal(x).news(c, a, on).catch(() => null) }))); }
+  pack(c, o) { return { t: 'pal', c, s: this.d.s[c] || 0, ...o }; }
+  // انتهى سباق جمعني بهؤلاء: تزيد الشعلة مع الأصدقاء منهم فقط
+  async played(cs) { for (const c of cs) if (this.d?.list.includes(c) && await this.pal(c).has(this.d.c) && this.d) { this.d.s[c] = (this.d.s[c] || 0) + 1; await this.save(); this.send({ t: 's', c, s: this.d.s[c] }); } }
+  has(c) { return !!this.d?.list.includes(c); }
+  me() { return { a: this.d.a, on: this.live().length > 0 }; }
+  async news(c, a, on) { if (!this.d) return null; const ok = this.d.list.includes(c); if (ok) this.send(this.pack(c, { a, on, ok: true })); return { ...this.me(), ok }; }
+  async asked(c, a) {
+    if (!this.d) return null; const ok = this.d.list.includes(c);
+    if (ok) this.send(this.pack(c, { a, on: true, ok: true })); else { this.d.asks = [...this.d.asks.filter(x => x.c !== c), { c, a }].slice(-20); await this.save(); this.send({ t: 'asks', asks: this.d.asks }); }
+    return { ...this.me(), ok };
+  }
+  async dropped(c) { if (!this.d) return; this.d.list = this.d.list.filter(x => x !== c); this.d.asks = this.d.asks.filter(x => x.c !== c); delete this.d.s[c]; await this.save(); this.send({ t: 'bye', c }); }
+  async invited(c, a, r, k) { if (!this.d?.list.includes(c) || !this.live().length) return false; this.send({ t: 'inv', c, a, r, k }); return true; }
+  async webSocketMessage(ws, data) {
+    const d = this.d, now = Date.now(); if (!d || typeof data !== 'string' || data.length > RULES.maxMsg) return;
+    if (now - this.rate[0] > 10000) this.rate = [now, 0]; if (++this.rate[1] > 30) return; let m; try { m = JSON.parse(data); } catch { return; } const say = o => { try { ws.send(JSON.stringify(o)); } catch { } }, c = m?.c;
+    if (m?.t === 'me' && ANIMAL(m.a) !== d.a) { d.a = ANIMAL(m.a); await this.save(); await this.tell(true); }
+    if (m?.t === 'wipe') return this.wipe();
+    if (!CODE(c)) return;
+    if (m.t === 'add' && !d.list.includes(c)) {
+      if (c === d.c) return say({ t: 'err', why: 'self' }); if (d.list.length >= RULES.pals) return say({ t: 'err', why: 'many' });
+      const r = await this.pal(c).asked(d.c, d.a); if (!r) return say({ t: 'err', why: 'none' });
+      if (!d.list.includes(c)) d.list.push(c); d.asks = d.asks.filter(x => x.c !== c); await this.save(); this.send(this.pack(c, r)); if (!r.ok) say({ t: 'sent' });
+    }
+    if (m.t === 'del') { await this.dropped(c); await this.pal(c).dropped(d.c); }
+    if (m.t === 'inv' && d.list.includes(c) && /^\d{5}$/.test(m.r) && !await this.pal(c).invited(d.c, d.a, m.r, ['home', 'ask'].includes(m.k) ? m.k : 'race')) say({ t: 'err', why: 'away' });
+  }
+  async webSocketClose(ws) { if (this.d && !this.live(ws).length) await this.tell(false); }
+  webSocketError(ws) { return this.webSocketClose(ws); }
+  async wipe() { const d = this.d; if (!d) return; this.d = null; await this.ctx.storage.deleteAlarm(); await this.ctx.storage.deleteAll(); for (const w of this.ctx.getWebSockets()) try { w.close(1000, 'bye'); } catch { } await Promise.all([...d.list, ...d.asks.map(x => x.c)].map(c => this.pal(c).dropped(d.c).catch(() => { }))); }
+  alarm() { return this.wipe(); }
+}
+
+// بيت مفتوح: أول من يدخل هو صاحبه، وإذا خرج أُغلق البيت. لا يُحفظ شيء، كله في الذاكرة
+export class House extends DurableObject {
+  info = null; seats = []; ball = [72, 80]; timer = 0;
+  open(code, look) { if (this.info && (this.list().length || Date.now() - this.info.at < 60000)) return false; this.info = { code, look, at: Date.now() }; this.seats = Array(4).fill(null); this.ball = [72, 80]; return true; }
+  list() { return this.seats.flatMap((p, i) => p ? [{ p, i }] : []); }
+  all(o, but = -1) { const s = JSON.stringify(o); for (const { p, i } of this.list()) if (i !== but) try { p.ws.send(s); } catch { } }
+  roster() { const ps = this.list().map(({ p, i }) => ({ i, a: p.a, g: p.g, w: p.w, x: p.x, y: p.y })); for (const { p, i } of this.list()) try { p.ws.send(JSON.stringify({ t: 'house', code: this.info.code, me: i, host: 0, look: this.info.look, ball: this.ball, ps })); } catch { } }
+  async fetch(req) {
+    const [client, ws] = Object.values(new WebSocketPair()), u = new URL(req.url), i = this.info ? this.seats.indexOf(null) : -1, res = new Response(null, { status: 101, webSocket: client }); ws.accept();
+    if (i < 0 || (i && !this.seats[0])) { ws.send(JSON.stringify({ t: 'no', why: this.info ? 'full' : 'none' })); ws.close(4000); return res; }
+    const p = this.seats[i] = { ws, a: ANIMAL(u.searchParams.get('a')), g: Math.min(3, Math.max(0, +u.searchParams.get('g') | 0)), w: ids(u, 'w'), x: i ? 20 + Math.floor(Math.random() * 60) : 50, y: 60, seen: Date.now(), at: 0, n: 0 };
+    ws.addEventListener('message', e => this.hear(i, p, e.data)); const gone = () => this.leave(i, p); ws.addEventListener('close', gone); ws.addEventListener('error', gone); this.roster();
+    this.timer ||= setInterval(() => { for (const { p, i } of this.list()) if (Date.now() - p.seen > RULES.silent * 1000) this.leave(i, p); }, 5000); return res;
+  }
+  hear(i, p, data) {
+    if (this.seats[i] !== p || typeof data !== 'string' || data.length > RULES.maxMsg) return; const now = Date.now(); if (now - p.at > 1000) { p.at = now; p.n = 0; } if (++p.n > 12) return; p.seen = now; let m; try { m = JSON.parse(data); } catch { return; }
+    if (m?.t === 'at') { p.x = pct(m.x); p.y = pct(m.y); this.all({ t: 'at', i, x: p.x, y: p.y }, i); } else if (m?.t === 'e' && Number.isInteger(m.k) && m.k >= 0 && m.k < 5) this.all({ t: 'e', i, k: m.k }, i); else if (m?.t === 'b') { this.ball = [pct(m.x), pct(m.y)]; this.all({ t: 'b', x: this.ball[0], y: this.ball[1] }, i); }
+  }
+  leave(i, p) {
+    if (this.seats[i] !== p) return; this.seats[i] = null; try { p.ws.close(); } catch { }
+    if (!i) { this.all({ t: 'no', why: 'closed' }); for (const { p } of this.list()) try { p.ws.close(); } catch { } clearInterval(this.timer); this.timer = 0; this.info = null; this.seats = []; } else this.roster();
   }
 }
