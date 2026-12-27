@@ -74,7 +74,7 @@ def world(c,s,l,li,it,t):
     if m=="I:doorfar": cx,cy,z=doorx(s)-60,GY-KN+100,1.15+.5*ease((t-it["t0"])/(it["t1"]-it["t0"]))
     elif m=="I:tokmak": cx,cy,z=960,GY-KN+30,3.2
     else: cx,cy,z=cam_for(s,l,t,it,li)
-    p=(t-it["t0"])/(it["t1"]-it["t0"]); z*=1+.045*p
+    p=(t-it["t0"])/(it["t1"]-it["t0"]); z*=1+.045*p+.022*math.exp(-8*(t-it["t0"]))
     if l[3]=="angry" and it["v0"]<t<it["v1"]: a=5*mouth_at(l,it,t); cx+=math.sin(t*61)*a; cy+=math.cos(t*53)*a
     hw,hh=W/2/z,H/2/z; cx=min(max(cx,hw),1920-hw); cy=min(max(cy,hh),1080-hh)
     c.save(); c.translate(W/2,H/2); c.scale(z,z); c.translate(-cx,-cy)
@@ -104,7 +104,13 @@ def world(c,s,l,li,it,t):
             if it.get("f")==w: emo=l[3]; d=s["cast"][w][1]
             mv=mouth_at(l,it,t) if sp else 0
             if it.get("os") and w=="hk": continue
-            character(c,w,x,d=d,t=t,mouth=mv,emo=emo,soul=soul,talk=sp and it["v0"]<t<it["v1"] and not it.get("think"),walk=walk,seed=sum(map(ord,w)),look=0 if sp else .5)
+            on=it["v0"]-.12 if sp else it["v0"]+.18+.08*i; dt=t-on; A=dict(shock=.075,happy=.055,angry=.06,sad=.012,worry=.03).get(emo,.035)*(1 if sp else .6)
+            k=-A*.6*math.sin(max(0,dt)/.12*math.pi) if sp and 0<dt<.12 else boing(dt-(.12 if sp else 0),A); hop=30*math.sin(min(1,(dt-.12)/.26)*math.pi) if emo=="shock" and sp and .12<dt<.38 else 0
+            if w=="rz": cap=[n for n,q in enumerate(s["lines"]) if q[2].endswith("şapkam!")]; KASKET[0]=0 if not cap or li<cap[0] else 1 if li>cap[0] else max(0,min(1,(t-it["v1"]+1.0)/1.05))
+            c.save(); c.translate(x,GY-hop); c.scale(1-.7*k,1+k); c.translate(-x,-GY)
+            character(c,w,x,d=d,t=t,mouth=mv,emo=emo,soul=soul,talk=sp and it["v0"]<t<it["v1"] and not it.get("think"),walk=walk,seed=sum(map(ord,w)),look=0 if sp else .5); c.restore()
+        if 0<KASKET[0]<1 and "rz" in s["cast"]: # rüzgâr
+            for j in range(7): X=s["cast"]["rz"][0]-520+(t*1500+j*233)%1300; Y=head_y("rz")-150+j*52; Pen(c,5).line([(X,Y),(X+110,Y-7),(X+210,Y+3)],lw=6,col=(1,1,1,.55*math.sin(KASKET[0]*math.pi)))
         if isinstance(s.get("table"),str): onmasa(c,Pen(c,5),s["table"],t)
         elif s.get("table"): tabletop(c,Pen(c,5)); simit(Pen(c,4),860,858,.42)
     if s["loc"]=="parti" or s.get("bloom") is not None and li>=s["bloom"]: konfeti(c,t)
@@ -153,7 +159,7 @@ def frame(T,t):
     elif it["kind"]=="swap": swap(c,W,H,t,p,*getattr(M,"PAIR",("bb","dz") if LONG else ("el","dz")))
     else:
         S=M.SCENES[it["s"]]; l=S["lines"][it["l"]]; cap=l
-        if l[4].startswith("I:") and l[4] not in("I:doorfar","I:tokmak"): insert(c,W,H,l[4][2:],t,p)
+        if l[4].startswith("I:") and l[4] not in("I:doorfar","I:tokmak"): k=1+.09*math.exp(-9*(t-it["t0"])); c.save(); c.translate(W/2,H/2); c.scale(k,k); c.translate(-W/2,-H/2); insert(c,W,H,l[4][2:],t,p); c.restore()
         else: world(c,S,l,it["l"],it,t)
         HAT[0]=False; g=S.get("gray",0); b=S.get("bloom")
         if b is not None and it["l"]>=b: g*=1-ease((t-next(x for x in T if x.get("s")==it["s"] and x.get("l")==b)["v0"])/1.2)
@@ -197,7 +203,7 @@ def audio(T):
             if g and (it["l"]==0): 
                 e=[q for q in T if q.get("s")==it["s"] and q["kind"]=="line"][-1]["t1"]; y=clip(n); L=int((e-it["t0"])*SR); y=np.tile(y,L//len(y)+1)[:L].copy(); f=min(L//3,SR//2); y[:f]*=np.linspace(0,1,f); put(bd,y,it["t0"],g)
             if l[4].startswith("I:"): n,g=INS[l[4][2:]]; put(fx,clip(n),it["t0"]+.03,g,2.2)
-            if l[2] in KEY: n,g=KEY[l[2]]; put(fx,clip(n),it["t0"],g,2.6)
+            if l[2] in KEY: n,g=KEY[l[2]]; put(fx,clip(n),it["v1"]-1.05 if l[2].endswith("şapkam!") else it["t0"],g,2.6)
             elif not l[4].startswith("I:") and l[0]=="tk" and it["l"]%2==0: put(fx,clip("keys"),it["t0"],.12,.6)
             if it.get("vanish"): put(fx,clip("sparkle"),it["v1"]+.2,.4,2.5)
         elif it["kind"]=="swap": put(fx,clip("whoosh"),it["t0"]-.35,.6); put(fx,clip("whoosh"),it["t0"]+.5,.5); put(fx,clip("sparkle"),it["t0"]+.2,.4,2)

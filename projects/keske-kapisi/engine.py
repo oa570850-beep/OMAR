@@ -12,6 +12,8 @@ def mix(a,b,t): return tuple(x+(y-x)*t for x,y in zip(a,b))
 def dark(c,k=.25): return mix(c,INK,k)
 def lite(c,k=.25): return mix(c,(1,1,1),k)
 def ease(x): x=max(0,min(1,x)); return x*x*(3-2*x)
+def back(x): x=max(0,min(1,x))-1; return 1+2.4*x**3+1.4*x*x # hafif taşıp oturan giriş
+def boing(dt,a): return a*math.exp(-6.5*dt)*math.sin(dt*20) if dt>0 else 0 # sönümlü yay
 
 # ---------- metin ----------
 @lru_cache(400)
@@ -214,7 +216,13 @@ def _arc(hw,hh,a0,a1,n,r=1.05,spike=None):
     o=[]
     for i in range(n+1): a=math.radians(a0+(a1-a0)*i/n); q=r+(spike if spike and i%2 else 0); o.append((math.cos(a)*hw*q,math.sin(a)*hh*q))
     return o
-HAT=[False]
+HAT=[False]; KASKET=[0]
+def kasket(p,hw,hh):
+    u=KASKET[0]; c=p.c; H_=lambda *q:[(hw*x,hh*y) for x,y in q]
+    if u>=1: return
+    c.save(); c.translate(hw*6.2*u**1.5,-hh*(.62*math.sin(u*2.9)+.10*math.sin(u*13)*u)); c.translate(0,-hh*.7); c.rotate(-.35*math.sin(u*3)+u*u*5); c.translate(0,hh*.7)
+    C_=(.46,.40,.36); p.smooth(_arc(hw,hh,192,346,8,1.10)+H_((.70,-.50),(-.2,-.62),(-.9,-.34)),fill=(*C_,1),shade=True); [p.line([(hw*a,-hh*1.0*math.sqrt(1-a*a)),(hw*(a+.08),-hh*.64)],lw=4,col=(*dark(C_,.4),.8)) for a in(-.5,-.2,.1,.4)]; p.smooth(H_((-.10,-.64),(.70,-.66),(1.30,-.44),(1.22,-.30),(.60,-.46),(0,-.50)),fill=(*dark(C_,.25),1),lw=6); p.ell(hw*.02,-hh*1.10,11,8,fill=(*dark(C_,.2),1),lw=5)
+    c.restore()
 HATC=dict(dz=((.10,.55,.95),(1,.85,.25)),el=((.62,.35,.95),(1,1,1)),an=((1,.45,.60),(1,.92,.45)),bb=((1,.62,.15),(1,1,1)),cn=((.95,.30,.35),(1,.88,.35)))
 def partyhat(p,w,hw,hh):
     a,b=HATC[w]; c=p.c; c.save(); c.translate(-hw*.02,-hh*.98); c.rotate(-.10); T=[(-52,0),(0,-138),(52,0)]; c.new_path(); [c.line_to(*q) for q in T]; c.close_path(); c.set_source_rgb(*a); c.fill_preserve(); c.save(); c.clip(); [p.line([(-70,-8-i*44),(70,-40-i*44)],lw=16,col=(*b,1)) for i in range(4)]; c.restore(); p.poly(T,lw=7); p.ell(0,-142,19,19,fill=(*b,1),lw=6); p.line([(-54,2),(0,12),(54,2)],lw=7); c.restore()
@@ -255,7 +263,7 @@ def _head(p,w,hw,hh,q,mouth,emo,soul,swapped,look,seed):
         for a in range(206,345,20): r=hw*.25; p.ell(math.cos(math.radians(a))*hw*.74,math.sin(math.radians(a))*hh*.72,r,r,fill=(*H,1),lw=0); p.ell(math.cos(math.radians(a))*hw*.80,math.sin(math.radians(a))*hh*.78,r*.5,r*.5,lw=4,ink=dark(H,.35),a0=.4,a1=4.2)
     if w=="rz": # kır saç, kasket
         _hairp(p,P((-1.06,.30),(-1.10,-.22),(-.92,-.44),(-.70,-.36),(-.78,.20)),H,root=root,n=6)
-        C_=(.46,.40,.36); p.smooth(_arc(hw,hh,192,346,8,1.10)+P((.70,-.50),(-.2,-.62),(-.9,-.34)),fill=(*C_,1),shade=True); [p.line([(hw*a,-hh*1.0*math.sqrt(1-a*a)),(hw*(a+.08),-hh*.64)],lw=4,col=(*dark(C_,.4),.8)) for a in(-.5,-.2,.1,.4)]; p.smooth(P((-.10,-.64),(.70,-.66),(1.30,-.44),(1.22,-.30),(.60,-.46),(0,-.50)),fill=(*dark(C_,.25),1),lw=6); p.ell(hw*.02,-hh*1.10,11,8,fill=(*dark(C_,.2),1),lw=5)
+        kasket(p,hw,hh)
     if HAT[0] and w in HATC: partyhat(p,w,hw,hh)
     if w=="ps": # tüy maskesi, bıyık, burun
         _hairp(p,_arc(hw,hh,172,368,12,1.0)+P((.80,-.06),(.62,-.44),(.34,-.60),(.20,-.20),(.04,-.60),(-.34,-.52),(-.68,-.24),(-.84,.10)),H,root=(hw*.18,-hh*1.2),seed=11,n=9); [p.line([(hw*(.18+a),-hh*.92),(hw*(.18+a*.8),-hh*.66)],lw=8,col=(*dark(H,.5),1)) for a in(-.20,0,.20)]
