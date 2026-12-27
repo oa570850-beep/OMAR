@@ -257,16 +257,16 @@ const MAPS=[
 
 /* ---------- المرآب والمهمات والتحديات ---------- */
 const UPS=[['e','engine','المحرك','سرعة وتسارع أعلى'],['g','tyre','الإطارات','تماسك أفضل في المنعطفات'],['n','flame','النيترو','مدة أطول']],UPCOST=[150,350,700];
-const TASKS=[['races','flag','السباقات المكتملة',[3,10,30],[80,200,500]],['wins','trophy','مرات الفوز',[1,5,20],[100,300,800]],['pick','coin','العملات المجموعة من الطريق',[50,300,1200],[60,200,600]],['drift','drift','مسافة الانجراف بالمتر',[500,4000,15000],[80,220,600]],
- ['nitro','flame','ثواني النيترو',[20,120,500],[60,180,500]],['pass','up','عدد التجاوزات',[10,60,250],[80,220,600]],['top','gauge','أعلى سرعة كم/س',[250,280,300],[60,150,400]],['clean','shield','سباقات بلا اصطدام بالحاجز',[1,5,15],[100,250,700]],['seen','map','الخرائط التي سابقت فيها',[2,3,4],[80,150,300]],['stage','flag','المراحل المكتملة',[4,14,32],[120,400,1500]],['star','star','النجوم المجموعة',[8,36,80],[100,350,1200]],['chal','target','التحديات المنجزة',[1,4,8],[100,300,900]]];
+const TASKS=[['races','flag','السباقات المكتملة',[3,10,30],[80,200,500]],['wins','trophy','مرات الفوز',[1,5,20],[100,300,800]],['pick','coin','العملات المجموعة من الطريق',[50,300,1200],[60,200,600]],['drift','drift','مسافة الانجراف بالمتر',[300,2500,9000],[80,220,600]],
+ ['nitro','flame','ثواني النيترو',[20,120,500],[60,180,500]],['pass','up','عدد التجاوزات',[10,60,250],[80,220,600]],['top','gauge','أعلى سرعة كم/س',[150,170,185],[60,150,400]],['clean','shield','سباقات بلا اصطدام بالحاجز',[1,5,15],[100,250,700]],['seen','map','الخرائط التي سابقت فيها',[2,3,4],[80,150,300]],['stage','flag','المراحل المكتملة',[4,14,32],[120,400,1500]],['star','star','النجوم المجموعة',[8,36,80],[100,350,1200]],['chal','target','التحديات المنجزة',[1,4,8],[100,300,900]]];
 const CHAL=[
- {name:'ضد الساعة',text:'أكمل لفتين قبل انتهاء الوقت',ic:'clock',map:0,type:'time',laps:2,rivals:0,limit:95,reward:120},
- {name:'حصاد العملات',text:'اجمع 60 عملة خلال 75 ثانية',ic:'coin',map:1,type:'coins',rivals:0,goal:60,limit:75,reward:150},
- {name:'ملك الانجراف',text:'انجرف 900 متر خلال 70 ثانية',ic:'drift',map:0,type:'drift',rivals:0,goal:900,limit:70,reward:160},
- {name:'مبارزة الوادي',text:'اهزم منافسًا واحدًا سريعًا في لفتين',ic:'swords',map:2,type:'win',laps:2,rivals:1,level:2,reward:180},
+ {name:'ضد الساعة',text:'أكمل لفتين قبل انتهاء الوقت',ic:'clock',map:0,type:'time',laps:2,rivals:0,limit:158,reward:120},
+ {name:'حصاد العملات',text:'اجمع 60 عملة خلال 105 ثوانٍ',ic:'coin',map:1,type:'coins',rivals:0,goal:60,limit:105,reward:150},
+ {name:'ملك الانجراف',text:'انجرف 450 مترًا خلال 90 ثانية',ic:'drift',map:0,type:'drift',rivals:0,goal:450,limit:90,reward:160},
+ {name:'مبارزة الوادي',text:'اهزم منافسًا واحدًا سريعًا في لفتين',ic:'swords',map:2,type:'win',laps:2,rivals:1,level:2,skill:1,reward:180},
  {name:'قيادة نظيفة',text:'كن بين الثلاثة الأوائل، ولا تصدم الحاجز أكثر من ثلاث مرات',ic:'shield',map:1,type:'clean',laps:2,rivals:5,level:1,reward:200},
  {name:'الإقصاء',text:'كل 20 ثانية يخرج صاحب المركز الأخير. ابقَ حتى النهاية',ic:'skull',map:2,type:'out',rivals:5,level:1,reward:240},
- {name:'سباق الجليد',text:'أكمل لفتين على الثلج قبل انتهاء الوقت',ic:'clock',map:3,type:'time',laps:2,rivals:0,limit:98,reward:240},
+ {name:'سباق الجليد',text:'أكمل لفتين على الثلج قبل انتهاء الوقت',ic:'clock',map:3,type:'time',laps:2,rivals:0,limit:142,reward:240},
  {name:'بطل القمة',text:'فز بثلاث لفات في الممر على المستوى الصعب',ic:'trophy',map:3,type:'win',laps:3,rivals:5,level:2,reward:350}];
 
 /* ---------- الرسوم بدل الكلمات على الأزرار ---------- */
@@ -286,17 +286,17 @@ document.querySelectorAll('[data-ic]').forEach(b=>b.insertAdjacentHTML('afterbeg
 /* ---------- المراحل: أربعة عوالم، في كل عالم ثماني مراحل آخرها زعيم ---------- */
 // عوائق وهدايا: الاسم، ونص يظهر في بطاقة المرحلة
 const HAZ={cone:'أقماع تبطئك',block:'حواجز صلبة',gate:'بوابات ضيقة',zig:'حواجز متعرجة',mover:'حواجز متحركة',oil:'بقع زيت',ramp:'منحدرات قفز',pad:'أسهم تسريع',gift:'صناديق مفاجآت',heart:'قلوب إضافية'};
-const WORLDS=[{hearts:5,boss:{name:'عنتر الأسود',car:4,color:'#23262d',drop:['oil'],every:6}},{hearts:5,boss:{name:'سيدة الموج',car:9,color:'#5b3f8c',drop:['oil'],every:4.5}},{hearts:4,boss:{name:'وحش الرمال',car:6,color:'#8c3b22',drop:['block'],every:4.5}},{hearts:5,boss:{name:'ملك الجليد',car:10,color:'#dff1fb',drop:['oil','oil','block'],every:6}}];
+const WORLDS=[{hearts:5,boss:{name:'عنتر الأسود',car:4,color:'#23262d',drop:['oil'],every:6}},{hearts:4,boss:{name:'سيدة الموج',car:9,color:'#5b3f8c',drop:['oil'],every:4.5}},{hearts:4,boss:{name:'وحش الرمال',car:6,color:'#8c3b22',drop:['block'],every:4.5}},{hearts:4,boss:{name:'ملك الجليد',car:10,color:'#dff1fb',drop:['oil','oil','block'],every:6}}];
 // الاسم، النوع، العوائق، ثم: لفات، منافسون، مهارتهم، المركز المطلوب، الهدف، المهلة بالثواني
 const QUEST=[
- ['الانطلاق','time','cone pad',{laps:1,limit:75}],['ممر الأقماع','coins','cone cone pad',{goal:20,limit:60}],['حواجز السوق','time','block pad heart',{laps:1,limit:66}],['أول منافسة','win','cone pad',{laps:1,rivals:3,skill:.76,place:3}],
- ['بقع الزيت','time','oil cone pad',{laps:2,limit:122}],['صندوق المفاجآت','coins','gift block cone',{goal:40,limit:75}],['زحام المدينة','win','oil gift cone',{laps:2,rivals:5,skill:.82,place:3}],['زعيم المدينة','boss','pad gift',{laps:2,skill:.86}],
- ['أول قفزة','time','ramp pad',{laps:1,limit:62}],['حصاد الشاطئ','coins','ramp cone gift',{goal:45,limit:78}],['الحاجز المتحرك','time','mover pad heart',{laps:1,limit:58}],['سباق الغروب','win','block gift pad',{laps:2,rivals:4,skill:.88,place:2}],
- ['رقصة الانجراف','drift','cone gift',{goal:350,limit:75}],['جسر الخطر','time','ramp mover oil gift',{laps:2,limit:110}],['آخر الناجين','out','oil gift pad',{rivals:5,skill:.88,every:18}],['زعيمة الكورنيش','boss','pad gift block',{laps:2,skill:.93}],
- ['بوابات الوادي','time','gate pad heart',{laps:1,limit:62}],['كنز الصحراء','coins','gate ramp gift',{goal:55,limit:85}],['الطريق المتعرج','time','zig pad gift',{laps:1,limit:60}],['قافلة السرعة','win','block oil gift',{laps:2,rivals:5,skill:.94,place:2}],
- ['قفزات الكثبان','time','ramp zig gift pad',{laps:2,limit:112}],['الحصار','out','block gift pad',{rivals:5,skill:.92,every:16}],['عاصفة الحواجز','time','zig heart mover gift gate pad',{laps:2,limit:118}],['زعيم الوادي','boss','gift pad oil',{laps:2,skill:.98}],
- ['أول الثلج','time','cone pad gift',{laps:1,limit:58}],['عملات متجمدة','coins','mover block gift',{goal:60,limit:88}],['منحدر الجليد','time','ramp gate gift',{laps:1,limit:58}],['سباق القمم','win','oil block gift',{laps:2,rivals:5,skill:.96,place:1}],
- ['الصاعقة','time','zig mover heart oil gift',{laps:2,limit:112}],['البقاء للأقوى','out','gift oil heart pad block',{rivals:5,skill:.92,every:15}],['الطريق المستحيل','time','gate zig heart ramp mover gift oil pad',{laps:3,limit:172}],['زعيم القمة','boss','gift heart pad block heart mover',{laps:3,skill:.95}]
+ ['الانطلاق','time','cone pad',{laps:1,limit:96}],['ممر الأقماع','coins','cone cone pad',{goal:20,limit:62}],['حواجز السوق','time','block pad heart',{laps:1,limit:94}],['أول منافسة','win','cone pad',{laps:1,rivals:3,skill:.76,place:3}],
+ ['بقع الزيت','time','oil cone pad',{laps:2,limit:182}],['صندوق المفاجآت','coins','gift block cone',{goal:40,limit:92}],['زحام المدينة','win','oil gift cone',{laps:2,rivals:5,skill:.82,place:3}],['زعيم المدينة','boss','pad gift',{laps:2,skill:.86}],
+ ['أول قفزة','time','ramp pad',{laps:1,limit:82}],['حصاد الشاطئ','coins','ramp cone gift',{goal:45,limit:88}],['الحاجز المتحرك','time','mover pad heart',{laps:1,limit:80}],['سباق الغروب','win','block gift pad',{laps:2,rivals:4,skill:.88,place:2}],
+ ['رقصة الانجراف','drift','cone gift',{goal:250,limit:100}],['جسر الخطر','time','ramp mover oil gift',{laps:2,limit:156}],['آخر الناجين','out','oil gift pad',{rivals:5,skill:.88,every:18}],['زعيمة الكورنيش','boss','pad gift block',{laps:2,skill:.93}],
+ ['بوابات الوادي','time','gate pad heart',{laps:1,limit:94}],['كنز الصحراء','coins','gate ramp gift',{goal:55,limit:138}],['الطريق المتعرج','time','zig pad gift',{laps:1,limit:92}],['قافلة السرعة','win','block oil gift',{laps:2,rivals:5,skill:.9,place:2}],
+ ['قفزات الكثبان','time','ramp zig gift pad',{laps:2,limit:176}],['الحصار','out','block gift pad',{rivals:5,skill:.92,every:16}],['عاصفة الحواجز','time','zig heart mover gift gate pad',{laps:2,limit:176}],['زعيم الوادي','boss','gift pad oil',{laps:2,skill:.98}],
+ ['أول الثلج','time','cone pad gift',{laps:1,limit:74}],['عملات متجمدة','coins','mover block gift',{goal:60,limit:100}],['منحدر الجليد','time','ramp gate gift',{laps:1,limit:77}],['سباق القمم','win','oil block gift',{laps:2,rivals:5,skill:0.93,place:1}],
+ ['الصاعقة','time','zig mover heart oil gift',{laps:2,limit:150}],['البقاء للأقوى','out','gift oil heart pad block',{rivals:5,skill:.92,every:15}],['الطريق المستحيل','time','gate zig heart ramp mover gift oil pad',{laps:3,limit:220}],['زعيم القمة','boss','gift heart pad block heart mover',{laps:3,skill:.95}]
 ].map(([name,type,hz,o],n)=>{const w=n>>3,b=type==='boss'?WORLDS[w].boss:null,c={...o,q:n,w,map:w,name,hz:hz.split(' '),hearts:WORLDS[w].hearts,type:b?'win':type,boss:b,rivals:b?0:o.rivals||0,place:o.place||1,reward:40+n*8+(b?120:0),no:`${w+1}-${n%8+1}`},L=['','لفة واحدة','لفتين','ثلاث لفات'][o.laps];
   c.ic={time:'clock',coins:'coin',win:'flag',drift:'drift',out:'skull'}[c.type];if(b)c.ic='skull';
   c.text=b?`اسبق ${b.name} في ${L}. يرمي ${b.drop.length>1?'الزيت والحواجز':b.drop[0]==='oil'?'الزيت':'الحواجز'} خلفه`:{time:`أكمل ${L} خلال ${o.limit} ثانية`,coins:`اجمع ${o.goal} عملة خلال ${o.limit} ثانية`,drift:`انجرف ${o.goal} متر خلال ${o.limit} ثانية`,out:`كل ${o.every} ثانية يخرج صاحب المركز الأخير. ابقَ حتى النهاية`,win:c.place>1?`كن بين أول ${c.place===2?'اثنين':'ثلاثة'} في ${L}`:`فز بالمركز الأول في ${L}`}[type];return c});
@@ -483,8 +483,8 @@ const Snd=(()=>{
     if(!c||c.state!=='running')return;const live=s.mode==='race',me=s.me,drive=live&&!me.done;song(s.mode==='menu'?'menu':s.map);setAir(s.map);setEngine(CARS[me.id].ex);if(s.count){const w=s.rivals.find(r=>!motor(CARS[r.car.id].ex).b);if(w)bufs(CARS[w.car.id].ex)} // يُجهَّز محرك منافس واحد كل إطار أثناء العدّ
     last.hot=s.hot&&live;
     N(m.main.gain,set.mute?0:1);N(m.sfx.gain,set.sfx);N(m.music.gain,set.music*(live?1.15:1.3));N(m.duck.frequency,s.mode==='pause'?500:18000);N(m.air.gain,s.mode==='pause'?.25:live?.8:1);
-    const k=eng.q.k,G=[0,14,27,41,56,71,94],v=Math.abs(me.v),was=gear;let goal;
-    if(s.count)goal=s.gas?.62:0,gear=1;else if(!k.n)goal=clamp(v/92,0,1);else{while(gear<6&&v>G[gear])gear++;while(gear>1&&v<G[gear-1]*.84)gear--;goal=clamp(v/G[gear],.05,1.02);if(gear===1)goal=Math.max(goal,me.power?.3:0)}
+    const k=eng.q.k,G=[0,7,13.5,20.5,28,36,56],v=Math.abs(me.v),was=gear;let goal;
+    if(s.count)goal=s.gas?.62:0,gear=1;else if(!k.n)goal=clamp(v/50,0,1);else{while(gear<6&&v>G[gear])gear++;while(gear>1&&v<G[gear-1]*.84)gear--;goal=clamp(v/G[gear],.05,1.02);if(gear===1)goal=Math.max(goal,me.power?.3:0)}
     rev+=(goal-rev)*(1-Math.exp(-s.dt*(s.count?7:16)));const rpm=k.lo+rev*(k.hi-k.lo),gas=drive&&(me.power||me.boost)||s.count&&s.gas;
     if(drive&&!s.count){if(gear>was&&k.n){play('shift');if(k.pop&&rev>.6)play('pop',{v:.55})}if(wasGas&&!gas&&rev>.55){if(k.turbo)play('blow');if(k.pop)play('pop',{v:.7})}if(me.boost&&!wasBoost)play('nitro')}wasGas=gas;wasBoost=me.boost;
     spin(eng,rpm*(1+(gas?0:-.01)));N(eng.lp.frequency,(k.n?450:1200)+rev*(gas?4200:1500)+(gas?900:0));N(eng.g.gain,live?(k.gain||1)*(me.done?.06:gas?.23:.13)*(.7+rev*.45):0);
@@ -596,7 +596,7 @@ let K=T.map((t,i)=>{const a=T[at(i-2)],b=T[at(i+2)];return Math.asin(clamp(a.x*b
 const blur=(arr,r)=>arr.map((_,i)=>{let s=0;for(let j=-r;j<=r;j++)s+=arr[at(i+j)];return s/(2*r+1)});
 K=blur(K,3);
 const LINE=blur(K,14).map(k=>clamp(k*260,-4.2,4.2));
-const VTOP=70, PROFILE=K.map(k=>Math.min(VTOP,Math.sqrt(30*(.45+.55*map.grip)/Math.max(Math.abs(k),1e-4))));
+const VTOP=32.5, PROFILE=K.map(k=>Math.min(VTOP,Math.sqrt(30*(.45+.55*map.grip)/Math.max(Math.abs(k),1e-4))));
 for(let n=0;n<2;n++)for(let i=N-1;i>=0;i--)PROFILE[i]=Math.min(PROFILE[i],Math.sqrt(PROFILE[at(i+1)]**2+2*20*DS));
 const LAMPS=2*Math.round(LEN/64),LS=LEN/LAMPS;U.uLen.value=LEN;U.uLS.value=LS;
 
@@ -1096,7 +1096,7 @@ const SOLID={block:1.5,mover:1.65},WIDE={cone:.45,block:1.5,mover:1.65,oil:1.5,p
 function item(k,s,lat,o){s=((s%LEN)+LEN)%LEN;lat=clamp(lat,-HALF+.8,HALF-.8);const p=spot(s,lat);return{k,s,lat,lat0:lat,x:p.x,z:p.z,h:Math.atan2(p.tx,p.tz),off:0,fly:0,ph:0,y:0,...o}}
 // توزيع ثابت لكل مرحلة: اللاعب يحفظ الطريق ويتحسن كما في ألعاب المنصات
 function lay(c){
-  let r=c.q*7919+4242;const R=()=>(r=(r*16807)%2147483647)/2147483647,side=()=>R()<.5?-1:1,out=[],gap=mix(165,88,c.q/31),ln=s=>LINE[at(Math.round(s/DS))];R();R();
+  let r=c.q*7919+4242;const R=()=>(r=(r*16807)%2147483647)/2147483647,side=()=>R()<.5?-1:1,out=[],gap=mix(125,64,c.q/31),ln=s=>LINE[at(Math.round(s/DS))];R();R();
   const calmAt=(s,len)=>{for(let e=0;e<220;e+=8){let ok=true;for(let d=0;d<len;d+=6)if(Math.abs(K[at(Math.round((s+e+d)/DS))])>.0115){ok=false;break}if(ok)return s+e}return-1};
   const stars=[.22,.5,.79].map((f,i)=>{const s=(f+R()*.07)*LEN,l=ln(s);return item('star',s,(Math.abs(l)>.6?-Math.sign(l):side())*(4.2+R()*1.6),{bit:1<<i})});
   let s=125,n=0;const mixr=c.hz;
@@ -1108,7 +1108,7 @@ function lay(c){
     else if(k==='block'){out.push(item('block',s,l+(R()-.5)*3));if(c.w>1)out.push(item('block',s+3,l+(R()-.5)*3+q*4.6))}
     else if(k==='gate'){const g=Math.floor(R()*4);[-6,-3,0,3,6].forEach((x,i)=>{if(i!==g&&i!==g+1)out.push(item('block',s,x))})}
     else if(k==='zig'){for(const x of[6,3,.4])out.push(item('block',s,q*x));for(const x of[6,3])out.push(item('block',s+72,-q*x));used=72}
-    else if(k==='mover'){out.push(item('mover',s,0,{ph:R()*6,sp:1+c.q*.012}));if(c.w>2){out.push(item('mover',s+48,0,{ph:R()*6,sp:1.1+c.q*.012}));used=48}}
+    else if(k==='mover'){out.push(item('mover',s,0,{ph:R()*6,sp:1+c.q*.018}));if(c.w>2){out.push(item('mover',s+48,0,{ph:R()*6,sp:1.1+c.q*.016}));used=48}}
     else if(k==='ramp'){const x=q*2.6;out.push(item('ramp',s,x));for(const d of[-3,0,3])out.push(item('block',s+13,x+d));used=30}
     else if(k==='oil'){out.push(item('oil',s,l));if(c.q>9)out.push(item('oil',s+9,l+q*3.6))}
     else out.push(item(k,s,k==='pad'?l:l+q*(k==='heart'?3.5:1.8)));
@@ -1122,7 +1122,7 @@ const hzE=new THREE.Euler();
 function hazards(now,dt){
   const spin=calm?0:now*.0022,cnt={};
   for(const i of ITEMS){
-    if(i.k==='mover'){i.lat=Math.sin(clock*i.sp+i.ph)*3.8;const p=spot(i.s,i.lat);i.x=p.x;i.z=p.z}
+    if(i.k==='mover'){i.lat=Math.sin(clock*i.sp+i.ph)*4.3;const p=spot(i.s,i.lat);i.x=p.x;i.z=p.z}
     if(i.fly>0){i.fly-=dt;i.y+=i.vy*dt;i.vy-=16*dt;i.x+=i.vx*dt;i.z+=i.vz*dt;i.rot+=dt*9}else if(i.off)continue;
     if(i.k==='star'&&run.mask&i.bit)continue;
     const m=hazard(i.k),n=cnt[i.k]=(cnt[i.k]||0)+1;if(n>48)continue;const f=i.k==='gift'||i.k==='heart'||i.k==='star';
@@ -1143,7 +1143,7 @@ function touchItems(dt){
     if(!low)continue;
     if(i.k==='cone'){toss(i);speed(me,me.v*.93);Snd.play('bump',{v:.4})}
     else if(i.k==='oil'){i.off=1;if(run.shield>0)continue;run.slip=.95;const t=T[me.i],q=(Math.random()<.5?-1:1)*5.5;me.vx+=-t.z*q;me.vz+=t.x*q;Snd.play('slip');say('زيت!',.7)}
-    else if(i.k==='pad'){i.off=1;speed(me,clamp(me.v+15,30,86));nitro=Math.min(1,nitro+.25);Snd.play('nitro')}
+    else if(i.k==='pad'){i.off=1;speed(me,clamp(me.v+9,24,56));nitro=Math.min(1,nitro+.25);Snd.play('nitro')}
     else if(i.k==='ramp'){i.off=1;if(me.v>7){me.va=7.4*clamp(me.v/32,.72,1.1);me.air=Math.max(me.air,.05);Snd.play('jump')}}
     else{const safe=run.shield>0;if(i.k==='mover'){if(run.inv>0)continue;i.off=1;i.fly=0}toss(i);Snd.play('hit',{v:.9});puff(me,8);if(!safe){speed(me,Math.max(me.v*.42,Math.min(me.v,6)));hurt('انتبه للحواجز!')}}
     if(mode!=='race'||me.auto)return}
@@ -1196,6 +1196,7 @@ function tune(dt){const fx=Math.sin(me.h),fz=Math.cos(me.h);Snd.frame({mode,me,d
   rivals:cars.filter(c=>!c.me).map(c=>{const x=c.x-me.x,z=c.z-me.z;return{car:c,d:Math.hypot(x,z),fwd:x*fx+z*fz,side:z*fx-x*fz}})})}
 
 /* ---------- القيادة ---------- */
+const cruise=(s,e)=>clamp(118+165*(s*(1+.025*e)-1),100,150)/3.6; // السرعة القصوى بلا نيترو: بين 100 و150 كم/س بحسب السيارة وتطويرها
 const gasOn=()=>keys.gas||touch&&!keys.brake&&(keys.drift||keys.nitro); // إبهام واحد: الانجراف والنيترو يبقيان الدفع
 function drive(dt){
   const go=!count,want=(keys.right?1:0)-(keys.left?1:0);
@@ -1203,8 +1204,8 @@ function drive(dt){
   let fx=Math.sin(me.h),fz=Math.cos(me.h),f=me.vx*fx+me.vz*fz,l=me.vx*-fz+me.vz*fx; // l: انزلاق إلى اليمين
   const off=Math.abs(me.lat)>HALF+1,gas=go&&(gasOn()),slide=keys.drift&&f>12;
   me.boost=go&&keys.nitro&&nitro>0&&f>5;
-  const E=set.up.e,G=set.up.g,[S0,S1,S2,S3]=me.st,hold=mix(map.grip,1,S3*.6),top=(me.boost?84:71)*(1+.025*E)*S0*(off?.55+.3*S3:1),old=f;
-  if(gas||me.boost){if(f<top)f+=(me.boost?30:19)*(1+.05*E)*S1*(1-(Math.max(f,0)/top)**2.2)*dt+.4*dt}
+  const E=set.up.e,G=set.up.g,[S0,S1,S2,S3]=me.st,hold=mix(map.grip,1,S3*.6),top=(me.boost?1.35:1)*cruise(S0,E)*(off?.55+.3*S3:1),old=f;
+  if(gas||me.boost){if(f<top)f+=(me.boost?24:14)*(1+.05*E)*S1*(1-(Math.max(f,0)/top)**2.2)*dt+.4*dt}
   if(go&&keys.brake)f-=f>.5?38*dt:(f>-12?12*dt:0);
   if(!gas&&!keys.brake)f-=Math.sign(f)*Math.min(Math.abs(f),13*dt);
   if(f>top)f-=(f-top)*(off?2.2:.9)*dt;
@@ -1244,9 +1245,10 @@ function bot(c,dt){
   for(const o of cars){if(o===c)continue;const ds=o.s-c.s,g=((ds%LEN)+LEN*1.5)%LEN-LEN/2;
     if(g>0&&g<18&&Math.abs(o.lat-c.lat)<2.7){lane=o.lat+(o.lat>0?-3.4:3.4);if(g<7)goal=Math.min(goal,o.v*.97)}
     else if(Math.abs(g)<6&&Math.abs(o.lat-lane)<2.6)lane=o.lat+Math.sign(c.lat-o.lat||1)*2.9}
+  goal=Math.min(goal,41.5);
   for(const i of ITEMS)if(!i.off&&SOLID[i.k]){const g=(((i.s-c.s)%LEN)+LEN*1.5)%LEN-LEN/2;if(g>-2&&g<34&&Math.abs(i.lat-lane)<3)lane=i.lat+(i.lat>0?-3.5:3.5)}
   lane=clamp(lane,-HALF+1.2,HALF-1.2);
-  const old=c.v;c.v+=clamp(goal-c.v,-28*dt,(17*(1-(c.v/86)**2))*dt);c.acc=(c.v-old)/dt;
+  const old=c.v;c.v+=clamp(goal-c.v,-28*dt,(13*(1-(c.v/50)**2))*dt);c.acc=(c.v-old)/dt;
   const dl=clamp((lane-c.lat)*1.3,-4.5,4.5)*clamp(c.v/18,0,1);c.side=mix(c.side,dl,1-Math.exp(-4*dt));
   c.lat+=c.side*dt;c.s+=c.v*dt/(1-clamp(K[c.i]*c.lat,-.4,.4));
   const p=spot(c.s,c.lat);c.x=p.x;c.z=p.z;c.y=p.y;c.i=p.i;
@@ -1318,7 +1320,7 @@ function draw(dt){
   renderer.setRenderTarget(mainRT);renderer.render(scene,cam);
   let src=mainRT.texture;curVP.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);
   if(stage>=12&&!calm&&mode==='race'&&havePrev&&dt>0){ // الطول منسوب إلى زمن ثابت، فلا يتغيّر مع سرعة الجهاز
-    pass(fxBlur,blurRT,{t:src,z:mainRT.depthTexture,inv:curVP.clone().invert(),prev:prevVP,k:.0075/dt});src=blurRT.texture}
+    pass(fxBlur,blurRT,{t:src,z:mainRT.depthTexture,inv:curVP.clone().invert(),prev:prevVP,k:.012/dt});src=blurRT.texture}
   prevVP.copy(curVP);havePrev=mode==='race';
   if(stage>=11){const px=t=>new THREE.Vector2(1/t.width,1/t.height);
     pass(fxBright,mips[0],{t:src,e:px(mainRT)});for(let i=1;i<6;i++)pass(fxDown,mips[i],{t:mips[i-1].texture,e:px(mips[i-1])});
@@ -1347,7 +1349,7 @@ function camera(dt,now){
   touch?cam.setViewOffset(viewW,viewH,0,viewH*.09,viewW,viewH):cam.clearViewOffset(); // على الهاتف ترتفع السيارة فوق العدّاد
   const vh=Math.hypot(me.vx,me.vz)>6&&!me.auto?Math.atan2(me.vx,me.vz):me.h,d=Math.atan2(Math.sin(vh-me.h),Math.cos(vh-me.h)),h=me.h+(Math.abs(d)<1.4?d*.55:0);
   if(camPos===null)camPos=h;camPos+=Math.atan2(Math.sin(h-camPos),Math.cos(h-camPos))*(1-Math.exp(-7*dt));
-  const back=6.6+me.v*.022,fx=Math.sin(camPos),fz=Math.cos(camPos),up=T[me.i].up*(fx*T[me.i].x+fz*T[me.i].z);
+  const back=6.3+me.v*.04,fx=Math.sin(camPos),fz=Math.cos(camPos),up=T[me.i].up*(fx*T[me.i].x+fz*T[me.i].z);
   cam.position.set(me.x-fx*back,me.y+2.7-up*back,me.z-fz*back);
   look.set(me.x+fx*9,me.y+1.25+up*9,me.z+fz*9);
   if(shake>0&&!calm){cam.position.x+=(Math.random()-.5)*shake*.4;cam.position.y+=(Math.random()-.5)*shake*.4}
