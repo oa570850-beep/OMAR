@@ -6,7 +6,7 @@
 
 1. أنشئ حسابًا في Cloudflare.
 2. في هذا المجلد: `npm install` ثم `npx wrangler login` ثم `npm run deploy`.
-3. يظهر عنوان مثل `https://cute-animals.<اسمك>.workers.dev`. ضعه في `HOST` أول ملف `games/friends-home/online.js`.
+3. يظهر عنوان مثل `https://cute-animals.<اسمك>.workers.dev`. ضعه في `SERVER` أول ملف `apps/friends-home/build-www.mjs`، ثم أعد بناء التطبيق.
 4. أصدر التطبيق من جديد: `npm run release -- <الإصدار>` في `apps/friends-home`.
 
 العنوان نفسه يفتح اللعبة كاملة في أي متصفح، بلا حساب. يجهّزها `build-site.mjs` من نسخة التطبيق.

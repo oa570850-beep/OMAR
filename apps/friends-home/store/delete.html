@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>حذف الحساب: الحيوانات اللطيفة</title>
+<style>body{max-width:680px;margin:0 auto;padding:32px 20px;font:18px/1.8 Tahoma,sans-serif;color:#1d1620;background:#fffaf0}h1{font-size:28px;line-height:1.4}h2{font-size:20px;margin-top:32px}input,button{box-sizing:border-box;width:100%;min-height:52px;font:inherit;border:3px solid #1d1620;border-radius:16px;padding:6px 14px}input{direction:ltr;text-align:center;letter-spacing:1px;background:#fff}button{margin-top:10px;background:#c92f45;color:#fff;font-weight:bold;cursor:pointer}button:disabled{opacity:.5}#msg{min-height:2em;font-weight:bold}</style></head><body>
+<h1>حذف حساب لعبة «الحيوانات اللطيفة»</h1>
+<h2>من داخل اللعبة</h2><p>افتح «الإعدادات» ثم «حذف الحساب». يُحذف كل شيء من الخادم فورًا.</p>
+<h2>من هذه الصفحة</h2><p>إذا حذفت اللعبة من هاتفك، فاكتب رمز الاسترجاع (16 حرفًا ورقمًا).</p>
+<form id="f"><label for="code">رمز الاسترجاع <span lang="en" dir="ltr">/ Recovery code</span></label><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" required><button>احذف حسابي نهائيًا <span lang="en" dir="ltr">/ Delete my account</span></button></form><p id="msg" role="status"></p>
+<h2>ماذا يُحذف؟</h2><p>نسخة تقدّمك المحفوظة، والأسماء التي كتبتها، ورمزك في الأصدقاء، وصداقاتك. لا يمكن التراجع، ولا نحتفظ بنسخة. إذا لم يكن لديك رمز استرجاع، فرمز الأصدقاء يُحذف وحده بعد 180 يومًا بلا استعمال، والتقدّم المحفوظ بعد سنتين.</p>
+<hr><div lang="en" dir="ltr"><h1>Delete your Cute Animals account</h1><p><b>In the game:</b> open “Settings”, then “Delete account”. Everything is removed from the server at once.</p><p><b>On this page:</b> if you no longer have the game, type your 16-character recovery code in the box above and press the button.</p><p><b>What is deleted:</b> your saved progress, the names you typed, your friend code and your friendships. This cannot be undone and we keep no copy. Without a recovery code, the friend code is deleted by itself after 180 days without use, and saved progress after two years.</p></div>
+<script>
+const $ = i => document.getElementById(i), say = (a, e) => { $('msg').textContent = a + ' / ' + e; };
+const api = async (p, method, tok, body) => { const r = await fetch('/acc/' + p, { method, headers: { ...(tok ? { authorization: 'Bearer ' + tok } : {}), ...(body ? { 'content-type': 'application/json' } : {}) }, body: body && JSON.stringify(body) }), o = await r.json().catch(() => ({})); if (!r.ok) throw Error(o.error || 'net'); return o; };
+// رمز الأصدقاء يُحذف بمفتاحه المحفوظ مع التقدّم
+const wipe = p => new Promise((ok, no) => { const w = new WebSocket(`${location.origin.replace(/^http/, 'ws')}/pal/${p.id}?v=1&a=panda`, ['k' + p.key]), t = setTimeout(() => { w.close(); no(Error('net')); }, 10000); w.onmessage = e => { if (e.data !== 'ok' && JSON.parse(e.data).t === 'pals') w.send('{"t":"wipe"}'); }; w.onclose = () => { clearTimeout(t); ok(); }; w.onerror = () => { clearTimeout(t); no(Error('net')); }; });
+$('f').onsubmit = async e => {
+  e.preventDefault(); const code = $('code').value.toUpperCase().replace(/[^A-Z0-9]/g, ''), b = $('f').querySelector('button'); if (!confirm('سيُحذف كل شيء نهائيًا. هل أنت متأكد؟\nEverything will be deleted. Are you sure?')) return; b.disabled = true; say('لحظة…', 'One moment…');
+  try { const { tok } = await api('code', 'POST', '', { code }), d = (await api('save', 'GET', tok)).data; if (/^[1-9]\d{7}$/.test(d?.pal?.id) && /^[0-9a-f]{32}$/.test(d.pal.key)) await wipe(d.pal); await api('me', 'DELETE', tok); $('code').value = ''; say('حُذف حسابك.', 'Your account was deleted.'); }
+  catch (x) { x.message === 'none' ? say('لا يوجد حساب بهذا الرمز.', 'No account has this code.') : say('لم يكتمل الحذف. تأكد من الإنترنت ثم حاول مرة أخرى.', 'Not completed. Check your connection and try again.'); }
+  b.disabled = false;
+};
+</script></body></html>

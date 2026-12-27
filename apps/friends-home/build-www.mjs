@@ -1,6 +1,7 @@
 // ينسخ اللعبة من games/friends-home إلى www بنسخة تعمل بلا إنترنت: خطوط داخلية وهوامش للشاشات ذات الحافة
 import { cpSync, rmSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { buildSync } from 'esbuild';
+const SERVER = 'https://cute-animals.cute-animals-gam.workers.dev'; // خادم الأصدقاء (apps/friends-server). '' يبني نسخة بلا لعب جماعي
 const src = new URL('../../games/friends-home/', import.meta.url), out = new URL('./www/', import.meta.url);
 rmSync(out, { recursive: true, force: true }); cpSync(src, out, { recursive: true, filter: f => !/\.(mjs|md)$|\/shots$/.test(f) }); mkdirSync(new URL('fonts/', out));
 let css = '';
@@ -18,7 +19,7 @@ swap(/(name="viewport" content="[^"]*)"/, '$1,viewport-fit=cover"');
 swap(/<link rel="stylesheet" href="style.css">/, '<link rel="stylesheet" href="style.css">\n<link rel="stylesheet" href="app.css">');
 swap(/<\/body>/, '<script src="app.js"></script>\n</body>');
 if (/https?:\/\/(?!www\.w3\.org)/.test(html)) throw Error('بقي رابط خارجي في الصفحة');
-writeFileSync(new URL('index.html', out), html); cpSync(new URL('./src/app.css', import.meta.url), new URL('app.css', out));
+swap(/<script src="i18n.js">/, `<script>window.GAME_SERVER='${SERVER}'</script>\n<script src="i18n.js">`); writeFileSync(new URL('index.html', out), html); cpSync(new URL('./src/app.css', import.meta.url), new URL('app.css', out));
 buildSync({ entryPoints: [new URL('./src/app.js', import.meta.url).pathname], outfile: new URL('app.js', out).pathname, bundle: true, minify: true, format: 'iife', target: 'es2020' });
 // اسم التطبيق على شاشة أندرويد بكل لغة، من ملفات اللغات
 const res = new URL('./android/app/src/main/res/', import.meta.url);

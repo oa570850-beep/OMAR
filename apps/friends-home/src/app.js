@@ -6,6 +6,8 @@ App.addListener('appUrlOpen', ({ url }) => window.accBack?.(url)); App.getLaunch
 const el = id => document.getElementById(id), open = id => el(id) && !el(id).hidden;
 if (Capacitor.getPlatform() === 'android') App.addListener('backButton', () => {
   if (open('langs')) return void (el('langs').hidden = true);
+  if (open('cMenu')) return void (el('cMenu').hidden = true);
+  if (open('chat')) return el('cX').click();
   if (open('visit') && !open('net')) return el('vX').click();
   if (open('acc')) return el('aX').click();
   if (open('sets')) return el('sX').click();

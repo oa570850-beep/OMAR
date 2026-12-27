@@ -10,3 +10,6 @@
   #home{--B:calc(12vh + 74px + var(--sb))}#home.open,#home.busy{--B:calc(9vh + 142px + var(--sb))}
   #street{padding-top:calc(70px + var(--st));padding-bottom:calc(18px + var(--sb))}
 }
+.vTop{top:calc(10px + var(--st))}#vGuests{top:calc(68px + var(--st))}#vActs{bottom:calc(82px + var(--sb))}#vEmos{bottom:calc(12px + var(--sb))}
+.cTop{padding-top:calc(10px + var(--st))}.cR{padding-bottom:calc(10px + var(--sb))}#cMenu{top:calc(66px + var(--st))}
+@media(max-height:520px){.vTop{top:calc(10px + var(--st))}#vActs{bottom:calc(64px + var(--sb))}#vEmos{bottom:calc(8px + var(--sb))}.cTop{padding-top:calc(6px + var(--st))}.cL{padding-bottom:calc(8px + var(--sb))}}
