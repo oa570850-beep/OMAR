@@ -9,7 +9,7 @@ def tight(x,keep=.26):
         run=run+1 if q else 0
         if run<=int(keep/.02): o.append(x[i*n:(i+1)*n])
     return np.concatenate(o)
-REF=dict(nr='ps',rz='bb')   # anlatıcı ve Rıza Amca için temel ses; rz perdesi pick'te düşürülür
+REF=dict(nr='ps',rz='bb',hk='bb',mt='dz',zy='el'); PITCH=dict(rz=.86,hk=.94,mt=1.10,zy=.96)   # anlatıcı ve Rıza Amca için temel ses; rz perdesi pick'te düşürülür
 SOFT={"sad","worry"}; F=lambda b,t:f"{H}/ses_final/{V.key(b,t)}.wav"
 def refs():
     """karakter başına 'canlı' ve 'yumuşak' ~10 sn referans; yalnız onaylanmış bölümlerden"""
@@ -35,7 +35,7 @@ if __name__=="__main__":
             j=O+V.key(b,t)+".json"
             if not os.path.exists(j): print("YOK",b,t); continue
             d=json.load(open(j)); x=tight(sf.read(j[:-5]+".wav")[0]); sf.write("/tmp/_i.wav",x,SR); cps=len(V.norm(t))/(len(x)/SR); tgt=dict(sad=12.5,worry=13.5).get(e,14.5); r=min(1.18,max(1.0,tgt/cps))
-            subprocess.run(["ffmpeg","-y","-v","error","-i","/tmp/_i.wav","-af",f"rubberband=tempo={r:.3f}:formant={'shifted:pitch=.86' if b=='rz' else 'preserved'},highpass=f=70,acompressor=threshold=-20dB:ratio=2:attack=5:release=80","-ar",str(SR),"/tmp/_f.wav"],check=True)
+            subprocess.run(["ffmpeg","-y","-v","error","-i","/tmp/_i.wav","-af",f"rubberband=tempo={r:.3f}:formant={f'shifted:pitch={PITCH[b]}' if b in PITCH else 'preserved'},highpass=f=70,acompressor=threshold=-20dB:ratio=2:attack=5:release=80","-ar",str(SR),"/tmp/_f.wav"],check=True)
             x=sf.read("/tmp/_f.wav")[0]; x=x*.09/(np.sqrt(np.mean(x**2))+1e-9); sf.write(F(b,t),x/max(1,np.abs(x).max()/.96),SR)
         sys.exit()
     k,n=int(sys.argv[2]),int(sys.argv[3]); import torch,librosa,time; torch.set_num_threads(2)

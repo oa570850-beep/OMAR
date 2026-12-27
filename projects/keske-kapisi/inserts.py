@@ -1,5 +1,6 @@
 """Ayrıntı çekimleri, bölüm kartları, beden değiştirme geçişi ve logo."""
 from engine import *
+from engine import _hand
 def box(c,W,H,ins=False):
     c.translate(W/2,H/2-((62 if W>H else 250) if ins else 0)); k=min(W/1200,H/1000)*((.88 if W>H else 1.08) if ins else 1); c.scale(k,k); return k
 def fill(c,W,H,a,b): grad(c,0,0,W,H,a,b)
@@ -56,6 +57,7 @@ def watch(c,W,H,t,p01,h):
 def insert(c,W,H,name,t,p01,mouth=0,emo="neutral"):
     c.save(); e=ease(p01*4)
     if name in("f1","f2","f3","borek","corner","photo","plates","bike","watch1","family","sunset","oldphoto"): insert2(c,W,H,name,t,p01)
+    elif name in INS4: insert4(c,W,H,name,t,p01)
     elif name in INS3: insert3(c,W,H,name,t,p01)
     elif name=="drawing":
         table(c,W,H); box(c,W,H,True); p=Pen(c,7); sheet(p,-450,-340,900,640,-.03); c.save(); c.rotate(-.03); art(p,0,1.12); c.restore(); hand(p,-410,300,"dz",1,.35); hand(p,430,310,"dz",-1,-.35)
@@ -214,6 +216,91 @@ def insert3(c,W,H,name,t,p01):
         c.set_source_rgb(.30,.25,.38); c.paint(); c.save(); z=1.75+.10*p01; c.translate(W/2,H*.46); c.scale(z,z); c.translate(-620,-700); c.save(); c.scale(.5,.5); c.set_source_surface(background("street",7)); c.paint(); c.restore(); pr=Pen(c,6); pr.rr(400,380,440,640,10,fill=(.36,.22,.17,1),shade=True); pr.rr(430,410,380,610,8,fill=(1,.86,.55,1)); glow(c,620,700,420,(1,.95,.7),.7); character(c,"rz",620,GY,d=1,t=t,emo="happy",s=1.0); rnd=random.Random(3)
         for k in range(12): r=44; X=620+(-150+(k%4)*100+(50 if k//4%2 else 0))*.92; Y=905-(k//4)*66+math.sin(t*7+k)*4; ball(pr,X,Y,r,BALLC[k],k%2==0,k*.8+t*.6,k)
         c.restore()
+RULES={1:"Kahvaltı beş dakika sürer.",9:"Evde koşmak yok.",20:"Sofrada konuşmak yok.",40:"Bu evde kimse ağlamaz."}
+def simit(p,x,y,s=1):
+    c=p.c; c.save(); c.translate(x,y); c.scale(s,s); c.new_path(); c.arc(0,0,62,.35,TAU-.05); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_source_rgb(*INK); c.set_line_width(52); c.stroke_preserve(); c.set_source_rgb(.80,.44,.16); c.set_line_width(40); c.stroke(); c.arc(-4,-5,62,.4,TAU-.1); c.set_source_rgba(1,.74,.36,.8); c.set_line_width(12); c.stroke()
+    rnd=random.Random(2)
+    for k in range(34): a=rnd.uniform(.4,TAU-.15); r=62+rnd.uniform(-14,14); p.line([(math.cos(a)*r,math.sin(a)*r),(math.cos(a)*r+4,math.sin(a)*r+3)],lw=6,col=(1,.93,.72,1))
+    c.restore()
+def paper(p,x=-470,w=940,old=False):
+    c=p.c; c.save(); c.set_source_rgba(*INK,.35); c.rectangle(x+16,-3000,w,6000); c.fill(); c.restore(); p.rr(x,-3000,w,6000,0,fill=((.93,.83,.62,1) if old else (.985,.965,.90,1)),lw=7); p.line([(x+118,-3000),(x+118,3000)],lw=4,col=(.92,.35,.35,.7))
+def rulepage(c,p,top,strike=0,sp=118):
+    """top: hangi kuraldan başlanıyor (kesirli); strike: kaç kuralın üstü çizili"""
+    paper(p)
+    for k in range(1,41):
+        Y=-330+(k-top)*sp
+        if not -1500<Y<1500: continue
+        p.line([(-466,Y+48),(466,Y+48)],lw=3,col=(.50,.60,.82,.55)); text(c,-408,Y,f"{k}.",66,(.16,.12,.42),"Hand"); rnd=random.Random(k*7)
+        if k in RULES:
+            wd=text(c,-330,Y,RULES[k],78,(.12,.06,.38),"Hand",anchor=0)
+            if k==40: [p.line([(-330,Y+44+o),(-330+wd,Y+40+o)],lw=6,col=(.85,.12,.16,1)) for o in(0,16)]
+        else: # okunmayan karalama
+            n=rnd.randint(16,30); q=[(-325+j*20,Y+rnd.uniform(-16,16)*(1.4 if rnd.random()<.2 else .8)) for j in range(n)]
+            for lw,a in((17,.10),(11,.16),(6,.34)): p.line(q,lw=lw,col=(.20,.16,.42,a))
+        if k<strike+1: u=min(1,strike+1-k); p.line([(-345,Y+4),(-345+760*u,Y-8)],lw=13,col=(.92,.16,.20,.95))
+def pencil(p,q,col=(.28,.28,.36,.95),lw=9): p.line(q,lw=lw,col=col)
+def keyart(p,x,y,s=1):
+    c=p.c; c.save(); c.translate(x,y); c.scale(s,s); G=(.93,.62,.10,1); p.ell(-90,0,52,50,lw=17,ink=G[:3]); [p.line(q,lw=17,col=G) for q in([(-38,0),(120,4)],[(84,4),(84,46)],[(116,4),(116,40)])]; c.restore()
+def insert4(c,W,H,name,t,p01):
+    p=Pen(c,8); q=math.floor(t*12)/12
+    if name=="povsimit":
+        c.set_source_rgb(.35,.62,.62); c.paint(); c.save(); z=2.15+.12*p01; c.translate(W/2,H*.40); c.scale(z,z); c.translate(-930,-700); c.save(); c.scale(.5,.5); c.set_source_surface(background("kitchen",7)); c.paint(); c.restore()
+        character(c,"zy",1090,GY,d=-1,t=t,emo="worry",seed=4); character(c,"mt",890,GY,d=1,t=t,emo="shock" if p01<.5 else "worry",seed=2); pr=Pen(c,5); simit(pr,930+(-12 if p01>.5 else 0),838,.62); _hand(pr,890,846,19,"fist",0); _hand(pr,968,848,19,"fist",math.pi); tabletop(c,pr,890); c.restore()
+        c.save(); c.translate(W/2,H-200+5*math.sin(q*3)); c.scale(1.3,1.3); hand(p,-300,70,"hk",1,.42); hand(p,300,80,"hk",-1,-.38); c.restore()
+        o=1-ease((p01-.02)/.28)
+        if o>0: c.set_source_rgb(.05,.02,.10); [(c.new_path(),c.move_to(0,y),c.curve_to(W*.3,y+s*H*.62*o,W*.7,y+s*H*.62*o,W,y),c.close_path(),c.fill()) for y,s in((0,1),(H,-1))]
+    elif name=="redbook":
+        rays(c,W,H,t,(.98,.72,.34),(1,.80,.44),16); box(c,W,H,True); glow(c,0,0,620,(1,.97,.75),.7); a=ease(p01*3.5); c.translate(0,(1-a)*700); c.rotate(-.05+.02*math.sin(q*2)); k=1+.05*p01; c.scale(k,k)
+        p.rr(-318,-392,660,820,22,fill=(.95,.92,.84,1),lw=7); [p.line([(345,-370+j*1),(345,-370+j*1)],lw=1) for j in(0,)]; p.rr(-340,-410,660,820,26,fill=(.80,.12,.16,1),shade=True); p.rr(-340,-410,90,820,20,fill=(.58,.07,.13,1),lw=6); p.rr(220,-410,34,820,0,fill=(.18,.08,.18,1),lw=5); p.rr(-215,-250,400,240,16,fill=(*CREAM,1),lw=7,shade=True); text(c,-15,-175,"EV",120,INK); text(c,-15,-70,"KURALLARI",76,INK)
+        hand(p,-380,330,"zy",1,.30); hand(p,380,330,"zy",-1,-.30)
+    elif name in("rules1","rules2","rules3","rules4","strike"):
+        table(c,W,H,(.60,.38,.25)); box(c,W,H,True); c.rotate(-.02); e=ease(p01*1.5)
+        if name=="strike": u=max(0,(p01-.08)/.86); n=u*u*40; tp=max(1,n-3.0) if n<36 else 33+ease((n-36)/4)*1.5; rulepage(c,p,tp,n); f=n%1; Y=-330+(int(n)+1-tp)*118; hand(p,-345+760*f+60,Y+160,"hk",-1,-.35); p.line([(-345+760*f,Y),(-345+760*f+56,Y+100)],lw=26,col=(.92,.16,.20,1),out=6)
+        else:
+            a,b=dict(rules1=(1,2.2),rules2=(2.2,6.8),rules3=(6.8,17.8),rules4=(17.8,36.6))[name]; rulepage(c,p,a+(b-a)*e); r=dict(rules2=9,rules3=20,rules4=40).get(name)
+            if r: # vurgu
+                c.save(); Y=-330+(r-(a+(b-a)*e))*118; c.set_operator(cairo.OPERATOR_MULTIPLY); c.set_source_rgba(1,.88,.25,.75*ease(p01*4-1.6)); c.rectangle(-345,Y-48,780*ease(p01*4-1.6),92); c.fill(); c.restore()
+    elif name=="keydraw":
+        table(c,W,H,(.60,.38,.25)); box(c,W,H,True); k=1.15+.35*ease(p01*1.2); c.scale(k,k); c.translate(-40*ease(p01),0); c.rotate(-.02); paper(p); [p.line([(-466,-900+j*118),(466,-900+j*118)],lw=3,col=(.50,.60,.82,.5)) for j in range(20)]; text(c,-100,-215,"40.  Bu evde kimse ağlamaz.",74,(.12,.06,.38),"Hand"); [p.line([(-330,-168+o),(270,-172+o)],lw=6,col=(.85,.12,.16,1)) for o in(0,16)]; keyart(p,40,60,1.35); glow(c,40,60,300,(1,.9,.4),.25)
+    elif name=="strip":
+        table(c,W,H,(.60,.38,.25)); box(c,W,H,True); c.rotate(.015); paper(p); a=[ease(p01*4-j*1.1) for j in range(3)]
+        for j,(y,cl) in enumerate(((-330,(.93,.62,.10)),(-20,(.20,.55,.85)),(290,(.30,.65,.35)))):
+            if a[j]<=0: continue
+            c.save(); c.translate(30,y); c.scale(.6+.4*a[j],.6+.4*a[j])
+            if j==0: keyart(p,-10,0,1.25); [p.line([(170+o*34,-46-o*8),(192+o*34,0),(170+o*34,46+o*8)],lw=9,col=(*cl,1)) for o in range(3)]
+            elif j==1: p.ell(0,0,112,108,fill=(1,1,1,.7),lw=12,ink=cl); [p.ell(x,-22,10,14,fill=(*cl,1),lw=0) for x in(-40,40)]; p.line([(-24,40),(24,40)],lw=10,col=(*cl,1)); p.line([(4,92),(4,14)],lw=22,col=(*cl,1)); text(c,215,-30,"Şşş!",92,cl,"Hand")
+            else: p.poly([(-150,-30),(150,-30),(130,110),(-130,110)],fill=(.96,.78,.50,.9),lw=11,ink=cl); p.ell(-60,-54,44,44,fill=(.95,.40,.34,1),lw=9,ink=cl); p.poly([(20,-34),(20,-110),(96,-110),(96,-34)],fill=(.35,.62,.92,1),lw=9,ink=cl); p.line([(-150,-30),(150,-30)],lw=12,col=(*cl,1))
+            c.restore()
+            if j<2 and a[j+1]>.2: p.line([(-330,y+60),(-360,y+140),(-330,y+215)],lw=12,col=(.28,.28,.36,.9)); p.line([(-362,y+190),(-328,y+218),(-318,y+176)],lw=12,col=(.28,.28,.36,.9))
+    elif name=="firstpage":
+        table(c,W,H,(.42,.27,.20)); box(c,W,H,True); k=1+.09*p01; c.scale(k,k); c.rotate(-.03); paper(p,old=True); [p.line([(-466,-900+j*118),(466,-900+j*118)],lw=3,col=(.55,.45,.35,.45)) for j in range(20)]
+        for x,y,r in((250,-420,120),(-250,420,150),(330,300,70)): glow(c,x,y,r,(.62,.42,.20),.28)
+        a=ease(p01*3); c.save(); c.rectangle(-460,-500,930*a,420); c.clip(); text(c,40,-300,"Haluk",190,(.16,.18,.52),"Hand",rot=-.03); c.restore(); text(c,50,-130,"8 yaşında",112,(.16,.18,.52),"Hand",alpha=ease(p01*3-1))
+        c.save(); c.translate(40,150); G=(.34,.30,.36); p.ell(0,0,118,114,lw=10,ink=G); [p.line([(-100+j*28,-62),(-88+j*28,-128+abs(j-3)*8)],lw=9,col=(*G,1)) for j in range(8)]; [p.ell(x,-14,10,14,fill=(*G,1),lw=0) for x in(-42,42)]; p.line([(-38,60),(0,34),(38,60)],lw=9,col=(*G,1)); y=8+((q*40)%60); p.ell(-46,20+y,11,17,fill=(.40,.70,.98,1),lw=4,ink=G); c.restore(); hand(p,-440,440,"hk",1,.42)
+    elif name=="newrule":
+        rays(c,W,H,t,(1,.80,.36),(1,.87,.50),16); box(c,W,H,True); c.rotate(-.03); k=1+.05*p01; c.scale(k,k); sheet(p,-450,-430,900,800); [p.line([(-440,-250+j*110),(440,-250+j*110)],lw=3,col=(.50,.60,.82,.5)) for j in range(6)]; text(c,0,-330,"YENİ KURAL",120,(.92,.16,.20))
+        for j,l in enumerate(("Bu evde herkes","gülebilir!")): a=ease(p01*3.6-.9-j); c.save(); c.rectangle(-450,-215+j*165,900*a,170); c.clip(); text(c,0,-125+j*165,l,136 if j==0 else 168,(.10,.30,.70),"Hand"); c.restore()
+        a=ease(p01*3.5-2.1); c.save(); c.translate(0,235); c.scale(a+.01,a+.01); p.ell(0,0,66,66,fill=(1,.82,.24,1),lw=8); [p.line([(math.cos(g+t)*84,math.sin(g+t)*84),(math.cos(g+t)*110,math.sin(g+t)*110)],lw=12,col=(.98,.60,.14,1)) for g in[TAU*j/10 for j in range(10)]]; [p.ell(x,-12,6,9,fill=(*INK,1),lw=0) for x in(-22,22)]; p.line([(-28,14),(0,40),(28,14)],lw=8); c.restore()
+    elif name=="lock":
+        fill(c,W,H,(.22,.16,.34),(.10,.06,.20)); box(c,W,H,True); [p.rr(x,-1500,240,3000,10,fill=(.36,.22,.24,1),shade=True,lw=5) for x in range(-1100,1100,246)]; k=1+.14*p01; c.scale(k,k); sh=5*math.sin(t*50)*(p01>.35); c.translate(sh,0); p.rr(-150,-330,300,660,60,fill=(*dark(BRASS,.12),1),shade=True); [p.ell(0,y,15,15,fill=(*dark(BRASS,.4),1),lw=5) for y in(-285,285)]
+        p.ell(0,-150,84,84,fill=(*BRASS,1),shade=True); p.ell(0,100,64,64,fill=(*dark(BRASS,.35),1),lw=7); c.save(); c.translate(0,100); c.rotate(1.35*ease((p01-.35)*3)); p.rr(-16,-52,32,104,10,fill=(.80,.82,.90,1),lw=6); p.ell(0,118,74,66,fill=(.86,.88,.95,1),lw=8,shade=True); p.ell(0,124,30,26,fill=(.22,.12,.22,1),lw=6); c.restore()
+        if p01>.4: text(c,250,-330,"ÇIT!",150,(1,.92,.30),stroke=13,rot=.12)
+    elif name=="dede":
+        fill(c,W,H,(.13,.09,.26),(.07,.04,.16)); box(c,W,H,True); k=1+.13*p01; c.scale(k,k); a=ease(p01*3); w_=60+500*a; c.save(); c.rectangle(-290,-620,w_,1130); c.clip(); grad(c,-290,-620,580,1130,(1,.90,.60),(1,.66,.34)); glow(c,0,-100,520,(1,1,.85),.8)
+        D=(.10,.04,.18,1); p.smooth([(-150,-120),(0,-170),(150,-120),(178,120),(165,540),(-165,540),(-178,120)],fill=D,lw=0); p.ell(0,-265,132,126,fill=D,lw=0); p.smooth([(-215,-318),(0,-345),(215,-318),(0,-292)],fill=D,lw=0,k=.2); p.smooth([(-122,-320),(-104,-440),(0,-424),(104,-440),(122,-320)],fill=D,lw=0,k=.1); p.line([(165,-60),(222,130)],lw=60,col=D); p.line([(222,130),(222,540)],lw=20,col=D); p.line([(180,120),(222,112),(232,150)],lw=22,col=D)
+        g=.6+.4*math.sin(t*5); [glow(c,x,-262,40,(1,.45,.25),.9*g) for x in(-46,46)]; [p.line([(x-26,-270+(8 if x<0 else -8)*-1),(x+26,-270+(8 if x<0 else -8))],lw=12,col=(1,.86,.6,1)) for x in(-46,46)]; c.restore()
+        p.rr(-300,-630,600,1150,6,lw=22,ink=(.34,.20,.28)); c.set_source_rgba(1,.75,.4,.28*a); c.move_to(-290,520); c.line_to(290,520); c.line_to(560,1300); c.line_to(-560,1300); c.fill()
+def tabletop(c,p,y=868):
+    """ön plandaki kahvaltı masası"""
+    p.rr(-20,y,1960,400,18,fill=(.98,.95,.88,1),shade=True)
+    rnd=random.Random(5)
+    for k in range(120): x,Y=rnd.uniform(0,1920),rnd.uniform(y+22,y+200); p.ell(x,Y,6,4,fill=(*[CORAL,BRASS,TEAL][k%3],.75),lw=0)
+    p.line([(-10,y+3),(1930,y+3)],lw=6)
+def babaomuz(c,W,H,t):
+    """babanın omzundan çekim: ön planda bulanık olmayan iri baş ve omuz"""
+    p=Pen(c,12); b=math.sin(t*2)*5; c.save(); c.translate(W+90,H*.80+b); p.smooth([(-430,980),(-400,560),(-250,400),(60,340),(300,500),(300,980)],fill=(*TOP["hk"],1),shade=True); p.ell(-20,60,330,320,fill=(*WHITE,1),shade=True)
+    X=[(-330,60),(-300,-150),(-170,-300),(40,-330),(260,-260),(320,0),(300,230),(120,330),(-40,250),(-120,90),(-230,40)]; p.smooth(X,fill=(*HAIR["hk"],1),shade=True); [p.line([(20,-300),(-200+k*52,-120),(-190+k*56,40+k*18)],lw=6,col=(.46,.34,.36,.6)) for k in range(8)]; p.ell(-128,130,58,72,fill=(*WHITE,1),shade=True); c.restore()
+INS4=("povsimit","redbook","rules1","rules2","rules3","rules4","strike","keydraw","strip","firstpage","newrule","lock","dede")
 INS3=("povball","plate","shelf","patch","note","tea","cal1","cal2","cal3","write","dawn","balls")
 def forget(c,W,H,t,p01,back=False):
     rays(c,W,H,t*(3 if back else 1),(.30,.22,.48) if not back else BLUE,(.36,.27,.55) if not back else lite(BLUE,.12)); c.save(); box(c,W,H); p=Pen(c,8); a=ease((p01-.12)/.7); a=a if back else 1-a; c.scale(1.02,1.02); photo(c,p,a,t)

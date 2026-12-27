@@ -92,4 +92,16 @@ def thumb6():
     c.translate(540,250); c.rotate(-.03)
     for i,(l,q,k) in enumerate((("BU YAŞLI ADAM",138,(1,1,1)),("BENİM!",270,(1,.92,.16)))): [text(c,0,i*215,l,q,k,stroke=w_) for w_ in(20,8)]
     s.flush(); Image.fromarray(np.ndarray((H*2,W*2,4),np.uint8,s.get_data())[...,2::-1].copy()).resize((W,H),Image.LANCZOS).save(K+"kapak_kisa5.png")
-dict(f=thumb6,e=thumb5,d=thumb4,p=profil,a=lambda:(logo(),sheet_()),b=lambda:(banner(),thumb()),c=thumb3)[sys.argv[1]]()
+def thumb7():
+    from inserts import simit
+    W,H=1080,1920; s=cairo.ImageSurface(cairo.FORMAT_RGB24,W*2,H*2); c=cairo.Context(s); c.scale(2,2); rays(c,W,H,.2,(.10,.50,.92),(.20,.66,1),18); glow(c,540,1050,860,(.75,1,1),.8)
+    c.save(); c.rectangle(0,1600,W,400); c.set_source_rgb(.20,.10,.42); c.fill(); c.restore()
+    sticker(c,W,H,lambda k:character(k,"hk",560,y=2010,d=1,emo="shock",mouth=.6,t=1,s=2.05),w=11)
+    sticker(c,W,H,lambda k:character(k,"mt",225,y=1990,d=1,emo="sad",mouth=.3,t=1,s=1.62),w=9)
+    def bk(k):
+        p=Pen(k,9); k.save(); k.translate(850,1610); k.rotate(.13); p.rr(-165,-215,350,450,14,fill=(.95,.92,.84,1)); p.rr(-185,-230,350,450,18,fill=(.88,.12,.16,1),shade=True); p.rr(-185,-230,52,450,14,fill=(.60,.07,.13,1)); p.rr(-108,-150,240,150,12,fill=(*CREAM,1)); text(k,12,-105,"EV",66,INK); text(k,12,-45,"KURALLARI",48,INK); k.restore()
+    sticker(c,W,H,bk,w=9)
+    c.translate(540,250); c.rotate(-.03)
+    for y,l,q,k in((-105,"BU EVDE",130,(1,1,1)),(70,"AĞLAMAK",210,(1,.92,.16)),(275,"YASAK!",225,(1,.30,.28))): [text(c,0,y,l,q,k,stroke=w_) for w_ in(20,8)]
+    s.flush(); Image.fromarray(np.ndarray((H*2,W*2,4),np.uint8,s.get_data())[...,2::-1].copy()).resize((W,H),Image.LANCZOS).save(K+"kapak_kisa6.png")
+dict(g=thumb7,f=thumb6,e=thumb5,d=thumb4,p=profil,a=lambda:(logo(),sheet_()),b=lambda:(banner(),thumb()),c=thumb3)[sys.argv[1]]()

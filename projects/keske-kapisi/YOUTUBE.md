@@ -67,6 +67,7 @@ Ya Yer Değiştirseydin? | Kısa Videolar
 | 9 | ريلز: إعلان قصير للحلقة الطويلة | `final_short2.mp4` | `kapak_kisa2.png` |
 | 12 | الحلقة الثانية الطويلة: الجميع نسي إليف | `final_long2.mp4` | `kapak_uzun2.png` |
 | 14 | ريلز: الجار الغاضب (أسلوب «أنت») | `final_short5.mp4` | `kapak_kisa5.png` |
+| 16 | ريلز: الأب الصارم ودفتر القواعد | `final_short6.mp4` | `kapak_kisa6.png` |
 
 الريلز `final_short2.mp4` يلخّص قصة الحلقة الطويلة نفسها، فاستعمله إعلانًا لها واربطه بها من خانة **الفيديو ذو الصلة**.
 
@@ -150,6 +151,22 @@ Bütün mahalle ondan korkuyordu. Ama evindeki on iki top başka bir şey anlat�
 **تعليق مثبّت:**
 ```
 Sen hangi komşunun kapısını çalardın? 🚪
+```
+
+### ريلز الأب الصارم: `final_short6.mp4`
+**العنوان:**
+```
+Bu Evde Ağlamak Yasak! 😢 Kırk Kurallı Defter #shorts
+```
+**الوصف:**
+```
+Çok sert bir babanın bedeninde uyandın. Çekmecede kırk kurallı kırmızı bir defter var. Peki o kuralları ilk kim yazdı?
+
+#KeşkeKapısı #animasyon #baba #aile #shorts
+```
+**تعليق مثبّت:**
+```
+Sen hangi kuralı silerdin? ✏️ Dede kapıda... Devamı gelsin mi?
 ```
 
 ### الحلقة الأولى
