@@ -99,7 +99,13 @@ function drawHome() {
   $('home').classList.toggle('tall', !!tool && tool !== 'food' && tool !== 'med' || !!p.wear.hat);
   const need = p.hp < 100 ? (cleanOf(p) < 60 ? 'wash' : p.wound || !p.done.syrup ? 'med' : p.food < 60 ? 'food' : ph === 2 ? 'sleep' : '') : p.food < 60 ? 'food' : cleanOf(p) < 60 ? 'wash' : p.joy < 60 && !p.done.jump ? 'jump' : ph === 2 ? 'sleep' : '';
   for (const b of $('tools').children) { b.setAttribute('aria-pressed', b.dataset.t === (isBath() ? 'wash' : tool)); b.classList.toggle('need', !tool && b.dataset.t === need); }
-  const Q = $('quick').children; Q[1].classList.toggle('hot', cleanOf(p) < 60); Q[0].classList.toggle('hot', p.wound); Q[0].querySelector('span').textContent = p.wound ? 'قرّب الجرح' : $('home').classList.contains('zoomed') ? 'أبعد' : 'قرّب';
+  if (p.wound && !tool && !busy) { // كبسة على مكان الألم نفسه
+    const c = byId[id], [x, y, w] = c.hand, b = document.createElement('button'), size = Math.max(58, w / 440 * $('petBox').offsetHeight * 1.35);
+    b.id = 'spot'; b.style.cssText = `left:${x / c.w * 100}%;top:${y / 4.4}%;width:${size}px;height:${size}px`; b.setAttribute('aria-label', 'عالج ' + ill().part);
+    const l = document.createElement('span'); l.textContent = 'عالج ' + ill().part; b.append(l);
+    b.onpointerdown = e => e.stopPropagation(); b.onclick = () => { audio(); sfx.pop(); openClinic(); }; $('petBox').append(b);
+  }
+  const Q = $('quick').children; Q[2].classList.toggle('hot', p.wound || (p.hp < 100 && !p.done.syrup)); Q[1].classList.toggle('hot', cleanOf(p) < 60); Q[0].classList.toggle('hot', p.wound); Q[0].querySelector('span').textContent = p.wound ? 'قرّب الجرح' : $('home').classList.contains('zoomed') ? 'أبعد' : 'قرّب';
   drawTray(); if (isBath()) bathDemo();
 }
 function drawTray() {
@@ -161,6 +167,7 @@ async function autoRub() {
 $('quick').onclick = e => {
   const b = e.target.closest('button'); if (!b || busy) return; audio(); sfx.pop(); const p = pet(), q = b.dataset.q;
   if (q === 'zoom') { if (p.wound) { if (isBath()) setTool(null); return openClinic(); } const on = $('home').classList.toggle('zoomed'); b.setAttribute('aria-pressed', on); drawHome(); return; }
+  if (q === 'menu') return cureMenu();
   if (q === 'clean') {
     if (!isBath()) { const k = Object.keys(BATH).find(t => p[BATH[t][0]].some(v => v > 0)); if (!k) return toast('نظيف ولامع! لا حاجة إلى حمّام الآن.'); setTool(k); drawHome(); }
     return toast(BATH_TIP[tool], 2400);
@@ -329,6 +336,21 @@ async function autoCure() {
 }
 $('clSteps').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; audio(); if (e.detail === 0) return autoCure(); clT = 0; toast('ضع إصبعك على الجرح وحرّكه بنفسك.'); };
 
+// ----- قائمة العلاج -----
+function cureMenu() {
+  const p = pet(), c = byId[save.cur], [x, y, w] = c.hand, R = clamp(w * 1.3, 75, 190); setTool(null); drawHome();
+  const row = (id, pic, name, note, ok, off) => `<button data-m="${id}" class="${ok ? 'ok' : ''}" ${ok || off ? 'disabled' : ''}><i>${pic}</i><span><b>${name}</b><small>${note}</small></span><em>${ok ? '✓' : off ? '' : 'عالج'}</em></button>`;
+  $('cmT').textContent = `علاج ${nameOf(save.cur)}`;
+  $('cmList').innerHTML = row('spot', petSvg(save.cur, { ...p, mud: [0, 0, 0, 0, 0], foam: [0, 0, 0, 0, 0], wet: [0, 0, 0, 0, 0] }), ill().part, p.wound ? ill().steps.map(s => s[1]).join('، ثم ') : 'اكتمل العلاج', !p.wound)
+    + row('therm', wrap(ICON.therm), 'الحرارة', p.done.therm ? 'قيست اليوم' : 'قِس الحرارة بالميزان', p.done.therm)
+    + row('syrup', wrap(ICON.syrup), 'دواء اليوم', p.hp >= 100 ? 'لا حاجة إليه' : p.done.syrup ? 'اكتمل دواء اليوم' : p.wound ? `بعد علاج ${ill().part}` : 'أربع رشفات', p.done.syrup || p.hp >= 100, p.wound);
+  $('cmList').querySelector('.pet').setAttribute('viewBox', `${x - R} ${y - R} ${R * 2} ${R * 2}`); $('cureMenu').hidden = false;
+}
+$('cmX').onclick = () => { sfx.pop(); $('cureMenu').hidden = true; };
+$('cmList').onclick = e => {
+  const b = e.target.closest('button'); if (!b || b.disabled || busy) return; audio(); sfx.pop(); $('cureMenu').hidden = true;
+  if (b.dataset.m === 'spot') return openClinic(); setTool('med'); drawHome(); use(b.dataset.m, false);
+};
 // + و− يغيّران التقريب حول مكان الألم
 function clScale(f) {
   if (!cl?.ready) return; const [x, y] = byId[save.cur].hand, R = clamp(cl.near[2] / 2 * f, 55, 330); cl.near = [x - R, y - R, R * 2, R * 2];
