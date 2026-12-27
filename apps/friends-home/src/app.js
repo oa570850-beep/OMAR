@@ -3,6 +3,7 @@ import { Capacitor } from '@capacitor/core';
 // زر الرجوع في أندرويد: يغلق النافذة المفتوحة، وإلا يخرج إلى الشاشة الرئيسية
 const el = id => document.getElementById(id), open = id => el(id) && !el(id).hidden;
 if (Capacitor.getPlatform() === 'android') App.addListener('backButton', () => {
+  if (open('langs')) return void (el('langs').hidden = true);
   if (open('nameDlg')) return void (el('nameDlg').hidden = true);
   if (open('cheer')) return el('chOk').click();
   for (const id of ['shop', 'album']) if (open(id)) return el(id).querySelector('[data-close]').click();

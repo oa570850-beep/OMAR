@@ -1,6 +1,6 @@
 // ===== بيانات اللعبة: الشخصيات والمتجر والرسوم الصغيرة =====
 const $ = id => document.getElementById(id);
-const num = n => Math.round(n).toLocaleString('ar-EG');
+const num = n => Math.round(n).toLocaleString(LOC);
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 // eyes: مركزا العينين ونصف القطر، lid: لون الجفن، head: وسط الرأس وأعلاه وعرضه (للقبعات)، neck: موضع الوشاح، mid: وسط الوجه (للطين)
@@ -35,6 +35,7 @@ const byId = Object.fromEntries(CAST.map(c => [c.id, c]));
 const wrap = (inner, vb = '0 0 100 100', cls = '') => `<svg class="${cls}" viewBox="${vb}" aria-hidden="true"><g stroke="${K}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${inner}</g></svg>`;
 const rc = (x, y, w, h, r, f, m = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${m}/>`;
 
+const HEART = 'M0 34 C-44 6 -40 -30 -18 -30 Q0 -30 0 -10 Q0 -30 18 -30 C40 -30 44 6 0 34Z';
 const ICON = {
   // طعام
   soup: pa('M12 48 H88 C88 74 72 86 50 86 C28 86 12 74 12 48Z', '#4fb4ee') + el(50, 48, 38, 11, '#ffb347') + el(40, 47, 6, 3, '#ff7a3d', NS) + el(60, 49, 7, 3, '#7ddc6f', NS) + pa('M36 30 q-6 -8 0 -16 M52 28 q-6 -8 0 -16 M66 30 q-6 -8 0 -16', 'none', 'stroke-width="4"'),
@@ -46,7 +47,7 @@ const ICON = {
   cake: pa('M14 50 H86 V84 Q50 94 14 84Z', '#ffe0b0') + pa('M14 50 C14 28 86 28 86 50 C82 62 74 60 70 54 C64 66 54 64 50 54 C44 66 34 62 30 54 C26 60 16 62 14 50Z', '#ff9db5') + el(50, 26, 9, 9, '#ff4d5e') + pa('M50 17 q2 -9 10 -10'),
   // دواء
   therm: pa('M42 14 q8 -10 16 0 V58 A18 18 0 1 1 42 58Z', '#fff') + el(50, 73, 10, 10, '#ff4d5e', NS) + pa('M50 72 V34', 'none', 'stroke="#ff4d5e" stroke-width="8"') + pa('M66 24 h10 M66 36 h7 M66 48 h10', 'none', 'stroke-width="4"'),
-  syrup: rc(38, 8, 24, 16, 4, '#fff') + pa('M36 24 H64 V34 C76 38 78 46 78 54 V86 Q78 92 72 92 H28 Q22 92 22 86 V54 C22 46 24 38 36 34Z', '#ff7fa0') + rc(24, 52, 52, 26, 0, '#fff', 'stroke-width="4"') + pa('M50 57 v16 M42 65 h16', 'none', 'stroke="#ff4d5e" stroke-width="7"'),
+  syrup: rc(38, 8, 24, 16, 4, '#fff') + pa('M36 24 H64 V34 C76 38 78 46 78 54 V86 Q78 92 72 92 H28 Q22 92 22 86 V54 C22 46 24 38 36 34Z', '#ff7fa0') + rc(24, 52, 52, 26, 0, '#fff', 'stroke-width="4"') + `<path transform="translate(50 65) scale(.32)" d="${HEART}" fill="#ff4d5e"/>`,
   band: `<g transform="rotate(-35 50 50)">` + rc(8, 34, 84, 32, 16, '#ffd2a6') + rc(34, 34, 32, 32, 0, '#fff0de', 'stroke-width="4"') + el(43, 44, 2.5, 2.5, K, NS) + el(57, 44, 2.5, 2.5, K, NS) + el(43, 56, 2.5, 2.5, K, NS) + el(57, 56, 2.5, 2.5, K, NS) + '</g>',
   cotton: pa('M88 12 L48 56 M94 24 L56 64', 'none', 'stroke-width="9"') + pa('M88 12 L48 56 M94 24 L56 64', 'none', 'stroke="#c9d6df" stroke-width="3"') + pa('M20 62 q-6 -18 14 -20 q12 -10 22 4 q16 6 8 22 q2 18 -16 18 q-16 10 -24 -6 q-12 -6 -4 -18Z', '#fff'),
   cream: `<g transform="rotate(38 50 50)">` + pa('M30 6 H70 L64 70 H36Z', '#5cc9b0') + rc(26, 2, 48, 12, 4, '#fff') + rc(40, 70, 20, 16, 4, '#fff') + pa('M50 26 v20 M40 36 h20', 'none', 'stroke="#fff" stroke-width="8"') + '</g>',
@@ -70,7 +71,7 @@ const ICON = {
   glass: pa('M22 12 H78 L70 90 H30Z', '#e6f8ff') + pa('M26 38 Q38 30 50 38 T74 38 L70 88 H31Z', '#6cc4ff', 'stroke-width="3"') + el(42, 58, 4, 4, '#fff', NS) + el(56, 70, 5, 5, '#fff', NS),
   spray: pa('M34 44 H70 V84 Q70 92 62 92 H42 Q34 92 34 84Z', '#5cc9b0') + pa('M40 44 V30 H66 V44 M40 30 H22 V20 H66 V30', '#fff') + pa('M12 14 l-6 -4 M10 25 h-7 M12 34 l-6 4', 'none', 'stroke="#2f9be0"') + pa('M52 56 v22 M41 67 h22', 'none', 'stroke="#fff" stroke-width="7"'),
   zoom: pa('M62 62 L88 88', 'none', 'stroke-width="20"') + pa('M62 62 L88 88', 'none', 'stroke="#ff8a5c" stroke-width="9"') + el(42, 42, 32, 32, '#cdefff') + pa('M42 27 v30 M27 42 h30', 'none', 'stroke-width="7"'),
-  kit: rc(10, 28, 80, 58, 12, '#fff') + pa('M34 28 V18 Q34 10 42 10 H58 Q66 10 66 18 V28') + pa('M50 40 v34 M33 57 h34', 'none', 'stroke="#ff4d5e" stroke-width="13"'),
+  kit: rc(10, 28, 80, 58, 12, '#fff') + pa('M34 28 V18 Q34 10 42 10 H58 Q66 10 66 18 V28') + `<path transform="translate(50 58) scale(.62)" d="${HEART}" fill="#ff4d5e"/>`,
   // أدوات
   sponge: rc(12, 32, 76, 46, 14, '#ffd43b') + el(32, 48, 5, 4, '#e0a400', NS) + el(56, 60, 6, 5, '#e0a400', NS) + el(70, 45, 4, 4, '#e0a400', NS) + el(28, 28, 12, 12, '#fff', 'stroke-width="4"') + el(50, 22, 15, 15, '#fff', 'stroke-width="4"') + el(72, 28, 10, 10, '#fff', 'stroke-width="4"'),
   shower: pa('M78 90 V34 Q78 12 56 12 Q38 12 38 28', 'none', 'stroke-width="15"') + pa('M78 90 V34 Q78 12 56 12 Q38 12 38 28', 'none', 'stroke="#c9d6df" stroke-width="6"') + pa('M14 46 Q14 28 38 28 Q62 28 62 46Z', '#c9d6df') + pa('M22 58 v10 M38 58 v14 M54 58 v10 M30 78 v8 M46 78 v8', 'none', 'stroke="#2f9be0" stroke-width="6"'),
@@ -122,7 +123,6 @@ const good = Object.fromEntries(GOODS.map(o => [o.id, o]));
 
 const G5 = `stroke="${K}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"`;
 const FXS = `<path d="M0 -34 L10 -12 34 -9 17 8 21 32 0 21 -21 32 -17 8 -34 -9 -10 -12Z" fill="#ffc928" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>`;
-const HEART = 'M0 34 C-44 6 -40 -30 -18 -30 Q0 -30 0 -10 Q0 -30 18 -30 C40 -30 44 6 0 34Z';
 function wearSvg(c, wear, behind) {
   let s = ''; const [hx, hy, hw] = c.head, [nx, ny, nw] = c.neck, [a, b, r] = c.eyes;
   if (behind) return wear.back ? `<g ${G5.replace('"6"', '"11"')}>${pa(`M${nx - nw * .42} ${ny - 20} C${nx - nw * .8} ${ny + 60} ${nx - nw * 1} 400 ${nx - nw * 1.05} 428 Q${nx} 462 ${nx + nw * 1.05} 428 C${nx + nw} 400 ${nx + nw * .8} ${ny + 60} ${nx + nw * .42} ${ny - 20}Z`, '#e2364a')}</g>` : '';

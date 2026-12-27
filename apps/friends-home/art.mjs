@@ -1,24 +1,8 @@
-// يرسم الأيقونة وشاشة البداية والصورة الترويجية من رسوم اللعبة نفسها: node art.mjs
-import { createRequire } from 'node:module';
-const { chromium } = createRequire(import.meta.url)('playwright');
-const b = await chromium.launch(), root = new URL('./', import.meta.url).pathname;
-const shot = async (file, w, h, body, clear) => {
-  const p = await b.newPage({ viewport: { width: w, height: h } }); await p.goto('file://' + root + 'www/index.html'); await p.waitForTimeout(300);
-  await p.evaluate(([body, w, h, clear, fill]) => {
-    const ok = id => petSvg(id, { ...FRESH(), hp: 100, wound: false, mud: [0, 0, 0, 0, 0], wear: {} });
-    document.body.style.cssText = `background:none;margin:0;width:${w}px;height:${h}px`; document.documentElement.style.cssText = `overflow:hidden;background:${clear ? 'none' : fill}`;
-    document.body.innerHTML = body.replace(/\{(\w+)\}/g, (m, id) => ok(id));
-    document.querySelectorAll('.pet').forEach(s => { s.style.cssText = 'height:100%;width:auto;animation:none;display:block;overflow:visible'; }); document.querySelectorAll('.blink').forEach(e => e.remove());
-  }, [body, w, h, clear, file.includes('splash') ? '#ffe3b8' : '#ffc928']);
-  await p.waitForTimeout(400); await p.screenshot({ path: root + file, omitBackground: !!clear }); await p.close();
-};
-const sun = 'position:absolute;inset:-6px;background:repeating-conic-gradient(from 0deg at 50% 62%,#ffd447 0 12deg,#ffc21f 12deg 24deg)';
-const at = (id, x, y, h) => `<div style="position:absolute;left:${x}px;top:${y}px;height:${h}px;transform:translateX(-50%)">{${id}}</div>`;
-await shot('assets/icon-only.png', 1024, 1024, `<div style="${sun}"></div>` + at('panda', 512, 120, 1290));
-await shot('assets/icon-background.png', 1024, 1024, `<div style="${sun}"></div>`);
-await shot('assets/icon-foreground.png', 1024, 1024, at('panda', 512, 232, 560), true);
-await shot('assets/splash.png', 2732, 2732, '<div style="position:absolute;inset:0;background:#ffe3b8"></div>' + at('panda', 1366, 866, 1000));
-await shot('assets/splash-dark.png', 2732, 2732, '<div style="position:absolute;inset:0;background:#ffe3b8"></div>' + at('panda', 1366, 866, 1000));
-await shot('store/feature-1024x500.png', 1024, 500, `<div style="${sun}"></div><h1 style="position:absolute;top:26px;left:0;right:0;margin:0;text-align:center;font:400 104px Lalezar;color:#fff;-webkit-text-stroke:16px #120c10;paint-order:stroke fill;line-height:1.1">بيت الأصدقاء</h1>`
-  + at('rabbit', 130, 210, 300) + at('cow', 330, 215, 300) + at('panda', 540, 195, 320) + at('penguin', 735, 210, 300) + at('chick', 905, 235, 270));
-await b.close();
+// يطبّق التصميم المختار على الأيقونة والغلاف وشاشة البداية: npm run art -- c
+import { createRequire } from 'node:module'; import { execSync } from 'node:child_process'; import { readFileSync } from 'node:fs'; import { D, draw } from './cover.mjs';
+const { chromium } = createRequire(import.meta.url)('playwright'), k = process.argv[2]; if (!D[k]) { console.log('اختر تصميمًا: ' + Object.keys(D).join(' ')); process.exit(1); }
+const root = new URL('./', import.meta.url).pathname, b = await chromium.launch(), [icon, cover] = D[k], A = root + 'assets/';
+const splash = `<div style="position:absolute;inset:0;background:#ffe3b8"></div><div class="p" style="left:866px;top:866px;height:1000px;width:1000px;display:grid;justify-content:center">{panda}</div>`;
+await Promise.all([draw(A + 'icon-only.png', 1024, 1024, icon, b), draw(A + 'icon-background.png', 1024, 1024, icon, b, 'bg'), draw(A + 'icon-foreground.png', 1024, 1024, icon, b, 'fg'), draw(A + 'splash.png', 2732, 2732, splash, b), draw(A + 'splash-dark.png', 2732, 2732, splash, b), draw(root + 'store/feature-1024x500.png', 1024, 500, cover, b)]);
+const p = await b.newPage({ viewport: { width: 512, height: 512 } }); await p.setContent('<body style="margin:0"><img width="512">'); await p.evaluate(async d => { const i = document.images[0]; i.src = d; await i.decode(); }, 'data:image/png;base64,' + readFileSync(A + 'icon-only.png', 'base64')); await p.screenshot({ path: root + 'store/icon-512.png' }); await b.close();
+const c = '#ffc928', d = '#ffe3b8'; execSync(`npx capacitor-assets generate --android --ios --iconBackgroundColor '${c}' --iconBackgroundColorDark '${c}' --splashBackgroundColor '${d}' --splashBackgroundColorDark '${d}'`, { cwd: root, stdio: 'ignore' }); console.log('طُبّق التصميم ' + k);

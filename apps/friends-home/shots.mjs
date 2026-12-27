@@ -1,4 +1,4 @@
-// لقطات المتجرين بالمقاسات المطلوبة: node shots.mjs
+// لقطات المتجرين بالمقاسات المطلوبة: node shots.mjs [رمز اللغة]
 import { createRequire } from 'node:module'; import { mkdirSync } from 'node:fs';
 const { chromium } = createRequire(import.meta.url)('playwright'), root = new URL('./', import.meta.url).pathname, b = await chromium.launch();
 const sizes = { 'android-phone': [360, 640, 3], 'android-tablet': [800, 1280, 2], 'iphone-6.9': [440, 956, 3], 'ipad-13': [1032, 1376, 2] };
@@ -14,7 +14,7 @@ const scenes = [
 await Promise.all(Object.entries(sizes).map(async ([dir, [w, h, k]]) => {
   mkdirSync(`${root}store/${dir}`, { recursive: true });
   for (const [name, save0, act] of scenes) {
-    const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: k }), p = await c.newPage(); p.on('pageerror', e => console.log(dir, name, e.message));
+    const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: k, locale: process.argv[2] || 'ar' }), p = await c.newPage(); p.on('pageerror', e => console.log(dir, name, e.message));
     if (save0) await p.addInitScript(d => localStorage.setItem('friends-home-1', JSON.stringify(d)), save0);
     await p.goto('file://' + root + 'www/index.html'); await p.waitForTimeout(600); await p.evaluate(`(${act})()`); await p.waitForTimeout(name === '6-sleep' ? 3200 : 1100);
     await p.screenshot({ path: `${root}store/${dir}/${name}.png` }); await c.close();

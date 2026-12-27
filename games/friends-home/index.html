@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>بيت الأصدقاء</title>
+<title>الحيوانات اللطيفة</title>
 <meta name="claude:search" content="لعبة عناية بالحيوانات: ينقذ اللاعب حيوانًا مريضًا من الشارع، ويسميه، ويأخذه إلى البيت فيغسله ويعالج ألمه الخاص (سن أو رجل مكسورة أو أذن وغيرها) ويطعمه حتى يشفى بعد أيام، ويجمع نقاطًا يشتري بها بيوتًا وملابس وطعامًا. An Arabic virtual pet care and animal rescue game, similar to Tamagotchi or My Talking pets, with 12 cute sticker-style animals, a shop and a jumping mini-game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Lalezar&display=swap">
@@ -48,6 +48,7 @@
     <p id="stCost"></p>
     <button id="stTake" class="big"></button>
   </section>
+  <button id="bLang" class="round" aria-label="اللغة"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M3 12h18M12 3c-5 5-5 13 0 18c5-5 5-13 0-18"/></svg></button>
   <section id="stEmpty" class="card" hidden><h1>أنقذت الجميع!</h1><p>لم يبقَ أي حيوان في الشارع. أحسنت يا بطل.</p></section>
 </main>
 
@@ -92,8 +93,9 @@
 </main>
 
 <div id="shop" class="sheet" hidden><div class="panel"><div class="ph"><h2 id="shT"></h2><button class="round" data-close aria-label="إغلاق المتجر"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="tabs" role="tablist"></div><div id="goods" class="grid"></div></div></div>
-<div id="album" class="sheet" hidden><div class="panel"><div class="ph"><h2>أصدقائي</h2><button class="round" data-close aria-label="إغلاق الألبوم"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p>اكتب لكل صديق الاسم الذي تحبه، واضغط على صورته لزيارته.</p><div id="pals" class="grid"></div></div></div>
+<div id="album" class="sheet" hidden><div class="panel"><div class="ph"><h2>أصدقائي</h2><button id="bLang2" class="round" aria-label="اللغة" style="margin-inline-start:auto"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M3 12h18M12 3c-5 5-5 13 0 18c5-5 5-13 0-18"/></svg></button><button class="round" data-close aria-label="إغلاق الألبوم"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p>اكتب لكل صديق الاسم الذي تحبه، واضغط على صورته لزيارته.</p><div id="pals" class="grid"></div></div></div>
 
+<div id="langs" class="sheet" hidden><div class="panel"><div class="ph"><h2>اللغة</h2><button id="lgX" class="round" aria-label="إغلاق قائمة اللغات"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="lgList"></div></div></div>
 <div id="cureMenu" class="sheet" hidden><div class="panel"><div class="ph"><h2 id="cmT"></h2><button id="cmX" class="round" aria-label="إغلاق قائمة العلاج"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="cmList"></div></div></div>
 <div id="clinic" hidden>
   <div id="clZoom"></div>
@@ -110,7 +112,7 @@
   <div id="hud"><div class="pill"><b id="hM">٠</b> <span>متر</span></div><div class="pill"><svg viewBox="0 0 24 24"><use href="#star"/></svg><b id="hS">٠</b></div><div class="pill" id="hH" aria-label="القلوب"></div></div>
   <button id="bPause" class="round" aria-label="إيقاف مؤقت"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
   <div id="jPause" class="dim" hidden><div class="card"><h2>استراحة قصيرة</h2><p>حرّك إصبعك أو الفأرة يمينًا ويسارًا، أو استخدم مفاتيح الأسهم.</p><button id="bResume" class="big">تابع القفز</button><button id="bQuit" class="alt">العودة إلى البيت</button></div></div>
-  <div id="over" class="dim" hidden><div class="card"><div id="oImg" class="pic"></div><h2 id="oTitle"></h2><p class="score">كسبت <b id="oM"></b> نقطة</p><p id="oInfo"></p><button id="bAgain" class="big">اقفز مرة أخرى</button><button id="bHome" class="alt">العودة إلى البيت</button></div></div>
+  <div id="over" class="dim" hidden><div class="card"><div id="oImg" class="pic"></div><h2 id="oTitle"></h2><p class="score"><span>النقاط</span> <b id="oM"></b></p><p id="oInfo"></p><button id="bAgain" class="big">اقفز مرة أخرى</button><button id="bHome" class="alt">العودة إلى البيت</button></div></div>
 </div>
 
 <div id="ghost" hidden></div>
@@ -120,6 +122,7 @@
   <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.500l2.9 6 6.6.900-4.8 4.6 1.2 6.500L12 17.400l-5.9 3.1 1.2-6.500L2.5 9.400l6.6-.900z" fill="#ffc928" stroke="#120c10" stroke-width="2" stroke-linejoin="round"/></symbol>
   <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.500C5 15.5 2.5 12 2.5 8.500A4.8 4.8 0 0 1 12 6.700a4.8 4.8 0 0 1 9.5 1.800C21.5 12 19 15.5 12 20.500z" fill="#ff5d73" stroke="#120c10" stroke-width="2" stroke-linejoin="round"/></symbol>
 </svg>
+<script src="i18n.js"></script>
 <script src="art.js"></script>
 <script src="data.js"></script>
 <script src="ills.js"></script>

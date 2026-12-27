@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "www": "node build-www.mjs",
-    "sync": "node build-www.mjs && cap sync"
+    "check": "node ../../games/friends-home/check.mjs",
+    "sync": "node ../../games/friends-home/check.mjs && node build-www.mjs && cap sync",
+    "art": "node art.mjs",
+    "release": "node release.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.1",

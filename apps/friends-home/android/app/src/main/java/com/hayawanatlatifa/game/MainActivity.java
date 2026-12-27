@@ -1,4 +1,4 @@
-package com.baytalasdiqa.game;
+package com.hayawanatlatifa.game;
 
 import com.getcapacitor.BridgeActivity;
 

@@ -6,10 +6,10 @@ def keyProps = new Properties()
 if (keyFile.exists()) keyFile.withInputStream { keyProps.load(it) }
 
 android {
-    namespace = "com.baytalasdiqa.game"
+    namespace = "com.hayawanatlatifa.game"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.baytalasdiqa.game"
+        applicationId "com.hayawanatlatifa.game"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

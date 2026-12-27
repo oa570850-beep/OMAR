@@ -63,7 +63,7 @@ function startJump(c) {
   G.plats.push({ x: FW / 2, y: 0, w: FW * 1.2, k: 'ground' });
   spawn();
   G.p.vy = -JUMP * (c.pow.jump || 1);
-  if (c.pow.launch) { G.p.boost = .9; toast('رشّة ماء!'); sfx.rocket(); }
+  if (c.pow.launch) { G.p.boost = .9; toast(_('رشّة ماء!')); sfx.rocket(); }
   aim = null; jumpMode('play'); drawHud(); sfx.jump();
 }
 
@@ -97,7 +97,7 @@ function hurt() {
   const p = G.p;
   if (p.inv > 0 || p.boost > 0) return;
   p.inv = 1.6; p.vy = Math.max(p.vy, -150); sfx.hit();
-  if (p.shield) { p.shield = false; burst(p.x, p.y - 40, '#9be7ff', 16); toast('حماك الدرع!'); return; }
+  if (p.shield) { p.shield = false; burst(p.x, p.y - 40, '#9be7ff', 16); toast(_('حماك الدرع!')); return; }
   G.hearts--; burst(p.x, p.y - 40, '#ff5d73', 12); drawHud();
   if (G.hearts <= 0) end();
 }
@@ -139,11 +139,11 @@ function step(dt) {
     i.gone = true;
     if (i.k === 'star') {
       G.stars += W.stars || 1; sfx.star(); burst(i.x, i.y, '#ffc928', 5, 120);
-      if (G.stars >= G.nextHeart) { G.nextHeart += 30; if (G.hearts < 5) { G.hearts++; G.max = Math.max(G.max, G.hearts); toast('٣٠ نجمة! قلب إضافي'); sfx.friend(); } }
+      if (G.stars >= G.nextHeart) { G.nextHeart += 30; if (G.hearts < 5) { G.hearts++; G.max = Math.max(G.max, G.hearts); toast(_('٣٠ نجمة! قلب إضافي')); sfx.friend(); } }
       drawHud();
-    } else if (i.k === 'rocket') { p.boost = 1.5 * (W.rocket || 1); sfx.rocket(); toast('انطلق!'); }
-    else if (i.k === 'shield') { p.shield = true; sfx.pop(); toast('معك درع الآن'); }
-    else { G.stars += 10; drawHud(); sfx.friend(); burst(i.x, i.y, ['#ff5d73', '#ffc928', '#4fc3f7', '#fff'], 24, 280); toast('هدية! ١٠ نقاط'); }
+    } else if (i.k === 'rocket') { p.boost = 1.5 * (W.rocket || 1); sfx.rocket(); toast(_('انطلق!')); }
+    else if (i.k === 'shield') { p.shield = true; sfx.pop(); toast(_('معك درع الآن')); }
+    else { G.stars += 10; drawHud(); sfx.friend(); burst(i.x, i.y, ['#ff5d73', '#ffc928', '#4fc3f7', '#fff'], 24, 280); toast(_('هدية! ١٠ نقاط')); }
   }
   for (const f of G.foes) {
     f.a += dt; f.x += f.vx * dt; if (f.x < 40 || f.x > FW - 40) { f.vx = -f.vx; f.x = clamp(f.x, 40, FW - 40); }
@@ -155,14 +155,14 @@ function step(dt) {
   }
   for (const b of G.bits) { b.t -= dt; b.vy += 420 * dt; b.x += b.vx * dt; b.y += b.vy * dt; }
   G.cam = Math.min(G.cam, p.y - VH * .5);
-  if (-p.y / 10 > G.top) { G.top = -p.y / 10; $('hM').textContent = num(G.top); if (save.best > 50 && G.top > save.best && !G.rec) { G.rec = 1; toast('رقم قياسي جديد!'); sfx.friend(); } }
+  if (-p.y / 10 > G.top) { G.top = -p.y / 10; $('hM').textContent = num(G.top); if (save.best > 50 && G.top > save.best && !G.rec) { G.rec = 1; toast(_('رقم قياسي جديد!')); sfx.friend(); } }
   const low = G.cam + VH + 150;
   G.plats = G.plats.filter(q => q.y < low); G.items = G.items.filter(i => !i.gone && i.y < low); G.foes = G.foes.filter(f => !f.gone && f.y < low); G.bits = G.bits.filter(b => b.t > 0);
   spawn();
   if (p.y > G.cam + VH + 90) {
     G.hearts--; drawHud(); sfx.hit();
     if (G.hearts <= 0) return end();
-    p.y = G.cam + VH + 40; p.vy = -1380; p.inv = 2; p.vx = 0; toast('حاول من جديد!');
+    p.y = G.cam + VH + 40; p.vy = -1380; p.inv = 2; p.vx = 0; toast(_('حاول من جديد!'));
   }
 }
 
@@ -170,9 +170,9 @@ function end() {
   G.dead = true; sfx.end();
   const m = Math.floor(G.top), rec = m > save.best;
   if (rec) save.best = m;
-  $('oTitle').textContent = rec ? 'رقم قياسي جديد!' : 'نزهة جميلة!';
+  $('oTitle').textContent = rec ? _('رقم قياسي جديد!') : _('نزهة جميلة!');
   $('oM').textContent = num(G.stars);
-  $('oInfo').textContent = `الارتفاع: ${num(m)}، وأفضل ارتفاع: ${num(save.best)} مترًا.`;
+  $('oInfo').textContent = _('الارتفاع: {0}، وأفضل ارتفاع: {1} مترًا.', num(m), num(save.best));
   $('toast').className = ''; const got = G.stars; jumpMode('over'); jumpDone(got);
 }
 
