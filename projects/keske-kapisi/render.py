@@ -25,7 +25,7 @@ def timeline():
             if li==len(s["lines"])-1 and LONG and not ex.get("flash"): post+=.45
             if s.get("end") and li==len(s["lines"])-1: post=1.6 if LONG else .8
             add(pre+d+post,kind="line",s=si,l=li,v0=t+pre,v1=t+pre+d,**ex)
-            if ex.get("flash"): add(2.8 if hasattr(M,"SWAP") else 2.0 if LONG else 1.15,kind="swap",s=si)
+            if ex.get("flash"): add(2.1 if getattr(M,"SWAP","")=="loop" else 2.8 if hasattr(M,"SWAP") else 2.0 if LONG else 1.15,kind="swap",s=si)
         if LONG and si==0: add(2.6,kind="title")
     return T
 def load(): return json.load(open(f"{OUT}/timeline.json"))
@@ -56,7 +56,7 @@ def cam_for(s,l,t,it,li):
             prev=[q[0] for q in s["lines"][:li] if q[0] in react]; return face(prev[-1] if prev else react[0],z or 1.9)
         return face(who,z)
     xs=[cast[k][0] for k in vis]; dr=s["loc"]=="hall" or "door" in s
-    top=min([GY-(CH[k][0]+CH[k][1]+2*CH[k][4])-75 for k in vis]+([205] if s["loc"]=="hall" else []))
+    top=min([GY-(CH[k][0]+CH[k][1]+2*CH[k][4])-75 for k in vis]+([205] if s["loc"]=="hall" else []))-(95 if s.get("hat") else 0)
     if m=="M":
         who2=[q[0] for q in s["lines"][max(0,li-3):li+1]][::-1]; pair=[]
         for q in who2:
@@ -83,6 +83,7 @@ def world(c,s,l,li,it,t):
     if dr:
         van=ease((t-it["v1"]-.3)/1.0) if it.get("vanish") else 0
         door(c,960 if m=="I:tokmak" else doorx(s),t=t,mouth=mouth_at(l,it,t) if tk else 0,emo=l[3] if tk else "neutral",vanish=van)
+    HAT[0]=bool(s.get("hat"))
     if m!="I:tokmak" and not (m=="I:doorfar"):
         spx=doorx(s) if tk else s["cast"].get(l[0],(960,1))[0]
         for i,(w,(x,d)) in enumerate(sorted(s["cast"].items(),key=lambda q:-CH[q[0]][0])):
@@ -104,7 +105,9 @@ def world(c,s,l,li,it,t):
             mv=mouth_at(l,it,t) if sp else 0
             if it.get("os") and w=="hk": continue
             character(c,w,x,d=d,t=t,mouth=mv,emo=emo,soul=soul,talk=sp and it["v0"]<t<it["v1"] and not it.get("think"),walk=walk,seed=sum(map(ord,w)),look=0 if sp else .5)
-        if s.get("table"): tabletop(c,Pen(c,5)); simit(Pen(c,4),860,858,.42)
+        if isinstance(s.get("table"),str): onmasa(c,Pen(c,5),s["table"],t)
+        elif s.get("table"): tabletop(c,Pen(c,5)); simit(Pen(c,4),860,858,.42)
+    if s["loc"]=="parti" or s.get("bloom") is not None and li>=s["bloom"]: konfeti(c,t)
     c.restore()
     if it.get("os"): babaomuz(c,W,H,t)
 def mouth_at(l,it,t):
@@ -145,13 +148,18 @@ def frame(T,t):
     s=cairo.ImageSurface(cairo.FORMAT_RGB24,W,H); c=cairo.Context(s); it=next((x for x in T if x["t0"]<=t<x["t1"]),T[-1]); p=(t-it["t0"])/(it["t1"]-it["t0"]); cap=None
     if it["kind"]=="title": title(c,W,H,t,p)
     elif it["kind"]=="chapter": chapter(c,W,H,t,p,it["n"],it["name"])
+    elif it["kind"]=="swap" and getattr(M,"SWAP","")=="loop": loopback(c,W,H,t,p,M.SCENES[it["s"]]["day"],M.SCENES[it["s"]+1]["day"])
     elif it["kind"]=="swap" and hasattr(M,"SWAP"): forget(c,W,H,t,p,back=it["s"]>5)
     elif it["kind"]=="swap": swap(c,W,H,t,p,*getattr(M,"PAIR",("bb","dz") if LONG else ("el","dz")))
     else:
         S=M.SCENES[it["s"]]; l=S["lines"][it["l"]]; cap=l
         if l[4].startswith("I:") and l[4] not in("I:doorfar","I:tokmak"): insert(c,W,H,l[4][2:],t,p)
         else: world(c,S,l,it["l"],it,t)
+        HAT[0]=False; g=S.get("gray",0); b=S.get("bloom")
+        if b is not None and it["l"]>=b: g*=1-ease((t-next(x for x in T if x.get("s")==it["s"] and x.get("l")==b)["v0"])/1.2)
+        if g>.01: renksiz(c,W,H,g)
     c.set_source_surface(vignette(W,H)); c.paint()
+    if cap and S.get("day"): f0=next(x for x in T if x.get("s")==it["s"])["t0"]; gunkutu(c,W,S["day"],S.get("let",""),t,t-f0)
     if cap:
         if S.get("end") and it["l"]==len(S["lines"])-1 or (not LONG and it is T[-1]): subscribe(c,W,H,t)
         caption(c,cap,it,t)
@@ -163,9 +171,9 @@ def frame(T,t):
     if t>T[-1]["t1"]-.5: c.set_source_rgba(0,0,0,ease((t-T[-1]["t1"]+.5)/.5)); c.paint()
     s.flush(); return s
 SFX=f"{H0}/../daily-common/sfx_lib/"
-BED=dict(oda=("amb_wind",.05),hall=("amb_night",.10),kitchen=("amb_birds",.07),street=("car_idle",.03),roof=("amb_wind",.09),school=("hushed_crowd",.05),office=("rotary_dial",.0),salon=("amb_birds",.03))
-INS=dict(povsimit=("heartbeat",.5),redbook=("latch",.45),rules1=("paper",.45),rules2=("scroll",.3),rules3=("scroll",.3),rules4=("scroll",.35),strike=("paper",.4),keydraw=("keys",.3),strip=("keys",.4),firstpage=("paper",.45),newrule=("sparkle",.4),lock=("lever",.6),dede=("creak_horror",.35),povball=("heartbeat",.5),plate=("creak",.35),shelf=("latch",.4),patch=("pop",.4),note=("paper",.45),tea=("glass_clink",.5),cal1=("paper",.4),cal2=("paper",.4),cal3=("scroll",.35),write=("paper",.4),dawn=("stinger",.28),balls=("creak",.35),f1=("latch",.45),f2=("latch",.45),f3=("latch",.45),borek=("glass_clink",.4),corner=("glass_clink",.4),photo=("tension",.16),plates=("glass_clink",.5),bike=("whoosh",.2),watch1=("alarm_bell",.2),family=("paper",.45),sunset=("alarm_bell",.22),oldphoto=("paper",.45),drawing=("paper",.4),doorfar=("creak",.4),rule1=("latch",.45),rule2=("latch",.45),rule3=("latch",.45),milk=("glass_clink",.5),watch12=("alarm_bell",.18),watch10=("alarm_bell",.28),phone=("pop",.5),drawer=("latch",.5),notebook=("paper",.45),carving=("creak",.35),vase=("impact",.6),msg=("ringtone",.22),tokmak=("sparkle",.4))
-KEY={"Gelen, o kuralları ilk yazan adam. Yani dede!":("stinger",.35),"Bu evde kimse ağlamaz.":("tension",.16),"Bu kuralları bana da babam yazmış.":("heartbeat",.4),"Evet. Babalar bile ağlayabilir.":("sparkle",.3),"Elif!":("steps_concrete",.35),"Elif! Benim kızım Elif!":("heartbeat",.45),"Hâlâ kapının arkasında bekliyor.":("stinger",.30),"Hangi kız? Ben tek çocuktum.":("tension",.16),"Adım... Misafir!":("pop",.45),"Günaydın canım. Sen kimsin?":("pop",.45),"Yarın sunumum var! Beni dinler misiniz?":("steps_wood",.35),"Köşe!":("pop",.4),"Dokundum bile!":("lever",.5),"Baba!":("steps_concrete",.35),"Hay aksi!":("pop",.5),"Dün burada kapı yoktu!":("stinger",.25),"Kapının altına bak.":("tension",.16),"Ama o, geri":("stinger",.3),"Geçti. Ama o, geri dönmedi.":("stinger",.30),"İşte, o cümle.":("sparkle",.4),"Bu kapı... Ben bu kapıyı... Hayır, olamaz.":("heartbeat",.5),"Deniz, okuldan aradılar! Resmin yarışmaya katılmış!":("tada",.3),"Kemal! Rapor nerede?":("paper",.5),"Şey... Tokmak! Kapıyı aç!":("steps_wood",.35),"Deniz! Bu ne?":("steps_wood",.35),"Ben bu aileye neden normal diyorum ki?":("pop",.4),"Neden kendine babam diyorsun?":("pop",.45),"Anneciğim mi?":("pop",.45),"Seni seviyorum!":("pop",.4),"Boya parası mı? Ama boyaları annem almıştı.":("heartbeat",.35)}
+BED=dict(yatak=("amb_birds",.06),parti=("hushed_crowd",.05),parti2=("amb_wind",.04),oda=("amb_wind",.05),hall=("amb_night",.10),kitchen=("amb_birds",.07),street=("car_idle",.03),roof=("amb_wind",.09),school=("hushed_crowd",.05),office=("rotary_dial",.0),salon=("amb_birds",.03))
+INS=dict(kutu=("keys",.3),kutu2=("impact",.4),kilit0=("latch",.45),kilit1=("lever",.5),kilit2=("lever",.5),kilit3=("tada",.4),saat7=("alarm_bell",.3),pasta=("cheer",.3),pastacan=("impact",.5),corap=("pop",.5),yaprak=("glass_clink",.45),k1=("latch",.45),k2=("latch",.45),k3=("latch",.45),balonlar=("whoosh",.35),h1=("sparkle",.45),h2=("sparkle",.45),h3=("sparkle",.45),h4=("sparkle",.45),h5=("sparkle",.45),kart=("paper",.45),harfler=("tension",.2),cozum=("tada",.45),birdk=("heartbeat",.6),kutuic=("sparkle",.5),mektup=("paper",.45),takvim=("paper",.5),povsimit=("heartbeat",.5),redbook=("latch",.45),rules1=("paper",.45),rules2=("scroll",.3),rules3=("scroll",.3),rules4=("scroll",.35),strike=("paper",.4),keydraw=("keys",.3),strip=("keys",.4),firstpage=("paper",.45),newrule=("sparkle",.4),lock=("lever",.6),dede=("creak_horror",.35),povball=("heartbeat",.5),plate=("creak",.35),shelf=("latch",.4),patch=("pop",.4),note=("paper",.45),tea=("glass_clink",.5),cal1=("paper",.4),cal2=("paper",.4),cal3=("scroll",.35),write=("paper",.4),dawn=("stinger",.28),balls=("creak",.35),f1=("latch",.45),f2=("latch",.45),f3=("latch",.45),borek=("glass_clink",.4),corner=("glass_clink",.4),photo=("tension",.16),plates=("glass_clink",.5),bike=("whoosh",.2),watch1=("alarm_bell",.2),family=("paper",.45),sunset=("alarm_bell",.22),oldphoto=("paper",.45),drawing=("paper",.4),doorfar=("creak",.4),rule1=("latch",.45),rule2=("latch",.45),rule3=("latch",.45),milk=("glass_clink",.5),watch12=("alarm_bell",.18),watch10=("alarm_bell",.28),phone=("pop",.5),drawer=("latch",.5),notebook=("paper",.45),carving=("creak",.35),vase=("impact",.6),msg=("ringtone",.22),tokmak=("sparkle",.4))
+KEY={"Sürpriz! İyi ki doğdun oğlum!":("cheer",.3),"Aa, kapı çaldı! Ben bakarım!":("ringtone",.2),"Şimdi bir köpek havlayacak.":("dog_bark",.5),"Bu çocuk geleceği görüyor!":("crowd_ooh",.35),"Can'ın gülüşü silinmiş.":("tension",.18),"Sesim silinecek. Yarın sadece miyavlayacağım.":("heartbeat",.4),"Hangi abla canım? Sen tek çocuksun.":("stinger",.3),"Abi? Sen misin?":("sparkle",.5),"Defne! Sobe! Seni buldum!":("stinger",.25),"Oyun bitti. Artık eve gidiyoruz.":("applause",.25),"Bu ses ne? İçeride biri mi var?":("creak_horror",.35),"Babam mı? Ama babam yukarıda uyuyor!":("heartbeat",.5),"Peki, yukarıda uyuyan kim?":("stinger",.4),"Paşa! Konuşuyorsun!":("tada",.3),"Ne şapkası evlat? Hava gayet güzel... Aa, şapkam!":("whoosh",.4),"Gelen, o kuralları ilk yazan adam. Yani dede!":("stinger",.35),"Bu evde kimse ağlamaz.":("tension",.16),"Bu kuralları bana da babam yazmış.":("heartbeat",.4),"Evet. Babalar bile ağlayabilir.":("sparkle",.3),"Elif!":("steps_concrete",.35),"Elif! Benim kızım Elif!":("heartbeat",.45),"Hâlâ kapının arkasında bekliyor.":("stinger",.30),"Hangi kız? Ben tek çocuktum.":("tension",.16),"Adım... Misafir!":("pop",.45),"Günaydın canım. Sen kimsin?":("pop",.45),"Yarın sunumum var! Beni dinler misiniz?":("steps_wood",.35),"Köşe!":("pop",.4),"Dokundum bile!":("lever",.5),"Baba!":("steps_concrete",.35),"Hay aksi!":("pop",.5),"Dün burada kapı yoktu!":("stinger",.25),"Kapının altına bak.":("tension",.16),"Ama o, geri":("stinger",.3),"Geçti. Ama o, geri dönmedi.":("stinger",.30),"İşte, o cümle.":("sparkle",.4),"Bu kapı... Ben bu kapıyı... Hayır, olamaz.":("heartbeat",.5),"Deniz, okuldan aradılar! Resmin yarışmaya katılmış!":("tada",.3),"Kemal! Rapor nerede?":("paper",.5),"Şey... Tokmak! Kapıyı aç!":("steps_wood",.35),"Deniz! Bu ne?":("steps_wood",.35),"Ben bu aileye neden normal diyorum ki?":("pop",.4),"Neden kendine babam diyorsun?":("pop",.45),"Anneciğim mi?":("pop",.45),"Seni seviyorum!":("pop",.4),"Boya parası mı? Ama boyaları annem almıştı.":("heartbeat",.35)}
 SC={}
 def clip(n):
     if n not in SC:

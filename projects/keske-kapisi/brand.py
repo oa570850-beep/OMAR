@@ -104,4 +104,27 @@ def thumb7():
     c.translate(540,250); c.rotate(-.03)
     for y,l,q,k in((-105,"BU EVDE",130,(1,1,1)),(70,"AĞLAMAK",210,(1,.92,.16)),(275,"YASAK!",225,(1,.30,.28))): [text(c,0,y,l,q,k,stroke=w_) for w_ in(20,8)]
     s.flush(); Image.fromarray(np.ndarray((H*2,W*2,4),np.uint8,s.get_data())[...,2::-1].copy()).resize((W,H),Image.LANCZOS).save(K+"kapak_kisa6.png")
-dict(g=thumb7,f=thumb6,e=thumb5,d=thumb4,p=profil,a=lambda:(logo(),sheet_()),b=lambda:(banner(),thumb()),c=thumb3)[sys.argv[1]]()
+def thumb8():
+    from inserts import kutu,pastac,konfeti
+    from engine import HAT,balloon,BCOL
+    W,H=1280,720; s=cairo.ImageSurface(cairo.FORMAT_RGB24,W*2,H*2); c=cairo.Context(s); c.scale(2,2); p=Pen(c,8)
+    def side(pts,cx,cy,a,b_,n):
+        c.save(); c.new_path(); [c.line_to(*q) for q in pts]; c.close_path(); c.clip(); g=cairo.RadialGradient(cx,cy,30,cx,cy,800); g.add_color_stop_rgb(0,*a); g.add_color_stop_rgb(1,*b_); c.set_source(g); c.paint()
+        for i in range(n): x=TAU*i/n; c.set_source_rgba(1,1,1,.13); c.move_to(cx,cy); c.line_to(cx+math.cos(x)*1500,cy+math.sin(x)*1500); c.line_to(cx+math.cos(x+TAU/n/2)*1500,cy+math.sin(x+TAU/n/2)*1500); c.fill()
+        c.restore()
+    side([(0,0),(700,0),(580,720),(0,720)],300,400,(1,.93,.35),(1,.44,.20),18); side([(700,0),(1280,0),(1280,720),(580,720)],980,400,(.42,.48,.98),(.12,.05,.34),18)
+    for i,(x,y,k) in enumerate(((64,250,1.0),(150,190,.85),(505,225,.9))): balloon(p,x,y,k,BCOL[(i*2+2)%6],300)
+    c.save(); c.new_path(); [c.line_to(*q) for q in((0,0),(700,0),(580,720),(0,720))]; c.clip(); c.save(); c.scale(.70,.70); konfeti(c,3.0,110); c.restore(); c.restore()
+    p.line([(706,-20),(574,740)],lw=15,col=(1,1,1,1))
+    HAT[0]=True; sticker(c,W,H,lambda k:character(k,"dz",305,y=868,d=1,emo="happy",mouth=1,t=1,s=1.36)); HAT[0]=False
+    def cry(k):
+        character(k,"dz",1000,y=895,d=-1,emo="sad",mouth=1,t=1,s=1.50); q=Pen(k,6)
+        for sg in(-1,1): X=942+sg*73; q.smooth([(X-20,440),(X+20,440),(X+27+sg*5,492),(X+30+sg*14,545),(X+2+sg*14,556),(X-26+sg*14,545),(X-24+sg*5,492)],fill=(.36,.74,1,1),lw=6,k=.12); q.line([(X-5,456),(X-4+sg*8,528)],lw=7,col=(1,1,1,.85))
+    sticker(c,W,H,cry)
+    glow(c,640,500,330,(1,.86,.35),.95)
+    def bx(k): k.save(); k.translate(645,560); k.rotate(-.05); kutu(Pen(k,8),1.3,.50); k.restore()
+    sticker(c,W,H,bx,w=9)
+    for x,y,l,q,k,r in((128,74,"GÜN 1",98,(1,1,1),-.05),(1000,92,"GÜN 47",176,(1,.90,.14),.03)): c.save(); c.translate(x,y); c.rotate(r); [text(c,0,0,l,q,k,stroke=w_) for w_ in(19,8)]; c.restore()
+    c.save(); c.translate(650,285); c.rotate(-.05); p.rr(-150,-52,300,104,26,fill=(.94,.10,.22,1),shade=True,lw=9); text(c,0,4,"AÇMA!",104,(1,1,1),stroke=6); c.restore(); p.poly([(628,339),(676,337),(652,385)],fill=(.94,.10,.22,1),lw=8)
+    s.flush(); Image.fromarray(np.ndarray((H*2,W*2,4),np.uint8,s.get_data())[...,2::-1].copy()).resize((W,H),Image.LANCZOS).save(K+"kapak_uzun3.png")
+dict(h=thumb8,g=thumb7,f=thumb6,e=thumb5,d=thumb4,p=profil,a=lambda:(logo(),sheet_()),b=lambda:(banner(),thumb()),c=thumb3)[sys.argv[1]]()

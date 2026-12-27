@@ -68,6 +68,7 @@ Ya Yer Değiştirseydin? | Kısa Videolar
 | 12 | الحلقة الثانية الطويلة: الجميع نسي إليف | `final_long2.mp4` | `kapak_uzun2.png` |
 | 14 | ريلز: الجار الغاضب (أسلوب «أنت») | `final_short5.mp4` | `kapak_kisa5.png` |
 | 16 | ريلز: الأب الصارم ودفتر القواعد | `final_short6.mp4` | `kapak_kisa6.png` |
+| 19 | طويلة: عيد الميلاد الذي لا ينتهي (نحو 10 دقائق) | `final_long3.mp4` | `kapak_uzun3.png` |
 
 الريلز `final_short2.mp4` يلخّص قصة الحلقة الطويلة نفسها، فاستعمله إعلانًا لها واربطه بها من خانة **الفيديو ذو الصلة**.
 
@@ -167,6 +168,26 @@ Bu Evde Ağlamak Yasak! 😢 Kırk Kurallı Defter #shorts
 **تعليق مثبّت:**
 ```
 Sen hangi kuralı silerdin? ✏️ Dede kapıda... Devamı gelsin mi?
+```
+
+### الحلقة الطويلة الثالثة: `final_long3.mp4`
+**العنوان:**
+```
+Aynı Günü 47 Kez Yaşadı, Çünkü O Kutuyu Açmadı! 😱
+```
+**الوصف:**
+```
+Deniz on iki yaşına bastığı gün bir dilek tuttu: "Keşke bugün hiç bitmese!" Dileği gerçek oldu. Ama her tekrarda dünyadan bir şey silindi: önce tuz, sonra renkler, sonra bir gülüş...
+
+Kapıdaki siyah kutunun beş harfli bir şifresi var. Harfleri Deniz'le birlikte topla: şifreyi ondan önce bulabilecek misin? 🔐
+
+👇 Şifreyi kaçıncı günde buldun? Yorumlara yaz!
+
+#KeşkeKapısı #animasyon #çizgifilm #zamandöngüsü #doğumgünü
+```
+**تعليق مثبّت:**
+```
+🔐 Şifreyi Deniz'den önce bulan var mı? Kaçıncı günde buldun? Ve asıl soru: yukarıda uyuyan kim? 👀
 ```
 
 ### الحلقة الأولى

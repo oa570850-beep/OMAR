@@ -9,7 +9,7 @@ def tight(x,keep=.26):
         run=run+1 if q else 0
         if run<=int(keep/.02): o.append(x[i*n:(i+1)*n])
     return np.concatenate(o)
-REF=dict(nr='ps',rz='bb',hk='bb',mt='dz',zy='el'); PITCH=dict(rz=.86,hk=.94,mt=1.10,zy=.96)   # anlatıcı ve Rıza Amca için temel ses; rz perdesi pick'te düşürülür
+REF=dict(nr='ps',rz='bb',hk='bb',mt='dz',zy='el',df='el'); PITCH=dict(df=1.10,rz=.86,hk=.94,mt=1.10,zy=.96)   # anlatıcı ve Rıza Amca için temel ses; rz perdesi pick'te düşürülür
 SOFT={"sad","worry"}; F=lambda b,t:f"{H}/ses_final/{V.key(b,t)}.wav"
 def refs():
     """karakter başına 'canlı' ve 'yumuşak' ~10 sn referans; yalnız onaylanmış bölümlerden"""

@@ -1,6 +1,6 @@
 """Ayrıntı çekimleri, bölüm kartları, beden değiştirme geçişi ve logo."""
 from engine import *
-from engine import _hand
+from engine import _hand, leaf, balloon, BCOL, partyhat, HAT
 def box(c,W,H,ins=False):
     c.translate(W/2,H/2-((62 if W>H else 250) if ins else 0)); k=min(W/1200,H/1000)*((.88 if W>H else 1.08) if ins else 1); c.scale(k,k); return k
 def fill(c,W,H,a,b): grad(c,0,0,W,H,a,b)
@@ -57,6 +57,7 @@ def watch(c,W,H,t,p01,h):
 def insert(c,W,H,name,t,p01,mouth=0,emo="neutral"):
     c.save(); e=ease(p01*4)
     if name in("f1","f2","f3","borek","corner","photo","plates","bike","watch1","family","sunset","oldphoto"): insert2(c,W,H,name,t,p01)
+    elif name in INS5: insert5(c,W,H,name,t,p01)
     elif name in INS4: insert4(c,W,H,name,t,p01)
     elif name in INS3: insert3(c,W,H,name,t,p01)
     elif name=="drawing":
@@ -161,7 +162,7 @@ def insert2(c,W,H,name,t,p01):
         while X<1500: w=rnd.uniform(130,240); h=rnd.uniform(60,210); p.rr(X,230-h*.4,w+6,1200,0,fill=(.17,.08,.30,1),lw=0); [p.rr(X+w*.3,270+k*80,26,34,3,fill=(1,.8,.4,1),lw=0) for k in range(2)]; X+=w
         k=1+.06*math.sin(t*16); c.save(); c.translate(0,-330); c.scale(k,k); text(c,0,0,"SON SANİYELER!",130,CREAM,stroke=12); c.restore()
     elif name=="oldphoto":
-        table(c,W,H,(.50,.34,.27)); box(c,W,H,True); c.rotate(.03); p.rr(-420,-430,840,900,10,fill=(.96,.90,.76,1),shade=True); c.save(); c.rectangle(-370,-380,740,660); c.clip(); c.push_group(); grad(c,-370,-380,740,660,(.86,.76,.56),(.70,.55,.38)); door(c,235,250,t=0,s=.74); character(c,"dz",-190,240,d=1,emo="happy",s=1.25); character(c,"og",25,240,d=-1,emo="happy",s=.88); c.set_operator(cairo.OPERATOR_HSL_COLOR); c.set_source_rgba(.80,.60,.36,.85); c.paint(); c.pop_group_to_source(); c.paint(); c.restore(); p.rr(-370,-380,740,660,4,lw=7); hand(p,-430,430,"el",1,.35)
+        table(c,W,H,(.50,.34,.27)); box(c,W,H,True); c.rotate(.03); p.rr(-420,-430,840,900,10,fill=(.96,.90,.76,1),shade=True); c.save(); c.rectangle(-370,-380,740,660); c.clip(); c.push_group(); grad(c,-370,-380,740,660,(.86,.76,.56),(.70,.55,.38)); door(c,235,250,t=0,s=.74); character(c,"dz",-190,240,d=1,emo="happy",s=1.25); character(c,"df",60,240,d=-1,emo="happy",s=1.08); c.set_operator(cairo.OPERATOR_HSL_COLOR); c.set_source_rgba(.80,.60,.36,.85); c.paint(); c.pop_group_to_source(); c.paint(); c.restore(); p.rr(-370,-380,740,660,4,lw=7); hand(p,-430,430,"el",1,.35)
         text(c,0,370,"Kemal ve ...",74,(.40,.26,.20),"Baloo")
 def cal(c,p,y0,n,note,first=1,mark=None,a=1):
     """takvim yaprağı: y0 kaydırma"""
@@ -296,10 +297,150 @@ def tabletop(c,p,y=868):
     rnd=random.Random(5)
     for k in range(120): x,Y=rnd.uniform(0,1920),rnd.uniform(y+22,y+200); p.ell(x,Y,6,4,fill=(*[CORAL,BRASS,TEAL][k%3],.75),lw=0)
     p.line([(-10,y+3),(1930,y+3)],lw=6)
+def onmasa(c,p,kind,t):
+    """partide pasta, akşam yemeğinde çorba kâseleri"""
+    y=880
+    if kind=="cake": 
+        c.save(); c.translate(950,y-28); pastac(p,t,1,.40); c.restore()
+    p.rr(-20,y,1960,400,18,fill=((1,.88,.40,1) if kind=="cake" else (.96,.97,1,1)),shade=True); [p.line([(x,y+4),(x,y+400)],lw=30,col=((1,.52,.42,.55) if kind=="cake" else (.36,.70,.95,.45))) for x in range(0,1920,110)]; p.line([(-10,y+3),(1930,y+3)],lw=6)
+    if kind=="cake": c.save(); c.translate(950,y-70); pastac(p,t,1,.44); c.restore()
+    for x in((330,600,1300,1570) if kind=="cake" else (330,690,1230,1560)):
+        if kind=="cake": p.poly([(x-26,y-52),(x+26,y-52),(x+19,y+14),(x-19,y+14)],fill=(*BCOL[x//30%6],1),lw=5,shade=True); p.line([(x+6,y-40),(x+16,y-84)],lw=7,col=(1,1,1,1),out=3)
+        else: p.ell(x+90,y+4,62,17,fill=(1,1,1,1),lw=5); p.smooth([(x+42,y-24),(x+138,y-24),(x+118,y+6),(x+62,y+6)],fill=(.24,.56,.86,1),lw=5,shade=True,k=.12); p.ell(x+90,y-24,48,11,fill=(.98,.62,.22,1),lw=5)
+def konfeti(c,t,n=70):
+    r=random.Random(9)
+    for j in range(n):
+        x=r.uniform(0,1920)+26*math.sin(t*1.5+j); v=r.uniform(90,170); y=(r.uniform(0,1180)+t*v)%1180-50; c.save(); c.translate(x,y); c.rotate(t*r.uniform(-3,3)+j); c.scale(1,.35+.65*abs(math.sin(t*3+j))); c.set_source_rgba(*BCOL[j%6],.95); c.rectangle(-9,-6,18,12); c.fill(); c.restore()
+def gunkutu(c,W,day,let,t,dt):
+    """sol üstte gün sayacı, sağ üstte toplanan harfler"""
+    p=Pen(c,6); s=day if isinstance(day,str) else f"GÜN {day}"; w=250 if len(s)<7 else 280; c.save(); c.translate(56+w/2,82); k=1+.25*max(0,1-dt/.35); c.scale(k,k); c.rotate(-.03); p.rr(-w/2,-42,w,84,28,fill=(1,.34,.46,1) if not isinstance(day,str) else (.20,.76,.46,1),shade=True); text(c,0,3,s,60,(1,1,1),stroke=6); c.restore()
+    if let:
+        for j in range(5): tile(p,W-440+j*88,84,let[j] if j<len(let) else " ",.46,0,None if j<len(let) else (.42,.38,.62))
+def renksiz(c,W,H,a):
+    c.save(); c.set_operator(cairo.OPERATOR_HSL_SATURATION); c.set_source_rgb(.5,.5,.5); c.paint_with_alpha(a); c.restore()
 def babaomuz(c,W,H,t):
     """babanın omzundan çekim: ön planda bulanık olmayan iri baş ve omuz"""
     p=Pen(c,12); b=math.sin(t*2)*5; c.save(); c.translate(W+90,H*.80+b); p.smooth([(-430,980),(-400,560),(-250,400),(60,340),(300,500),(300,980)],fill=(*TOP["hk"],1),shade=True); p.ell(-20,60,330,320,fill=(*WHITE,1),shade=True)
     X=[(-330,60),(-300,-150),(-170,-300),(40,-330),(260,-260),(320,0),(300,230),(120,330),(-40,250),(-120,90),(-230,40)]; p.smooth(X,fill=(*HAIR["hk"],1),shade=True); [p.line([(20,-300),(-200+k*52,-120),(-190+k*56,40+k*18)],lw=6,col=(.46,.34,.36,.6)) for k in range(8)]; p.ell(-128,130,58,72,fill=(*WHITE,1),shade=True); c.restore()
+HARF=dict(N=(.22,.66,.98),F=(1,.72,.12),E=(1,.34,.46),D=(.40,.82,.42),I=(.7,.5,.95),Z=(.6,.6,.7))
+def tile(p,x,y,l,s=1,r=0,col=None):
+    c=p.c; c.save(); c.translate(x,y); c.rotate(r); c.scale(s,s); p.rr(-78,-78,156,156,30,fill=(*(col or HARF.get(l,(.7,.5,.95))),1),shade=True,lw=9)
+    if l!=" ": text(c,0,2,l,132,(1,1,1),stroke=9)
+    c.restore()
+def kilit(p,W5,t,state=0,s=1):
+    c=p.c; c.save(); c.scale(s,s); up=70*state if state>0 else 0; c.save(); c.translate(0,-up); c.new_path(); c.arc(0,-150,130,TAU/2,TAU); c.line_to(130,-90); c.move_to(-130,-150); c.line_to(-130,-90 if not up else -150); c.set_line_cap(1)
+    for w,k in((62,INK),(42,(.80,.82,.92))): c.set_source_rgb(*k); c.set_line_width(w); c.stroke_preserve()
+    c.new_path(); c.restore(); p.rr(-470,-110,940,300,50,fill=(*BRASS,1),shade=True,lw=11); p.rr(-440,-78,880,236,34,lw=6,ink=dark(BRASS,.4))
+    for j,l in enumerate(W5):
+        x=-344+j*172; p.rr(x-74,-58,148,196,22,fill=(.99,.97,.90,1) if not state else ((.55,.92,.55,1) if state>0 else (1,.62,.58,1)),lw=8,shade=True)
+        if l=="*": o=(t*3+j*.37)%1; A="ABCÇDEFGHIİKLMNORSTUVYZ"; q=int(t*3+j*.37); [text(c,x,40+(z-o)*170,A[(q*7+j*5+z*7)%len(A)],130,(.45,.42,.60),alpha=max(0,1-abs(z-o)*1.4)) for z in(0,1)]
+        else: text(c,x,42,l,140,INK)
+    c.restore()
+def kutu(p,t,s=1,shake=0,open_=0,lock=True):
+    c=p.c; c.save(); c.scale(s,s); c.rotate(shake*.035*math.sin(t*38)); K=(.13,.10,.24); G=(1,.80,.22); p.ell(0,300,400,60,fill=(*INK,.35),lw=0)
+    if open_: glow(c,0,-90,560*open_,(1,.93,.5),.95); [(c.move_to(0,-60),c.line_to(math.cos(a-.06)*760,-60+math.sin(a-.06)*760),c.line_to(math.cos(a+.06)*760,-60+math.sin(a+.06)*760),c.set_source_rgba(1,.95,.6,.35*open_),c.fill()) for a in[-2.7+j*.36+.04*math.sin(t) for j in range(7)]]
+    p.rr(-300,-60,600,360,14,fill=(*K,1),shade=True,lw=10); p.rr(-42,-60,84,360,0,fill=(*G,1),shade=True,lw=7)
+    c.save()
+    if open_: c.translate(330*open_,-120*open_); c.rotate(.6*open_)
+    p.rr(-330,-170,660,124,14,fill=(*lite(K,.12),1),shade=True,lw=10); p.rr(-46,-170,92,124,0,fill=(*G,1),lw=7)
+    for sg in(-1,1): p.smooth([(0,-172),(sg*70,-290),(sg*210,-300),(sg*190,-196)],fill=(*G,1),shade=True,lw=9,k=.14)
+    p.ell(0,-188,40,36,fill=(*dark(G,.12),1),lw=9); c.restore()
+    if lock and not open_: c.save(); c.translate(0,130); c.scale(.36,.36); kilit(p,"*****",t); c.restore()
+    c.restore()
+def corapc(p,x,flip,col):
+    c=p.c; c.save(); c.translate(x,0); c.scale(flip,1); p.smooth([(-80,-300),(80,-300),(84,60),(210,130),(230,230),(150,290),(-10,280),(-84,170)],fill=(*col,1),shade=True,lw=11,k=.13); p.rr(-92,-330,184,84,20,fill=(1,1,1,1),lw=9); [p.line([(-60+j*30,-316),(-60+j*30,-262)],lw=5) for j in range(5)]; G=(.28,.72,.36)
+    c.translate(-4,-90); p.smooth([(-60,70),(-50,-10),(0,-60),(50,-64),(62,-20),(26,-4),(34,60)],fill=(*G,1),lw=7); p.ell(28,-40,6,8,fill=(*INK,1),lw=0); [p.poly([(-62+j*16,20-j*26),(-86+j*18,0-j*28),(-48+j*16,-4-j*26)],fill=(1,.80,.2,1),lw=4) for j in range(3)]; c.restore()
+def pastac(p,t,lit=1,s=1):
+    c=p.c; c.save(); c.scale(s,s); p.ell(0,240,470,60,fill=(1,1,1,1),shade=True,lw=9)
+    for y,w,h,k in((60,760,180,(1,.55,.66)),(-100,560,170,(1,.88,.55))):
+        p.rr(-w/2,y,w,h,34,fill=(*k,1),shade=True,lw=9); n=int(w/80); q=[(-w/2+4,y+6)]+[(-w/2+w*j/n,y+(62 if j%2 else 30)) for j in range(1,n)]+[(w/2-4,y+6),(w/2-30,y-12),(-w/2+30,y-12)]; p.smooth(q,fill=(1,.98,.95,1),lw=7,k=.2)
+        [p.ell(-w/2+60+j*(w-120)/7,y+h-44,15,15,fill=(*BCOL[j%6],1),lw=5) for j in range(8)]
+    for j in range(12):
+        x=-242+j*44; y=-196+(j%2)*10; p.rr(x-9,y,18,88,6,fill=(*BCOL[j%6],1),lw=5)
+        if lit>.02: f=1+.15*math.sin(t*16+j*2); glow(c,x,y-26,62,(1,.85,.35),.6*lit); p.smooth([(x-13*lit,y-14),(x,y-14-50*f*lit),(x+13*lit,y-14),(x,y-2)],fill=(1,.66,.14,1),lw=5)
+        else: c.set_source_rgba(1,1,1,.5); c.set_line_width(6); c.move_to(x,y-8); c.curve_to(x+14*math.sin(t*4+j),y-40,x-14*math.sin(t*4+j),y-70,x+6,y-104); c.stroke()
+    c.restore()
+def ic_basa(c,p,t):
+    c.save(); c.translate(0,-30); c.rotate(-t*2.2); c.new_path(); c.arc(0,0,128,.5,TAU-.3); [(c.set_source_rgb(*k),c.set_line_width(w),c.stroke_preserve()) for w,k in((52,INK),(34,CORAL))]; c.new_path(); c.rotate(.5); p.poly([(80,-10),(180,-10),(128,-80)],fill=(*CORAL,1)); c.restore(); text(c,0,-28,"24",120,INK)
+def ic_sil(c,p,t):
+    for j,x in enumerate((-240,0,240)):
+        c.push_group(); balloon(p,x,-60,1.2,BCOL[j*2],90); c.pop_group_to_source(); c.paint_with_alpha([1,.5+.4*math.sin(t*4),.14][j])
+def ic_kutu(c,p,t): c.save(); c.translate(0,-30); kutu(p,t,.42,1); c.restore()
+def harfsahne(c,p,W,H,t,p01,l,a,b): rays(c,W,H,t,a,b,18); box(c,W,H,True); return ease(p01*3.2-.9)
+def insert5(c,W,H,name,t,p01):
+    p=Pen(c,8); q=math.floor(t*12)/12
+    if name in("kutu","kutu2"):
+        rays(c,W,H,t,(.46,.20,.70),(.56,.28,.80),18); box(c,W,H,True); glow(c,0,60,640,(1,.85,.45),.55); c.translate(0,70+(1-ease(p01*5))*(-500 if name=="kutu2" else 0)); kutu(p,t,1.18*(1+.06*p01),1 if (t*1.1)%1<.35 or name=="kutu2" else 0)
+        if name=="kutu": [text(c,x*570,-250+26*x,l,96,(1,.92,.45),stroke=10,rot=.18*x,alpha=1 if (int(t*2)%2==0)==(x<0) else .15) for x,l in((-1,"TİK"),(1,"TAK"))]
+    elif name.startswith("kilit"):
+        n=int(name[5]); C=[((.20,.36,.80),(.26,.45,.90)),((.86,.24,.34),(.94,.32,.42)),((.86,.24,.34),(.94,.32,.42)),((.20,.72,.48),(.28,.82,.56))][n]; rays(c,W,H,t,*C,18); box(c,W,H,True); c.translate(0,70); glow(c,0,0,700,(1,.95,.7),.45); on=p01>.42
+        w5=["*****","DENİZ",["FENED","EDFEN","NEFED","DEEFN"][min(3,int(p01*4))],"DEFNE"][n]; st=0
+        if n==1 and on: st=-1
+        if n==2: st=-1
+        if n==3 and on: st=ease((p01-.42)*6)
+        if st<0: c.translate(12*math.sin(t*60)*max(0,1-(p01-.42)*3 if n==1 else 1),0)
+        kilit(p,w5[:max(1,int(p01*14))]+"*"*(5-min(5,max(1,int(p01*14)))) if n in(1,3) else w5,t,st,1.05)
+        if n==1 and on: text(c,0,-390,"YANLIŞ!",150,(1,1,1),stroke=13,rot=-.04)
+        if n==3 and on: text(c,0,-400,"AÇILDI!",150,(1,.95,.40),stroke=13,rot=-.04)
+    elif name=="saat7":
+        rays(c,W,H,t,(1,.66,.24),(1,.76,.36),18); box(c,W,H,True); c.translate(9*math.sin(t*55),20+6*abs(math.sin(t*22))); [(p.ell(sg*210,-300,120,96,fill=(1,.36,.40,1),shade=True,lw=10),p.line([(sg*180,270),(sg*260,370)],lw=44,col=(1,.36,.40,1),out=8)) for sg in(-1,1)]; p.rr(-16,-400,32,90,10,fill=(*BRASS,1)); p.ell(0,0,340,330,fill=(1,.36,.40,1),shade=True,lw=12); p.ell(0,0,272,264,fill=(1,.99,.93,1),lw=9)
+        for j in range(12): a=TAU*j/12; text(c,math.sin(a)*222,-math.cos(a)*214,str(j or 12),58,INK)
+        p.line([(0,0),(math.sin(TAU*7/12)*130,-math.cos(TAU*7/12)*130)],lw=26); p.line([(0,0),(0,-190)],lw=16); p.ell(0,0,20,20,fill=(1,.36,.40,1)); [text(c,sg*620,-220,"ZIRR!",120,(1,1,1),stroke=12,rot=sg*.2) for sg in(-1,1)]
+    elif name=="pasta": rays(c,W,H,t,(.24,.62,.95),(.32,.70,1),18); box(c,W,H,True); glow(c,0,-160,700,(1,.9,.5),.7*(p01<.62)); c.translate(0,130); pastac(p,t,1-ease((p01-.58)*7),1.18)
+    elif name=="pastacan":
+        rays(c,W,H,t,(1,.80,.24),(1,.88,.38),18); box(c,W,H,True); k=1+.12*(1-ease(p01*6)); c.scale(k,k); character(c,"cn",0,620,emo="happy",t=t,mouth=abs(math.sin(q*9))*.8,s=2.15); r=random.Random(3)
+        c.translate(20,120); [p.ell(x,y,w,h,fill=(1,.98,.95,1),lw=8,shade=True) for x,y,w,h in((-150,-150,96,60),(150,-190,110,64),(-20,-90,70,48),(-210,-20,70,56),(210,-40,78,60),(0,-420,190,70),(-90,-470,90,60),(70,-480,100,64))]; p.ell(10,-540,40,40,fill=(.94,.16,.24,1),lw=8); [p.ell(r.uniform(-900,900),r.uniform(-480,360),r.uniform(12,30),r.uniform(12,26),fill=(*[(1,.98,.95),(1,.55,.66)][j%2],1),lw=6) for j in range(26)]; text(c,-560,-420,"ŞLAP!",180,(1,.40,.52),stroke=15,rot=-.15)
+    elif name=="corap": rays(c,W,H,t,(.40,.78,.50),(.50,.86,.58),18); box(c,W,H,True); c.translate(0,10+10*math.sin(q*3)); corapc(p,-190,-1,(.28,.55,.96)); corapc(p,190,1,(.28,.55,.96)); hand(p,-470,340,"dz",1,.4); hand(p,470,340,"dz",-1,-.4)
+    elif name=="yaprak":
+        table(c,W,H,(.86,.56,.32)); box(c,W,H,True); k=1+.10*p01; c.scale(k,k); p.ell(0,40,560,400,fill=(1,1,1,1),shade=True,lw=10); p.ell(0,40,480,332,fill=(.24,.56,.86,1),lw=8); p.ell(0,44,446,302,fill=(.98,.62,.22,1),lw=7,shade=True); rnd=random.Random(4)
+        for j in range(16): p.ell(rnd.uniform(-340,340),44+rnd.uniform(-190,190),rnd.uniform(12,28),rnd.uniform(9,18),fill=(1,.80,.40,.8),lw=0)
+        glow(c,0,40+6*math.sin(t*3),330,(1,1,.7),.55); leaf(p,0,40+6*math.sin(t*3),1.7,-.35+.04*math.sin(t*2)); [(c.set_source_rgba(1,1,1,.4),c.set_line_width(18),c.move_to(x,-170),c.curve_to(x+50*math.sin(t*2+x),-260,x-50*math.sin(t*2+x),-330,x+14,-430),c.stroke()) for x in(-190,190)]; p.line([(420,330),(760,560)],lw=34,col=(.80,.84,.92,1),out=7)
+    elif name in("k1","k2","k3"): n=int(name[1]); plate(c,W,H,t,p01,n,[["Her gece yarısı","gün başa sarar"],["Her tekrarda","bir şey silinir"],["Günü ancak","siyah kutu bitirir"]][n-1],[ic_basa,ic_sil,ic_kutu][n-1])
+    elif name=="balonlar":
+        fill(c,W,H,(.56,.62,.72),(.40,.46,.58)); box(c,W,H,True); [balloon(p,-560+j*225,-70+60*math.sin(t*1.6+j*1.3)+(j%2)*90,2.0,mix(BCOL[j],(.62,.62,.66),ease(p01*2.6-.15*j)),330) for j in range(6)]
+    elif name in("h1","h2","h3","h4","h5"):
+        n=int(name[1]); l="NFEDE"[n-1]; C=[((.10,.52,.80),(.16,.62,.90)),((.94,.52,.10),(1,.62,.20)),((.86,.24,.42),(.95,.34,.52)),((.20,.64,.36),(.28,.74,.44)),((.60,.24,.66),(.70,.34,.76))][n-1]; rays(c,W,H,t,*C,18); box(c,W,H,True); a=ease(p01*3.6-.5); X,Y,z=0,0,2.6
+        if n==1: p.rr(-900,230,1800,60,10,fill=(.62,.40,.26,1),shade=True); [(p.poly([(x-70,230),(x-54,30),(x+54,30),(x+70,230)],fill=(.95,.98,1,.85),shade=True),p.rr(x-60,-20,120,56,16,fill=(.72,.75,.84,1),shade=True),text(c,x,140,m,56,INK,"Baloo")) for x,m in((-520,"ŞEKER"),(520,"BİBER"))]; Y=30
+        if n==2: balloon(p,0,-330,1.9,(.66,.66,.70),60); p.line([(0,-190),(30,-120),(0,-60)],lw=8,col=(1,1,1,1)); Y=120
+        if n==3: c.save(); c.rotate(-.07); sheet(p,-430,-330,860,660); [p.ell(x,y,20,20,fill=(*BCOL[(x+y)//40%6],1),lw=0) for x in range(-390,400,130) for y in(-290,290)]; c.restore(); hand(p,-470,330,"dz",1,.4)
+        if n==4: c.save(); c.translate(0,470); character(c,"ps",0,-560,emo="sad",t=t,s=2.1,headonly=True); c.restore(); p.line([(-230,118),(0,200),(230,118)],lw=44,col=(.86,.20,.30,1),out=8); Y=235; z=1.35
+        if n==5: p.rr(-330,-520,660,1300,20,fill=(.98,.72,.80,1),shade=True,lw=12); p.rr(-260,-450,520,480,14,lw=7,ink=dark((.98,.72,.80),.3)); p.ell(250,160,34,34,fill=(*BRASS,1)); text(c,0,-370,"ELİF",120,(1,1,1),alpha=.25+.5*(1-ease(p01*2)),stroke=6,scol=dark((.98,.72,.80),.25)); Y=20; z=1.9
+        glow(c,X,Y,420,(1,1,.75),.9*a); 
+        if a>.02: tile(p,X,Y,l,z*a*(1+.03*math.sin(t*6)),.05*math.sin(t*3))
+    elif name=="kart":
+        rays(c,W,H,t,(.46,.20,.70),(.56,.28,.80),18); box(c,W,H,True); k=1+.06*p01; c.scale(k,k); c.rotate(-.03); sheet(p,-560,-330,1120,640,0,(1,.96,.82)); p.rr(-530,-300,1060,580,10,lw=6,ink=BRASS); text(c,0,-150,"Deniz,",170,(.14,.18,.52),"Hand"); a=ease(p01*3.4-1); c.save(); c.rectangle(-540,-40,1080*a,260); c.clip(); text(c,0,80,"bunu babana ver.",152,(.88,.16,.28),"Hand"); c.restore(); hand(p,-600,330,"dz",1,.45)
+    elif name=="harfler":
+        fill(c,W,H,(.30,.26,.62),(.16,.12,.40)); box(c,W,H,True); [glow(c,-520+j*260,20,190,HARF[l],.55) for j,l in enumerate("NFEDE")]; [tile(p,-520+j*260,20+26*math.sin(t*2.4+j*1.1),l,1.45*ease(p01*6-j*.5)+.01,.07*math.sin(t*2+j)) for j,l in enumerate("NFEDE")]; text(c,0,-330,"? ? ? ? ?",150,(1,.92,.45),stroke=10)
+    elif name=="cozum":
+        rays(c,W,H,t,(.22,.72,.42),(.32,.82,.52),18); box(c,W,H,True); glow(c,0,0,760,(1,1,.7),.7); leaf(p,20,-250,2.1,-.08+.03*math.sin(t*3)); a=ease((p01-.22)*2.6); D=(3,1,0,2,4)  # N F E D E -> D E F N E
+        for j,(l,to) in enumerate(zip("NFEDE",(3,2,1,0,4))): x=(-520+j*260)*(1-a)+(-520+to*260)*a; tile(p,x,120-150*math.sin(math.pi*a)*(1 if j%2 else -1),l,1.5+.12*ease((p01-.62)*8),0)
+    elif name=="birdk":
+        rays(c,W,H,t*2,(.80,.18,.30),(.92,.28,.38),20); box(c,W,H,True); c.translate(8*math.sin(t*50),0); p.ell(0,0,420,420,fill=(*BRASS,1),shade=True,lw=12); p.ell(0,0,356,356,fill=(1,.99,.93,1),lw=9); [text(c,math.sin(TAU*j/12)*290,-math.cos(TAU*j/12)*290,str(j or 12),78,INK) for j in range(12)]; c.set_source_rgba(1,.3,.3,.35); c.move_to(0,0); c.arc(0,0,250,-TAU/4-TAU/20,-TAU/4); c.fill(); a=-TAU/60*(1-p01*.6); p.line([(0,0),(math.sin(a/6)*170,-math.cos(a/6)*170)],lw=30); p.line([(0,0),(math.sin(a)*250,-math.cos(a)*250)],lw=18); z=math.floor(t*4)/4*TAU/8; p.line([(0,0),(math.sin(z)*270,-math.cos(z)*270)],lw=7,col=(.92,.2,.28,1)); p.ell(0,0,24,24,fill=(.92,.2,.28,1)); p.rr(-190,110,380,110,40,fill=(*INK,1),lw=0); text(c,0,168,"23:59",96,(1,.92,.40))
+    elif name=="kutuic":
+        rays(c,W,H,t,(.98,.62,.20),(1,.74,.34),20); box(c,W,H,True); a=ease(p01*3); c.translate(0,150); kutu(p,t,1.1,0,a); c.translate(-90,-190*a); c.rotate(-.12); p.rr(-60,-60,330,220,10,fill=(1,.95,.80,1),shade=True); p.line([(-60,-55),(105,70),(270,-55)],lw=8); p.smooth([(80,50),(104,30),(130,52),(105,86)],fill=(.92,.24,.32,1),lw=6)
+        c.translate(-110,-40); p.ell(0,-128,26,26,lw=12); p.ell(0,0,112,112,fill=(*BRASS,1),shade=True,lw=9); p.ell(0,0,86,86,fill=(1,.99,.93,1),lw=6); p.line([(0,0),(0,-58)],lw=9); p.line([(0,0),(math.sin(t*2)*62,-math.cos(t*2)*62)],lw=7,col=(.92,.2,.28,1))
+    elif name=="mektup":
+        table(c,W,H,(.48,.30,.24)); box(c,W,H,True); k=1+.07*p01; c.scale(k,k); c.rotate(-.02); sheet(p,-620,-440,1240,900,0,(.97,.89,.70)); [p.line([(-600,-250+j*130),(600,-250+j*130)],lw=3,col=(.55,.45,.35,.4)) for j in range(6)]
+        for j,l in enumerate(("Abi, ben hâlâ saklanıyorum.","Çok üşüdüm.","Ne olur artık beni bul.")): a=ease(p01*4.2-j*1.05); c.save(); c.rectangle(-610,-385+j*130,1220*a,140); c.clip(); text(c,-560,-305+j*130,l,106,(.16,.18,.52),"Hand",anchor=0); c.restore()
+        a=ease(p01*4-3); text(c,240,215,"Defne",190,(.88,.16,.28),"Hand",alpha=a,rot=-.05); text(c,250,345,"8 yaşında",84,(.88,.16,.28),"Hand",alpha=a); leaf(p,-360,260,1.1,-.4); [glow(c,x,y,70,(.45,.60,.85),.30) for x,y in((90,60),(-160,30))]
+    elif name=="takvim":
+        rays(c,W,H,t,(.24,.70,.98),(.36,.80,1),20); box(c,W,H,True); glow(c,0,0,760,(1,1,.7),.7); a=ease((p01-.25)*2.2)
+        def sayfa(n,al,kk):
+            p.rr(-300,-330,600,720,26,fill=(1,1,1,1),shade=True,lw=11); p.rr(-300,-330,600,170,26,fill=(*kk,1),lw=11); text(c,0,-240,"MAYIS",124,(1,1,1)); text(c,0,70,n,400,INK); text(c,0,310,al,84,kk)
+        sayfa("15","YEPYENİ GÜN!",(.20,.74,.44)); 
+        if a<1: c.save(); c.translate(1000*a*a,700*a*a-260*a); c.rotate(.9*a); sayfa("14","DOĞUM GÜNÜ",(.96,.30,.40)); c.restore()
+        [p.ell(x,-340,20,44,fill=(.8,.82,.9,1),lw=8) for x in(-170,170)]
+INS5=("kutu","kutu2","kilit0","kilit1","kilit2","kilit3","saat7","pasta","pastacan","corap","yaprak","k1","k2","k3","balonlar","h1","h2","h3","h4","h5","kart","harfler","cozum","birdk","kutuic","mektup","takvim")
+def loopback(c,W,H,t,p,a,b):
+    """günün başa sarması: girdap, geriye dönen saat, değişen gün sayısı"""
+    s=1-p; c.set_source_rgb(.20,.06,.44); c.paint(); c.save(); c.translate(W/2,H/2); R=math.hypot(W,H)/2
+    for j in range(16):
+        c.new_path(); c.move_to(0,0); A=TAU*j/16-t*2.6
+        for k in range(21): r=R*k/20; g=A+1.9*k/20; c.line_to(math.cos(g)*r,math.sin(g)*r)
+        for k in range(20,-1,-1): r=R*k/20; g=A+1.9*k/20+TAU/32; c.line_to(math.cos(g)*r,math.sin(g)*r)
+        c.set_source_rgb(*[(.98,.36,.56),(.40,.30,.90),(1,.72,.24),(.16,.70,.92)][j%4]); c.fill()
+    glow(c,0,0,520,(1,1,.85),.8); P=Pen(c,12); k=1+.06*math.sin(t*14); c.scale(k,k); P.ell(0,0,350,350,fill=(*BRASS,1),shade=True); P.ell(0,0,298,298,fill=(1,.99,.93,1)); [P.line([(math.sin(TAU*j/12)*262,-math.cos(TAU*j/12)*262),(math.sin(TAU*j/12)*232,-math.cos(TAU*j/12)*232)],lw=12) for j in range(12)]
+    g=-ease(p)*TAU*5; P.line([(0,0),(math.sin(g/12)*150,-math.cos(g/12)*150)],lw=26,col=(.5,.45,.65,1)); P.line([(0,0),(math.sin(g)*225,-math.cos(g)*225)],lw=16,col=(.5,.45,.65,1)); n=round(a+(b-a)*ease((p-.2)*1.7)); text(c,0,-70,"GÜN",120,(.92,.22,.40),stroke=10,scol=(1,1,1)); text(c,0,70,str(n),260,INK,stroke=12,scol=(1,1,1)); c.restore()
 INS4=("povsimit","redbook","rules1","rules2","rules3","rules4","strike","keydraw","strip","firstpage","newrule","lock","dede")
 INS3=("povball","plate","shelf","patch","note","tea","cal1","cal2","cal3","write","dawn","balls")
 def forget(c,W,H,t,p01,back=False):
