@@ -35,7 +35,7 @@ legend{padding:0;margin-bottom:6px;font-weight:800}
 .range{display:grid;grid-template-columns:auto 1fr;gap:0 10px}.range b{font-weight:800}.range span{color:#f2b48c;text-align:end}.range input{grid-column:1/-1;width:100%;height:36px;margin:0;accent-color:var(--red);touch-action:pan-x}
 .keys{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px;margin:0;color:#bccbd4}
 .keys dt{font-weight:800;color:var(--cream)}.keys dd{margin:0}
-@media(max-width:700px){.panel{inset-block:auto 0;width:100%;max-height:72%;padding:18px 18px 22px;gap:12px;border-radius:20px 20px 0 0}.panel h1{font-size:40px}}
+@container (max-width:700px) and (orientation:portrait){.panel{inset-block:auto 0;width:100%;max-height:72%;padding:18px 18px 22px;gap:12px;border-radius:20px 20px 0 0}.panel h1{font-size:40px}}
 
 #hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 6px #1c2d3fb0}
 #hud>*{position:absolute}
@@ -53,16 +53,15 @@ legend{padding:0;margin-bottom:6px;font-weight:800}
 #nitro{width:220px;height:12px;border-radius:6px;background:#1c2d3f99;margin-top:6px;overflow:hidden}
 #nitro i{display:block;height:100%;width:100%;background:var(--red);transform-origin:left}
 #msg{top:26%;left:0;right:0;text-align:center;font-size:clamp(44px,12vmin,110px)}
-#touch{inset:auto 0 0;display:none;justify-content:space-between;align-items:flex-end;padding:14px;direction:ltr;pointer-events:auto}
-#touch div{display:flex;gap:10px;align-items:flex-end}
-#touch button{width:72px;height:72px;border-radius:50%;padding:0;font-size:14px;background:#1c2d3fc0;touch-action:none}
+#touch{--b:clamp(62px,min(23cqh,12.4cqw),128px);bottom:0;left:50%;transform:translateX(-50%);display:none;gap:calc(var(--b)*.34);padding:12px 4px 14px;direction:ltr;pointer-events:auto;touch-action:none}
+#touch div{display:flex;gap:calc(var(--b)*.12)}
+#touch button{width:var(--b);height:var(--b);border-radius:28%;padding:0;background:#1c2d3fc0;touch-action:none;pointer-events:none}
 #touch button{display:grid;place-items:center;border:2px solid #f5f0e666}
 #touch svg{width:60%;height:60%;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 #touch .f{fill:currentColor;stroke-width:1.5}#touch .d{stroke:var(--deep)}#touch button[data-k=nitro] .d{fill:var(--deep)}
 #touch button.on{background:var(--red);color:var(--ink);border-color:var(--cream)}
-@media(pointer:coarse){#touch{display:flex}#dash{bottom:104px}#speed{font-size:54px}}
-@media(min-width:701px) and (pointer:fine){#dash{left:auto;right:28px;transform:none}#msg{top:9%}}
-@media(max-width:560px){#stats{gap:12px}#stats .big{font-size:24px}#pos{font-size:36px!important}#map{width:104px;height:104px}#touch button{width:62px;height:62px}#touch div{gap:6px}#nitro{width:160px}}
+@media(pointer:fine){@container (min-width:701px){#dash{left:auto;right:28px;transform:none}#msg{top:9%}}}
+@container (max-width:560px){#stats{gap:12px}#stats .big{font-size:24px}#pos{font-size:36px!important}#map{width:104px;height:104px}#nitro{width:160px}}
 
 .modal{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:#1c2d3f66}
 .modal>div{background:var(--deep);border-radius:24px;padding:24px;width:min(440px,100%);max-height:100%;overflow:auto;display:grid;gap:14px}
@@ -101,11 +100,9 @@ button:disabled{opacity:.55;cursor:default}
 #obj,#got{display:flex;align-items:center;gap:6px;background:#1c2d3fb0;border-radius:99px;padding:4px 14px;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
 #obj{top:92px;right:16px}#obj[hidden],[hidden]{display:none!important}#stats #got{font-size:18px;align-self:center;padding:4px 12px}#got b{line-height:1.3}
 #load{position:fixed;inset:0;background:#141f2c99}.spin{width:36px;height:36px;border-radius:50%;border:5px solid #fff5;border-top-color:#fff;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
-@media(max-width:560px){#obj{top:76px;font-size:17px}#stats #got{position:absolute;top:52px;left:0;right:auto;font-size:15px;padding:2px 10px}#maps{margin-inline:-18px;padding-inline:18px}#maps button{flex-basis:112px}#maps svg:not(.ic){width:54px;height:54px}}
-@media(max-height:480px){.panel{padding-block:12px;gap:10px}.panel h1{font-size:32px}.panel>p{font-size:14px}#maps svg:not(.ic){width:48px;height:48px}#touch button{width:60px;height:60px}#dash{bottom:14px}#speed{font-size:40px}#map{width:110px;height:110px}}
+@container (max-width:560px){#obj{top:76px;font-size:17px}#stats #got{position:absolute;top:52px;left:0;right:auto;font-size:15px;padding:2px 10px}#maps{margin-inline:-18px;padding-inline:18px}#maps button{flex-basis:112px}#maps svg:not(.ic){width:54px;height:54px}}
+@container (max-height:480px){.panel{padding-block:12px;gap:10px}.panel h1{font-size:32px}.panel>p{font-size:14px}#maps svg:not(.ic){width:48px;height:48px}#dash{bottom:14px}#speed{font-size:40px}#map{width:110px;height:110px}}
 @media(prefers-reduced-motion:reduce){.spin{animation-duration:4s}}
-@media(pointer:coarse) and (orientation:landscape){#dash{bottom:12px}}
-@media(pointer:coarse) and (orientation:landscape) and (max-height:480px){#dash{bottom:8px;display:grid;grid-template-columns:auto auto;justify-content:center;align-items:baseline;column-gap:6px}#speed{font-size:28px}#nitro{grid-column:1/-1;margin-top:2px}}
 #leave{width:44px;padding:0}
 #picker{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;text-align:center}#picker button{height:52px;padding:0;border-radius:50%}#picker h2{font-size:38px}#picker p,#need{color:var(--soft);font-size:14px;margin:0}
 #need{text-align:center;min-height:21px;margin-top:-8px!important}
@@ -116,8 +113,16 @@ button:disabled{opacity:.55;cursor:default}
 #hud{inset:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 .panel{padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:max(18px,env(safe-area-inset-bottom,0px));padding-right:max(26px,env(safe-area-inset-right,0px))}
 .modal{padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-@media(max-width:700px){.panel{padding:16px 18px max(18px,env(safe-area-inset-bottom,0px));max-height:76%;gap:10px}}
-@media(max-width:700px){#garage{max-height:60%}}
+@container (max-width:700px) and (orientation:portrait){.panel{padding:16px 18px max(18px,env(safe-area-inset-bottom,0px));max-height:76%;gap:10px}}
+@container (max-width:700px) and (orientation:portrait){#garage{max-height:60%}}
+#touch svg{width:calc(var(--b)*.78);height:calc(var(--b)*.78)}
+.panel{width:min(400px,56cqw)}@container (max-width:700px) and (orientation:portrait){.panel{width:100%}}
+/* الهاتف: الأزرار في صف واحد أسفل المنتصف، والعدّاد في الزاوية */
+@media(pointer:coarse){#touch{display:flex}#msg{top:14%}#dash{left:auto;right:16px;bottom:14px;transform:none}#speed{font-size:clamp(30px,10cqh,64px)}#nitro{width:clamp(72px,12cqw,200px)}}
+/* اللعب بالعرض دائمًا: إذا كان الهاتف طوليًا تُدار الواجهة كلها */
+body{position:absolute;inset:0;container-type:size;contain:layout size}
+.turn body{inset:0 auto auto 100%;width:var(--w);height:var(--h);transform-origin:0 0;transform:rotate(90deg)}
+.turn .panel,.turn .modal>div,.turn #maps{touch-action:pan-x pan-y}.turn .range input{touch-action:none}
 </style>
 </head>
 <body>
@@ -183,7 +188,11 @@ button:disabled{opacity:.55;cursor:default}
 const $=id=>document.getElementById(id);
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), mix=(a,b,t)=>a+(b-a)*t;
 const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+// مقاس الشاشة كما يراها اللاعب بعد إدارتها إلى العرض
+let viewW=0,viewH=0;
+function fit(){const w=innerWidth,h=innerHeight,t=touch&&h>w,d=document.documentElement;viewW=t?h:w;viewH=t?w:h;d.classList.toggle('turn',t);d.style.setProperty('--w',viewW+'px');d.style.setProperty('--h',viewH+'px')}
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches, touch=matchMedia('(pointer: coarse)').matches;
+fit();addEventListener('resize',fit);
 let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 
 /* ---------- الإعدادات المحفوظة ---------- */
@@ -993,12 +1002,17 @@ addEventListener('keydown',e=>{
   if(e.code==='KeyR'&&!e.repeat&&mode==='race'&&!count&&!me.done)rescue();
   const k=CODE[e.code];if(k&&(mode==='race')){keys[k]=true;e.preventDefault()}},{signal});
 addEventListener('keyup',e=>{const k=CODE[e.code];if(k)keys[k]=false},{signal});
-const release=()=>{for(const k in keys)keys[k]=false;document.querySelectorAll('#touch .on').forEach(b=>b.classList.remove('on'))};
+const release=()=>{padTouches.clear();for(const k in keys)keys[k]=false;document.querySelectorAll('#touch .on').forEach(b=>b.classList.remove('on'))};
 addEventListener('blur',()=>{release();if(mode==='race')pause()},{signal});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mode==='race')pause()}},{signal});
 addEventListener('contextmenu',e=>e.preventDefault(),{signal});
-document.querySelectorAll('#touch button').forEach(b=>{const k=b.dataset.k,on=v=>e=>{e.preventDefault();keys[k]=v;b.classList.toggle('on',v)};
-  b.addEventListener('pointerdown',e=>{on(true)(e);try{b.setPointerCapture(e.pointerId)}catch{}},{signal});for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,on(false),{signal})});
+// كل إصبع يمسك أقرب زر، ويمكن الانزلاق بين اليسار واليمين دون رفعه
+const padTouches=new Map(),padBtns=[...document.querySelectorAll('#touch button')],padBox=$('touch');
+const nearPad=(e,set)=>{let k,m=1e9;for(const b of set){const q=b.getBoundingClientRect(),d=Math.hypot(e.clientX-q.x-q.width/2,e.clientY-q.y-q.height/2);if(d<m){m=d;k=b.dataset.k}}return k};
+const padPress=()=>{const on=new Set(padTouches.values());for(const b of padBtns){const k=b.dataset.k,v=on.has(k);if(b.classList.contains('on')!==v){keys[k]=v;b.classList.toggle('on',v)}}};
+padBox.addEventListener('pointerdown',e=>{e.preventDefault();padTouches.set(e.pointerId,nearPad(e,padBtns));try{padBox.setPointerCapture(e.pointerId)}catch{}padPress()},{signal});
+padBox.addEventListener('pointermove',e=>{const k=padTouches.get(e.pointerId);if(k==='left'||k==='right'){padTouches.set(e.pointerId,nearPad(e,padBtns.slice(0,2)));padPress()}},{signal});
+for(const n of['pointerup','pointercancel','lostpointercapture'])padBox.addEventListener(n,e=>{if(padTouches.delete(e.pointerId))padPress()},{signal});
 function rescue(){Snd.play('reset');const p=spot(me.s,0);Object.assign(me,{x:p.x,z:p.z,h:Math.atan2(p.tx,p.tz),vx:0,vz:0,v:0,lat:0})}
 function say(t,d=1.2){$('msg').textContent=t;msgT=d}
 
@@ -1149,10 +1163,10 @@ function setStage(n){
 let camPos=null;const look=new THREE.Vector3(),tmp=new THREE.Vector3();
 function camera(dt,now){
   if(mode==='menu'){
-    const a=me.h+2.55+(calm?0:Math.sin(now*.00016)*.35),wide=innerWidth>700,r=wide?7.2:8.5;
+    const a=me.h+2.55+(calm?0:Math.sin(now*.00016)*.35),wide=viewW>700||viewW>viewH,r=wide?7.2:8.5;
     cam.position.set(me.x+Math.sin(a+Math.PI)*r,me.y+1.35,me.z+Math.cos(a+Math.PI)*r);look.set(me.x,me.y+.7,me.z);cam.lookAt(look);
-    const w=innerWidth,h=innerHeight;wide?cam.setViewOffset(w,h,Math.min(400,w*.5)/2,0,w,h):cam.setViewOffset(w,h,0,h*.3,w,h);camPos=null;return}
-  cam.clearViewOffset();
+    const w=viewW,h=viewH;wide?cam.setViewOffset(w,h,Math.min(400,w*.5)/2,0,w,h):cam.setViewOffset(w,h,0,h*.3,w,h);camPos=null;return}
+  touch?cam.setViewOffset(viewW,viewH,0,viewH*.13,viewW,viewH):cam.clearViewOffset(); // على الهاتف ترتفع السيارة فوق الأزرار
   const vh=Math.hypot(me.vx,me.vz)>6&&!me.auto?Math.atan2(me.vx,me.vz):me.h,d=Math.atan2(Math.sin(vh-me.h),Math.cos(vh-me.h)),h=me.h+(Math.abs(d)<1.4?d*.55:0);
   if(camPos===null)camPos=h;camPos+=Math.atan2(Math.sin(h-camPos),Math.cos(h-camPos))*(1-Math.exp(-7*dt));
   const back=6.6+me.v*.022,fx=Math.sin(camPos),fz=Math.cos(camPos),up=T[me.i].up*(fx*T[me.i].x+fz*T[me.i].z);
@@ -1163,7 +1177,7 @@ function camera(dt,now){
   // اتساع خفيف لزاوية الكاميرا مع النيترو
   wide=mix(wide,me.boost&&stage>=11&&!calm?9:0,1-Math.exp(-4*dt));cam.fov=baseFov+wide;cam.updateProjectionMatrix()}
 let wide=0,baseFov=60;
-function size(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);resizeRT(w,h);cam.aspect=w/h;cam.fov=baseFov=w<h?74:60;cam.updateProjectionMatrix();redraw=true}
+function size(){const w=viewW,h=viewH;renderer.setSize(w,h,false);resizeRT(w,h);cam.aspect=w/h;cam.fov=baseFov=w<h?74:60;cam.updateProjectionMatrix();redraw=true}
 addEventListener('resize',size,{signal});size();
 
 /* ---------- الخريطة والعدّادات ---------- */
