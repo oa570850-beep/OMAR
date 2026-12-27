@@ -38,6 +38,7 @@ function roomPal(hear) {
 function palStart() { // لا اتصال قبل أن يفتح اللاعب شاشة الأصدقاء أول مرة
   if (!online.ok || !save.pal || palNet) return; clearTimeout(palT); let me; try { me = palNet = (SERVER ? wsPal : roomPal)(m => { if (!me || me === palNet) palHear(m); }); } catch { palHear({ t: 'down' }); }
 }
+function palWipe() { palNet?.say({ t: 'wipe' }); palNet = null; palUp = false; palAsks = []; clearTimeout(palT); delete save.pal; palDraw(); } // يحذف رمزي وأصدقائي من الخادم
 function palStop() { palNet?.close(); palNet = null; palUp = false; clearTimeout(palT); }
 function palHear(m) {
   const P = save.pal; if (!P) return;

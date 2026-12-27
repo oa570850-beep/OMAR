@@ -60,8 +60,9 @@ function drawAcc() {
     have: () => `<p>${_('اكتب رمز الاسترجاع:')}</p><input id="aIn" class="aCode" maxlength="24" autocapitalize="characters" autocomplete="off" placeholder="XXXX-XXXX-XXXX-XXXX" aria-label="${_('عندي رمز استرجاع')}">` + accB('use', _('أعد تقدّمي'), 'big') + accB('back', _('رجوع'), 'btn'),
     pick: () => `<h3>${_('وجدنا تقدّمين. أيهما تريد؟')}</h3><p>${_('الآخر سيُحذف.')}</p><button class="sRow aPick" data-a="cloud"><b>${_('المحفوظ في الحساب')}</b><span>${sizeOf(accCloud.data)}</span></button><button class="sRow aPick" data-a="mine"><b>${_('الذي على هذا الجهاز')}</b><span>${sizeOf(save)}</span></button>`,
     on: () => `<div class="aOn">${LOGO[acc.p]}<b>${acc.p === 'code' ? _('تقدّمك محفوظ برمز') : _('مرتبط بحساب {0}', ACC_NAME[acc.p])}</b><small>${acc.at ? _('آخر حفظ: {0}', new Date(acc.at).toLocaleString(LOC, { dateStyle: 'medium', timeStyle: 'short' })) : _('جارٍ الاتصال…')}</small></div>`
-      + (acc.code ? `<p>${_('اكتب هذا الرمز على ورقة. تحتاج إليه إذا حذفت اللعبة:')}</p><div class="nCode aCode">${fourBy(acc.code)}</div>` : '') + accB('now', _('احفظ الآن'), 'big') + accB('out', _('تسجيل الخروج'), 'btn') + accB('del', `${setIc('again')}<b>${_('احذف حسابي وما حُفظ فيه')}</b>`, 'sRow warn'),
-    del: () => `<p>${_('سيُحذف المحفوظ في الخادم. يبقى تقدّمك على هذا الجهاز. هل أنت متأكد؟')}</p>` + accB('back', _('لا، أبقِ كل شيء'), 'big') + accB('delYes', `${setIc('again')}<b>${_('نعم، احذف كل شيء')}</b>`, 'sRow warn'),
+      + (acc.code ? `<p>${_('اكتب هذا الرمز على ورقة. تحتاج إليه إذا حذفت اللعبة:')}</p><div class="nCode aCode">${fourBy(acc.code)}</div>` : '') + accB('now', _('احفظ الآن'), 'big') + accB('out', _('تسجيل الخروج'), 'btn') + accB('del', `${setIc('bin')}<b>${_('حذف الحساب')}</b>`, 'sRow warn'),
+    del: () => `<p>${_('سيُحذف حسابك وما حُفظ فيه، ورمزك وأصدقاؤك. يبقى تقدّمك على هذا الجهاز. هل أنت متأكد؟')}</p>` + accB('back', _('لا، أبقِ كل شيء'), 'big') + accB('delYes', `${setIc('bin')}<b>${_('نعم، احذف الحساب')}</b>`, 'sRow warn'),
+    none: () => `<p>${_('لا يوجد حساب لحذفه. لم تربط اللعبة بحساب بعد.')}</p>` + accB('back', _('رجوع'), 'btn'),
   };
   $('aBody').innerHTML = V[accView]();
 }
@@ -69,6 +70,7 @@ function openAcc() {
   if (busy) return; audio(); sfx.pop(); $('acc').hidden = false; if (accView !== 'pick' || !accCloud) accView = acc ? 'on' : 'off'; drawAcc();
   if (SERVER && !accWays) accApi('ways').then(r => { accWays = r.ways; if (accView === 'off') drawAcc(); }, () => { });
 }
+function accDel() { sfx.pop(); $('acc').hidden = false; accView = acc || save.pal?.reg ? 'del' : 'none'; drawAcc(); } // من الإعدادات
 for (const b of document.querySelectorAll('.accBtn')) b.onclick = openAcc;
 $('aX').onclick = () => { sfx.pop(); $('acc').hidden = true; if (view === 'home') drawHome(); };
 $('aBody').onclick = async e => {
@@ -82,7 +84,7 @@ $('aBody').onclick = async e => {
   if (k === 'now') { toast(await accUp(true) ? _('حُفظ تقدّمك.') : _('انقطع الاتصال. حاول مرة أخرى.')); return; }
   if (k === 'out') { if (acc.dirty && !await accUp()) return toast(_('انقطع الاتصال. حاول مرة أخرى.')); accApi('out', { method: 'POST' }).catch(() => { }); return accOut(); }
   if (k === 'del') { accView = 'del'; return drawAcc(); }
-  if (k === 'delYes') { try { await accApi('me', { method: 'DELETE' }); accOut(); toast(_('حُذف حسابك.')); } catch { toast(_('انقطع الاتصال. حاول مرة أخرى.')); } }
+  if (k === 'delYes') { b.disabled = true; try { if (save.pal?.reg && !palUp) throw 0; if (acc) await accApi('me', { method: 'DELETE' }).catch(e => { if (e.status !== 401) throw e; }); accOut(); if (save.pal) palWipe(); store(); accView = 'off'; drawAcc(); toast(_('حُذف حسابك.')); } catch { b.disabled = false; toast(_('انقطع الاتصال. حاول مرة أخرى.')); } }
 };
 document.addEventListener('visibilitychange', () => { if (document.hidden) accUp(); else if (mode === 'off' && !busy) accDown(); });
 if (acc) setTimeout(accDown, 600);
