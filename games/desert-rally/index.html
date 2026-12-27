@@ -58,6 +58,7 @@ legend{padding:0;margin-bottom:6px;font-weight:800}
 #touch button{width:var(--b);height:var(--b);border-radius:28%;padding:0;background:#1c2d3fc0;touch-action:none;pointer-events:none}
 #touch button{display:grid;place-items:center;border:2px solid #f5f0e666}
 #touch svg{width:60%;height:60%;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#touch .pedals{display:grid;grid-template-columns:repeat(2,var(--b))}#touch>div:first-child{align-items:flex-end}#touch button[data-k=gas]{background:#2f7d62d0}#touch button[data-k=gas].on{background:var(--red)}
 #touch .f{fill:currentColor;stroke-width:1.5}#touch .d{stroke:var(--deep)}#touch button[data-k=nitro] .d{fill:var(--deep)}
 #touch button.on{background:var(--red);color:var(--ink);border-color:var(--cream)}
 @media(pointer:fine){@container (min-width:701px){#dash{left:auto;right:28px;transform:none}#msg{top:9%}}}
@@ -160,9 +161,10 @@ body{position:absolute;inset:0;container-type:size;contain:layout size}
   <div id="msg" class="big" role="status"></div>
   <div id="touch">
     <div><button data-k="left" aria-label="يسار"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M30 8 12 24l18 16V30h8V18h-8z"/></svg></button><button data-k="right" aria-label="يمين"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M18 8l18 16-18 16V30h-8V18h8z"/></svg></button></div>
-    <div><button data-k="brake" aria-label="فرامل"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="10.5"/><path d="M10 12a19 19 0 0 0 0 24M38 12a19 19 0 0 1 0 24M24 18v7"/><circle class="f" cx="24" cy="29.5" r="1.4"/></svg></button>
-    <button data-k="drift" aria-label="انجراف"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(28 30 15)"><rect class="f" x="23" y="4" width="14" height="22" rx="4"/><path class="d" d="M26 11h8M26 21h8"/></g><path d="M17 23c-1 8-5 9-3 18M27 29c-1 6-4 7-3 13"/></svg></button>
-    <button data-k="nitro" aria-label="نيترو"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M26 4c2 9 12 13 12 25a14 14 0 0 1-28 0c0-6 3-9 6-13 0 4 2 6 4 7 1-7 1-13 6-19z"/><path class="d" d="M24 27c1 4 5 5 5 9a5 5 0 0 1-10 0c0-4 4-5 5-9z"/></svg></button></div>
+    <div class="pedals">    <button data-k="drift" aria-label="انجراف"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(28 30 15)"><rect class="f" x="23" y="4" width="14" height="22" rx="4"/><path class="d" d="M26 11h8M26 21h8"/></g><path d="M17 23c-1 8-5 9-3 18M27 29c-1 6-4 7-3 13"/></svg></button>
+    <button data-k="nitro" aria-label="نيترو"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M26 4c2 9 12 13 12 25a14 14 0 0 1-28 0c0-6 3-9 6-13 0 4 2 6 4 7 1-7 1-13 6-19z"/><path class="d" d="M24 27c1 4 5 5 5 9a5 5 0 0 1-10 0c0-4 4-5 5-9z"/></svg></button>
+    <button data-k="brake" aria-label="إلى الوراء"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M8 26l16 16 16-16H30V6H18v20z"/></svg></button>
+    <button data-k="gas" aria-label="إلى الأمام"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M8 22L24 6l16 16H30v20H18V22z"/></svg></button></div>
   </div>
 </div>
 
@@ -246,8 +248,8 @@ const MAPS=[
  {id:'corniche',name:'كورنيش الغروب',price:300,seed:21,card:['#80546a','#f0b98f'],flags:[1,1,0,0],env:[.5,2.4],sky:[[.62,.24,.13],[.03,.06,.17],[1.7,.62,.2],[.66,.72,.78],[.55,.72,.9]],fog:[.2,.105,.1],dens:.42,sil:[.2,.1,.12],far:'few',
   floor:'#0a2a3a',sea:1,side:[.52,.3,.15,1],spray:[.4,.32,.34],grip:1,build:s=>s<0,back:s=>s<0,lamps:1,strings:0,trees:'coast',
   pts:[[0,-150],[0,60],[25,215],[110,310],[240,330],[360,285],[412,165],[352,60],[362,-60],[450,-160],[402,-282],[260,-318],[125,-300],[30,-262]]},
- {id:'desert',name:'وادي الكثبان',price:600,seed:33,card:['#b98560','#eed8b0'],flags:[0,0,0,0],env:[0,0],sky:[[0,0,0],[0,0,0],[0,0,0],[.96,.62,.36],[.78,.62,.36]],fog:[.9,.52,.28],dens:.3,sil:[.62,.2,.09],far:'mesas',sun:['#ffdca8',2.5,[-.6,.7,.4]],
-  floor:'#d5762f',land:['#cf6a26','#f2a255'],side:[.62,.225,.06,1],spray:[.62,.42,.26],grip:.94,build:(s,f)=>f<.09||f>.95,back:()=>false,lamps:0,strings:0,trees:'oasis',
+ {id:'desert',name:'وادي الكثبان',price:600,seed:33,card:['#b98560','#eed8b0'],flags:[0,0,0,0],env:[0,0],sky:[[0,0,0],[0,0,0],[0,0,0],[.96,.62,.36],[.78,.62,.36]],fog:[.9,.52,.28],dens:.3,sil:[.62,.2,.09],far:'mesas',sun:['#ffcf96',4.6,[.8,.46,-.3]],
+  floor:'#d5762f',land:['#cf6a26','#f2a255'],side:[.62,.225,.06,1],spray:[.62,.42,.26],grip:.94,build:()=>false,back:()=>false,lamps:0,strings:0,trees:'oasis',
   pts:[[0,-160],[0,40],[-30,180],[40,300],[170,320],[232,222],[330,190],[440,250],[530,170],[500,30],[385,-8],[330,-110],[420,-222],[350,-322],[205,-292],[128,-200],[50,-272]]},
  {id:'snow',name:'ممر الثلج',price:1000,seed:52,card:['#48698a','#d3e4ee'],flags:[1,1,0,0],snow:1,env:[.4,3.4],sky:[[.12,.17,.25],[.012,.03,.075],[.2,.55,.5],[.7,.76,.84],[.55,.68,.85]],fog:[.075,.1,.15],dens:.8,sil:[.14,.19,.28],far:'peaks',
   floor:'#a9bcd2',land:['#7f98b8','#e6eef8'],side:[.42,.48,.58,.92],spray:[.55,.6,.7],grip:.7,build:(s,f)=>f<.13||f>.94,back:()=>false,lamps:1,strings:1,trees:'pines',
@@ -284,7 +286,7 @@ document.querySelectorAll('[data-ic]').forEach(b=>b.insertAdjacentHTML('afterbeg
 /* ---------- المراحل: أربعة عوالم، في كل عالم ثماني مراحل آخرها زعيم ---------- */
 // عوائق وهدايا: الاسم، ونص يظهر في بطاقة المرحلة
 const HAZ={cone:'أقماع تبطئك',block:'حواجز صلبة',gate:'بوابات ضيقة',zig:'حواجز متعرجة',mover:'حواجز متحركة',oil:'بقع زيت',ramp:'منحدرات قفز',pad:'أسهم تسريع',gift:'صناديق مفاجآت',heart:'قلوب إضافية'};
-const WORLDS=[{hearts:5,boss:{name:'عنتر الأسود',car:4,color:'#23262d',drop:['oil'],every:6}},{hearts:5,boss:{name:'سيدة الموج',car:9,color:'#5b3f8c',drop:['oil'],every:4.5}},{hearts:4,boss:{name:'وحش الرمال',car:6,color:'#8c3b22',drop:['block'],every:4.5}},{hearts:4,boss:{name:'ملك الجليد',car:10,color:'#dff1fb',drop:['oil','block'],every:4.5}}];
+const WORLDS=[{hearts:5,boss:{name:'عنتر الأسود',car:4,color:'#23262d',drop:['oil'],every:6}},{hearts:5,boss:{name:'سيدة الموج',car:9,color:'#5b3f8c',drop:['oil'],every:4.5}},{hearts:4,boss:{name:'وحش الرمال',car:6,color:'#8c3b22',drop:['block'],every:4.5}},{hearts:5,boss:{name:'ملك الجليد',car:10,color:'#dff1fb',drop:['oil','oil','block'],every:6}}];
 // الاسم، النوع، العوائق، ثم: لفات، منافسون، مهارتهم، المركز المطلوب، الهدف، المهلة بالثواني
 const QUEST=[
  ['الانطلاق','time','cone pad',{laps:1,limit:75}],['ممر الأقماع','coins','cone cone pad',{goal:20,limit:60}],['حواجز السوق','time','block pad heart',{laps:1,limit:66}],['أول منافسة','win','cone pad',{laps:1,rivals:3,skill:.76,place:3}],
@@ -294,7 +296,7 @@ const QUEST=[
  ['بوابات الوادي','time','gate pad heart',{laps:1,limit:62}],['كنز الصحراء','coins','gate ramp gift',{goal:55,limit:85}],['الطريق المتعرج','time','zig pad gift',{laps:1,limit:60}],['قافلة السرعة','win','block oil gift',{laps:2,rivals:5,skill:.94,place:2}],
  ['قفزات الكثبان','time','ramp zig gift pad',{laps:2,limit:112}],['الحصار','out','block gift pad',{rivals:5,skill:.92,every:16}],['عاصفة الحواجز','time','zig heart mover gift gate pad',{laps:2,limit:118}],['زعيم الوادي','boss','gift pad oil',{laps:2,skill:.98}],
  ['أول الثلج','time','cone pad gift',{laps:1,limit:58}],['عملات متجمدة','coins','mover block gift',{goal:60,limit:88}],['منحدر الجليد','time','ramp gate gift',{laps:1,limit:58}],['سباق القمم','win','oil block gift',{laps:2,rivals:5,skill:.96,place:1}],
- ['الصاعقة','time','zig mover heart oil gift',{laps:2,limit:112}],['البقاء للأقوى','out','gift oil heart pad block',{rivals:5,skill:.92,every:15}],['الطريق المستحيل','time','gate zig heart ramp mover gift oil pad',{laps:3,limit:172}],['زعيم القمة','boss','gift pad heart block mover',{laps:3,skill:.98}]
+ ['الصاعقة','time','zig mover heart oil gift',{laps:2,limit:112}],['البقاء للأقوى','out','gift oil heart pad block',{rivals:5,skill:.92,every:15}],['الطريق المستحيل','time','gate zig heart ramp mover gift oil pad',{laps:3,limit:172}],['زعيم القمة','boss','gift heart pad block heart mover',{laps:3,skill:.95}]
 ].map(([name,type,hz,o],n)=>{const w=n>>3,b=type==='boss'?WORLDS[w].boss:null,c={...o,q:n,w,map:w,name,hz:hz.split(' '),hearts:WORLDS[w].hearts,type:b?'win':type,boss:b,rivals:b?0:o.rivals||0,place:o.place||1,reward:40+n*8+(b?120:0),no:`${w+1}-${n%8+1}`},L=['','لفة واحدة','لفتين','ثلاث لفات'][o.laps];
   c.ic={time:'clock',coins:'coin',win:'flag',drift:'drift',out:'skull'}[c.type];if(b)c.ic='skull';
   c.text=b?`اسبق ${b.name} في ${L}. يرمي ${b.drop.length>1?'الزيت والحواجز':b.drop[0]==='oil'?'الزيت':'الحواجز'} خلفه`:{time:`أكمل ${L} خلال ${o.limit} ثانية`,coins:`اجمع ${o.goal} عملة خلال ${o.limit} ثانية`,drift:`انجرف ${o.goal} متر خلال ${o.limit} ثانية`,out:`كل ${o.every} ثانية يخرج صاحب المركز الأخير. ابقَ حتى النهاية`,win:c.place>1?`كن بين أول ${c.place===2?'اثنين':'ثلاثة'} في ${L}`:`فز بالمركز الأول في ${L}`}[type];return c});
@@ -345,7 +347,7 @@ const SHEETS={
    v.oninput=()=>{if(set.mute){set.mute=false;game?.muted()}set[k]=v.value/100;save();[...box.querySelectorAll('.vol')].forEach(q=>q.sync());if(k==='sfx')Snd.play('coin',{k:2})};l.classList.add('vol');l.sync=show;box.append(l)};
   vol('music','note','الموسيقى');vol('sfx','horn','المؤثرات والمحرّك');
   box.append(el('label','range',`<b>${ic('gear')} مرحلة الرسوم</b><span id="stagename"></span><input type="range" id="stage" min="1" max="12" step="1">`),el('p','','أنزل مرحلة الرسوم إذا كانت الحركة بطيئة على جهازك.'));$('stage').oninput=e=>{game?.setStage(+e.target.value);save()};game?.setStage(set.stage)}],
- help:['طريقة اللعب',box=>box.append(el('dl','keys','<dt>الأسهم أو WASD</dt><dd>القيادة والفرملة</dd><dt>المسافة</dt><dd>انجراف، ويملأ النيترو</dd><dt>Shift</dt><dd>نيترو</dd><dt>R</dt><dd>العودة إلى وسط الطريق</dd><dt>P أو Esc</dt><dd>إيقاف مؤقت</dd>'),el('p','','في المراحل: اصطدامك بالحواجز يفقدك قلبًا، والنجوم الثلاث المخبأة في كل مرحلة تفتح لك باب الزعيم. اقفز من المنحدر لتعبر فوق الحواجز.'),el('div','legend',[['left','يسار'],['right','يمين'],['brake','فرامل'],['drift','انجراف'],['nitro','نيترو']].map(([k,t])=>`<span>${document.querySelector(`#touch [data-k=${k}]`).innerHTML}${t}</span>`).join('')),el('p','','على الهاتف تتسارع السيارة وحدها. اجمع العملات من الطريق لفتح الخرائط وتطوير السيارة.')) ]};
+ help:['طريقة اللعب',box=>box.append(el('dl','keys','<dt>الأسهم أو WASD</dt><dd>القيادة والفرملة</dd><dt>المسافة</dt><dd>انجراف، ويملأ النيترو</dd><dt>Shift</dt><dd>نيترو</dd><dt>R</dt><dd>العودة إلى وسط الطريق</dd><dt>P أو Esc</dt><dd>إيقاف مؤقت</dd>'),el('p','','في المراحل: اصطدامك بالحواجز يفقدك قلبًا، والنجوم الثلاث المخبأة في كل مرحلة تفتح لك باب الزعيم. اقفز من المنحدر لتعبر فوق الحواجز.'),el('div','legend',[['left','يسار'],['right','يمين'],['gas','إلى الأمام'],['brake','فرامل ثم إلى الوراء'],['drift','انجراف'],['nitro','نيترو']].map(([k,t])=>`<span>${document.querySelector(`#touch [data-k=${k}]`).innerHTML}${t}</span>`).join('')),el('p','','على الهاتف اضغط السهم الأخضر للتقدم، وإذا تركته تتوقف السيارة. سهم الوراء يفرمل ثم يرجع بك. الانجراف والنيترو يبقيان السيارة منطلقة. اجمع العملات من الطريق لفتح الخرائط وتطوير السيارة.')) ]};
 /* ---------- خريطة المراحل ---------- */
 const NX=n=>70+n*104+(n>>3)*56,NY=n=>50+Math.sin(n*1.15)*24;let chosen=0; // المواضع: بكسل من اليمين، ونسبة من الارتفاع
 const starRow=n=>[0,1,2].map(b=>`<i class="${(set.q[n]||0)&1<<b?'on':''}">${ic('star')}</i>`).join('');
@@ -536,7 +538,7 @@ vec3 fogged(vec3 c,float d){return mix(c,uFogC,1.-exp(-uFogD*uFogD*d*d));}
 // مادة PBR مع نقاط لإضافة شيفرة، وإضاءة بيئة تدور مع اتجاه الشارع
 function pbr(name,params,h={}){
   const m=new THREE[h.phys?'MeshPhysicalMaterial':'MeshStandardMaterial'](params);
-  m.customProgramCacheKey=()=>name;
+  m.customProgramCacheKey=()=>name;if(map.sun)m.envMapIntensity=.62; // نهار بظلال واضحة
   m.onBeforeCompile=s=>{
     Object.assign(s.uniforms,U,h.uniforms);
     s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vW;'+(h.vp||''))
@@ -828,7 +830,8 @@ const screen=(tex,w,h)=>{const m=new THREE.MeshBasicMaterial({map:tex});lamps.pu
     for(let k=0;k<5;k++)for(const s of[-1,1]){const A=pt(k/5,0),B=pt(k/5,s),C=pt((k+1)/5,0),D=pt((k+1)/5,s);s<0?v.push(...A,...B,...C,...B,...D,...C):v.push(...A,...C,...B,...B,...C,...D)}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));parts.push([g,f%2?'#2c5a30':'#3c6d35'])}
   const palm=merge(parts),mats=[],rocks=[],add=(L,p,a,b)=>L.push({m:M4(p.x,ground(p.x,p.z)-.1,p.z,rnd()*6.28,0,0,a+rnd()*b)});
-  const wild=(L,n,near,far2,a,b)=>{for(let k=0,t=0;k<n&&t<n*12;t++){const p=spot(rnd()*LEN,(rnd()<.5?-1:1)*(near+rnd()*rnd()*far2));if(nearest(p.x,p.z).d<near-1||builds.some(q=>Math.hypot(q.m.elements[12]-p.x,q.m.elements[14]-p.z)<13))continue;add(L,p,a,b);k++}};
+  const s0=spot(12,20),s1=spot(12,21),stand={x:s0.x,z:s0.z,rx:s1.x-s0.x,rz:s1.z-s0.z}; // لا نخيل ولا صخور داخل المدرّج
+  const wild=(L,n,near,far2,a,b)=>{for(let k=0,t=0;k<n&&t<n*12;t++){const p=spot(rnd()*LEN,(rnd()<.5?-1:1)*(near+rnd()*rnd()*far2));if(nearest(p.x,p.z).d<near-1||map.sun&&Math.hypot(p.x-stand.x,p.z-stand.z)<66&&nearest(p.x,p.z).d<40&&(p.x-stand.x)*stand.rx+(p.z-stand.z)*stand.rz>-9||builds.some(q=>Math.hypot(q.m.elements[12]-p.x,q.m.elements[14]-p.z)<13))continue;add(L,p,a,b);k++}};
   if(map.trees==='street')for(let i=0;i<LAMPS;i++)if(i%3===1)for(const q of[-1,1])add(mats,spot((i+.5)*LS,q*14.4),.85,.25);
   if(map.trees==='coast')for(let i=0;i<LAMPS;i++){add(mats,spot((i+.5)*LS,14.6),.95,.3);if(i%3===1)add(mats,spot((i+.5)*LS,-14.4),.85,.25)}
   if(map.trees==='oasis'){wild(mats,190,20,70,.9,.7);wild(rocks,120,23,140,.7,3.2)}
@@ -868,11 +871,32 @@ const balloons=[['#dc2f26','#fff3df',-70,75,190],['#0e6e78','#f7b500',190,105,42
   parts.push([box(2.6,2,2.6),'#8a5a3a',M4(0,-18,0)]);for(const u of[-1,1])for(const v of[-1,1])parts.push([cyl(.05,.05,5,4),'#5a2e1c',M4(u*1.2,-14.8,v*1.2)]);
   const m=new THREE.Mesh(merge(parts),vmat);m.position.set(x,y,z);m.userData.y=y;scene.add(m);return m});
 }
+let sunDisc=null;
+if(map.sun){ // مدرّج بجمهور عند خط البداية، وقرص الشمس
+  const st=[],crowd=[],cols=['#dc2f26','#f7b500','#fff3df','#1597a5','#e87a3e','#3b4a50'];
+  for(let q=0;q<2;q++)for(let r=0;r<6;r++){const cx=q*46-10;st.push([box(40,1.1,1.6),r%2?'#ead2ae':'#d9bb92',M4(cx,1+r*1.1,-r*1.6)],[box(40,r*1.1+3,1.5),'#a56a48',M4(cx,(r*1.1+1)/2-1.3,-r*1.6)]);
+    for(let i=0;i<34;i++)if(rnd()<.8)crowd.push([M4(cx-19+i*1.15+rnd()*.4,2.1+r*1.1,-r*1.6,rnd()*.6-.3,0,0,.9+rnd()*.2),cols[Math.floor(rnd()*6)]])}
+  for(let q=0;q<2;q++){st.push([box(42,.4,12),'#0e6e78',M4(q*46-10,12,-4.5,0,.12)]);for(const x of[-19,0,19])st.push([cyl(.2,.2,13,8),'#fff3df',M4(q*46-10+x,5.6,-9.4)])}
+  const seats=new THREE.Group(),sp=spot(25,20);seats.position.set(sp.x,0,sp.z);seats.rotation.y=Math.atan2(sp.tz,-sp.tx);seats.add(new THREE.Mesh(merge(st),vmat));
+  const fans=new THREE.InstancedMesh(merge([[box(.55,.75,.4),'#ffffff'],[new THREE.IcosahedronGeometry(.24,1),'#c98d62',M4(0,.6,0)]]),vmat,crowd.length),fc=new THREE.Color();
+  crowd.forEach(([m,k],i)=>{fans.setMatrixAt(i,m);fans.setColorAt(i,fc.set(k))});fans.computeBoundingSphere();seats.add(fans);scene.add(seats);
+  sunDisc=new THREE.Mesh(new THREE.CircleGeometry(150,48),new THREE.MeshBasicMaterial({color:new THREE.Color(1.5,1.25,.8),fog:false}));scene.add(sunDisc);
+}
 /* ---------- أضواء حقيقية: أقرب أربع لوحات إلى سيارتي ---------- */
 const slots=Array.from({length:4},()=>{const l=new THREE.PointLight('#fff',0,45,1.6);l.userData.q=null;scene.add(l);return l});
 const beam=new THREE.SpotLight('#fff1d6',0,75,.5,.8,1.5);scene.add(beam,beam.target);
-const dayLight=new THREE.DirectionalLight('#eef3ff',0);dayLight.position.set(...(map.sun?.[2]||[.3,1,.2]));if(map.sun)dayLight.color.set(map.sun[0]);scene.add(dayLight);
-function signLights(dt){
+const dayLight=new THREE.DirectionalLight('#eef3ff',0);dayLight.position.set(...(map.sun?.[2]||[.3,1,.2]));if(map.sun)dayLight.color.set(map.sun[0]);scene.add(dayLight,dayLight.target);
+// ظلال الشمس: خريطة ظل تتبع سيارتي
+const sunDir=new V3(...(map.sun?.[2]||[0,1,0])).normalize(),sunX=new V3(0,1,0).cross(sunDir).normalize(),sunY=sunDir.clone().cross(sunX);
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const casts=(o,on=true)=>o.traverse(q=>{if(q.isMesh&&q.material.isMeshStandardMaterial){q.receiveShadow=true;q.castShadow=on&&q.geometry.type!=='PlaneGeometry'}});
+if(map.sun){const S=dayLight.shadow,sz=touch?1536:2048;dayLight.castShadow=true;S.mapSize.set(sz,sz);Object.assign(S.camera,{left:-75,right:75,top:75,bottom:-75,near:1,far:420});S.bias=-.0005;S.normalBias=.06;
+  casts(scene);road.castShadow=false}
+function sunFollow(){if(!map.sun)return;const f=new V3(0,0,-1).applyQuaternion(cam.quaternion),c=cam.position.clone();f.y=0;c.addScaledVector(f.normalize(),48);c.y=0;
+  const px=150/dayLight.shadow.mapSize.x,a=c.dot(sunX),b=c.dot(sunY);c.addScaledVector(sunX,Math.round(a/px)*px-a).addScaledVector(sunY,Math.round(b/px)*px-b); // ثبات الحواف أثناء الحركة
+  dayLight.target.position.copy(c);dayLight.position.copy(c).addScaledVector(sunDir,200);
+  sunDisc.position.copy(cam.position).add(new V3(sunDir.x,.3,sunDir.z).multiplyScalar(2300));sunDisc.lookAt(cam.position)}
+function signLights(dt){if(signs.length<5)return;
   for(const q of signs)q.d=Math.hypot(q.p.x-me.x,q.p.z-me.z);
   const near=[];for(const q of signs){if(near.length<5||q.d<near[4].d){near.push(q);near.sort((a,b)=>a.d-b.d);near.length>5&&near.pop()}}
   const lim=near[4].d,top=near.slice(0,4);
@@ -1066,7 +1090,7 @@ const HGEO={
  heart:()=>merge([[extr(heartPts,.28),'#ff4d63']]),star:()=>merge([[extr(starPts,.3),'#ffc928']])};
 const hazMat=pbr('hazard',{vertexColors:true,roughness:.42,metalness:.05,side:THREE.DoubleSide},{sharp:true,at:{emissivemap_fragment:'totalEmissiveRadiance+=diffuseColor.rgb*mix(.05,.24,on(6.));'}});
 const hazMesh={};let ITEMS=[],drops=[];
-function hazard(k){return hazMesh[k]??=(()=>{const m=new THREE.InstancedMesh(HGEO[k](),hazMat,48);m.frustumCulled=false;m.count=0;scene.add(m);return m})()}
+function hazard(k){return hazMesh[k]??=(()=>{const m=new THREE.InstancedMesh(HGEO[k](),hazMat,48);m.frustumCulled=false;m.count=0;if(map.sun)casts(m);scene.add(m);return m})()}
 const bubble=new THREE.Mesh(new THREE.SphereGeometry(2.75,32,20),shader('varying vec3 vN,vE;void main(){vN=normalize(normalMatrix*normal);vec4 p=modelViewMatrix*vec4(position,1.);vE=normalize(-p.xyz);gl_Position=projectionMatrix*p;}','varying vec3 vN,vE;void main(){float f=pow(1.-abs(dot(normalize(vN),vE)),2.2);gl_FragColor=vec4(vec3(.35,.95,1.)*1.6,f*.75);}',{...blend(true)}));bubble.visible=false;bubble.renderOrder=6;scene.add(bubble);
 const SOLID={block:1.5,mover:1.65},WIDE={cone:.45,block:1.5,mover:1.65,oil:1.5,pad:1.6,ramp:2.2,gift:1.4,heart:1.4,star:1.5},LONG={pad:2.3,ramp:1.6};
 function item(k,s,lat,o){s=((s%LEN)+LEN)%LEN;lat=clamp(lat,-HALF+.8,HALF-.8);const p=spot(s,lat);return{k,s,lat,lat0:lat,x:p.x,z:p.z,h:Math.atan2(p.tx,p.tz),off:0,fly:0,ph:0,y:0,...o}}
@@ -1084,7 +1108,7 @@ function lay(c){
     else if(k==='block'){out.push(item('block',s,l+(R()-.5)*3));if(c.w>1)out.push(item('block',s+3,l+(R()-.5)*3+q*4.6))}
     else if(k==='gate'){const g=Math.floor(R()*4);[-6,-3,0,3,6].forEach((x,i)=>{if(i!==g&&i!==g+1)out.push(item('block',s,x))})}
     else if(k==='zig'){for(const x of[6,3,.4])out.push(item('block',s,q*x));for(const x of[6,3])out.push(item('block',s+72,-q*x));used=72}
-    else if(k==='mover'){out.push(item('mover',s,0,{ph:R()*6,sp:1.1+c.q*.025}));if(c.w>2){out.push(item('mover',s+48,0,{ph:R()*6,sp:1.2+c.q*.02}));used=48}}
+    else if(k==='mover'){out.push(item('mover',s,0,{ph:R()*6,sp:1+c.q*.012}));if(c.w>2){out.push(item('mover',s+48,0,{ph:R()*6,sp:1.1+c.q*.012}));used=48}}
     else if(k==='ramp'){const x=q*2.6;out.push(item('ramp',s,x));for(const d of[-3,0,3])out.push(item('block',s+13,x+d));used=30}
     else if(k==='oil'){out.push(item('oil',s,l));if(c.q>9)out.push(item('oil',s+9,l+q*3.6))}
     else out.push(item(k,s,k==='pad'?l:l+q*(k==='heart'?3.5:1.8)));
@@ -1098,7 +1122,7 @@ const hzE=new THREE.Euler();
 function hazards(now,dt){
   const spin=calm?0:now*.0022,cnt={};
   for(const i of ITEMS){
-    if(i.k==='mover'){i.lat=Math.sin(clock*i.sp+i.ph)*4.7;const p=spot(i.s,i.lat);i.x=p.x;i.z=p.z}
+    if(i.k==='mover'){i.lat=Math.sin(clock*i.sp+i.ph)*3.8;const p=spot(i.s,i.lat);i.x=p.x;i.z=p.z}
     if(i.fly>0){i.fly-=dt;i.y+=i.vy*dt;i.vy-=16*dt;i.x+=i.vx*dt;i.z+=i.vz*dt;i.rot+=dt*9}else if(i.off)continue;
     if(i.k==='star'&&run.mask&i.bit)continue;
     const m=hazard(i.k),n=cnt[i.k]=(cnt[i.k]||0)+1;if(n>48)continue;const f=i.k==='gift'||i.k==='heart'||i.k==='star';
@@ -1130,8 +1154,8 @@ function touchItems(dt){
 const NAMES=['سالم','نورة','خالد','ليلى','ماجد'], AIC=['#e2b45c','#3f8f97','#ece8de','#c9764e','#6f8f6a'], SKILL=[1.02,1,.98,.965,.95];
 const me={name:'أنت',me:true},fleet=[me];
 NAMES.forEach((name,k)=>fleet.push({name,k,color:AIC[k],id:AICAR[k]}));let cars=[...fleet];
-function paint(){if(me.mesh){scene.remove(me.mesh);me.mesh.traverse(o=>o.geometry?.dispose())}const paintIx=COLORS[set.color]||COLORS[0];me.id=shown;me.st=CARS[shown].st;me.mesh=makeCar(paintIx[0],shown);scene.add(me.mesh);
-  for(const c of fleet)if(!c.me&&!c.mesh){c.mesh=makeCar(c.color,c.id);scene.add(c.mesh)}me.mesh.userData.shadow.visible=stage>=4;U.uGlow.value.set(paintIx[2]);if(me.x!==undefined)pose(me,0)}
+function paint(){if(me.mesh){scene.remove(me.mesh);me.mesh.traverse(o=>o.geometry?.dispose())}const paintIx=COLORS[set.color]||COLORS[0];me.id=shown;me.st=CARS[shown].st;me.mesh=makeCar(paintIx[0],shown);if(map.sun)casts(me.mesh);scene.add(me.mesh);
+  for(const c of fleet)if(!c.me&&!c.mesh){c.mesh=makeCar(c.color,c.id);if(map.sun)casts(c.mesh);scene.add(c.mesh)}me.mesh.userData.shadow.visible=stage>=4;U.uGlow.value.set(paintIx[2]);if(me.x!==undefined)pose(me,0)}
 let mode='menu',clock=0,count=0,laps=3,lapStart=0,bestLap=0,lapsDone=0,nitro=.5,steer=0,shake=0,msgT=0,hist=0;
 function grid(){
   cars.forEach(c=>{const slot=c.me?cars.length-1:c.k,s=-9-slot*8.5,lat=slot%2?3:-3,p=spot(s,lat);
@@ -1161,27 +1185,28 @@ const padTouches=new Map(),padBtns=[...document.querySelectorAll('#touch button'
 const nearPad=(e,set)=>{let k,m=1e9;for(const b of set){const q=b.getBoundingClientRect(),d=Math.hypot(e.clientX-q.x-q.width/2,e.clientY-q.y-q.height/2);if(d<m){m=d;k=b.dataset.k}}return k};
 const padPress=()=>{const on=new Set(padTouches.values());for(const b of padBtns){const k=b.dataset.k,v=on.has(k);if(b.classList.contains('on')!==v){keys[k]=v;b.classList.toggle('on',v)}}};
 padBox.addEventListener('pointerdown',e=>{e.preventDefault();padTouches.set(e.pointerId,nearPad(e,padBtns));try{padBox.setPointerCapture(e.pointerId)}catch{}padPress()},{signal});
-padBox.addEventListener('pointermove',e=>{const k=padTouches.get(e.pointerId);if(k==='left'||k==='right'){padTouches.set(e.pointerId,nearPad(e,padBtns.slice(0,2)));padPress()}},{signal});
+padBox.addEventListener('pointermove',e=>{const k=padTouches.get(e.pointerId);if(k){padTouches.set(e.pointerId,nearPad(e,k==='left'||k==='right'?padBtns.slice(0,2):padBtns.slice(2)));padPress()}},{signal});
 for(const n of['pointerup','pointercancel','lostpointercapture'])padBox.addEventListener(n,e=>{if(padTouches.delete(e.pointerId))padPress()},{signal});
 function rescue(){Snd.play('reset');const p=spot(me.s,0);Object.assign(me,{x:p.x,z:p.z,h:Math.atan2(p.tx,p.tz),vx:0,vz:0,v:0,lat:0})}
 function say(t,d=1.2){$('msg').textContent=t;msgT=d}
 
 /* ---------- الصوت ---------- */
 // يجمع حالة السباق لوحدة الصوت مرة كل إطار
-function tune(dt){const fx=Math.sin(me.h),fz=Math.cos(me.h);Snd.frame({mode,me,dt,map:map.id,count:mode==='race'&&count>0,gas:keys.gas||(touch&&!keys.brake),off:Math.abs(me.lat)>HALF+1,wall:Math.abs(me.lat)>WALL-.75,wet:map.flags[2]&&!map.snow,hot:laps<90&&laps>1&&me.s>(laps-1)*LEN&&!me.done,
+function tune(dt){const fx=Math.sin(me.h),fz=Math.cos(me.h);Snd.frame({mode,me,dt,map:map.id,count:mode==='race'&&count>0,gas:gasOn(),off:Math.abs(me.lat)>HALF+1,wall:Math.abs(me.lat)>WALL-.75,wet:map.flags[2]&&!map.snow,hot:laps<90&&laps>1&&me.s>(laps-1)*LEN&&!me.done,
   rivals:cars.filter(c=>!c.me).map(c=>{const x=c.x-me.x,z=c.z-me.z;return{car:c,d:Math.hypot(x,z),fwd:x*fx+z*fz,side:z*fx-x*fz}})})}
 
 /* ---------- القيادة ---------- */
+const gasOn=()=>keys.gas||touch&&!keys.brake&&(keys.drift||keys.nitro); // إبهام واحد: الانجراف والنيترو يبقيان الدفع
 function drive(dt){
   const go=!count,want=(keys.right?1:0)-(keys.left?1:0);
   steer+=clamp(want-steer,-dt*(want?5:8),dt*(want?5:8));
   let fx=Math.sin(me.h),fz=Math.cos(me.h),f=me.vx*fx+me.vz*fz,l=me.vx*-fz+me.vz*fx; // l: انزلاق إلى اليمين
-  const off=Math.abs(me.lat)>HALF+1,gas=go&&(keys.gas||(touch&&!keys.brake)),slide=keys.drift&&f>12;
+  const off=Math.abs(me.lat)>HALF+1,gas=go&&(gasOn()),slide=keys.drift&&f>12;
   me.boost=go&&keys.nitro&&nitro>0&&f>5;
   const E=set.up.e,G=set.up.g,[S0,S1,S2,S3]=me.st,hold=mix(map.grip,1,S3*.6),top=(me.boost?84:71)*(1+.025*E)*S0*(off?.55+.3*S3:1),old=f;
   if(gas||me.boost){if(f<top)f+=(me.boost?30:19)*(1+.05*E)*S1*(1-(Math.max(f,0)/top)**2.2)*dt+.4*dt}
   if(go&&keys.brake)f-=f>.5?38*dt:(f>-12?12*dt:0);
-  if(!gas&&!keys.brake)f-=Math.sign(f)*Math.min(Math.abs(f),4.5*dt);
+  if(!gas&&!keys.brake)f-=Math.sign(f)*Math.min(Math.abs(f),13*dt);
   if(f>top)f-=(f-top)*(off?2.2:.9)*dt;
   if(slide)f-=5*dt;
   const sp=Math.abs(f),rate=mix(2.1,.86,clamp(sp/70,0,1))*clamp(sp/7,0,1)*Math.sign(f)*(slide?1.42:1)*(1+.03*G)*(me.air>0?.3:run.slip>0?.4:1);
@@ -1282,7 +1307,7 @@ const fxFinal=fx(`uniform sampler2D t,b;uniform float hdr,ex;
   c=mix(vec3(dot(c,vec3(.2126,.7152,.0722))),c,.93);c=mix(c*12.92,1.055*pow(max(c,vec3(1e-5)),vec3(1./2.4))-.055,step(.0031308,c));c+=(fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))))-.5)/255.;gl_FragColor=vec4(c,1.);}`,{t:null,b:null,hdr:1,ex:1.35});
 const mirCam=new THREE.PerspectiveCamera(),prevVP=new THREE.Matrix4(),curVP=new THREE.Matrix4(),bias=new THREE.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1);let havePrev=false;
 function draw(dt){
-  cam.updateMatrixWorld();
+  cam.updateMatrixWorld();sunFollow();
   if(stage>=7&&map.flags[2]){ // كاميرا معكوسة حول سطح الطريق بنصف الدقة
     const e=cam.matrixWorld.elements,f=new V3(-e[8],-e[9],-e[10]),p=cam.position;
     mirCam.position.set(p.x,-p.y,p.z);mirCam.up.set(e[4],-e[5],e[6]);mirCam.lookAt(p.x+f.x,-p.y-f.y,p.z+f.z);mirCam.updateMatrixWorld();
@@ -1442,7 +1467,7 @@ paint();setStage(clamp(Math.round(set.stage)||12,1,12));mode='menu';grid();show(
 requestAnimationFrame(frame);
 return{start,setStage,paint,muted,back(){if(mode==='race'&&!me.done){pause();return true}if(mode==='pause'){resume();return true}if(mode==='race'){menu();return true}return false},
   dispose(){ // تحرير الذاكرة قبل بناء خريطة أخرى
-    alive=false;ctrl.abort();const bin=new Set([sky]);scene.traverse(o=>bin.add(o));for(const o of bin){o.geometry?.dispose();for(const m of[].concat(o.material||[])){m.map?.dispose();m.dispose()}o.isInstancedMesh&&o.dispose()}
+    alive=false;ctrl.abort();const bin=new Set([sky]);scene.traverse(o=>bin.add(o));for(const o of bin){o.geometry?.dispose();o.shadow?.dispose();for(const m of[].concat(o.material||[])){m.map?.dispose();m.dispose()}o.isInstancedMesh&&o.dispose()}
     for(const t of[mainRT,mirRT,blurRT,...mips,...ups,...envRT,noiseTex,atlas,U.tS.value])t.dispose();for(const m of[fxBlur,fxBright,fxDown,fxUp,fxFinal])m.dispose();mainRT.depthTexture.dispose();fsGeo.dispose();renderer.renderLists.dispose()}}
 }
 const fail=t=>{$('start').disabled=true;$('start').innerHTML=ic('close');const b=$('best');b.hidden=false;b.textContent=t};
