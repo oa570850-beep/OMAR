@@ -6,6 +6,7 @@ Each speaker's voice is cloned from its reference clip. Writes the same files as
 audio/intro.wav, audio/ch{c}.wav, audio/cuts{c}.json and audio/lines.json (lip-sync loudness per frame).
 Lines are retried (up to 3 takes) when a take is far too long or too short for its text.
 """
+import hashlib
 import json
 import os
 import re
@@ -54,8 +55,9 @@ def voice(who, text):
     ref, speed, pitch, fx = M.VOICES[who]
     ref = os.path.join(DIR, "audio", ref)
     n = len(clean(text).replace(" ", ""))
-    best = None
-    for k in range(3):   # a sane take speaks about 10-18 letters a second
+    key = os.path.join(DIR, "audio", "takes", hashlib.md5(f"{os.path.basename(ref)}|{clean(text)}".encode()).hexdigest()[:12] + ".wav")
+    best = sf.read(key, dtype="float32")[0] if os.path.exists(key) else None
+    for k in range(0 if best is not None else 3):   # a sane take speaks about 10-18 letters a second
         a = take(text, ref)
         rate = n / (len(a) / SR)
         if 6.5 <= rate <= 20:
@@ -64,6 +66,8 @@ def voice(who, text):
         if best is None or abs(rate - 13) < abs(n / (len(best) / SR) - 13):
             best = a
         print(f"  retake {who} ({rate:.1f} letters/s)", flush=True)
+    os.makedirs(os.path.dirname(key), exist_ok=True)
+    sf.write(key, best, SR)
     with tempfile.TemporaryDirectory() as d:
         i, o = os.path.join(d, "i.wav"), os.path.join(d, "o.wav")
         sf.write(i, best, SR)

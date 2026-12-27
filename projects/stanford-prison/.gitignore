@@ -1,0 +1,6 @@
+scenes/
+audio/takes/
+audio/ch*.wav
+audio/cuts*.json
+audio/lines.json
+audio/intro.wav
