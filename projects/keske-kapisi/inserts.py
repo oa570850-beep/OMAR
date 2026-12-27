@@ -466,6 +466,6 @@ def title(c,W,H,t,p01):
     else: c.save(); c.translate(0,-160); logo_mark(c,.8*a,t); c.restore(); wordmark(c,0,300,.8)
     c.restore()
 def chapter(c,W,H,t,p01,n,name):
-    rays(c,W,H,t,BLUE,lite(BLUE,.07)); c.save(); box(c,W,H); p=Pen(c,8); e=ease(p01*5); c.translate(0,60*(1-e)); p.rr(-560,-210,1120,420,40,fill=(*CREAM,1),shade=True); p.rr(-535,-185,1070,370,28,lw=5,ink=BRASS); text(c,0,-95,f"{n}. BÖLÜM",78,CORAL); text(c,0,55,name,150,INK); c.save(); c.translate(0,-275); tokmak(c,0,0,.75,t,0,"happy"); c.restore(); c.restore()
+    rays(c,W,H,t,BLUE,lite(BLUE,.07)); c.save(); box(c,W,H); p=Pen(c,8); e=ease(p01*5); c.translate(0,60*(1-e)); p.rr(-560,-210,1120,420,40,fill=(*CREAM,1),shade=True); p.rr(-535,-185,1070,370,28,lw=5,ink=BRASS); text(c,0,-95,f"{n}. BÖLÜM",78,CORAL); text(c,0,55,name,min(150,int(150*13/max(13,len(name)))),INK); c.save(); c.translate(0,-275); tokmak(c,0,0,.75,t,0,"happy"); c.restore(); c.restore()
 def subscribe(c,W,H,t):
     c.save(); box(c,W,H); y=-395 if W>H else 560; k=1+.05*math.sin(t*7); c.translate(0 if W<H else -600,y); c.scale(k,k); p=Pen(c,8); p.rr(-260,-60,520,120,60,fill=(.90,.20,.20,1),shade=True); text(c,0,0,"ABONE OL" if W>H else "TAKİP ET",72,(1,1,1)); c.restore()
