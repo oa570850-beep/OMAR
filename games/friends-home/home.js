@@ -98,6 +98,7 @@ function drawHome() {
   $('home').classList.toggle('tall', !!tool && tool !== 'food' && tool !== 'med' || !!p.wear.hat);
   const need = p.hp < 100 ? (cleanOf(p) < 60 ? 'wash' : p.wound || !p.done.syrup ? 'med' : p.food < 60 ? 'food' : ph === 2 ? 'sleep' : '') : p.food < 60 ? 'food' : cleanOf(p) < 60 ? 'wash' : p.joy < 60 && !p.done.jump ? 'jump' : ph === 2 ? 'sleep' : '';
   for (const b of $('tools').children) { b.setAttribute('aria-pressed', b.dataset.t === (isBath() ? 'wash' : tool)); b.classList.toggle('need', !tool && b.dataset.t === need); }
+  const Q = $('quick').children; Q[1].classList.toggle('hot', cleanOf(p) < 60); Q[2].classList.toggle('hot', p.wound || (p.hp < 100 && !p.done.syrup));
   drawTray();
 }
 function drawTray() {
@@ -132,16 +133,28 @@ function rub(i, amt, x, y) {
   else { setTool(null); p.joy = Math.min(100, p.joy + 12); reward('bath', 10); sfx.friend(); for (let q = 0; q < 4; q++) setTimeout(() => fx(q % 2 ? 'heart' : 'star', ...petMid(), 7), q * 350); toast('حمّام دافئ! صار نظيفًا وجافًا.', 2600); }
   store(); drawHome();
 }
-// نقر الأداة: تتحرك وحدها بهدوء على بقعة واحدة حتى تنتهي
+// زر «نظّف» أو نقر الأداة: يكمل الحمّام وحده: فرك ثم شطف ثم تنشيف
 async function autoRub() {
-  const p = pet(), t = tool, [key, icon, rate] = BATH[t], i = p[key].findIndex(v => v > 0); if (i < 0 || busy) return;
-  busy = true; let n = 0;
-  while (tool === t && p[key][i] > 0) {
+  if (busy) return; busy = true; let n = 0;
+  while (isBath() && view === 'home') {
+    const [key, icon, rate] = BATH[tool], i = pet()[key].findIndex(v => v > 0); if (i < 0) break;
     const [x, y] = toScreen(mudAt(byId[save.cur])[i]); n++; const gx = x + Math.cos(n / 5) * 20, gy = y + Math.sin(n / 5) * 14;
-    ghost(icon, gx, gy); rub(i, rate * .05, gx, gy); await slow(50);
+    ghost(icon, gx, gy); rub(i, rate * .065, gx, gy); await slow(50);
   }
-  busy = false; $('ghost').hidden = true; store();
+  busy = false; $('ghost').hidden = true; store(); drawHome();
 }
+// ----- الأزرار السريعة: قرّب، نظّف، عالج -----
+$('quick').onclick = e => {
+  const b = e.target.closest('button'); if (!b || busy) return; audio(); sfx.pop(); const p = pet(), q = b.dataset.q;
+  if (q === 'zoom') { const on = $('home').classList.toggle('zoomed'); b.setAttribute('aria-pressed', on); b.querySelector('span').textContent = on ? 'أبعد' : 'قرّب'; return; }
+  if (q === 'clean') {
+    if (!isBath()) { const k = Object.keys(BATH).find(t => p[BATH[t][0]].some(v => v > 0)); if (!k) return toast('نظيف ولامع! لا حاجة إلى حمّام الآن.'); setTool(k); drawHome(); }
+    return autoRub();
+  }
+  if (p.wound) return openClinic();
+  if (p.hp < 100 && !p.done.syrup) { setTool('med'); drawHome(); return use('syrup', false); }
+  toast(p.hp < 100 ? 'اكتمل علاج اليوم. الطعام والراحة الآن.' : 'بصحة ممتازة! لا حاجة إلى علاج.');
+};
 function toScreen([x, y]) { const q = new DOMPoint(x, y).matrixTransform($('petBox').firstElementChild.getScreenCTM()); return [q.x, q.y]; }
 let rubT = 0, noteT = 0, noteI = 0;
 let lastP = null, stroke = 0;
@@ -259,7 +272,7 @@ async function openClinic() {
 }
 function drawClinic() {
   const v = pet().cure, k = cureStep(v), S = ill().steps; $('clT').textContent = S[k][2]; $('clSay').textContent = S[k][4];
-  $('clSteps').innerHTML = S.map((s, i) => `<button data-c="${i}" class="${i < k ? 'ok' : ''}" ${i === k && cl.ready ? '' : 'disabled'}>${wrap(ICON[s[0]])}<span>${s[1]}${i < k ? ' ✓' : ''}</span></button>`).join(''); clBar();
+  $('clSteps').innerHTML = S.map((s, i) => `<button data-c="${i}" class="${i < k ? 'ok' : ''}" ${i === k && cl.ready ? '' : 'disabled'}>${wrap(ICON[s[0]])}<span>${s[1]}${i < k ? ' ✓' : ''}</span></button>`).join(''); $('clGo').disabled = !cl.ready; clBar();
 }
 function clBar() { const v = pet().cure; $('clB').style.width = v[cureStep(v)] * 100 + '%'; }
 function cure(dt, x, y) {
@@ -273,7 +286,7 @@ function cure(dt, x, y) {
 }
 async function cured(p) {
   cl.ready = cl.auto = false; busy = true; $('ghost').hidden = true; p.wound = false; reward('band', 15); store(); sfx.friend();
-  $('clT').textContent = 'أحسنت! ' + ill().done; $('clSay').textContent = 'شكرًا لك، لم تعد تؤلمني.'; $('clSteps').querySelectorAll('button').forEach(b => { b.disabled = true; b.className = 'ok'; });
+  $('clT').textContent = 'أحسنت! ' + ill().done; $('clSay').textContent = 'شكرًا لك، لم تعد تؤلمني.'; $('clGo').disabled = true; $('clSteps').querySelectorAll('button').forEach(b => { b.disabled = true; b.className = 'ok'; });
   const r = $('clZoom').getBoundingClientRect(); fx('heart', r.left + r.width / 2, r.top + r.height / 2, 8); await slow(2200); $('clinic').classList.remove('in');
   await zoom(cl.near, cl.full, 1500); await slow(300); closeClinic();
 }
@@ -290,11 +303,23 @@ const clMove = e => {
 clZ.addEventListener('pointerdown', e => { audio(); clOn = true; clT = performance.now(); try { clZ.setPointerCapture(e.pointerId); } catch { } clMove(e); });
 clZ.addEventListener('pointermove', clMove);
 for (const t of ['pointerup', 'pointercancel', 'pointerleave']) clZ.addEventListener(t, () => { clOn = false; if (!cl?.auto) $('ghost').hidden = true; });
-// نقر الأداة: تعمل وحدها بهدوء حتى تنتهي الخطوة
-$('clSteps').onclick = async e => {
-  const b = e.target.closest('button'); if (!b || b.disabled || !cl?.ready || cl.auto) return; audio(); const me = cl, k = cureStep(pet().cure); cl.auto = true; let n = 0;
-  while (cl === me && me.auto && me.ready) { const r = clZ.getBoundingClientRect(), x = r.left + r.width / 2 + Math.cos(n / 6) * 46, y = r.top + r.height / 2 + Math.sin(n / 6) * 30; n++; ghost(ill().steps[k][0], x, y); cure(.05, x, y); await slow(50); }
-};
+// زر الخطوة يكمل خطوته وحدها، وزر «عالج» يكمل العلاج كله
+async function autoCure(all) {
+  if (!cl?.ready || cl.auto) return; audio(); const me = cl; let n = 0;
+  do {
+    me.auto = true; const k = cureStep(pet().cure);
+    while (cl === me && me.auto && me.ready) { const r = clZ.getBoundingClientRect(), x = r.left + r.width / 2 + Math.cos(n / 6) * 46, y = r.top + r.height / 2 + Math.sin(n / 6) * 30; n++; ghost(ill().steps[k][0], x, y); cure(.05, x, y); await slow(50); }
+    if (all) await wait(350);
+  } while (all && cl === me && me.ready);
+}
+$('clSteps').onclick = e => { const b = e.target.closest('button'); if (b && !b.disabled) autoCure(false); };
+$('clGo').onclick = () => autoCure(true);
+// + و− يغيّران التقريب حول مكان الألم
+function clScale(f) {
+  if (!cl?.ready) return; const [x, y] = byId[save.cur].hand, R = clamp(cl.near[2] / 2 * f, 55, 330); cl.near = [x - R, y - R, R * 2, R * 2];
+  $('clZoom').firstElementChild.setAttribute('viewBox', cl.near.join(' ')); sfx.pop();
+}
+$('clIn').onclick = () => clScale(.78); $('clOut').onclick = () => clScale(1.28);
 
 // ----- اليوم: صباح ثم ظهر ثم مساء بحسب ما اكتمل من العناية، والنوم في المساء فقط -----
 function left(p) {
