@@ -7,7 +7,7 @@
 web
 
 ## Users
-Turkish-speaking YouTube viewers. **Inferred, not confirmed:** families, children and teenagers. The channel owner has not yet stated the exact age group or whether the channel is set as "made for kids" on YouTube.
+Turkish-speaking YouTube viewers of all ages (confirmed by the channel owner). The stories are written for a general audience, not specifically for children.
 
 ## Product Purpose
 "Keşke Kapısı" is an independent YouTube channel of animated stories, as reels and long episodes. Each story starts from a wish ("Keşke...") that a talking door makes real. Success means viewers watch to the end and return for the next story.
@@ -22,7 +22,6 @@ Videos are drawn in code (`engine.py`, `inserts.py`, `render.py`), voiced locall
 - Free tools only: no paid generation unless the owner asks.
 - Reels 1080x1920, long episodes 1920x1080, thumbnails 1280x720.
 - All spoken and on-screen language is Turkish; the owner is addressed in Arabic.
-- Open decision: audience age and the "made for kids" setting.
 
 ## Brand Commitments
 - Name: Keşke Kapısı.
