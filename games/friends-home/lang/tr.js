@@ -559,4 +559,6 @@ LANG.tr = {
 "سيُحذف حسابك وما حُفظ فيه، ورمزك وأصدقاؤك. يبقى تقدّمك على هذا الجهاز. هل أنت متأكد؟": "Hesabın ve kaydı, kodun ve arkadaşların silinecek. İlerlemen bu cihazda kalır. Emin misin?",
 "نعم، احذف الحساب": "Evet, hesabı sil",
 "لا يوجد حساب لحذفه. لم تربط اللعبة بحساب بعد.": "Silinecek hesap yok. Oyun henüz bir hesaba bağlı değil.",
+"أصدقائي": "Arkadaşlarım",
+"أضف صديقًا": "Arkadaş ekle",
 };

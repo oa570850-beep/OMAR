@@ -559,4 +559,6 @@ LANG.id = {
 "سيُحذف حسابك وما حُفظ فيه، ورمزك وأصدقاؤك. يبقى تقدّمك على هذا الجهاز. هل أنت متأكد؟": "Akun dan simpanannya akan dihapus, juga kode dan temanmu. Kemajuan tetap di perangkat ini. Yakin?",
 "نعم، احذف الحساب": "Ya, hapus akun",
 "لا يوجد حساب لحذفه. لم تربط اللعبة بحساب بعد.": "Tidak ada akun untuk dihapus. Game belum terhubung.",
+"أصدقائي": "Temanku",
+"أضف صديقًا": "Tambah teman",
 };

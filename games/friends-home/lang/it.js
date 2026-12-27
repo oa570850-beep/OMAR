@@ -559,4 +559,6 @@ LANG.it = {
 "سيُحذف حسابك وما حُفظ فيه، ورمزك وأصدقاؤك. يبقى تقدّمك على هذا الجهاز. هل أنت متأكد؟": "Il tuo account e il salvataggio verranno cancellati, e anche il tuo codice e i tuoi amici. I progressi restano su questo dispositivo. Vuoi continuare?",
 "نعم، احذف الحساب": "Sì, elimina l'account",
 "لا يوجد حساب لحذفه. لم تربط اللعبة بحساب بعد.": "Nessun account da eliminare. Il gioco non è ancora collegato.",
+"أصدقائي": "I miei amici",
+"أضف صديقًا": "Aggiungi amico",
 };

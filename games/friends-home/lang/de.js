@@ -516,7 +516,7 @@ LANG.de = {
 "يريد زيارة بيتك: {0}": "Möchte dich besuchen: {0}",
 "دعوة إلى البيت من: {0}": "Einladung nach Hause von: {0}",
 "افتح الباب": "Tür öffnen",
-"زُر بيته": "Besuchen",
+"زُر بيته": "Besuch",
 "اجتمعوا في بيتي": "Treffen bei mir",
 "طرقنا الباب. ندخل عندما يفتح لك صديقك.": "Wir haben geklopft. Du kommst rein, wenn dein Freund öffnet.",
 "أُغلق هذا البيت.": "Dieses Haus wurde geschlossen.",
@@ -559,4 +559,6 @@ LANG.de = {
 "سيُحذف حسابك وما حُفظ فيه، ورمزك وأصدقاؤك. يبقى تقدّمك على هذا الجهاز. هل أنت متأكد؟": "Dein Konto und sein Spielstand werden gelöscht, auch dein Code und deine Freunde. Auf diesem Gerät bleibt dein Spielstand. Bist du sicher?",
 "نعم، احذف الحساب": "Ja, Konto löschen",
 "لا يوجد حساب لحذفه. لم تربط اللعبة بحساب بعد.": "Es gibt kein Konto zum Löschen. Das Spiel ist noch nicht verbunden.",
+"أصدقائي": "Meine Freunde",
+"أضف صديقًا": "Freund hinzufügen",
 };

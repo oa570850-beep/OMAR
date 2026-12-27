@@ -559,4 +559,6 @@ LANG.en = {
 "سيُحذف حسابك وما حُفظ فيه، ورمزك وأصدقاؤك. يبقى تقدّمك على هذا الجهاز. هل أنت متأكد؟": "Your account and its save will be deleted, and your code and friends too. Your progress stays on this device. Are you sure?",
 "نعم، احذف الحساب": "Yes, delete the account",
 "لا يوجد حساب لحذفه. لم تربط اللعبة بحساب بعد.": "There is no account to delete. The game is not linked yet.",
+"أصدقائي": "My friends",
+"أضف صديقًا": "Add a friend",
 };

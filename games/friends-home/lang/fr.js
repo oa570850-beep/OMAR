@@ -559,4 +559,6 @@ LANG.fr = {
 "سيُحذف حسابك وما حُفظ فيه، ورمزك وأصدقاؤك. يبقى تقدّمك على هذا الجهاز. هل أنت متأكد؟": "Ton compte et sa sauvegarde seront effacés, ainsi que ton code et tes amis. Ta progression reste sur cet appareil. Continuer ?",
 "نعم، احذف الحساب": "Oui, supprimer le compte",
 "لا يوجد حساب لحذفه. لم تربط اللعبة بحساب بعد.": "Aucun compte à supprimer. Le jeu n'est pas encore lié.",
+"أصدقائي": "Mes amis",
+"أضف صديقًا": "Ajouter un ami",
 };
