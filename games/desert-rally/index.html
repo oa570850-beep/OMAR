@@ -57,7 +57,10 @@ legend{padding:0;margin-bottom:6px;font-weight:800}
 #touch{inset:auto 0 0;display:none;justify-content:space-between;align-items:flex-end;padding:14px;direction:ltr;pointer-events:auto}
 #touch div{display:flex;gap:10px;align-items:flex-end}
 #touch button{width:72px;height:72px;border-radius:50%;padding:0;font-size:14px;background:#08343ac0;touch-action:none}
-#touch button.on{background:var(--red)}
+#touch button{display:grid;place-items:center;border:2px solid #fff3df66}
+#touch svg{width:60%;height:60%;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#touch .f{fill:currentColor;stroke-width:1.5}#touch .d{stroke:var(--deep)}#touch button[data-k=nitro] .d{fill:var(--deep)}
+#touch button.on{background:var(--red);border-color:var(--cream)}
 @media(pointer:coarse){#touch{display:flex}#dash{bottom:104px}#speed{font-size:54px}}
 @media(min-width:701px) and (pointer:fine){#dash{left:auto;right:28px;transform:none}#msg{top:9%}}
 @media(max-width:560px){#stats{gap:12px}#stats .big{font-size:24px}#pos{font-size:36px!important}#map{width:104px;height:104px}#touch button{width:62px;height:62px}#touch div{gap:6px}#nitro{width:160px}}
@@ -88,8 +91,10 @@ ol bdi{direction:ltr}
   <div id="dash"><div class="big" id="speed">0</div><small>km/h</small><div id="nitro"><i></i></div></div>
   <div id="msg" class="big" role="status"></div>
   <div id="touch">
-    <div><button data-k="left" aria-label="يسار">يسار</button><button data-k="right" aria-label="يمين">يمين</button></div>
-    <div><button data-k="brake">فرامل</button><button data-k="drift">انجراف</button><button data-k="nitro">نيترو</button></div>
+    <div><button data-k="left" aria-label="يسار"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M30 8 12 24l18 16V30h8V18h-8z"/></svg></button><button data-k="right" aria-label="يمين"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M18 8l18 16-18 16V30h-8V18h8z"/></svg></button></div>
+    <div><button data-k="brake" aria-label="فرامل"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="10.5"/><path d="M10 12a19 19 0 0 0 0 24M38 12a19 19 0 0 1 0 24M24 18v7"/><circle class="f" cx="24" cy="29.5" r="1.4"/></svg></button>
+    <button data-k="drift" aria-label="انجراف"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(28 30 15)"><rect class="f" x="23" y="4" width="14" height="22" rx="4"/><path class="d" d="M26 11h8M26 21h8"/></g><path d="M17 23c-1 8-5 9-3 18M27 29c-1 6-4 7-3 13"/></svg></button>
+    <button data-k="nitro" aria-label="نيترو"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M26 4c2 9 12 13 12 25a14 14 0 0 1-28 0c0-6 3-9 6-13 0 4 2 6 4 7 1-7 1-13 6-19z"/><path class="d" d="M24 27c1 4 5 5 5 9a5 5 0 0 1-10 0c0-4 4-5 5-9z"/></svg></button></div>
   </div>
 </div>
 
@@ -257,7 +262,7 @@ function ribbon(cols,mat){ // أعمدة: [بعد جانبي، ارتفاع]
 /* ---------- الأسفلت: حبيبات وبقع وبرك وانعكاس وحلقات مطر ---------- */
 const roadMat=pbr('road',{roughness:.55,metalness:0},{
   vp:'attribute vec2 aR;varying vec2 vR;',vm:'vR=aR;',
-  fp:`varying vec2 vR;float gPud,gDist;vec3 gN;
+  fp:`varying vec2 vR;float gPud,gDist;vec3 gN,gMark;
     vec2 ripple(vec2 p,float k){ // حلقة ماء تتسع في كل خلية
       vec2 id=floor(p),f=fract(p)-.5;float r=h1(id+k),t=fract(uT*1.3+r),n=h1(id+floor(uT*1.3+r)*.37+k);
       f-=(vec2(n,fract(n*17.))-.5)*.5;float d=length(f),w=(d-t*.3)/.035;
@@ -266,18 +271,19 @@ const roadMat=pbr('road',{roughness:.55,metalness:0},{
   map_fragment:`
     float lat=vR.x,al=abs(lat),rs=vR.y,px=fwidth(lat)+1e-4;gDist=length(vW-cameraPosition);
     vec4 nf=texture2D(tN,vW.xz*.28),nl=texture2D(tN,vW.xz*.021);
-    float nk=on(2.);vec3 c=vec3(.085,.086,.092);
+    float nk=on(2.);vec3 c=vec3(.125,.127,.135);
     c*=mix(1.,.62+.8*nf.b,nk);c*=mix(1.,mix(.55,1.15,smoothstep(.34,.52,nl.a)),nk); // حبيبات ثم بقع
     float pav=smoothstep(8.5-px,8.5+px,al),joint=smoothstep(.04+px,.0,min(abs(fract(rs*.5)-.5)*2.,abs(fract(al*.8)-.5)*1.25));
     c=mix(c,vec3(.15,.14,.135)*(.7+.5*nf.b)*(1.-.5*joint*exp(-gDist*.04)),pav);
     c=mix(c,vec3(.2,.185,.17)*(.8+.3*nf.b),smoothstep(12.5,12.6,al));
     float wear=mix(1.,.45+.8*nf.b,nk);
-    float ln=smoothstep(px,0.,abs(al-7.1)-.11)+smoothstep(px,0.,al-.1)*step(fract(rs/12.),.42);
-    c=mix(c,vec3(.62),clamp(ln*wear,0.,1.)*.85);
+    float ln=smoothstep(px,0.,abs(al-7.1)-.16)+smoothstep(px,0.,al-.14)*step(fract(rs/12.),.42);
+    c=mix(c,vec3(.72),clamp(ln*wear,0.,1.)*.92);
     float cb=smoothstep(7.5-px,7.5+px,al)*(1.-pav);c=mix(c,mix(vec3(.62),vec3(.55,.03,.025),step(.5,fract(rs/4.)))*wear,cb);
     float st=min(rs,uLen-rs);if(st<1.6&&al<7.5)c=mix(vec3(.02),vec3(.65),mod(floor(lat/.75)+floor((rs+3.)/.8),2.));
-    float wet=on(7.);gPud=wet*smoothstep(.5,.56,nl.a+.05*nf.b+.06*smoothstep(4.,8.,al))*(1.-smoothstep(12.3,12.5,al));
-    c*=mix(1.,.6,wet);diffuseColor.rgb=c;`,
+    gMark=c*clamp(ln+cb,0.,1.); // الخطوط والحواف تردّ الضوء فتبقى ظاهرة ليلًا
+    float wet=on(7.);gPud=(1.-.75*clamp(ln+cb,0.,1.))*wet*smoothstep(.54,.61,nl.a+.05*nf.b+.06*smoothstep(4.,8.,al))*(1.-smoothstep(12.3,12.5,al));
+    c*=mix(1.,.85,wet);diffuseColor.rgb=c;`,
   roughnessmap_fragment:'roughnessFactor=mix(.55,.06,gPud);',
   normal_fragment_maps:`
     float nfade=on(2.)*exp(-gDist*.035);
@@ -292,10 +298,11 @@ const roadMat=pbr('road',{roughness:.55,metalness:0},{
       vec3 sh=textureLod(tR,ruv,0.).rgb,bl=vec3(0.);float ws=0.;
       for(int i=-5;i<=5;i++){float fi=float(i),w=exp(-fi*fi*.09);bl+=min(textureLod(tR,ruv+vec2(0.,fi*.017),2.2).rgb,vec3(5.))*w;ws+=w;}
       float g=pow(1.-clamp(vd.y,0.,1.),3.5);
-      totalEmissiveRadiance+=mix(bl/ws*mix(.08,.62,g),sh*mix(.2,.95,g),gPud);
+      totalEmissiveRadiance+=mix(bl/ws*mix(.05,.34,g),sh*mix(.14,.62,g),gPud)*(1.-.6*step(.02,gMark.r));
     }
+    totalEmissiveRadiance+=on(6.)*(gMark*.62+diffuseColor.rgb*vec3(.2,.21,.25)*(1.-smoothstep(8.4,8.6,al)));
     float ld=(fract(rs/uLS+.5)-.5)*uLS;
-    totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.66,.34)*on(6.)*1.9*exp(-(ld*ld+(al-10.2)*(al-10.2))/20.);
+    totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.66,.34)*on(6.)*2.4*exp(-(ld*ld+(al-10.2)*(al-10.2))/20.);
     vec2 rel=vW.xz-uCar.xy;vec2 cl=vec2(rel.x*uCar.w-rel.y*uCar.z,rel.x*uCar.z+rel.y*uCar.w);
     float ug=length(max(abs(cl)-vec2(.7,1.9),0.));totalEmissiveRadiance+=uGlow*on(10.)*(.16+diffuseColor.rgb*3.)*exp(-ug*ug*1.5);`}});
 const road=ribbon([[-19,0],[-12.5,0],[-8.5,0],[0,0],[8.5,0],[12.5,0],[19,0]],roadMat);
@@ -725,7 +732,7 @@ function draw(dt){
   renderer.setRenderTarget(mainRT);renderer.render(scene,cam);
   let src=mainRT.texture;curVP.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);
   if(stage>=12&&!calm&&mode==='race'&&havePrev&&dt>0){ // الطول منسوب إلى زمن ثابت، فلا يتغيّر مع سرعة الجهاز
-    pass(fxBlur,blurRT,{t:src,z:mainRT.depthTexture,inv:curVP.clone().invert(),prev:prevVP,k:.0095/dt});src=blurRT.texture}
+    pass(fxBlur,blurRT,{t:src,z:mainRT.depthTexture,inv:curVP.clone().invert(),prev:prevVP,k:.0075/dt});src=blurRT.texture}
   prevVP.copy(curVP);havePrev=mode==='race';
   if(stage>=11){const px=t=>new THREE.Vector2(1/t.width,1/t.height);
     pass(fxBright,mips[0],{t:src,e:px(mainRT)});for(let i=1;i<6;i++)pass(fxDown,mips[i],{t:mips[i-1].texture,e:px(mips[i-1])});
@@ -736,8 +743,8 @@ function resizeRT(w,h){w=Math.max(8,Math.round(w*ratio));h=Math.max(8,Math.round
 const STAGES=['خامات واقعية في نهار غائم','خشونة الأسطح','غرف خلف النوافذ','ظلال التلامس','ليل تضيئه صورة البيئة','أضواء المدينة','انعكاس الطريق المبلل','المطر والرذاذ','طلاء لامع وقطرات','ضباب النيون','توهّج ونيترو','ضبابية السرعة'];
 let stage=12;
 function setStage(n){
-  stage=set.stage=n;const night=n>=5;U.uS.value=n;scene.environment=ENV[night?1:0];dayLight.intensity=night?0:.5;beam.intensity=n>=6?260:0;
-  const fog=night?new THREE.Color(.024,.02,.044):new THREE.Color(.62,.66,.7);scene.fog.color.copy(fog);U.uFogC.value.copy(fog);scene.fog.density=U.uFogD.value=n>=10?.0062:.0022;
+  stage=set.stage=n;const night=n>=5;U.uS.value=n;scene.environment=ENV[night?1:0];dayLight.intensity=night?0:.5;beam.intensity=n>=6?420:0;
+  const fog=night?new THREE.Color(.024,.02,.044):new THREE.Color(.62,.66,.7);scene.fog.color.copy(fog);U.uFogC.value.copy(fog);scene.fog.density=U.uFogD.value=n>=10?.0042:.0022;
   far.material.color.copy(night?new THREE.Color(.052,.043,.088):new THREE.Color(.7,.74,.78));
   lamps.forEach(m=>m.color.setScalar(n>=6?1.7:night?.08:.7));
   rain.visible=spray.visible=n>=8;for(const m of[...halo,...cones])m.visible=n>=10;for(const c of cars)if(c.mesh)c.mesh.userData.shadow.visible=n>=4;
