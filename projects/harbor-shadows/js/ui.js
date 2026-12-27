@@ -121,8 +121,8 @@ function bindInput(){
 }
 {
   document.querySelectorAll('[data-i]').forEach(b=>b.insertAdjacentHTML('afterbegin',ico(b.dataset.i)));
-  try{G.boot();bindInput();UI.frame();const T=$('load').firstElementChild;
+  try{G.boot();bindInput();UI.frame();const T=$('load').firstElementChild;T.textContent='ظلال المرفأ، جارٍ تحميل الجنود والخامات';
     const tx=['brick_c','brick_n','concrete_c','concrete_n','plaster_c','plaster_n','wood_c','wood_n','asphalt_c'].map(k=>Gfx.loadImg(k,'assets/tex/'+k+'.jpg'));
-    Promise.all([Sol.load(m=>T.textContent='ظلال المرفأ، تحميل الجنود '+Math.min(100,Math.round(m*100))+'%').catch(e=>console.error('soldier',e)),Gfx.loadImg('skin','assets/skin.jpg'),Gfx.loadImg('fabric','assets/fabric.jpg'),Gfx.loadImg('fabric_n','assets/fabric_n.jpg'),...tx]).then(()=>{T.textContent='جارٍ تجهيز الساحة';setTimeout(()=>{G.lobby();$('load').hidden=true;requestAnimationFrame(G.frame)},30)})}
+    Promise.all([Sol.load().catch(e=>console.error('soldier',e)),Gfx.loadImg('skin','assets/skin.jpg'),Gfx.loadImg('fabric','assets/fabric.jpg'),Gfx.loadImg('fabric_n','assets/fabric_n.jpg'),...tx]).then(()=>{T.textContent='جارٍ تجهيز الساحة';setTimeout(()=>{G.lobby();$('load').hidden=true;requestAnimationFrame(G.frame)},30)})}
   catch(e){console.error(e);$('load').firstElementChild.textContent='تعذّر تشغيل الرسوم ثلاثية الأبعاد. فعّل WebGL أو جرّب متصفحًا آخر.'}
 }

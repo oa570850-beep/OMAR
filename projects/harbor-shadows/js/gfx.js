@@ -80,11 +80,11 @@ const Gfx={
     this.pass(m.fin,t.out,{a:t.main.texture,b:t.b1.texture,c:t.b4.texture,t:(G.time%7)*.37,night:G.map.theme.night?1:0,hurt:G.state==='play'&&!G.me.alive?1:0});this.pass(m.fx,null,{a:t.out.texture,px:[1/w,1/h]});
   }
 };
-// ——— الجنود الواقعيون (شبكة وهيكل وحركات من soldier.glb) ———
+// ——— الجنود الواقعيون (شبكة وهيكل وحركات من assets/soldier.js) ———
 const Sol={
   gltf:null,arms:{},cache:{},
-  async load(prog){
-    const buf=await new Promise((ok,no)=>{const x=new XMLHttpRequest();x.open('GET','assets/soldier.glb');x.responseType='arraybuffer';x.onprogress=e=>prog(e.loaded/1.0e6);x.onload=()=>x.status===200||x.status===0?ok(x.response):no(x.status);x.onerror=no;x.send()});
+  async load(){
+await new Promise((ok,no)=>{const t=document.createElement('script');t.src='assets/soldier.js';t.onload=ok;t.onerror=no;document.head.append(t)});const buf=Uint8Array.from(atob(window.SOLDIER),c=>c.charCodeAt(0)).buffer;window.SOLDIER=null;
     const g=await new Promise((ok,no)=>new THREE.GLTFLoader().parse(buf,'',ok,no)); this.clips=Object.fromEntries(g.animations.map(a=>[a.name,a]));
     for(const n of['rifleLeft','rifleRight','pistolLeft','pistolRight']){const o=g.scene.getObjectByName(n);o.parent.remove(o);this.arms[n]=o} this.gltf=g;
   },
