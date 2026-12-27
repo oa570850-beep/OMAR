@@ -1,0 +1,8 @@
+{
+  "appId": "com.dunerally.racing",
+  "appName": "رالي الكثبان",
+  "webDir": "www",
+  "backgroundColor": "#0b0d1a",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never", "scrollEnabled": false }
+}
