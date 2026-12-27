@@ -1,0 +1,29 @@
+// ===== الإعدادات: اللغة والصوت والسرعة والحركة والبدء من جديد =====
+// لإضافة خيار: ضع قيمته في save.set هنا، وطبّقها في applySet، وأضف سطره في drawSet
+const SPEEDS = [[.45, .8], [.28, .55], [.18, .38]]; // [pace، night] للسرعات: هادئة وعادية وسريعة
+let asking = false;
+function applySet() {
+  const s = save.set = { vol: 1, speed: 1, calm: false, ...save.set }; [pace, night] = SPEEDS[s.speed] || SPEEDS[1];
+  calm = s.calm || matchMedia('(prefers-reduced-motion:reduce)').matches; document.documentElement.classList.toggle('calm', calm);
+}
+const LINE = { globe: '<path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M3 12h18M12 3c-5 5-5 13 0 18c5-5 5-13 0-18"/>', sound: '<path d="M4 9.500v5h3.500L12 18V6L7.5 9.500z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>', speed: '<path d="M4 17a9 9 0 1 1 16 0M12 14l4-5"/>', calm: '<path d="M3 9q4.500-5 9 0t9 0M3 15q4.500-5 9 0t9 0"/>', again: '<path d="M5 12a7 7 0 1 0 2.500-5.400M8 2.500V7H3.500"/>', lock: '<path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/>' };
+const setIc = k => `<svg viewBox="0 0 24 24">${LINE[k]}</svg>`;
+function drawSet() {
+  const s = save.set, sw = (k, ic, name, on) => `<button class="sRow" data-s="${k}" role="switch" aria-checked="${on}">${setIc(ic)}<b>${name}</b><i class="sw"></i></button>`;
+  $('sBody').innerHTML = asking ? `<p>${_('سيُحذف كل تقدّمك: الحيوانات والنقاط والمراحل. هل أنت متأكد؟')}</p><button class="big" data-s="keep">${_('لا، أبقِ كل شيء')}</button><button class="sRow warn" data-s="wipe">${setIc('again')}<b>${_('نعم، احذف كل شيء')}</b></button>`
+    : `<button class="sRow" data-s="lang">${setIc('globe')}<b>${_('اللغة')}</b><span>${LANGS[lang]}</span></button>` + sw('sound', 'sound', _('الصوت'), save.sound)
+      + `<label class="sRow ${save.sound ? '' : 'off'}">${setIc('sound')}<b>${_('مستوى الصوت')}</b><input id="sVol" type="range" min="1" max="10" value="${Math.round(s.vol * 10)}" ${save.sound ? '' : 'disabled'}></label>`
+      + `<div class="sRow sSpeed">${setIc('speed')}<b>${_('سرعة اللعبة')}</b><div>${[_('هادئة'), _('عادية'), _('سريعة')].map((n, i) => `<button data-speed="${i}" aria-pressed="${i === s.speed}">${n}</button>`).join('')}</div></div>` + sw('calm', 'calm', _('تقليل الحركة'), s.calm)
+      + (HOST ? `<a class="sRow" href="${HOST}/privacy" target="_blank" rel="noopener">${setIc('lock')}<b>${_('سياسة الخصوصية')}</b></a>` : '') + `<button class="sRow warn" data-s="reset">${setIc('again')}<b>${_('ابدأ من جديد')}</b></button>`;
+}
+function openSet() { if (busy) return; audio(); sfx.pop(); asking = false; drawSet(); $('sets').hidden = false; }
+$('bSet').onclick = openSet; $('sX').onclick = () => { sfx.pop(); $('sets').hidden = true; if (view === 'home') drawHome(); };
+$('sBody').addEventListener('input', e => { if (e.target.id === 'sVol') { save.set.vol = e.target.value / 10; store(); } });
+$('sBody').addEventListener('change', e => { if (e.target.id === 'sVol') { audio(); sfx.star(); } });
+$('sBody').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; const k = b.dataset.s, s = save.set; audio();
+  if (k === 'lang') return openLangs();
+  if (b.dataset.speed) s.speed = +b.dataset.speed; if (k === 'sound') save.sound = !save.sound; if (k === 'calm') s.calm = !s.calm; if (k === 'reset') asking = true; if (k === 'keep') asking = false;
+  if (k === 'wipe') { const keep = { sound: save.sound, set: s }; for (const x in save) delete save[x]; Object.assign(save, NEW(), keep); asking = false; streetId = null; $('pts').textContent = num(0); store(); $('sets').hidden = true; return go('street'); }
+  applySet(); store(); sfx.pop(); drawSet();
+};

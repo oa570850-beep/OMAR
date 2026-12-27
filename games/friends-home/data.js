@@ -1,7 +1,7 @@
 // ===== بيانات اللعبة: الشخصيات والمتجر والرسوم الصغيرة =====
 const $ = id => document.getElementById(id);
 const num = n => Math.round(n).toLocaleString(LOC);
-const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 // eyes: مركزا العينين ونصف القطر، lid: لون الجفن، head: وسط الرأس وأعلاه وعرضه (للقبعات)، neck: موضع الوشاح، mid: وسط الوجه (للطين)
 // صور webp بارتفاع ٤٤٠، والمرسومة بإحداثيات SVG الخاصة بها
@@ -169,7 +169,7 @@ function petSvg(id, st, o = {}) {
 
 // ===== الحفظ =====
 const KEY = 'friends-home-1';
-const save = { pts: 0, best: 0, sound: true, pets: {}, cur: null, guest: null, own: {}, food: { apple: 2 }, decor: {}, names: {} };
+const NEW = () => ({ pts: 0, best: 0, sound: true, pets: {}, cur: null, guest: null, own: {}, food: { apple: 2 }, decor: {}, names: {}, lv: {}, set: {} }), save = NEW();
 // ===== العمر والنمو: كل يوم في اللعبة سنة، ومن كل مرحلة [العمر الذي تبدأ فيه، الحجم، الاسم، الاسم للمؤنث] =====
 const AGES = [[1, .82, 'رضيع', 'رضيعة'], [3, .92, 'صغير', 'صغيرة'], [6, 1.02, 'شاب', 'شابة'], [10, 1.12, 'كبير', 'كبيرة']];
 const stageOf = p => AGES.reduce((k, a, i) => p.day >= a[0] ? i : k, 0);
@@ -178,7 +178,7 @@ function adopt(d) {
   if (!d || typeof d !== 'object') return;
   for (const k of ['pts', 'best']) if (Number.isFinite(d[k])) save[k] = d[k];
   if (d.sound === false) save.sound = false;
-  for (const k of ['own', 'food', 'decor', 'names']) if (d[k] && typeof d[k] === 'object') save[k] = d[k];
+  for (const k of ['own', 'food', 'decor', 'names', 'lv', 'set']) if (d[k] && typeof d[k] === 'object') save[k] = d[k];
   save.pets = {}; for (const c of CAST) if (d.pets?.[c.id]) save.pets[c.id] = { ...FRESH(), ...d.pets[c.id] };
   for (const p of Object.values(save.pets)) if (!Array.isArray(p.cure) || p.cure.length !== 3) p.cure = [0, 0, 0];
   for (const p of Object.values(save.pets)) { if (!Array.isArray(p.cuts) || p.cuts.length !== 4 || p.cuts.some(v => !Array.isArray(v) || v.length !== 3)) p.cuts = FRESH().cuts; if (p.healed || p.hp >= 100) p.cuts = p.cuts.map(() => [1, 1, 1]); }

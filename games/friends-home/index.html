@@ -16,7 +16,7 @@
     <button data-go="album" data-ic="book"><span>أصدقائي</span></button>
     <button data-go="street" data-ic="street"><span>الشارع</span></button>
   </nav>
-  <button id="bSnd" class="round" aria-label="الصوت" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.5 9.500z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+  <button id="bSet" class="round" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M5.300 18.700l2.100-2.100M16.600 7.400l2.100-2.100"/><circle cx="12" cy="12" r="6.600"/></svg></button>
 </header>
 
 <main id="street" class="view">
@@ -48,7 +48,6 @@
     <p id="stCost"></p>
     <button id="stTake" class="big"></button>
   </section>
-  <button id="bLang" class="round" aria-label="اللغة"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M3 12h18M12 3c-5 5-5 13 0 18c5-5 5-13 0-18"/></svg></button>
   <section id="stEmpty" class="card" hidden><h1>أنقذت الجميع!</h1><p>لم يبقَ أي حيوان في الشارع. أحسنت يا بطل.</p></section>
 </main>
 
@@ -94,8 +93,9 @@
 </main>
 
 <div id="shop" class="sheet" hidden><div class="panel"><div class="ph"><h2 id="shT"></h2><button class="round" data-close aria-label="إغلاق المتجر"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="tabs" role="tablist"></div><div id="goods" class="grid"></div></div></div>
-<div id="album" class="sheet" hidden><div class="panel"><div class="ph"><h2>أصدقائي</h2><button id="bLang2" class="round" aria-label="اللغة" style="margin-inline-start:auto"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M3 12h18M12 3c-5 5-5 13 0 18c5-5 5-13 0-18"/></svg></button><button class="round" data-close aria-label="إغلاق الألبوم"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p>اكتب لكل صديق الاسم الذي تحبه، واضغط على صورته لزيارته.</p><div id="pals" class="grid"></div></div></div>
+<div id="album" class="sheet" hidden><div class="panel"><div class="ph"><h2>أصدقائي</h2><button class="round" data-close aria-label="إغلاق الألبوم"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p>اكتب لكل صديق الاسم الذي تحبه، واضغط على صورته لزيارته.</p><div id="pals" class="grid"></div></div></div>
 
+<div id="sets" class="sheet" hidden><div class="panel"><div class="ph"><h2>الإعدادات</h2><button id="sX" class="round" aria-label="إغلاق الإعدادات"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="sBody"></div></div></div>
 <div id="langs" class="sheet" hidden><div class="panel"><div class="ph"><h2>اللغة</h2><button id="lgX" class="round" aria-label="إغلاق قائمة اللغات"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="lgList"></div></div></div>
 <div id="cureMenu" class="sheet" hidden><div class="panel"><div class="ph"><h2 id="cmT"></h2><button id="cmX" class="round" aria-label="إغلاق قائمة العلاج"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="cmList"></div></div></div>
 <div id="clinic" hidden>
@@ -131,6 +131,7 @@
 <script src="jump.js"></script>
 <script src="levels.js"></script>
 <script src="online.js"></script>
+<script src="settings.js"></script>
 <script src="home.js"></script>
 </body>
 </html>

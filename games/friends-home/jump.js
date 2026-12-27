@@ -8,7 +8,7 @@ function audio() {
   try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume().catch(() => { }); } catch { }
 }
 function tone(f0, f1, t, type = 'sine', vol = .13, wait = 0) {
-  if (!save.sound || !ac || ac.state !== 'running') return;
+  vol *= save.set.vol ?? 1; if (!save.sound || !ac || ac.state !== 'running') return;
   const o = ac.createOscillator(), g = ac.createGain(), s = ac.currentTime + wait;
   o.type = type; o.frequency.setValueAtTime(f0, s); o.frequency.exponentialRampToValueAtTime(f1, s + t);
   g.gain.setValueAtTime(vol, s); g.gain.exponentialRampToValueAtTime(.001, s + t);

@@ -336,9 +336,10 @@ function drawClinic() {
   $('clSteps').innerHTML = S.map((s, i) => `<button data-c="${i}" class="${i < k ? 'ok' : ''}" ${i === k && cl.ready ? '' : 'disabled'}>${wrap(ICON[s[0]])}<span>${s[1]}${i < k ? ' ✓' : ''}</span></button>`).join(''); clBar();
 }
 function clBar() { const v = now().v; $('clB').style.width = v[cureStep(v)] * 100 + '%'; }
+// تنظيف الأسنان عشر ثوانٍ في كل السرعات، فلا يتبع pace
 function cure(dt, x, y) {
   if (!cl?.ready) return; const p = pet(), { v, ill: I } = now(), k = cureStep(v), s = I.steps[k];
-  v[k] += dt / s[3] / pace; if (v[k] > .985) v[k] = 1;
+  v[k] += dt / s[3] / (cl.s === 't' ? .28 : pace); if (v[k] > .985) v[k] = 1;
   $('clZoom').querySelector(`[data-s="${cl.s}"]`).outerHTML = soreSvg(byId[save.cur], p, cl.s, true); clBar();
   if (Math.random() < .08) { fx({ ice: 'drop', drops: 'drop', cotton: 'drop', cloth: 'drop', glass: 'drop', spray: 'drop', brush: 'bub', paste: 'bub', cream: 'bub', powder: 'bub', steam: 'bub' }[s[0]] || (k === 2 ? 'heart' : 'star'), x, y, 1); tone([520, 640, 360][k], [420, 760, 300][k], .1, 'sine', .035); }
   if (v[k] < 1) return;
@@ -545,20 +546,18 @@ function jumpDone(n) { const p = pet(); p.joy = Math.min(100, p.joy + 35); p.foo
 $('bAgain').onclick = () => { audio(); outing(); };
 $('bHome').onclick = $('bQuit').onclick = () => { jumpMode('off'); go('home'); };
 
-const sndUi = () => { $('bSnd').setAttribute('aria-pressed', save.sound); };
-$('bSnd').onclick = () => { save.sound = !save.sound; store(); sndUi(); audio(); sfx.pop(); };
 
 // ----- الإقلاع -----
 for (const b of document.querySelectorAll('[data-ic]')) b.insertAdjacentHTML('afterbegin', wrap(ICON[b.dataset.ic]));
-function boot(d) { if (d?.pets) adopt(d); sndUi(); $('pts').textContent = num(save.pts); if (save.guest) streetId = save.guest; go(save.cur ? 'home' : 'street'); }
+function boot(d) { if (d?.pets) adopt(d); applySet(); $('pts').textContent = num(save.pts); if (save.guest) streetId = save.guest; go(save.cur ? 'home' : 'street'); }
 window.claude?.hot?.snapshot?.(() => save);
 // اختيار اللغة
 const openLangs = () => { audio(); sfx.pop(); $('lgList').innerHTML = Object.entries(LANGS).map(([k, n]) => `<button lang="${k}" data-l="${k}" aria-pressed="${k === lang}">${n}</button>`).join(''); $('langs').hidden = false; };
-$('bLang').onclick = $('bLang2').onclick = openLangs; $('lgX').onclick = () => { sfx.pop(); $('langs').hidden = true; };
+$('lgX').onclick = () => { sfx.pop(); $('langs').hidden = true; };
 $('lgList').onclick = async e => {
   const l = e.target.closest('button')?.dataset.l; if (!l) return; sfx.pop();
   if (!await loadLang(l)) return toast(_('تعذر تحميل اللغة، حاول مرة أخرى.')); try { localStorage.setItem(LKEY, l); } catch { }
-  setLang(l); $('langs').hidden = true; if (pet()) drawHome(); go(view);
+  setLang(l); $('langs').hidden = true; if (pet()) drawHome(); go(view); if (!$('sets').hidden) drawSet();
 };
 const start = d => loadLang(pickLang()).then(ok => { setLang(ok ? pickLang() : 'ar'); boot(d); });
 if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start();

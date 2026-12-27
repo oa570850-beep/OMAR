@@ -9,7 +9,7 @@ for (const f of files) {
 }
 for (const m of html.slice(html.indexOf('<body')).matchAll(/>([^<>]*)<|(?:aria-label|placeholder)="([^"]*)"/g)) add((m[1] || m[2] || '').trim());
 const code = f => read(f).replace(/(^|\s)\/\/.*$/gm, '');
-for (const f of ['home.js', 'jump.js', 'online.js', 'levels.js']) {
+for (const f of ['home.js', 'jump.js', 'online.js', 'levels.js', 'settings.js']) {
   let s = code(f); const fem = new Set([...s.matchAll(/_g\((?:[^()']|\([^()]*\))*?'[^']*', '([^']*)'/g)].map(m => m[1]));
   for (const [, q] of s.matchAll(/'([^'\n]*)'/g)) if (!fem.has(q)) add(q);
   s = s.replace(/_g\((?:[^()']|\([^()]*\))*?'[^']*', '[^']*'/g, '').replace(/_\('[^']*'/g, '');
