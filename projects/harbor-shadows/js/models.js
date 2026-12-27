@@ -3,6 +3,8 @@
 const lin = h => new THREE.Color(h).convertSRGBToLinear();
 const V3 = (x,y,z)=>new THREE.Vector3(x,y,z);
 const Tex = {
+  // الرسم بإحداثيات 256 على لوحة 512
+  canvas(fn){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.scale(2,2);fn(x,256);return c},
   make(fn,size=256){
     const c=document.createElement('canvas'); c.width=c.height=size; fn(c.getContext('2d'),size);
     const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.encoding=THREE.sRGBEncoding; t.anisotropy=4; return t;
@@ -19,7 +21,7 @@ const Mats = {
       const defs={
         concrete:(x,s)=>{base(x,s,'#d6d2ca');T.blot(x,s,14,.07);T.grain(x,s,2600,.09);x.strokeStyle='rgba(0,0,0,.28)';x.lineWidth=2;x.strokeRect(0,0,s,s);x.strokeStyle='rgba(0,0,0,.18)';x.beginPath();x.moveTo(30,0);x.lineTo(52,60);x.lineTo(44,110);x.stroke()},
         asphalt:(x,s)=>{base(x,s,'#c9c5bf');T.blot(x,s,20,.1);T.grain(x,s,6000,.16)},
-        metal:(x,s)=>{for(let i=0;i<8;i++){const g=x.createLinearGradient(i*32,0,i*32+32,0);g.addColorStop(0,'#8f8f8f');g.addColorStop(.25,'#f4f4f4');g.addColorStop(.6,'#e2e2e2');g.addColorStop(.8,'#a8a8a8');g.addColorStop(1,'#8f8f8f');x.fillStyle=g;x.fillRect(i*32,0,32,s)}T.blot(x,s,8,.12);T.grain(x,s,900,.12)},
+        metal:(x,s)=>{for(let i=0;i<8;i++){const g=x.createLinearGradient(i*32,0,i*32+32,0);g.addColorStop(0,'#8f8f8f');g.addColorStop(.25,'#f4f4f4');g.addColorStop(.6,'#e2e2e2');g.addColorStop(.8,'#a8a8a8');g.addColorStop(1,'#8f8f8f');x.fillStyle=g;x.fillRect(i*32,0,32,s)}T.blot(x,s,8,.12);T.grain(x,s,900,.03)},
         crate:(x,s)=>{base(x,s,'#d8b98a');for(let i=0;i<5;i++){x.fillStyle=`rgba(90,55,20,${.05+Math.random()*.16})`;x.fillRect(0,i*51,s,49);x.fillStyle='rgba(40,20,5,.6)';x.fillRect(0,i*51+49,s,3)}x.fillStyle='#c39f6c';x.fillRect(0,0,30,s);x.fillRect(s-30,0,30,s);x.strokeStyle='rgba(50,28,8,.7)';x.lineWidth=3;x.strokeRect(1,1,s-2,s-2);x.strokeRect(30,-5,s-60,s+10);x.fillStyle='#4a3a28';for(const a of[14,s-14])for(const b of[20,128,236])x.fillRect(a-3,b-3,6,6);T.grain(x,s,1500,.09)},
         plaster:(x,s)=>{base(x,s,'#ece4d6');T.blot(x,s,16,.06);T.grain(x,s,2200,.06);x.fillStyle='rgba(120,80,50,.22)';for(let i=0;i<4;i++)x.fillRect(150+i%2*12,170+i*9,22,7)},
         wood:(x,s)=>{base(x,s,'#cfb089');for(let i=0;i<8;i++){x.fillStyle=`rgba(60,35,12,${Math.random()*.25})`;x.fillRect(0,i*32,s,30);x.fillStyle='rgba(30,15,5,.55)';x.fillRect(0,i*32+30,s,2)}T.grain(x,s,1500,.1)},
@@ -27,9 +29,10 @@ const Mats = {
         grass:(x,s)=>{base(x,s,'#cfd0b4');T.blot(x,s,40,.09);T.grain(x,s,7000,.17)},
         brick:(x,s)=>{base(x,s,'#b9ab98');for(let r=0;r<8;r++)for(let c=-1;c<5;c++){const v=200+Math.random()*45|0;x.fillStyle=`rgb(${v},${v-14},${v-34})`;x.fillRect(c*64+(r%2)*32+1,r*32+1,61,29)}T.grain(x,s,2200,.1)},
         plain:null};
-      this.cache={}; for(const n in defs) this.cache[n]=new THREE.MeshLambertMaterial({vertexColors:true,map:defs[n]?T.make(defs[n]):null});
+      this.cache={}; for(const n in defs) this.cache[n]=Gfx.material(n,n==='sand'?Gfx.ground([176,166,150],[238,230,214],26):n==='grass'?Gfx.ground([140,146,112],[226,216,178],44,1.3):n==='crate'&&Gfx.img.wood_c?Sol.crate():defs[n]&&T.canvas(defs[n]));
       this.cache.glow=new THREE.MeshBasicMaterial({vertexColors:true});
-      this.cache.gun=new THREE.MeshPhongMaterial({vertexColors:true,shininess:55,specular:0x3a4144});
+      const gc=T.canvas((x,s)=>{x.fillStyle='#e8e8e8';x.fillRect(0,0,s,s);T.grain(x,s,9000,.10);x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=.5;for(let i=0;i<26;i++){const a=Math.random()*s,b=Math.random()*s;x.beginPath();x.moveTo(a,b);x.lineTo(a+Math.random()*26-13,b+Math.random()*8-4);x.stroke()}});
+      this.cache.gun=new THREE.MeshStandardMaterial({vertexColors:true,map:Gfx.tex(gc,true),normalMap:Gfx.normalFrom(gc,.9),roughness:.42,metalness:.4,envMapIntensity:.85});
     }
     return this.cache[k];
   }
@@ -57,10 +60,19 @@ class Mesher{
     return this;
   }
   // صندوق محلي بمركز ودوران حول X
-  cb(x,y,z,w,h,d,hex,mat='plain',rx=0,rz=0){
-    return this.geo(new THREE.BoxGeometry(w,h,d),new THREE.Matrix4().compose(V3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,0,rz)),V3(1,1,1)),mat,hex);
+  // صندوق مشطوف الحواف: الحواف تلتقط الضوء كما في المعدن المشغول
+  chamfer(w,h,d,b){
+    const X=w/2,Y=h/2,Z=d/2,p=[],n=[],u=[],pt=(a,q)=>[q[0]*(X-(a===0?0:b)),q[1]*(Y-(a===1?0:b)),q[2]*(Z-(a===2?0:b))],k=7;
+    const face=v=>{const a=V3(...v[1]).sub(V3(...v[0])).cross(V3(...v[2]).sub(V3(...v[0]))).normalize(),c=v.reduce((s,q)=>s.add(V3(...q)),V3(0,0,0));if(a.dot(c)<0){v.reverse();a.negate()}const t=[Math.abs(a.x),Math.abs(a.y),Math.abs(a.z)],m=t.indexOf(Math.max(...t));for(let i=1;i<v.length-1;i++)for(const q of[v[0],v[i],v[i+1]]){p.push(...q);n.push(a.x,a.y,a.z);u.push(q[m===0?2:0]*k,q[m===1?2:1]*k)}};
+    const S2=[-1,1];for(let a=0;a<3;a++)for(const s of S2)face([[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>{const q=[0,0,0];q[a]=s;q[(a+1)%3]=i;q[(a+2)%3]=j;return pt(a,q)}));
+    for(let a=0;a<3;a++)for(const i of S2)for(const j of S2){const e=(t,f)=>{const q=[0,0,0];q[a]=t;q[(a+1)%3]=i;q[(a+2)%3]=j;return pt(f,q)};face([e(-1,(a+1)%3),e(1,(a+1)%3),e(1,(a+2)%3),e(-1,(a+2)%3)])}
+    for(const x of S2)for(const y of S2)for(const z of S2)face([pt(0,[x,y,z]),pt(1,[x,y,z]),pt(2,[x,y,z])]);
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));return g;
   }
-  limb(a,b,r1,r2,hex,mat='plain',seg=10){
+  cb(x,y,z,w,h,d,hex,mat='plain',rx=0,rz=0){
+    return this.geo(mat==='glow'?new THREE.BoxGeometry(w,h,d):this.chamfer(w,h,d,Math.min(w,h,d)*.2),new THREE.Matrix4().compose(V3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,0,rz)),V3(1,1,1)),mat,hex);
+  }
+  limb(a,b,r1,r2,hex,mat='plain',seg=14){
     const A=V3(...a),B=V3(...b),d=B.clone().sub(A),L=d.length();
     const q=new THREE.Quaternion().setFromUnitVectors(V3(0,1,0),d.normalize());
     return this.geo(new THREE.CylinderGeometry(r2,r1,L,seg),new THREE.Matrix4().compose(A.add(B).multiplyScalar(.5),q,V3(1,1,1)),mat,hex);
@@ -99,6 +111,8 @@ function buildGun(id,att={},camo=0x3b4448){
       m.cb(.0245,.055,f+bl*.42,.003,.022,.06,D,g).cb(.03,.07,f+bl*.62,.014,.01,.02,M,g);
       if(hl){ m.cb(0,.052,f-hl/2,.04,.05,hl,id==='sayl'||id==='raad'?D2:C,g); for(let i=0;i<4;i++) m.cb(0,.052,f-hl*(i+.6)/4.4,.043,.014,hl*.13,D,g)}
       m.limb([0,.056,f-hl],[0,.056,f-hl-br],r,r,M,g).limb([0,.056,f-hl-br+.05],[0,.056,f-hl-br],r*1.6,r*1.6,D,g);
+      for(const x of[-1,1]){m.limb([x*.02,.042,f+bl*.2],[x*.0255,.042,f+bl*.2],.0045,.0045,M,g,10).limb([x*.02,.042,f+bl*.82],[x*.0255,.042,f+bl*.82],.0045,.0045,M,g,10).limb([x*.02,.03,.01],[x*.026,.03,.01],.007,.007,D,g,12).cb(x*.026,.034,.018,.004,.005,.02,M,g,.5);if(hl>.15)for(let i=0;i<5;i++)m.cb(x*.0205,.066,f-hl*(i+.5)/5.4,.004,.008,hl*.1,0x0c0e0f,g).cb(x*.021,.04,f-hl*(i+.5)/5.4,.003,.012,hl*.12,D2,g)}
+      m.cb(-.0245,.055,f+bl*.4,.003,.018,.05,D2,g).cb(0,.012,f+.05,.036,.03,.075,D,g).cb(.0245,.068,f+bl*.42,.004,.004,.07,M,g).limb([0,.032,f-hl*.1],[0,.032,f-hl*.95],.006,.006,D,g,8);
       m.cb(0,-.035,.035,.032,.11,.045,D2,g,.3).cb(0,-.005,-.03,.008,.006,.07,D,g).cb(0,.012,-.02,.006,.024,.006,M,g);
       const s0=f+bl; m.limb([0,.055,s0],[0,.05,s0+st*.7],.013,.013,D,g).cb(0,.032,s0+st*.72,.034,.085,st*.45,C,g).cb(0,.022,s0+st*.97,.036,.115,.022,D,g);
       const e=att.mag==='ext'?1.4:1, mz=f+.05;
@@ -134,6 +148,9 @@ function buildGun(id,att={},camo=0x3b4448){
 }
 // سلاح بيد اللاعب من منظور الشخص الأول
 function buildView(id,att,camo,op){
+  if(Sol.gltf){ // ذراعان حقيقيتان مستخرجتان من الجندي
+    const gun=buildGun(id,att,camo),g=new THREE.Group(),p=gun.hand===null,L=Sol.arm(p?'pistolLeft':'rifleLeft',op),R=Sol.arm(p?'pistolRight':'rifleRight',op);if(!p)L.position.set(0,.004,gun.hand+.138);g.add(gun.obj,L,R);return Object.assign(gun,{obj:g});
+  }
   const gun=buildGun(id,att,camo), a=new Mesher(), sl=op.cloth, gl=op.vest, h=gun.hand;
   const hand=(x,y,z,s)=>{a.ball(x,y,z,.034,.042,.044,gl,'plain',12);for(let i=0;i<4;i++)a.limb([x+s*.03,y+.022-i*.017,z-.022],[x-s*.012,y+.026-i*.017,z-.042],.0095,.008,gl)};
   hand(.004,-.035,.035,1); a.limb([.02,-.05,.07],[.17,-.27,.6],.036,.062,sl).limb([.018,-.045,.06],[.03,-.068,.105],.04,.041,op.gear);
@@ -172,6 +189,7 @@ function bodyParts(o){
   return BodyCache[k]=R;
 }
 function buildSoldier(o,gunId,att,camo){
+  if(Sol.gltf&&!o.bot) return Sol.build(o,gunId,att||{},camo);
   const p=bodyParts(o), root=new THREE.Group(), hips=new THREE.Group(), torso=new THREE.Group(), head=new THREE.Group(), legs=[];
   hips.position.y=.9; root.add(hips); torso.position.y=.04; torso.add(p.torso.clone()); hips.add(torso); head.position.y=.56; head.add(p.head.clone()); torso.add(head);
   for(const s of[-1,1]){const t=new THREE.Group(),k=new THREE.Group();t.position.set(s*.1,-.02,0);t.add(p.thigh.clone());k.position.y=-.42;k.add(p.shin.clone());t.add(k);hips.add(t);legs.push([t,k])}
@@ -179,7 +197,8 @@ function buildSoldier(o,gunId,att,camo){
   if(!o.bot){const g=buildGun(gunId,att,camo);g.obj.position.set(.09,.3,-.34);torso.add(g.obj);muzzle=g}
   return {root,hips,torso,head,legs,muzzle,ph:rnd(6)};
 }
-function poseSoldier(m,spd,pitch,crouch,dt,air){
+function poseSoldier(m,spd,pitch,crouch,dt,air,o){
+  if(m.real) return Sol.pose(m,spd,pitch,crouch,dt,o);
   m.ph+=dt*(2.2+spd*1.75)*(spd>.2?1:0); const a=Math.min(1,spd/4)*.75, c=m.cr=lerp(m.cr||0,crouch?1:0,Math.min(1,dt*9)), t=performance.now()/1000;
   m.legs.forEach(([th,k],i)=>{const s=Math.sin(m.ph+i*Math.PI), s2=Math.cos(m.ph+i*Math.PI);
     th.rotation.x=air?.5-i*.4:lerp(s*a+(spd<.2?(i?-.1:.12):0),1.35-i*.9+s*a*.4,c); k.rotation.x=air?-.7:lerp(-Math.max(0,s2)*a*1.35-(spd<.2?.06:.1),-1.6+i*.25,c)});

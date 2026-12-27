@@ -31,7 +31,7 @@ const UI={tab:'play',sel:S.gun,
     <h2>مفاتيح الحاسوب</h2><dl class="keys">${[['W A S D','الحركة'],['Shift','ركض'],['Space','قفز'],['C','انحناء، وانزلاق أثناء الركض'],['زر الفأرة الأيسر','إطلاق'],['زر الفأرة الأيمن','تصويب'],['R','تلقيم'],['Q','تبديل السلاح'],['G','قنبلة'],['E','المهارة'],['3 4 5','رادار، غارة، مسيّرة'],['F','التقاط سلاح'],['Tab','النتائج'],['P أو Esc','إيقاف مؤقت']].map(k=>`<div><dt>${k[0]}</dt><dd>${k[1]}</dd></div>`).join('')}</dl>`},
   act(b){const {a,v,k}=b.dataset;Snd.init();Snd.ui();
     if(a==='mode')S.mode=v;if(a==='map')S.map[S.mode]=v;if(a==='diff')S.diff=+v;if(a==='gun'){this.sel=v;SECONDARY.includes(v)?S.sec=v:S.gun=v}if(a==='att'){S.att[this.sel]=attOf(this.sel);S.att[this.sel][k]=v}if(a==='camo')S.camo[this.sel]=+v;if(a==='op')S.op=v;if(a==='skill')S.skill=v;
-    if(a==='set'){S.set[k]=+v;if(k==='q')G.resize();if(k==='music')Snd.music(+v)} save(); const y=$('panel').scrollTop,gx=[...document.querySelectorAll('.guns')].map(g=>g.scrollLeft);this.go(this.tab);$('panel').scrollTop=y;document.querySelectorAll('.guns').forEach((g,i)=>g.scrollLeft=gx[i]||0);if(['op','gun','att','camo'].includes(a))G.showOp();
+    if(a==='set'){S.set[k]=+v;if(k==='q'){Gfx.shQ=null;G.resize()}if(k==='music')Snd.music(+v)} save(); const y=$('panel').scrollTop,gx=[...document.querySelectorAll('.guns')].map(g=>g.scrollLeft);this.go(this.tab);$('panel').scrollTop=y;document.querySelectorAll('.guns').forEach((g,i)=>g.scrollLeft=gx[i]||0);if(['op','gun','att','camo'].includes(a))G.showOp();
     const f=[...$('panel').querySelectorAll('button')].find(q=>q.dataset.a===a&&q.dataset.v===v&&q.dataset.k===k);if(f)f.focus({preventScroll:true})},
   // ——— اللعب ———
   play(){this.show('hud');$('hud').className='m-'+G.mode+(I.touch?' touch':'');for(const i of['feed','medals'])$(i).innerHTML='';$('dead').hidden=true;$('scope').hidden=true;$('board').hidden=true;this.prompt(null);$('arcs').innerHTML='';
@@ -121,6 +121,8 @@ function bindInput(){
 }
 {
   document.querySelectorAll('[data-i]').forEach(b=>b.insertAdjacentHTML('afterbegin',ico(b.dataset.i)));
-  try{G.boot();bindInput();UI.frame();setTimeout(()=>{G.lobby();$('load').hidden=true;requestAnimationFrame(G.frame)},30)}
+  try{G.boot();bindInput();UI.frame();const T=$('load').firstElementChild;
+    const tx=['brick_c','brick_n','concrete_c','concrete_n','plaster_c','plaster_n','wood_c','wood_n','asphalt_c'].map(k=>Gfx.loadImg(k,'assets/tex/'+k+'.jpg'));
+    Promise.all([Sol.load(m=>T.textContent='ظلال المرفأ، تحميل الجنود '+Math.min(100,Math.round(m*100))+'%').catch(e=>console.error('soldier',e)),Gfx.loadImg('skin','assets/skin.jpg'),Gfx.loadImg('fabric','assets/fabric.jpg'),Gfx.loadImg('fabric_n','assets/fabric_n.jpg'),...tx]).then(()=>{T.textContent='جارٍ تجهيز الساحة';setTimeout(()=>{G.lobby();$('load').hidden=true;requestAnimationFrame(G.frame)},30)})}
   catch(e){console.error(e);$('load').firstElementChild.textContent='تعذّر تشغيل الرسوم ثلاثية الأبعاد. فعّل WebGL أو جرّب متصفحًا آخر.'}
 }

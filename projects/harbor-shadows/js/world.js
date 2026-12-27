@@ -6,12 +6,12 @@ const THEMES = {
   ash:   {top:0x54737c,hor:0xdcd6c4,low:0xb9b5a4,sun:0xfff1d8,sunI:2.1,amb:0xbdd0d2,gnd:0x6c6a55,ambI:1.0,fog:0xc4c6b8,fd:[50,240],dir:[-.45,.62,.5],sea:0x3a6d73},
   dawn:  {top:0x4c86a3,hor:0xffdcb4,low:0xf3b893,sun:0xffe2b8,sunI:2.5,amb:0xc3d6e4,gnd:0x96705a,ambI:.95,fog:0xf0c9a6,fd:[50,260],dir:[.62,.5,.52],sea:0x2f8a92},
   night: {top:0x08161c,hor:0x2c5a5e,low:0x173338,sun:0xa9d6dc,sunI:1.15,amb:0x5f98a3,gnd:0x23343a,ambI:.85,fog:0x173a40,fd:[18,95],dir:[.4,.7,-.5],sea:0x0c2a30,night:1}};
-const CC=[0xc4472b,0x1f6f78,0xd9a441,0x4a6b4d,0x8a8f8c,0xb35a2a,0x2f4f66];
+const CC=[0x9c4030,0x2d5f6b,0xb58a42,0x4d6350,0x8b8f8c,0x965235,0x37506a];
 class World{
   constructor(id){
     this.id=id; this.boxes=[]; this.m=new Mesher(); this.group=new THREE.Group(); this.points=[]; this.loot=[]; this.seed=7;
     const base=id.replace('N',''), th=this.theme=THEMES[id.endsWith('N')?'night':{harbor:'sunset',souk:'day',station:'dawn',island:'ash'}[base]];
-    this[base](); this.sky(th); const g=this.m.build(true); this.group.add(g); this.m=null; this.makeGrid(); this.makeMap();
+    this[base](); this.sky(th); this.makeGrid(); this.dress(); const g=this.m.build(true); this.group.add(g); this.m=null; this.makeMap();
   }
   r(){this.seed=(this.seed*16807)%2147483647;return this.seed/2147483647}
   // صندوق: مركز x,z وقاعدة y
@@ -62,11 +62,16 @@ class World{
     }
   }
   stairs(x,z,dx,dz,w,h){const n=Math.ceil(h/.4),f=this.f||1;for(let i=0;i<n;i++){const q=i*.42;this.B((x+dx*q)*f,0,(z+dz*q)*f,dx?.44:w,(i+1)*h/n,dz?.44:w,'concrete',0xb8b2a6)}}
+  // جرف صخري بأخاديد عمودية وطبقات أفقية
+  static rock(a,b,h,s){const g=new THREE.CylinderGeometry(a,b,h,40,7),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),r=Math.hypot(x,z);if(r<.01)continue;const t=Math.atan2(z,x),k=1+.09*Math.sin(t*5+s)+.06*Math.sin(t*11+s*2+y*.3)+.04*Math.sin(t*17+s)+.035*Math.sin(y*2.1+s+Math.sin(t*3));p.setXYZ(i,x*k,y,z*k)}g.computeVertexNormals();const u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*8,u.getY(i)*2);return g}
   palm(x,z,h=6){
     x*=this.f||1;z*=this.f||1; let p=[x,0,z]; const lean=this.r()*.8-.4;
-    for(let i=0;i<6;i++){const q=[x+lean*((i+1)/6)**2*1.4,h*(i+1)/6,z];this.m.limb(p,q,.2-.015*i,.17-.015*i,i%2?0x7a5a3c:0x6b4d33,'plain',8);p=q}
-    for(let i=0;i<9;i++){const a=i/9*6.28+this.r()*.4,c=Math.cos(a),s=Math.sin(a);let k=p;for(let j=1;j<=4;j++){const u=j/4,q=[p[0]+c*2.6*u,p[1]+.55*Math.sin(u*2.4)-u*u*1.5,p[2]+s*2.6*u];
-      const mid=[(k[0]+q[0])/2,(k[1]+q[1])/2,(k[2]+q[2])/2];this.m.geo(new THREE.BoxGeometry(.8,.04,.5*(1.1-u*.7)),new THREE.Matrix4().compose(V3(...mid),new THREE.Quaternion().setFromEuler(new THREE.Euler(0,-a,-(u-.35)*.95,'YXZ')),V3(1,1,1)),'plain',j%2?0x4c6b3a:0x5c7d45);k=q}}
+    for(let i=0;i<6;i++){const q=[x+lean*((i+1)/6)**2*1.4,h*(i+1)/6,z];this.m.limb(p,q,.2-.015*i,.17-.015*i,i%2?0x8d7253:0x846a4c,'grass',9);p=q}
+    for(let i=0;i<13;i++){const a=i/13*6.28+this.r()*.4,c=Math.cos(a),s=Math.sin(a);let k=p;for(let j=1;j<=4;j++){const u=j/4,q=[p[0]+c*2.6*u,p[1]+.55*Math.sin(u*2.4)-u*u*1.5,p[2]+s*2.6*u];
+      this.m.limb(k,q,.035*(1.2-u),.035*(1.1-u),0x7d7a45,'plain',4);
+      // وريقات رفيعة متدلية على جانبي السعفة
+      const V=[],N=[],hx=u<.3?0x6d7a3e:i%3?0x4f6a34:0x5f7a3c;for(let t=0;t<4;t++){const e=(t+.5)/4,uu=u-.25+e*.25,o=[0,1,2].map(w=>lerp(k[w],q[w],e)),l=.85*Math.sin(Math.min(1,uu*1.15+.18)*3.0)+.12;for(const g of[-1,1]){const d=[c*.55-s*g*.8,-.55-.3*uu,s*.55+c*g*.8],w=.045,b1=[o[0]-c*w,o[1],o[2]-s*w],b2=[o[0]+c*w,o[1],o[2]+s*w],tp=[o[0]+d[0]*l,o[1]+d[1]*l,o[2]+d[2]*l];for(const f of[[b1,b2,tp],[b2,b1,tp]]){for(const v of f){V.push(...v);N.push(-s*g*.3,.9,c*g*.3)}}}}
+      const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(V,3));lg.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));this.m.geo(lg,null,'grass',hx);k=q}}
     this.B(x,0,z,.4,3,.4,'plain',0,{ghost:1});
   }
   lamp(x,z){x*=this.f||1;z*=this.f||1;this.B(x,0,z,.14,4.6,.14,'plain',0x2b3235);this.B(x,4.6,z,.9,.1,.3,'plain',0x2b3235,{no:1});this.B(x,4.55,z,.6,.05,.2,'glow',0xffe2a8,{no:1,ao:0});(this.lamps=this.lamps||[]).push([x,4.4,z])}
@@ -75,7 +80,7 @@ class World{
   harbor(){
     const X=34,Z=23; this.border(X,Z,1.1,'concrete',0xb8aca0); // حاجز منخفض يكشف البحر
     for(const s of[-1,1]){this.B(0,1.1,s*(Z+.5),2*X+2,9,1,'plain',0,{ghost:1});this.B(s*(X+.5),1.1,0,1,9,2*Z,'plain',0,{ghost:1})}
-    this.m.box(-X-14,-3,-Z-6,X+14,0,Z+6,'asphalt',0xa79c92,0);
+    this.m.box(-X-14,-3,-Z-6,X+14,0,Z+6,'asphalt',0x857d74,0);
     for(let i=-4;i<=4;i++){this.B(i*7.6,.005,-15.4,3.6,.012,.18,'plain',0xe8d9b0,{no:1,ao:0});this.B(i*7.6,.005,15.4,3.6,.012,.18,'plain',0xe8d9b0,{no:1,ao:0})}
     // المستودع المركزي
     const wh=0xd8c4a4; for(const s of[-1,1]){this.wall(-9,s*7,9,s*7,5,.35,'brick',wh,[{t:s>0?5:13,w:2.8,b:3},{t:s>0?12.5:5.5,w:2.4,a:1.1,b:2.3}]);this.wall(s*9,-6.8,s*9,6.8,5,.35,'brick',wh,[{t:6.8,w:4,b:3.4}])}
@@ -154,7 +159,7 @@ class World{
       this.lamp(-21.8,11);this.lamp(16,11.4);this.lamp(-33,6);this.palm(33.5,19.5,6.5);this.palm(-33.8,12,5.6);
     });
     // تلال صخرية في الأفق
-    for(let i=0;i<18;i++){const a=i/18*6.283+this.r()*.2,R=88+this.r()*60,h=14+this.r()*24,w=10+this.r()*16;for(let k=0;k<3;k++)M.geo(new THREE.CylinderGeometry(w*(.92-k*.12),w*(1.05-k*.12),h/3,9),new THREE.Matrix4().makeTranslation(Math.cos(a)*R,h/6+k*h/3,Math.sin(a)*R),'plain',[0xb5694a,0xc98260,0xa85c42][(k+i)%3])}
+    for(let i=0;i<18;i++){const a=i/18*6.283+this.r()*.2,R=88+this.r()*60,h=14+this.r()*24,w=10+this.r()*16;for(let k=0;k<3;k++)M.geo(World.rock(w*(.92-k*.12),w*(1.05-k*.12),h/3,i*7+k),new THREE.Matrix4().makeTranslation(Math.cos(a)*R,h/6+k*h/3,Math.sin(a)*R),'sand',[0xb5694a,0xc98260,0xa85c42][(k+i)%3])}
     this.points=[[-16,7.4],[0,0],[16,-7.4]];
   }
   // ——— الخريطة 3: الجزيرة ———
@@ -175,7 +180,10 @@ class World{
       else if(k<.85) this.pine(x,z,5+this.r()*4); else{this.crate(x,z,1.3);this.crate(x+1.3,z+.2,1);this.loot.push([x,z+1.8])}}
     this.lighthouse(-118,-96);
   }
-  pine(x,z,h){const M=this.m;M.limb([x,0,z],[x,h*.5,z],.2,.14,0x5e4632,'plain',7);for(let i=0;i<4;i++)M.geo(new THREE.ConeGeometry(1.9-i*.38,h*.32,8),new THREE.Matrix4().makeTranslation(x,h*(.36+i*.18),z),'plain',[0x3f5a40,0x496648,0x537250,0x5d7d58][i]);this.B(x,0,z,.45,3,.45,'plain',0,{ghost:1})}
+  pine(x,z,h){const M=this.m;M.limb([x,0,z],[x,h*.5,z],.2,.14,0x5e4632,'plain',7);M.limb([x,h*.45,z],[x,h*.98,z],.13,.02,0x5e4632,'plain',6);
+    // أغصان إبرية متدلية على طبقات بدل المخاريط
+    const V=[],N=[],cl=[];for(let l=0;l<13;l++){const e=l/12,y=h*(.24+e*.7),R=(1-e*.88)*h*.27,n=Math.round(12-e*6);for(let k=0;k<n;k++){const a=k/n*6.28+l*1.3+this.r()*.4,L=R*(.75+this.r()*.4),c=Math.cos(a),s=Math.sin(a),w=L*.34,dr=L*(.3+this.r()*.2),A=[x,y+.12,z],T2=[x+c*L,y-dr,z+s*L],mx=x+c*L*.5,mz=z+s*L*.5,my=y-dr*.25,B1=[mx-s*w,my-w*.5,mz+c*w],B2=[mx+s*w,my-w*.5,mz-c*w],K=[mx,my+.05,mz];for(const f of[[A,B1,K],[K,B1,T2],[A,K,B2],[K,T2,B2]])for(const g of[f,[f[0],f[2],f[1]]])for(const v of g){V.push(...v);N.push(c*.45,.8,s*.45)}}}
+    const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(V,3));lg.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));lg.setAttribute('uv',new THREE.Float32BufferAttribute(V.flatMap((v,i)=>i%3===0?[v*.7]:i%3===1?[v*.7]:[]),2));M.geo(lg,null,'grass',this.r()<.5?0x465a3a:0x3b5236);this.B(x,0,z,.45,3,.45,'plain',0,{ghost:1})}
   // ——— السماء والإضاءة والبحر ———
   sky(t){
     const g=this.group, d=V3(...t.dir).normalize(), u=h=>({value:lin(h)});
@@ -186,7 +194,7 @@ class World{
       float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
       void main(){vec3 r=normalize(v);float y=max(r.y,0.);vec3 k=mix(b,a,pow(clamp(y*1.7,0.,1.),.62));k=mix(c,k,smoothstep(-.02,.12,r.y));
       float m=max(dot(r,d),0.);k+=s*(pow(m,700.)*3.+pow(m,14.)*.22*(1.-n*.7));
-      if(r.y>.02){vec2 p=r.xz/(r.y+.16)*1.5;float q=ns(p)*.55+ns(p*2.3)*.3+ns(p*5.)*.15;float w=smoothstep(.5,.85,q)*smoothstep(.02,.25,r.y);k=mix(k,mix(b*1.05,s,.35),w*(.6-n*.5));
+      if(r.y>.02){vec2 p=r.xz/(r.y+.16)*1.5;float q=ns(p)*.5+ns(p*2.1+3.)*.26+ns(p*4.3)*.13+ns(p*8.7)*.07+ns(p*17.)*.04;vec2 dl=d.xz*.22;float q2=ns(p+dl)*.5+ns((p+dl)*2.1+3.)*.26+ns((p+dl)*4.3)*.13;float w=smoothstep(.43,.74,q)*smoothstep(.02,.22,r.y);float li=clamp(.62+(q*.9-q2)*2.6,0.,1.);k=mix(k,mix(mix(a,c,.45)*.62,mix(b,s,.6)*1.12,li)*(1.-n*.8),w*.82);
       if(n>.5){vec2 z=floor(r.xz/(r.y+.3)*140.);k+=step(.9965,h(z))*.7*smoothstep(.1,.4,r.y);}}
       gl_FragColor=vec4(k,1.);
       #include <tonemapping_fragment>
@@ -194,8 +202,8 @@ class World{
       }`});
     this.dome=new THREE.Mesh(new THREE.SphereGeometry(420,32,20),sm); this.dome.renderOrder=-1; this.dome.frustumCulled=false; g.add(this.dome);
     const sun=this.sun=new THREE.DirectionalLight(lin(t.sun),t.sunI), R=Math.hypot(this.X,this.Z)+4; sun.position.copy(d).multiplyScalar(R+40); sun.castShadow=true; const c=sun.shadow.camera;
-    c.left=c.bottom=-R; c.right=c.top=R; c.near=1; c.far=R*2+90; sun.shadow.mapSize.set(4096,4096); sun.shadow.bias=-.0006; sun.shadow.normalBias=this.X>50?.12:.05; g.add(sun,sun.target);
-    g.add(new THREE.HemisphereLight(lin(t.amb),lin(t.gnd),t.ambI));
+    c.left=c.bottom=-R; c.right=c.top=R; c.near=1; c.far=R*2+90; g.add(sun,sun.target);
+    g.add(new THREE.HemisphereLight(lin(t.amb),lin(t.gnd),t.ambI*1.05));
     if(this.lamps&&t.night) for(const l of this.lamps.slice(0,6)){const p=new THREE.PointLight(lin(0xffc27a),1.6,15,1.6);p.position.set(...l);g.add(p)}
     if(!/souk|station/.test(this.id)){
       const s=this.sea=new THREE.Mesh(new THREE.PlaneGeometry(900,900),new THREE.ShaderMaterial({fog:false,uniforms:{t:{value:0},w:u(t.sea),h:u(t.hor),f:u(t.fog),s:u(t.sun),d:{value:d}},
@@ -229,6 +237,28 @@ class World{
       if(d2>1e-8){const d=Math.sqrt(d2);p.x+=dx/d*(r-d);p.z+=dz/d*(r-d)}
       else{const a=[p.x-b.x0,b.x1-p.x,p.z-b.z0,b.z1-p.z],i=a.indexOf(Math.min(...a));if(i===0)p.x=b.x0-r;if(i===1)p.x=b.x1+r;if(i===2)p.z=b.z0-r;if(i===3)p.z=b.z1+r}
     }
+  }
+  // تفاصيل أرضية بلا تصادم: شقوق وبقع وبرك وحطام وأوراق
+  dress(){
+    const M=this.m,big=this.X>50,N=big?260:170,soft=/souk/.test(this.id)||big;let k=0;
+    for(let i=0;i<N;i++){const c=this.cells[Math.floor(this.r()*this.cells.length)],p=this.pos(c),x=p.x+this.r()*.6-.3,z=p.z+this.r()*.6-.3,y=this.floor(x,z,0,0);if(y>.45)continue;const g=this.g,near=[[1,0],[-1,0],[0,1],[0,-1]].some(d=>!this.free(x+d[0],z+d[1])),a=this.r()*6.28,T=this.r();
+      const put=(geo,mat,hex,yy,rx=0,rz=0,s=1)=>M.geo(geo,new THREE.Matrix4().compose(V3(x,y+yy,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,a,rz)),V3(s,s,s)),mat,hex);
+      if(near&&T<.55){for(let j=0;j<4+this.r()*6;j++){const s=.04+this.r()*.12;M.geo(new THREE.DodecahedronGeometry(s,0),new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(j*2,j*3,j)).setPosition(x+(this.r()-.5)*1.1,y+s*.35,z+(this.r()-.5)*1.1),soft?'sand':'concrete',[0xb8ab98,0x9a8d7c,0x8a8178][j%3])}}
+      else if(near&&T<.68&&!big){for(let j=0;j<5;j++)M.geo(new THREE.BoxGeometry(1.15,.022,.14),new THREE.Matrix4().makeRotationY(a).multiply(new THREE.Matrix4().makeTranslation(0,y+.12,(j-2)*.22)).premultiply(new THREE.Matrix4().makeTranslation(x,0,z)),'wood',0xa98d6c);for(const q of[-.5,0,.5])M.geo(new THREE.BoxGeometry(.09,.1,1.02),new THREE.Matrix4().makeRotationY(a).multiply(new THREE.Matrix4().makeTranslation(q,y+.055,0)).premultiply(new THREE.Matrix4().makeTranslation(x,0,z)),'wood',0x8f7352)}
+      else if(near&&T<.8&&!big){put(new THREE.TorusGeometry(.26,.1,8,18),'plain',0x1c1c1c,.1,Math.PI/2)}
+      else if(T>.9)put(new THREE.PlaneGeometry(.21,.3).rotateX(-Math.PI/2),'plain',0xd8d2c2,.012+this.r()*.004);
+      else if(big&&T>.35){for(let j=0;j<7;j++){const h=.14+this.r()*.24,b=j*.9;M.geo(new THREE.ConeGeometry(.02,h,3),new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(this.r()*.7-.35,b,this.r()*.7-.35)).setPosition(x+Math.cos(b)*.16,y+h/2-.02,z+Math.sin(b)*.16),'plain',[0x7b7f52,0x8d8a5c,0x666f45][j%3])}}
+    }
+    // طبقات ملصقة شفافة: شقوق، زيت، غبار، برك عاكسة
+    const D=World.decals||(World.decals=World.makeDecals()),ge=[[],[],[],[]];
+    for(let i=0;i<(big?150:120);i++){const p=this.pos(this.cells[Math.floor(this.r()*this.cells.length)]),y=this.floor(p.x,p.z,0,0),t=soft?(this.r()<.75?2:0):[0,0,1,2,3,3][Math.floor(this.r()*6)],s=[2.2,1.3,3.6,1.9][t]*(.6+this.r()*.8),a=this.r()*6.28;if(y>.45||y>0&&t!==0)continue;const c=Math.cos(a)*s/2,q=Math.sin(a)*s/2;ge[t].push([p.x,y+.016+t*.003,p.z,c,q])}
+    ge.forEach((l,t)=>{if(!l.length)return;const P=[],U=[],N=[];for(const[x,y,z,c,s]of l){const v=[[-c+s,-s-c],[-c-s,-s+c],[c-s,s+c],[c+s,s-c]],uv=[[0,0],[0,1],[1,1],[1,0]];for(const i of[0,1,2,0,2,3]){P.push(x+v[i][0],y,z+v[i][1]);U.push(...uv[i]);N.push(0,1,0)}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));const m=new THREE.Mesh(g,D[t]);m.receiveShadow=true;m.renderOrder=1+t;this.group.add(m)});
+  }
+  static makeDecals(){
+    const cv=f=>{const c=document.createElement('canvas');c.width=c.height=256;f(c.getContext('2d'));return Gfx.tex(c,true)},blob=(x,n,r,a,col)=>{for(let i=0;i<n;i++){const X=128+(Math.random()-.5)*r*1.6,Y=128+(Math.random()-.5)*r*1.6,R=r*(.3+Math.random()*.5),g=x.createRadialGradient(X,Y,0,X,Y,R);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(.7,`rgba(${col},${a*.8})`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.fillRect(0,0,256,256)}};
+    const mk=(map,o)=>new THREE.MeshStandardMaterial(Object.assign({map,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,roughness:.95,envMapIntensity:.4},o));
+    return[mk(cv(x=>{x.strokeStyle='rgba(22,18,14,.8)';const br=(X,Y,a,l,w)=>{x.lineWidth=w;x.beginPath();x.moveTo(X,Y);for(let i=0;i<l;i++){a+=(Math.random()-.5)*.9;X+=Math.cos(a)*9;Y+=Math.sin(a)*9;if(X<14||Y<14||X>242||Y>242)break;x.lineTo(X,Y);if(Math.random()<.16&&w>.8)br2.push([X,Y,a+(Math.random()<.5?1:-1),l*.5,w*.6])}x.stroke()},br2=[];for(let i=0;i<4;i++)br(128,128,i*1.6+Math.random(),14,2.4);while(br2.length)br(...br2.pop())})),
+      mk(cv(x=>blob(x,7,60,.34,'16,14,12')),{roughness:.35}),mk(cv(x=>blob(x,10,72,.10,'70,54,36'))),mk(cv(x=>blob(x,9,62,.42,'26,27,27')),{roughness:.04,metalness:.1,envMapIntensity:1.5})];
   }
   makeGrid(){
     const cs=this.X>50?1:.75,nx=Math.ceil(this.X*2/cs),nz=Math.ceil(this.Z*2/cs),k=new Uint8Array(nx*nz),r=.42; this.g={cs,nx,nz,k};

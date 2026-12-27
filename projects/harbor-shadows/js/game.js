@@ -10,21 +10,22 @@ const fwd=(y,p,o=new THREE.Vector3())=>o.set(-Math.sin(y)*Math.cos(p),Math.sin(p
 
 G.boot=function(){
   const r=G.r=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true,powerPreference:'high-performance'});
-  r.outputEncoding=THREE.sRGBEncoding; r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=.95; r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap; r.shadowMap.autoUpdate=false; r.autoClear=false;
+  r.outputEncoding=THREE.sRGBEncoding; r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=.9; r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap; r.shadowMap.autoUpdate=false; r.autoClear=false;
   G.scene=new THREE.Scene(); G.cam=new THREE.PerspectiveCamera(72,1,.08,900); G.cam.rotation.order='YXZ';
-  G.vs=new THREE.Scene(); G.vc=new THREE.PerspectiveCamera(52,1,.01,10); G.vh=new THREE.HemisphereLight(0xffffff,0x444444,1); G.vd=new THREE.DirectionalLight(0xffffff,1.6); G.vd.position.set(-1,2,1.4); G.vs.add(G.vh,G.vd); G.hold=new THREE.Group(); G.vs.add(G.hold);
+  G.vs=new THREE.Scene(); G.vc=new THREE.PerspectiveCamera(52,1,.01,10); G.vh=new THREE.HemisphereLight(0xffffff,0x444444,1); G.vd=new THREE.DirectionalLight(0xffffff,1.6); G.vd.position.set(-1,2,1.4); G.vs.add(G.vh,G.vd); G.flash=new THREE.PointLight(0xffb868,0,16,1.8); G.scene.add(G.flash); G.hold=new THREE.Group(); G.vs.add(G.hold);
   FX.init(); addEventListener('resize',G.resize); G.resize();
 };
 G.resize=function(){
   const w=innerWidth,h=innerHeight,q=[.75,1.25,2][S.set.q]; G.pr=Math.min(devicePixelRatio||1,q); G.r.setPixelRatio(G.pr); G.r.setSize(w,h,false);
-  G.cam.aspect=G.vc.aspect=w/h; G.port=w<h; G.vc.fov=G.port?86:52; G.vc.updateProjectionMatrix(); G.cam.updateProjectionMatrix(); if(typeof UI!=="undefined"&&UI.frame) UI.frame();
+  G.cam.aspect=G.vc.aspect=w/h; G.port=w<h; G.vc.fov=G.port?86:52; G.vc.updateProjectionMatrix(); G.cam.updateProjectionMatrix(); Gfx.setup(); if(typeof UI!=="undefined"&&UI.frame) UI.frame();
 };
 G.loadMap=function(id){
   if(G.map&&G.map.id===id) return; if(G.map) G.map.dispose(G.scene);
-  const W=G.map=new World(id); G.scene.add(W.group); G.scene.fog=W.fog; const t=W.theme; G.vh.color=lin(t.amb); G.vh.groundColor=lin(t.gnd); G.vh.intensity=t.night?.9:1.15; G.vd.color=lin(t.sun); G.vd.intensity=t.night?1:1.9; G.r.shadowMap.needsUpdate=true;
+  const W=G.map=new World(id); G.scene.add(W.group); G.scene.fog=W.fog; const t=W.theme; G.vh.color=lin(t.amb); G.vh.groundColor=lin(t.gnd); G.vh.intensity=t.night?.45:.5; G.vd.color=lin(t.sun); G.vd.intensity=t.night?1.1:2.1; Gfx.shQ=null; Gfx.env(W);
 };
 
 // ——— المؤثرات ———
+// الظل الدائري القديم يبقى للجودة الخفيفة فقط
 const FX={
   init(){
     const spot=(st)=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);st.forEach(s=>g.addColorStop(s[0],s[1]));x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)};
@@ -45,7 +46,7 @@ const FX={
   tracer(a,b){const t=this.tr.find(t=>t.l<=0);if(!t)return;const d=tmp.copy(b).sub(a),L=d.length();if(L<2)return;t.a=a.clone();t.d=d.clone().multiplyScalar(1/L);t.L=L;t.q=0;t.l=1;t.m.position.copy(a);t.m.lookAt(a.x-t.d.x,a.y-t.d.y,a.z-t.d.z);t.m.visible=true},
   puff(p,s0,s1,life,hex,fire,vy=0){const t=this.sp.find(t=>t.l<=0)||this.sp[0];t.m.material.map=fire?t.b:t.a;t.m.material.blending=fire?THREE.AdditiveBlending:THREE.NormalBlending;t.m.material.color=lin(hex);t.m.material.rotation=rnd(6);t.m.position.copy(p);t.s0=s0;t.s1=s1;t.l=t.T=life;t.vy=vy;t.o=fire?1:.6;t.m.visible=true;t.m.scale.setScalar(s0)},
   impact(p,n){this.part(p,5,0xc9b48c,1.6,.8);this.puff(p,.12,.5,.35,0xd8c8a8,false,.4);const d=this.dc[this.di=(this.di+1)%60];d.position.copy(p).addScaledVector(n,.012);d.lookAt(tmp.copy(d.position).add(n));d.visible=true},
-  boom(p){for(let i=0;i<4;i++)this.puff(tmp2.set(p.x+rnd(-.8,.8),p.y+rnd(.2,1.3),p.z+rnd(-.8,.8)),1.4,5,.38,0xffffff,true);for(let i=0;i<6;i++)this.puff(tmp2.set(p.x+rnd(-1.3,1.3),p.y+rnd(.2,1.4),p.z+rnd(-1.3,1.3)),1.2,4.6,1.6,0x4a4038,false,1);this.part(p,34,0xffa04a,8,3);Snd.boom(p);const d=Math.hypot(p.x-G.cam.position.x,p.z-G.cam.position.z);G.shake=Math.min(1,(G.shake||0)+Math.max(0,1-d/22))},
+  boom(p){G.flash.position.set(p.x,p.y+1,p.z);G.flash.intensity=14;for(let i=0;i<4;i++)this.puff(tmp2.set(p.x+rnd(-.8,.8),p.y+rnd(.2,1.3),p.z+rnd(-.8,.8)),1.4,5,.38,0xffffff,true);for(let i=0;i<6;i++)this.puff(tmp2.set(p.x+rnd(-1.3,1.3),p.y+rnd(.2,1.4),p.z+rnd(-1.3,1.3)),1.2,4.6,1.6,0x4a4038,false,1);this.part(p,34,0xffa04a,8,3);Snd.boom(p);const d=Math.hypot(p.x-G.cam.position.x,p.z-G.cam.position.z);G.shake=Math.min(1,(G.shake||0)+Math.max(0,1-d/22))},
   update(dt){
     for(const t of this.tr)if(t.l>0){t.q+=dt*230;const e=Math.min(t.q+9,t.L);t.m.position.copy(t.a).addScaledVector(t.d,Math.min(t.q,t.L));t.m.scale.z=Math.max(.01,e-t.q);if(t.q>=t.L){t.l=0;t.m.visible=false}}
     for(const t of this.sp)if(t.l>0){t.l-=dt;const k=1-Math.max(0,t.l)/t.T;t.m.scale.setScalar(lerp(t.s0,t.s1,Math.sqrt(k)));t.m.material.opacity=t.o*(1-k);t.m.position.y+=t.vy*dt;if(t.l<=0)t.m.visible=false}
@@ -69,15 +70,15 @@ function newActor(o){
   const a=Object.assign({pos:V3(0,0,0),vel:V3(0,0,0),yaw:0,pitch:0,hp:100,max:100,alive:false,k:0,d:0,score:0,streak:0,crouch:false,armor:0,shotAt:-9,hurtAt:-9,seen:-9,spd:0},o);
   if(!a.me){
     a.gun={id:a.gunId,att:a.att||{},st:gunStats(a.gunId,a.att||{})}; a.ammo=a.gun.st.mag;
-    a.m=buildSoldier(a.look,a.gunId,a.att||{},a.camo||0x3b4448); a.m.root.traverse(q=>{if(q.isMesh)q.receiveShadow=true}); a.root=a.m.root; if(a.scale)a.root.scale.setScalar(a.scale);
+    a.m=buildSoldier(a.look,a.gunId,a.att||{},a.camo||0x3b4448); a.m.root.traverse(q=>{if(q.isMesh)q.receiveShadow=q.castShadow=true}); a.root=a.m.root; if(a.scale)a.root.scale.setScalar(a.scale);
     a.sh=new THREE.Mesh(FX.shG,FX.shM); a.sh.position.y=.03; G.scene.add(a.root,a.sh); a.root.visible=a.sh.visible=false;
     a.mk=marker(a.team===0?'v':'!',a.team===0?'#6fd0d8':'#ff5a3c',.032); G.scene.add(a.mk); a.mk.visible=false;
-    a.fl=new THREE.Sprite(new THREE.SpriteMaterial({map:FX.flT,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false})); a.fl.visible=false; a.fl.scale.setScalar(.6); a.root.add(a.fl);
+    a.fl=new THREE.Sprite(new THREE.SpriteMaterial({map:FX.flT,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false})); a.fl.visible=false; a.fl.scale.setScalar(.6); if(a.m.real){a.m.muzzle.obj.add(a.fl);a.fl.position.set(0,.056,a.m.muzzle.muzzle-.04)}else a.root.add(a.fl);
     a.ai={path:[],i:0,re:0,tgt:null,see:0,next:0,burst:0,str:1,strT:0,err:1};
   }
   G.actors.push(a); return a;
 }
-function removeActor(a){G.scene.remove(a.root,a.sh,a.mk);const i=G.actors.indexOf(a);if(i>=0)G.actors.splice(i,1)}
+function removeActor(a){if(a.m.real)Sol.free(a.m);G.scene.remove(a.root,a.sh,a.mk);const i=G.actors.indexOf(a);if(i>=0)G.actors.splice(i,1)}
 function spawnPos(a){
   const W=G.map; let best=null,bs=-1e9; const foes=G.actors.filter(b=>b.alive&&b!==a&&enemyOf(a,b));
   for(let i=0;i<22;i++){const p=W.rand();let s=rnd(6),d=60;for(const f of foes){const e=Math.hypot(f.pos.x-p.x,f.pos.z-p.z);if(e<d)d=e}
@@ -89,7 +90,7 @@ function spawn(a,p){
   p=p||spawnPos(a); a.pos.set(p.x,G.map.floor(p.x,p.z,0),p.z); a.vel.set(0,0,0); a.hp=a.max; a.alive=true; a.streak=0; a.safe=G.time+1.6; a.dead=0; a.shield=0; a.crouch=false;
   a.yaw=Math.atan2(p.x,p.z); // نحو المركز
   if(a.me){G.look.yaw=a.yaw;G.look.pitch=0;a.slots.forEach(g=>{if(g){g.ammo=g.st.mag;g.res=g.st.res}});a.nades=2;a.rel=0;a.eye=EYE;setSlot(a.slots[0]?0:1,true);UI.respawn(null)}
-  else{a.ammo=a.gun.st.mag;a.root.visible=a.sh.visible=true;a.root.rotation.set(0,a.yaw,0);a.ai.path=[];a.ai.tgt=null;a.ai.re=0;a.ai.see=0}
+  else{a.ammo=a.gun.st.mag;a.root.visible=true;a.sh.visible=S.set.q===0;a.root.rotation.set(0,a.yaw,0);a.ai.path=[];a.ai.tgt=null;a.ai.re=0;a.ai.see=0}
 }
 function damage(t,dmg,by,o={}){
   if(!t.alive||G.state!=='play'||G.time<t.safe) return; if(by&&by!==t&&!enemyOf(by,t)) return;
@@ -152,7 +153,7 @@ function playerFire(cont){
   const f=fwd(G.look.yaw,G.look.pitch),r=tmp2.set(Math.cos(G.look.yaw),0,-Math.sin(G.look.yaw)),from=cam.clone().addScaledVector(f,.7).addScaledVector(r,.14*(1-k)).add(V3(0,-.1,0));
   for(let i=0;i<(s.pel||1);i++) fireRay(m,cam,spreadDir(G.look.yaw,G.look.pitch,sp),s,(m.dmgK||1)*(g.mul||1),i<3?from:null);
   const rc=s.rec*(m.crouch?.8:1)*(k>.5?.85:1); G.look.pitch=Math.min(1.5,G.look.pitch+rc); G.look.yaw+=rnd(-.4,.4)*rc; m.kickP=(m.kickP||0)+rc*.5; m.kick=Math.min(1.4,(m.kick||0)+.55+s.rec*8);
-  FX.vf.visible=!s.sil; FX.vf.scale.setScalar(rnd(.16,.26)); FX.vf.material.rotation=rnd(6); m.flT=.045; Snd.shot(s.id,s.sil); UI.gun(); if(g.ammo<=0) setTimeout(reload,220);
+  FX.vf.visible=!s.sil; FX.vf.scale.setScalar(rnd(.16,.26)); FX.vf.material.rotation=rnd(6); m.flT=.045; if(!s.sil){G.flash.position.copy(from);G.flash.intensity=4} Snd.shot(s.id,s.sil); UI.gun(); if(g.ammo<=0) setTimeout(reload,220);
 }
 // ——— القنابل والدعم ———
 G.nades=[];
@@ -233,8 +234,8 @@ function goalFor(a){
 }
 function updBot(a,dt){
   const W=G.map,q=a.ai,D=DIFF[S.diff],mate=a.team===0;
-  if(!a.alive){const t=G.time-a.dead;if(t<.5){const k=t/.5;a.root.rotation.x=k*k*1.5;a.root.rotation.z=a.fallY*k;a.root.position.y=a.pos.y+.12*k}else if(t>2)a.root.position.y-=dt*.5;if(t>3)a.root.visible=false;
-    if(['tdm','dom','ffa'].includes(G.mode)){if(G.time>a.resp)spawn(a)}else if(t>3.2)removeActor(a);return}
+  if(!a.alive){const t=G.time-a.dead;if(a.m.real){a.root.position.copy(a.pos);if(t>3.6)a.root.position.y-=(t-3.6)*.6;if(t<2.8)poseSoldier(a.m,0,0,false,dt,false,{dead:true,back:a.fallY>0})}else if(t<.5){const k=t/.5;a.root.rotation.x=k*k*1.5;a.root.rotation.z=a.fallY*k;a.root.position.y=a.pos.y+.12*k}else if(t>2)a.root.position.y-=dt*.5;if(t>(a.m.real?4.4:3))a.root.visible=false;
+    if(['tdm','dom','ffa'].includes(G.mode)){if(G.time>Math.max(a.resp,a.dead+4))spawn(a)}else if(t>4.5)removeActor(a);return}
   const mel=a.look.bot;
   // اختيار الهدف
   if(G.time>q.next){q.next=G.time+rnd(.18,.34);let b=null,bd=1e9;const e=eyeOf(a),fx=-Math.sin(a.yaw),fz=-Math.cos(a.yaw);
@@ -257,7 +258,7 @@ function updBot(a,dt){
       a.next=G.time+60/s.rpm*(s.auto?1:1.5);a.ammo--;q.burst++;if(q.burst>(s.auto?rnd(4,9):2)){q.burst=0;q.pause=G.time+rnd(.25,.75)}if(a.ammo<=0)a.relT=s.rel;
       a.shotAt=a.seen=G.time;const er=D.err*q.err*(mate?1.1:1)*(1+Math.min(1,(t.spd||0)/6)*.7)*(s.pel?.8:s.rpm<60?.4:1),dir=spreadDir(wy,Math.atan2(c.y-e.y,d),er),mz=V3(e.x+dir.x*.9+rx*.09,e.y-.32+dir.y,e.z+dir.z*.9+rz*.09);
       for(let i=0;i<(s.pel||1);i++)fireRay(a,e,i?spreadDir(wy,Math.atan2(c.y-e.y,d),er+.03):dir,s,(t.me?D.dmg*(G.mode==='br'?.75:1):G.mode==='br'?.3:mate?.5:.55)*(s.rpm<60?.6:1),i?null:mz);
-      a.fl.position.set(.09,(a.crouch?.95:1.32),-.34+a.m.muzzle.muzzle);a.fl.visible=true;a.fl.material.rotation=rnd(6);a.flT=.05;Snd.shot(s.id,false,a.pos);
+      a.fl.visible=true;if(a.pos.distanceTo(G.cam.position)<25){G.flash.position.copy(mz);G.flash.intensity=3}a.fl.material.rotation=rnd(6);a.flT=.05;Snd.shot(s.id,false,a.pos);
     }
     if(!mate&&d>8&&d<24&&Math.random()<dt*.025*(S.diff+.5)) throwNade(a,V3(dx/d,.35,dz/d).normalize(),d*.62);
   }else{
@@ -273,7 +274,7 @@ function updBot(a,dt){
   }else a.spd=lerp(a.spd,0,Math.min(1,dt*10));
   if(G.mode!=='br'&&!mel&&G.time-a.hurtAt>5)a.hp=Math.min(a.max,a.hp+dt*30);
   if(a.flT>0){a.flT-=dt;if(a.flT<=0)a.fl.visible=false}
-  a.pos.y=lerp(a.pos.y,W.floor(a.pos.x,a.pos.z,a.pos.y,.1),Math.min(1,dt*14));a.root.position.copy(a.pos);a.root.rotation.set(0,a.yaw,0);a.sh.position.set(a.pos.x,a.pos.y+.035,a.pos.z);poseSoldier(a.m,a.spd,a.pitch+(q.lunge?-.5:0),a.crouch,dt);
+  a.pos.y=lerp(a.pos.y,W.floor(a.pos.x,a.pos.z,a.pos.y,.1),Math.min(1,dt*14));a.root.position.copy(a.pos);a.root.rotation.set(0,a.yaw,0);a.sh.position.set(a.pos.x,a.pos.y+.035,a.pos.z);poseSoldier(a.m,a.spd,a.pitch+(q.lunge?-.5:0),a.crouch,dt,false,{aim:!!vis,reload:a.relT>0});
   const show=enemyOf(a,G.me)?(G.time<(G.pulse||0)||G.time<(G.radar||0)&&G.time-a.seen<1.5):true;a.mk.visible=show;if(show)a.mk.position.set(a.pos.x,a.pos.y+(a.crouch?1.6:2.15)*(a.scale||1),a.pos.z);
 }
 function updDrone(dt){const d=G.drone;if(!d)return;const m=G.me,t=G.time;if(t>d.end||!m.alive){G.scene.remove(d.o);G.drone=null;return}
@@ -287,8 +288,8 @@ function startMatch(){
   Object.assign(G,{mode,state:'play',t:0,time:G.time+10,limit:M.time,sc:[0,0],radar:0,pulse:0,killer:null,glide:false,paused:false,shake:0,wave:0,zone:null,pts:[],ended:false});
   const cam=id=>CAMOS[S.camo[id]||0].c, slot=(id,att)=>({id,att,st:gunStats(id,att),camo:cam(id),ammo:0,res:0}), br=mode==='br';
   const me=G.me=newActor({me:true,team:0,name:S.name||'القائد',slots:[br?null:slot(S.gun,attOf(S.gun)),slot(S.sec,attOf(S.sec))],have:[],slot:0,slide:0,swap:0,rel:0});
-  const names=NAMES.slice().sort(()=>Math.random()-.5),op=()=>pick(OPERATORS),E=t=>{const o=Object.assign({},op());o.scarf=t===0?0x4fb3bf:0xd8402a;if(t)o.vest=pick([0x3a2a28,0x4a2a22,0x2e2624]);return o};
-  const bot=t=>newActor({team:t,name:names.pop()||'مقاتل',look:E(t),gunId:pick(['saqr','saqr','zair','hubub','wamid','wamid','nahl','sayl','nab','raad','mada']),att:{sight:pick(['none','dot'])},camo:pick(CAMOS).c});
+  const names=NAMES.slice().sort(()=>Math.random()-.5),op=()=>pick(OPERATORS),E=t=>{const o=Object.assign({},op());o.scarf=t===0?0x4fb3bf:0xd8402a;if(t)o.vest=pick([0x2a2826,0x33302b,0x262a2b]);if(t){o.camo=pick([[0x4a463c,0x2c2a26,0x6a6250,0x1e1d1b],[0x3a3d3e,0x232627,0x565a5a,0x181a1b]]);o.scarf=0x5a1f18}else{o.camo=[0x7c7a5e,0x4e5440,0x9b9270,0x35392c];o.scarf=0x2f6670;o.vest=pick([0x565741,0x4b5344,0x66604a])}return o};
+  const bot=t=>newActor({team:t,name:names.pop()||'مقاتل',look:E(t),gunId:pick(['saqr','saqr','zair','hubub','wamid','wamid','nahl','sayl','nab','raad','mada']),att:{sight:pick(['none','dot'])},camo:pick(CAMOS.slice(0,3)).c});
   if(mode==='tdm'||mode==='dom'){for(let i=0;i<4;i++)bot(0);for(let i=0;i<5;i++)bot(1)} if(mode==='ffa')for(let i=1;i<8;i++)bot(i); if(br)for(let i=1;i<=24;i++)bot(i);
   if(mode==='dom') G.pts=G.map.points.map((p,i)=>{const n='أبج'[i],g=new THREE.Mesh(new THREE.RingGeometry(3.3,3.6,40).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xf0e3c8,transparent:true,opacity:.85,depthWrite:false}));g.position.set(p.x,G.map.floor(p.x,p.z,0)+.05,p.z);const o={x:p.x,z:p.z,n,own:-1,pr:0,ring:g,mk:{}};for(const[k,c]of[[-1,'#f0e3c8'],[0,'#6fd0d8'],[1,'#ff6a4a']]){const s=marker(n,c,.055);s.position.set(p.x,2.7,p.z);G.scene.add(s);o.mk[k]=s}G.scene.add(g);return o});
   if(br) setupBR(); else for(const a of G.actors)spawn(a);
@@ -355,12 +356,12 @@ G.lobby=function(){
   clearMatch(); G.loadMap('harbor'); G.state='lobby'; G.hold.visible=true; G.hold.rotation.set(0,0,0); G.showOp(); G.map.group.updateMatrixWorld(); UI.lobby();
 };
 G.showOp=function(){
-  if(G.op3)G.scene.remove(G.op3.root);const o=OPERATORS.find(o=>o.id===S.op),m=G.op3=buildSoldier(o,S.gun,attOf(S.gun),CAMOS[S.camo[S.gun]||0].c),L=G.map.lobby;m.root.position.set(L[0],0,L[2]);m.root.rotation.y=Math.PI+.42;m.root.traverse(q=>{if(q.isMesh){q.castShadow=q.receiveShadow=true}});G.scene.add(m.root);G.r.shadowMap.needsUpdate=true;
+  if(G.op3){G.scene.remove(G.op3.root);if(G.op3.real)Sol.free(G.op3)}const o=OPERATORS.find(o=>o.id===S.op),m=G.op3=buildSoldier(o,S.gun,attOf(S.gun),CAMOS[S.camo[S.gun]||0].c),L=G.map.lobby;m.root.position.set(L[0],0,L[2]);m.root.rotation.y=Math.PI+.42;m.root.traverse(q=>{if(q.isMesh){q.castShadow=q.receiveShadow=true}});G.scene.add(m.root);
   if(!G.fill){G.fill=new THREE.DirectionalLight(lin(0xffd9b8),1.1);G.fill.position.set(-20,8,30);G.scene.add(G.fill,G.fill.target);G.fill.target.position.set(-29,1,17)}
 };
 G.showGun=function(id){if(G.view)G.hold.remove(G.view.obj);G.view=buildGun(id,attOf(id),CAMOS[S.camo[id]||0].c);const g=G.view.obj;g.position.set(0,-.03,SECONDARY.includes(id)?.03:.09);G.hold.add(g)};
 function lobbyFrame(dt){
-  const L=G.map.lobby,t=G.time,gun=UI.tab==='gun',c=G.cam,P=G.port; G.op3.root.visible=!gun; poseSoldier(G.op3,0,-.12,false,dt); G.op3.head.rotation.y=Math.sin(t*.35)*.22;
+  const L=G.map.lobby,t=G.time,gun=UI.tab==='gun',c=G.cam,P=G.port; G.op3.root.visible=!gun; poseSoldier(G.op3,0,-.12,false,dt,false,{}); if(G.op3.head)G.op3.head.rotation.y=Math.sin(t*.35)*.22;
   c.position.set(L[0]+.55+Math.sin(t*.2)*.1,1.42,L[2]+(P?4.3:3.5)); c.rotation.set(-.075,.12+Math.sin(t*.2)*.02,0); setFov(P?46:42,dt,1);
   const w=innerWidth,h=innerHeight; const ox=P?0:w*.235,oy=P?h*.24:0; c.setViewOffset(w,h,ox,oy,w,h);
   G.hold.visible=gun; if(gun){const z=G.view&&S.gun?1:1;G.vc.setViewOffset(w,h,ox,oy,w,h);G.hold.position.set(0,.0,P?-1.35:-1.12);G.hold.rotation.set(.12,Math.PI/2+.35+Math.sin(t*.45)*.5,0)}
@@ -370,7 +371,7 @@ let last=0,acc=0,cnt=0,bad=0;
 G.frame=function(now){
   requestAnimationFrame(G.frame); const raw=Math.min(.25,(now-last)/1000||0); last=now; let dt=Math.min(.05,raw);
   if(G.state==='boot') return;
-  acc+=raw;cnt++;if(acc>2){const f=cnt/acc;G.fps=f;acc=cnt=0;if(G.state==='play'&&!G.paused&&f<34&&G.pr>.65&&++bad>1){G.pr*=.82;G.r.setPixelRatio(G.pr);bad=0}}
+  acc+=raw;cnt++;if(acc>2){const f=cnt/acc;G.fps=f;acc=cnt=0;if(G.state==='play'&&!G.paused&&f<34&&G.pr>.65&&++bad>1){G.pr*=.82;G.r.setPixelRatio(G.pr);Gfx.setup();bad=0}}
   if(G.paused) dt=0; G.time+=dt;
   if(G.state==='lobby') lobbyFrame(dt);
   else{ if(G.cam.view&&G.cam.view.enabled){G.cam.clearViewOffset();G.vc.clearViewOffset()}
@@ -378,5 +379,5 @@ G.frame=function(now){
     if(dt>0){pollKeys(dt);if(G.state==='play'){updPlayer(dt);updMode(dt)}for(const a of G.actors.slice())if(!a.me&&(G.state==='play'||!a.alive))updBot(a,dt);updNades(dt);updDrone(dt);for(let i=Q.length-1;i>=0;i--)if(G.time>=Q[i].t){const f=Q[i].f;Q.splice(i,1);f()}UI.hud(dt)} }
   if(G.state==='lobby'&&G.fill)G.fill.visible=true;
   FX.update(dt); if(G.map.sea)G.map.sea.material.uniforms.t.value=G.time; G.map.dome.position.copy(G.cam.position);
-  G.r.clear(); G.r.render(G.scene,G.cam); G.r.clearDepth(); if(G.hold.visible) G.r.render(G.vs,G.vc);
+  G.flash.intensity=Math.max(0,G.flash.intensity-raw*60); Gfx.render();
 };
