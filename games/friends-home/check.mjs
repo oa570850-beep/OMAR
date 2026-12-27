@@ -10,7 +10,7 @@ for (const f of files) {
 try { new vm.Script(files.map(f => read(f)).join('\n;')); } catch (e) { bad.push('الملفات معًا: ' + e.message); } // يلتقط كل اسم مكرر، ومنها ما بعد الفاصلة
 for (const m of html.slice(html.indexOf('<body')).matchAll(/>([^<>]*)<|(?:aria-label|placeholder)="([^"]*)"/g)) add((m[1] || m[2] || '').trim());
 const code = f => read(f).replace(/(^|\s)\/\/.*$/gm, '');
-for (const f of ['home.js', 'jump.js', 'online.js', 'levels.js', 'maps.js', 'settings.js', 'pals.js', 'visit.js', 'account.js']) {
+for (const f of ['home.js', 'jump.js', 'online.js', 'levels.js', 'maps.js', 'settings.js', 'pals.js', 'visit.js', 'account.js', 'duo.js', 'chat.js']) {
   let s = code(f); const fem = new Set([...s.matchAll(/_g\((?:[^()']|\([^()]*\))*?'[^']*', '([^']*)'/g)].map(m => m[1]));
   for (const [, q] of s.matchAll(/'([^'\n]*)'/g)) if (!fem.has(q)) add(q);
   s = s.replace(/_g\((?:[^()']|\([^()]*\))*?'[^']*', '[^']*'/g, '').replace(/_\('[^']*'/g, '');

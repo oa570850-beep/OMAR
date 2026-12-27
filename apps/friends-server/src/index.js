@@ -6,7 +6,7 @@ import { account } from './account.js';
 import { site } from './site.js';
 export { Login, Account } from './account.js';
 import privacy from '../../friends-home/store/privacy.html'; // صفحة الخصوصية المطلوبة في المتجرين: <العنوان>/privacy
-export const RULES = { version: 1, levels: 600, perMap: 60, count: 3.5, fillWait: 15, silent: 20, pals: 30, keepDays: 180, maxMsg: 256, maxRate: 40 }; // ثوانٍ
+export const RULES = { version: 1, levels: 600, perMap: 60, count: 3.5, fillWait: 15, silent: 20, pals: 30, keepDays: 180, maxMsg: 256, maxRate: 40, emotes: 8, acts: 6 }; // ثوانٍ
 // مدة السباق، المعادلة نفسها في levels.js، وcheck.mjs يقارنهما
 export const raceTime = n => { const i = n - 1, w = Math.floor(i / RULES.perMap), k = i % RULES.perMap; return Math.round(45 + (120 + k * 8 + w * 15) * .12); };
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*' } });
@@ -145,7 +145,11 @@ export class Room extends DurableObject {
 // لاعب واحد وقائمة أصدقائه. الاتصال من نوع hibernation فلا يستهلك شيئًا وهو ساكن
 const ANIMAL = a => typeof a === 'string' && /^[a-z]{2,12}$/.test(a) ? a : 'panda', CODE = c => typeof c === 'string' && /^[1-9]\d{7}$/.test(c);
 const hash = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
+// يُخفي الخادم أرقام الهواتف والروابط والعناوين من الرسائل قبل وصولها، حماية للأطفال
+export const mask = s => s.replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2060-\u2069]/g, ' ').replace(/\S+@\S+/g, '•••').replace(/(?:https?:\/\/|www\.)\S+|\b[\w-]+\.(?:com|net|org|me|io|gg|app|dev|tv|co|ly|link|xyz|info)\b\S*/gi, '•••').replace(/\p{Nd}(?:[\s().+_-]*\p{Nd}){6,}/gu, '•••').trim().slice(0, 160);
+const VOX = 400000, SOUND = /^audio\/(mp4|webm|ogg|aac)$/, B64 = /^[A-Za-z0-9+/]+=*$/;
 export class Pal extends DurableObject {
+  voxAt = 0;
   d = null; rate = [0, 0]; // d: {c, k, a, list, asks: [{c, a}], s: {رمز الصديق: عدد السباقات معًا}}
   constructor(ctx, env) { super(ctx, env); ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('hi', 'ok')); ctx.blockConcurrencyWhile(async () => { this.d = await ctx.storage.get('d') || null; }); }
   pal(c) { return this.env.PAL.get(this.env.PAL.idFromName(c)); }
@@ -175,9 +179,12 @@ export class Pal extends DurableObject {
   }
   async dropped(c) { if (!this.d) return; this.d.list = this.d.list.filter(x => x !== c); this.d.asks = this.d.asks.filter(x => x.c !== c); delete this.d.s[c]; await this.save(); this.send({ t: 'bye', c }); }
   async invited(c, a, r, k) { if (!this.d?.list.includes(c) || !this.live().length) return false; this.send({ t: 'inv', c, a, r, k }); return true; }
+  // رسالة من صديق: تُمرَّر ولا تُحفظ. الكتابة والصوت يعملان ما لم يوقفهما أحد الطرفين (d.chat)
+  async said(c, o) { if (!this.d?.list.includes(c)) return 'gone'; if (!this.live().length) return 'away'; if ((o.t === 'vox' || o.k === 't') && !this.d.chat) return 'off'; this.send({ ...o, c }); return ''; }
   async webSocketMessage(ws, data) {
-    const d = this.d, now = Date.now(); if (!d || typeof data !== 'string' || data.length > RULES.maxMsg) return;
+    const d = this.d, now = Date.now(); if (!d || typeof data !== 'string' || data.length > (data.startsWith('{"t":"vox"') ? VOX + 200 : 700)) return;
     if (now - this.rate[0] > 10000) this.rate = [now, 0]; if (++this.rate[1] > 30) return; let m; try { m = JSON.parse(data); } catch { return; } const say = o => { try { ws.send(JSON.stringify(o)); } catch { } }, c = m?.c;
+    if (m?.t === 'me' && typeof m.chat === 'boolean' && !!d.chat !== m.chat) { d.chat = m.chat; await this.save(); }
     if (m?.t === 'me' && ANIMAL(m.a) !== d.a) { d.a = ANIMAL(m.a); await this.save(); await this.tell(true); }
     if (m?.t === 'wipe') return this.wipe();
     if (!CODE(c)) return;
@@ -185,6 +192,11 @@ export class Pal extends DurableObject {
       if (c === d.c) return say({ t: 'err', why: 'self' }); if (d.list.length >= RULES.pals) return say({ t: 'err', why: 'many' });
       const r = await this.pal(c).asked(d.c, d.a); if (!r) return say({ t: 'err', why: 'none' });
       if (!d.list.includes(c)) d.list.push(c); d.asks = d.asks.filter(x => x.c !== c); await this.save(); this.send(this.pack(c, r)); if (!r.ok) say({ t: 'sent' });
+    }
+    if ((m.t === 'say' || m.t === 'vox') && Number.isInteger(m.n)) {
+      let o = null; if (m.t === 'vox') { if (now - this.voxAt > 1500 && SOUND.test(m.m) && typeof m.d === 'string' && m.d.length <= VOX && B64.test(m.d)) { this.voxAt = now; o = { t: 'vox', m: m.m, d: m.d }; } }
+      else if (m.k === 't' && typeof m.x === 'string') { const x = mask(m.x); if (x) o = { t: 'say', k: 't', x }; } else if ((m.k === 'e' || m.k === 'a') && Number.isInteger(m.x) && m.x >= 0 && m.x < (m.k === 'e' ? RULES.emotes : RULES.acts)) o = { t: 'say', k: m.k, x: m.x };
+      const why = !o ? 'bad' : !d.list.includes(c) ? 'gone' : (o.t === 'vox' || o.k === 't') && !d.chat ? 'mine' : await this.pal(c).said(d.c, o); say({ t: 'said', c, n: m.n, why, ...(o?.k === 't' ? { x: o.x } : {}) });
     }
     if (m.t === 'del') { await this.dropped(c); await this.pal(c).dropped(d.c); }
     if (m.t === 'inv' && d.list.includes(c) && /^\d{5}$/.test(m.r) && !await this.pal(c).invited(d.c, d.a, m.r, ['home', 'ask'].includes(m.k) ? m.k : 'race')) say({ t: 'err', why: 'away' });
@@ -211,7 +223,7 @@ export class House extends DurableObject {
   }
   hear(i, p, data) {
     if (this.seats[i] !== p || typeof data !== 'string' || data.length > RULES.maxMsg) return; const now = Date.now(); if (now - p.at > 1000) { p.at = now; p.n = 0; } if (++p.n > 12) return; p.seen = now; let m; try { m = JSON.parse(data); } catch { return; }
-    if (m?.t === 'at') { p.x = pct(m.x); p.y = pct(m.y); this.all({ t: 'at', i, x: p.x, y: p.y }, i); } else if (m?.t === 'e' && Number.isInteger(m.k) && m.k >= 0 && m.k < 5) this.all({ t: 'e', i, k: m.k }, i); else if (m?.t === 'b') { this.ball = [pct(m.x), pct(m.y)]; this.all({ t: 'b', x: this.ball[0], y: this.ball[1] }, i); }
+    if (m?.t === 'at') { p.x = pct(m.x); p.y = pct(m.y); this.all({ t: 'at', i, x: p.x, y: p.y }, i); } else if (m?.t === 'e' && Number.isInteger(m.k) && m.k >= 0 && m.k < RULES.emotes) this.all({ t: 'e', i, k: m.k }, i); else if (m?.t === 'act' && Number.isInteger(m.k) && m.k >= 0 && m.k < RULES.acts && m.to !== i && this.seats[m.to]) this.all({ t: 'act', i, k: m.k, to: m.to }); else if (m?.t === 'b') { this.ball = [pct(m.x), pct(m.y)]; this.all({ t: 'b', x: this.ball[0], y: this.ball[1] }, i); }
   }
   leave(i, p) {
     if (this.seats[i] !== p) return; this.seats[i] = null; try { p.ws.close(); } catch { }

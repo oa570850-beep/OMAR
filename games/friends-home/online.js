@@ -3,7 +3,7 @@
 const HOST = '';
 // صفحة Claude لا تصل إلى خوادم خارجية، ففيها تُستعمل قناة room دائمًا
 const SERVER = window.GAME_SERVER ?? (window.claude ? '' : HOST);
-// لا أسماء مكتوبة ولا دردشة: كل لاعب يظهر باسم حيوانه، حفاظًا على الأطفال
+// لا أسماء مكتوبة ولا دردشة في الغرف (المحادثة بين الأصدقاء وحدهم، chat.js): كل لاعب يظهر باسم حيوانه، حفاظًا على الأطفال
 const COLS = ['#ff5d73', '#35b6f0', '#5cc46a', '#9b6bff'], RACE = { wait: 3.5, fill: 15, cut: 0 }; // cut يقصّر السباق في التجارب
 const online = { ok: false, room: null }; // room في صفحة Claude: قناة بين كل من يفتح الصفحة الآن
 if (SERVER) online.ok = true; else window.claude?.use?.('room').then(r => { if (r) { online.room = r; online.ok = true; if (typeof palStart === 'function') { palStart(); if (ns?.view === 'pals') showPals(); } r.onConnection?.(() => { }, () => { online.ok = false; }); } }).catch(() => { });

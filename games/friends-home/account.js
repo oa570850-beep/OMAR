@@ -2,7 +2,7 @@
 // يحتاج إلى الخادم (HOST في online.js). لا يُطلب اسم اللاعب ولا بريده، ويُحفظ في الخادم التقدّم وحده
 // acc: {p: الطريقة، tok: مفتاح الدخول، rev: رقم آخر نسخة، at: وقتها، code: رمز الاسترجاع، dirty: تغيّر لم يُرفع بعد}
 const ACC_KEY = 'friends-home-acc', ACC_NAME = { google: 'Google', apple: 'Apple', facebook: 'Facebook' };
-let acc = null, accView = '', accT = 0, accWays = null, accCloud = null, accGo = null, accQ = null, accBusy = false;
+let acc = null, accView = '', accT = 0, accWays = null, accCloud = null, accBusy = false;
 try { acc = JSON.parse(localStorage.getItem(ACC_KEY)); if (!acc?.tok) acc = null; } catch { }
 const accKeep = () => { try { if (acc) localStorage.setItem(ACC_KEY, JSON.stringify(acc)); else localStorage.removeItem(ACC_KEY); } catch { } };
 const accApi = async (path, { method = 'GET', body, tok = acc?.tok } = {}) => {
@@ -55,7 +55,6 @@ function drawAcc() {
   const V = {
     off: () => `<p>${_('اربط اللعبة بحسابك، فيعود كل شيء إذا حذفتها أو غيّرت هاتفك.')}</p>${SERVER ? '' : `<p class="note">${_('الربط لم يُشغَّل بعد في هذه النسخة.')}</p>`}`
       + Object.keys(ACC_NAME).filter(k => !SERVER || accWays?.includes(k)).map(k => accB(k, `${LOGO[k]}<b>${_('المتابعة بحساب {0}', ACC_NAME[k])}</b>`)).join('') + accB('make', `${LOGO.code}<b>${_('رمز استرجاع بلا حساب')}</b>`) + accB('have', `${setIc('again')}<b>${_('عندي رمز استرجاع')}</b>`),
-    gate: () => `<h3>${_('سؤال للأهل')}</h3><p>${_('الربط يحتاج إلى شخص كبير. كم {0} × {1}؟', num(accQ[0]), num(accQ[1]))}</p><div class="nJoin"><input id="aIn" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="${_('الجواب')}"><button class="btn" data-a="gate">${_('تابع')}</button></div>` + accB('back', _('رجوع'), 'btn'),
     wait: () => `<p>${_('أكمل الدخول في المتصفح، ثم ارجع إلى اللعبة.')}</p>` + accB('back', _('رجوع'), 'btn'),
     have: () => `<p>${_('اكتب رمز الاسترجاع:')}</p><input id="aIn" class="aCode" maxlength="24" autocapitalize="characters" autocomplete="off" placeholder="XXXX-XXXX-XXXX-XXXX" aria-label="${_('عندي رمز استرجاع')}">` + accB('use', _('أعد تقدّمي'), 'big') + accB('back', _('رجوع'), 'btn'),
     pick: () => `<h3>${_('وجدنا تقدّمين. أيهما تريد؟')}</h3><p>${_('الآخر سيُحذف.')}</p><button class="sRow aPick" data-a="cloud"><b>${_('المحفوظ في الحساب')}</b><span>${sizeOf(accCloud.data)}</span></button><button class="sRow aPick" data-a="mine"><b>${_('الذي على هذا الجهاز')}</b><span>${sizeOf(save)}</span></button>`,
@@ -76,8 +75,7 @@ $('aX').onclick = () => { sfx.pop(); $('acc').hidden = true; if (view === 'home'
 $('aBody').onclick = async e => {
   const b = e.target.closest('button'); if (!b) return; const k = b.dataset.a; audio(); sfx.pop();
   if (k === 'back') { accView = acc ? 'on' : 'off'; return drawAcc(); }
-  if (ACC_NAME[k] || k === 'make' || k === 'have') { if (!SERVER) return toast(_('الربط لم يُشغَّل بعد في هذه النسخة.')); if (k === 'have') { accView = 'have'; return drawAcc(); } accGo = k; accQ = [int(rnd(6, 9), 6, 9), int(rnd(12, 19), 12, 19)]; accView = 'gate'; return drawAcc(); }
-  if (k === 'gate') { if (+digits($('aIn').value) !== accQ[0] * accQ[1]) { toast(_('الجواب غير صحيح.')); accView = 'off'; return drawAcc(); } if (accGo !== 'make') return accLogin(accGo); const code = newCode(); try { const r = await accApi('code', { method: 'POST', tok: '', body: { code, make: true } }); return accLinked('code', r.tok, code); } catch (e) { return accFail(e); } }
+  if (ACC_NAME[k] || k === 'make' || k === 'have') { if (!SERVER) return toast(_('الربط لم يُشغَّل بعد في هذه النسخة.')); if (k === 'have') { accView = 'have'; return drawAcc(); } if (k !== 'make') return accLogin(k); const code = newCode(); try { const r = await accApi('code', { method: 'POST', tok: '', body: { code, make: true } }); return accLinked('code', r.tok, code); } catch (e) { return accFail(e); } }
   if (k === 'use') { const code = $('aIn').value.toUpperCase().replace(/[^A-Z2-9]/g, ''); if (code.length !== 16) return toast(_('الرمز ستة عشر حرفًا ورقمًا.')); try { const r = await accApi('code', { method: 'POST', tok: '', body: { code } }); return accLinked('code', r.tok, code); } catch (e) { return accFail(e); } }
   if (k === 'cloud') { $('acc').hidden = true; accView = 'on'; const c = accCloud; accCloud = null; return accTake(c); }
   if (k === 'mine') { acc.rev = accCloud.rev; accCloud = null; accView = 'on'; drawAcc(); return accUp(true); }

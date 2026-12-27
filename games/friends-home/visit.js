@@ -1,12 +1,15 @@
-// ===== زيارة البيوت: يجتمع حتى أربعة أصدقاء في بيت واحد، يمشون ويلعبون بالكرة ويرسلون تعبيرات. بلا دردشة =====
-// رسائل البيت: house (كل من فيه وشكله)، at (مشى)، e (تعبير)، b (الكرة)، no (أُغلق)
-const EMOTES = ['heart', 'hello', 'laugh', 'dance', 'zzz'], HOUSE_MAX = 4;
+// ===== زيارة البيوت: يجتمع حتى أربعة أصدقاء في بيت واحد، يمشون ويلعبون بالكرة ويرسلون تعبيرات ويتعانقون =====
+// رسائل البيت: house (كل من فيه وشكله)، at (مشى)، e (تعبير)، act (حركة مع صديق، duo.js)، b (الكرة)، no (أُغلق)
+const EMOTES = ['heart', 'hello', 'laugh', 'dance', 'zzz', 'kiss', 'cry', 'wow'], HOUSE_MAX = 4;
 const EMO = {
   heart: '<path d="M50 84C10 56 14 22 34 22q12 0 16 13 4-13 16-13c20 0 24 34-16 62z" fill="#ff5d73"/>',
   hello: '<path d="M34 86Q22 70 24 50l-6-18q6-8 12 2l5 12-3-26q7-7 12 2l4 22 2-25q8-5 11 3l-1 26 8-18q9-3 9 6l-9 28q-2 20-12 28z" fill="#ffd36b"/>',
   laugh: '<circle cx="50" cy="50" r="34" fill="#ffc928"/><path d="M30 42q6-8 12 0M58 42q6-8 12 0" fill="none"/><path d="M30 54h40q-3 22-20 22T30 54z" fill="#fff"/>',
   dance: '<path d="M38 72V26l36-8v46" fill="none"/><ellipse cx="29" cy="74" rx="11" ry="9" fill="#9b6bff"/><ellipse cx="65" cy="66" rx="11" ry="9" fill="#9b6bff"/>',
   zzz: '<path d="M22 58h26L22 84h26M54 18h24L54 44h24" fill="none"/>',
+  kiss: '<circle cx="46" cy="52" r="34" fill="#ffc928"/><path d="M28 46q6 5 12 0" fill="none"/><path d="M54 40v8" fill="none" stroke-width="9"/><path d="M44 58q12 2 3 7q12 3 0 9" fill="none"/><path d="M78 44C62 32 64 18 72 18q5 0 6 6 1-6 6-6c8 0 10 14-6 26z" fill="#ff5d73"/>',
+  cry: '<circle cx="50" cy="50" r="34" fill="#ffc928"/><path d="M30 42q6 6 12 0M58 42q6 6 12 0M38 68q12-12 24 0" fill="none"/><path d="M30 52q-9 14 0 18 9-4 0-18zM70 52q-9 14 0 18 9-4 0-18z" fill="#7cd0ff" stroke-width="4"/>',
+  wow: '<circle cx="50" cy="50" r="34" fill="#ffc928"/><path d="M36 38v9M64 38v9" fill="none" stroke-width="9"/><ellipse cx="50" cy="67" rx="8" ry="10" fill="#c23b4c"/>',
 };
 let vs = null; // {net, me, host, look, ps: Map, ball, mine, asked}
 let askedVisit = null; // طلبت زيارة هذا الصديق: إذا فتح الباب أدخل مباشرة
@@ -31,10 +34,10 @@ async function roomHouse({ code, look }, hear) {
   const go = () => {
     if (over) return; const h = host(); if (!h) return stop('closed'); const l = chan.peers().filter(p => p.presence.t).sort((a, b) => !!b.presence.look - !!a.presence.look || a.presence.t - b.presence.t).slice(0, HOUSE_MAX), me = chan.peers().find(p => p.sameTab)?.peer;
     if (!l.some(p => p.sameTab)) return stop('full'); const s = JSON.stringify(l.map(p => [p.peer, p.presence.a])); if (s !== sig) { sig = s; hear({ t: 'house', code, me, host: h.peer, look: h.presence.look, ps: l.map(p => ({ i: p.peer, ...p.presence })) }); }
-    for (const p of l) { const q = p.presence, o = seen.get(p.peer) || {}; if (!p.sameTab) { if (o.x !== q.x || o.y !== q.y) hear({ t: 'at', i: p.peer, x: q.x, y: q.y }); if (q.e && o.e !== q.e[1]) { if (seen.has(p.peer)) hear({ t: 'e', i: p.peer, k: q.e[0] }); } if (q.b && o.b !== q.b[2]) hear({ t: 'b', x: q.b[0], y: q.b[1] }); } seen.set(p.peer, { x: q.x, y: q.y, e: q.e?.[1], b: q.b?.[2] }); }
+    for (const p of l) { const q = p.presence, o = seen.get(p.peer) || {}; if (!p.sameTab) { if (o.x !== q.x || o.y !== q.y) hear({ t: 'at', i: p.peer, x: q.x, y: q.y }); if (q.e && o.e !== q.e[1]) { if (seen.has(p.peer)) hear({ t: 'e', i: p.peer, k: q.e[0] }); } if (q.d && o.d !== q.d[2] && seen.has(p.peer)) hear({ t: 'act', i: p.peer, k: q.d[0], to: q.d[1] }); if (q.b && o.b !== q.b[2]) hear({ t: 'b', x: q.b[0], y: q.b[1] }); } seen.set(p.peer, { x: q.x, y: q.y, e: q.e?.[1], b: q.b?.[2], d: q.d?.[2] }); }
   };
   const off = chan.onPeers(go, () => stop('lost')), tick = setInterval(go, 2000); setTimeout(go, 0);
-  return { say(o) { if (over) return; if (o.t === 'at') chan.presence({ x: o.x, y: o.y }); if (o.t === 'e') chan.presence({ e: [o.k, Date.now() + ++n] }); if (o.t === 'b') chan.presence({ b: [o.x, o.y, Date.now() + ++n] }); }, close() { over = true; clearInterval(tick); off(); chan.leave().catch(() => { }); } };
+  return { say(o) { if (over) return; if (o.t === 'at') chan.presence({ x: o.x, y: o.y }); if (o.t === 'e') chan.presence({ e: [o.k, Date.now() + ++n] }); if (o.t === 'b') chan.presence({ b: [o.x, o.y, Date.now() + ++n] }); if (o.t === 'act') { chan.presence({ d: [o.k, o.to, Date.now() + ++n] }); hear({ t: 'act', i: chan.peers().find(p => p.sameTab)?.peer, k: o.k, to: o.to }); } }, close() { over = true; clearInterval(tick); off(); chan.leave().catch(() => { }); } };
 }
 
 // ----- الدخول والخروج -----
@@ -53,19 +56,26 @@ function houseHear(m) {
   }
   if (m.t === 'at' && v.ps.has(m.i)) { const p = v.ps.get(m.i); p.x = okPos(m.x, 50); p.y = okPos(m.y, 60); placePet(m.i, true); }
   if (m.t === 'e' && v.ps.has(m.i) && EMOTES[m.k]) emote(m.i, EMOTES[m.k]);
+  if (m.t === 'act' && v.ps.has(m.i) && v.ps.has(m.to) && ACTS[m.k]) return houseAct(m.i, m.to, ACTS[m.k]);
   if (m.t === 'b') { v.ball = [okPos(m.x, 50), okPos(m.y, 60)]; placeBall(true); }
 }
 function houseInvite(c) { const p = palOf(c); if (!vs?.code || !p || vs.sent.includes(c)) return; vs.sent.push(c); setTimeout(() => { if (vs) { vs.sent = vs.sent.filter(x => x !== c); drawGuests(); } }, 20000); palNet?.say({ t: 'inv', c, r: vs.code, k: 'home' }); toast(_('أُرسلت الدعوة إلى {0}.', palName(p))); drawGuests(); }
 
 // ----- الرسم والحركة -----
 const WELL = { hp: 100, food: 100, joy: 100, mud: [0, 0, 0, 0, 0], foam: [0, 0, 0, 0, 0], wet: [0, 0, 0, 0, 0], wound: false, cure: [1, 1, 1], cuts: [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]], teeth: [0, 0, 0], done: {}, healed: true };
-const spotOf = (x, y) => ({ left: 8 + x * .84 + '%', bottom: 15 + (100 - y) * .22 + '%', zIndex: 10 + Math.round(y), k: .72 + y * .0032 });
+const spotOf = (x, y) => ({ left: 8 + x * .84 + '%', bottom: 21 + (100 - y) * .17 + '%', zIndex: 10 + Math.round(y), k: .72 + y * .0032 });
 function drawVisit() {
   const v = vs, h = v.ps.get(v.host); $('vName').textContent = v.host === v.me ? _('بيتي') : _('بيت: {0}', byId[h?.a || 'panda'].name);
   for (const e of [...$('vPets').children]) if (e.dataset.i !== undefined && ![...v.ps.keys()].some(i => String(i) === e.dataset.i)) e.remove();
   for (const [i, p] of v.ps) { let e = petEl(i); if (!e) { e = document.createElement('button'); e.className = 'vPet'; e.dataset.i = i; $('vPets').append(e); } e.style.setProperty('--ar', byId[p.a].w / 440); e.style.setProperty('--g', AGES[p.g][1]); e.setAttribute('aria-label', byId[p.a].name); e.innerHTML = `<div class="vIn">${petSvg(p.a, { ...WELL, wear: p.w }, { happy: true })}</div>${i === v.me ? `<b>${_('أنت')}</b>` : ''}`; placePet(i); }
-  if (!$('vBall')) { const b = document.createElement('button'); b.id = 'vBall'; b.setAttribute('aria-label', _('الكرة')); b.innerHTML = wrap(ICON.ball); $('vPets').append(b); } placeBall(); drawGuests();
+  if (!$('vBall')) { const b = document.createElement('button'); b.id = 'vBall'; b.setAttribute('aria-label', _('الكرة')); b.innerHTML = wrap(ICON.ball); $('vPets').append(b); } placeBall(); drawGuests(); if (!$('vActs').children.length || v.lang !== lang) { v.lang = lang; $('vActs').innerHTML = ACTS.map((k, i) => `<button data-act="${i}" aria-label="${ACT_NAME()[k]}">${wrap(actIc(k))}</button>`).join(''); } $('vActs').hidden = v.ps.size < 2 || !v.ps.has(v.me); if (v.duo && !v.duo.ids.every(i => v.ps.has(i))) houseActEnd(); for (const i of v.duo?.ids || []) petEl(i).style.visibility = 'hidden';
 }
+// حركة مع صديق: يقف الاثنان معًا حيث الصديق، ثم يعودان
+function houseAct(i, to, k) {
+  const v = vs; if (v.duo) return; const p = v.ps.get(i), q = v.ps.get(to), s = spotOf(clamp(q.x, 16, 84), q.y), e = document.createElement('div'); e.className = 'vDuo'; e.style.cssText = `left:${s.left};bottom:${s.bottom};z-index:${s.zIndex + 1};--k:${s.k}`; $('vPets').append(e);
+  const d = v.duo = { ids: [i, to], e, o: new Duo(e, { a: p.a, w: p.w, g: p.g }, { a: q.a, w: q.w, g: q.g }) }; for (const x of d.ids) petEl(x).style.visibility = 'hidden'; p.x = clamp(q.x, 16, 84) - 9; q.x = clamp(q.x, 16, 84) + 9; p.y = q.y; d.o.play(k, 0).then(() => { if (vs === v && v.duo === d) houseActEnd(); });
+}
+function houseActEnd() { const d = vs.duo; vs.duo = null; d.o.stop(); d.e.remove(); for (const i of d.ids) { const e = petEl(i); if (e) { e.style.visibility = ''; placePet(i); } } }
 const petEl = i => [...$('vPets').children].find(e => e.dataset.i === String(i));
 function placePet(i, walk) { const e = petEl(i), p = vs.ps.get(i); if (!e) return; const s = spotOf(p.x, p.y); e.style.left = s.left; e.style.bottom = s.bottom; e.style.zIndex = s.zIndex; e.style.setProperty('--k', s.k); if (walk && !calm) e.firstElementChild.animate([{ transform: 'none' }, { transform: 'translateY(-9%) rotate(-3deg)' }, { transform: 'none' }, { transform: 'translateY(-9%) rotate(3deg)' }, { transform: 'none' }], { duration: 560 }); }
 function placeBall(hop) { const e = $('vBall'); if (!e) return; const s = spotOf(...vs.ball); e.style.left = s.left; e.style.bottom = s.bottom; e.style.zIndex = s.zIndex; if (hop) { sfx.spring(); if (!calm) e.firstElementChild.animate([{ transform: 'none' }, { transform: 'translateY(-160%) rotate(220deg)' }, { transform: 'translateY(0) rotate(360deg)' }, { transform: 'translateY(-50%) rotate(420deg)' }, { transform: 'rotate(360deg)' }], { duration: 760 }); } }
@@ -79,11 +89,14 @@ function drawGuests() { // صاحب البيت يدعو من هو متصل من 
 }
 $('vEmos').innerHTML = EMOTES.map((k, i) => `<button data-e="${i}">${wrap(EMO[k])}</button>`).join('');
 $('vEmos').onclick = e => { const b = e.target.closest('button'), i = +b?.dataset.e; if (!b || !vs?.net || Date.now() - (vs.said || 0) < 350) return; vs.said = Date.now(); audio(); vs.net.say({ t: 'e', k: i }); emote(vs.me, EMOTES[i]); };
+$('vActs').onclick = e => { // مع الصديق الذي لمسته، أو الأقرب إليك
+  const b = e.target.closest('button'), v = vs; if (!b || !v?.net || v.duo || !v.ps.has(v.me)) return; audio(); const m = v.ps.get(v.me), to = v.to !== v.me && v.ps.has(v.to) ? v.to : [...v.ps].filter(([i]) => i !== v.me).sort((a, b) => Math.hypot(a[1].x - m.x, a[1].y - m.y) - Math.hypot(b[1].x - m.x, b[1].y - m.y))[0]?.[0]; if (to !== undefined) { sfx.pop(); v.net.say({ t: 'act', k: +b.dataset.act, to }); }
+};
 $('vGuests').onclick = e => { const b = e.target.closest('button'); if (b) { audio(); sfx.pop(); houseInvite(b.dataset.c); } };
 $('vX').onclick = () => { sfx.pop(); leaveHouse(); };
 $('vPets').onclick = e => { // اللمس على الأرض يمشي، وعلى الكرة يركلها، وعلى صديق يرسل له قلبًا
   const v = vs; if (!v?.net || !v.ps.has(v.me) || Date.now() - (v.last || 0) < 120) return; v.last = Date.now(); audio(); const r = $('vPets').getBoundingClientRect();
   if (e.target.closest('#vBall')) { v.ball = [Math.round(rnd(4, 96)), Math.round(rnd(20, 100))]; v.net.say({ t: 'b', x: v.ball[0], y: v.ball[1] }); return placeBall(true); }
-  const o = e.target.closest('.vPet'); if (o) { v.net.say({ t: 'e', k: 0 }); return emote(v.me, 'heart'); }
-  const p = v.ps.get(v.me); p.x = okPos(((e.clientX - r.left) / r.width * 100 - 8) / .84, 50); p.y = okPos(100 - ((r.bottom - e.clientY) / r.height * 100 - 15) / .22, 60); v.net.say({ t: 'at', x: p.x, y: p.y }); tone(300, 420, .08, 'sine', .06); placePet(v.me, true);
+  const o = e.target.closest('.vPet'); if (o) { const i = [...v.ps.keys()].find(i => String(i) === o.dataset.i); if (i !== v.me) v.to = i; v.net.say({ t: 'e', k: 0 }); return emote(v.me, 'heart'); } if (v.duo?.ids.includes(v.me)) return;
+  const p = v.ps.get(v.me); p.x = okPos(((e.clientX - r.left) / r.width * 100 - 8) / .84, 50); p.y = okPos(100 - ((r.bottom - e.clientY) / r.height * 100 - 21) / .17, 60); v.net.say({ t: 'at', x: p.x, y: p.y }); tone(300, 420, .08, 'sine', .06); placePet(v.me, true);
 };

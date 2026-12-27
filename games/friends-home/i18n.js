@@ -24,7 +24,7 @@ function setLang(l) {
   for (const f of statics) f(); document.title = _('الحيوانات اللطيفة'); fitLabels();
 }
 // تصغير الكلمة الطويلة حتى تتسع لها كبستها، لأن أطوال الكلمات تختلف بين اللغات
-const FIT = '.palBtn span,.accBtn span,.sSpeed div button,#tools span,#nav span,#quick span,#tray span,#clSteps span,#tabs button,#meters span', fitted = new WeakMap(); let fitT = 0;
+const FIT = '.palBtn span,.accBtn span,.sSpeed div button,#tools span,#nav span,#quick span,#tray span,#clSteps span,#cActs span,.pRow .btn,#tabs button,#meters span', fitted = new WeakMap(); let fitT = 0;
 function fitLabels() {
   fitT = 0; const r = document.createRange();
   for (const e of document.querySelectorAll(FIT)) {

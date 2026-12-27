@@ -125,8 +125,11 @@
       <path fill="#e8925f" d="M0 560h800v240H0z"/><path stroke="#cf7846" stroke-width="5" d="M0 610h800M0 670h800M0 740h800M120 560v50M420 560v50M650 560v50M260 610v60M560 610v60M90 670v70M400 670v70M700 670v70"/>
       <path fill="#fff" stroke="#120c10" stroke-width="6" d="M-10 540h820v24H-10z"/>
       <ellipse cx="400" cy="690" rx="250" ry="58" fill="#7cc9f5" stroke="#120c10" stroke-width="6"/><ellipse cx="400" cy="690" rx="205" ry="42" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="22 16"/>
-    </svg><div id="vDecor" aria-hidden="true"></div><div id="vHouse" aria-hidden="true"></div><div id="vPets"></div><div class="vTop"><h2 id="vName"></h2><button id="vX" class="round" aria-label="اخرج من البيت"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="vGuests" hidden></div><div id="vEmos"></div></div>
+    </svg><div id="vDecor" aria-hidden="true"></div><div id="vHouse" aria-hidden="true"></div><div id="vPets"></div><div class="vTop"><h2 id="vName"></h2><button id="vX" class="round" aria-label="اخرج من البيت"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="vGuests" hidden></div><div id="vActs" hidden></div><div id="vEmos"></div></div>
 <div id="inv" role="alertdialog" hidden></div>
+<div id="chat" hidden><div class="cTop"><button id="cX" class="round" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div><b id="cName"></b><small id="cOn"></small></div><button id="cMore" class="round" aria-label="خيارات المحادثة"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="5"/></svg></button></div>
+  <div class="cL"><div id="cStage"></div><div id="cActs"></div></div>
+  <div class="cR"><div id="cLog" role="log"></div><div id="cEmos"></div><div id="cBar"></div></div><div id="cMenu" hidden></div></div>
 <div id="net" class="sheet" hidden><div class="panel"><div class="ph"><h2>نزهة القفز</h2><button id="nX" class="round" aria-label="العودة إلى البيت"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="nBody"></div></div></div>
 <div id="ghost" hidden></div>
 <div id="curtain" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M64 10A42 42 0 1 0 90 62 34 34 0 0 1 64 10z" fill="#ffe27a"/></svg><b id="curT"></b></div>
@@ -145,7 +148,9 @@
 <script src="online.js"></script>
 <script src="settings.js"></script>
 <script src="pals.js"></script>
+<script src="duo.js"></script>
 <script src="visit.js"></script>
+<script src="chat.js"></script>
 <script src="account.js"></script>
 <script src="home.js"></script>
 </body>
