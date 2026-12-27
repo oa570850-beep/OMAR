@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>بيت الأصدقاء</title>
+<meta name="claude:search" content="لعبة عناية بالحيوانات: ينقذ اللاعب حيوانًا مريضًا من الشارع، ويسميه، ويأخذه إلى البيت فيغسله ويداويه ويطعمه حتى يشفى بعد أيام، ويجمع نقاطًا يشتري بها بيوتًا وملابس وطعامًا. An Arabic virtual pet care and animal rescue game, similar to Tamagotchi or My Talking pets, with 12 cute sticker-style animals, a shop and a jumping mini-game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Lalezar&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar">
+  <div id="ptsBox" class="pill" aria-label="النقاط"><svg viewBox="0 0 24 24"><use href="#star"/></svg><b id="pts">٠</b></div>
+  <nav id="nav" hidden>
+    <button data-go="shop" data-ic="shop"><span>المتجر</span></button>
+    <button data-go="album" data-ic="book"><span>أصدقائي</span></button>
+    <button data-go="street" data-ic="street"><span>الشارع</span></button>
+  </nav>
+  <button id="bSnd" class="round" aria-label="الصوت" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500z" fill="currentColor"/><path class="on" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+</header>
+
+<main id="street" class="view">
+  <svg class="bg" viewBox="0 0 800 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="#3f4f7c"/><stop offset="1" stop-color="#8d9cc4"/></linearGradient><radialGradient id="lamp"><stop stop-color="#ffe9a0" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient></defs>
+    <path fill="url(#sk)" d="M0 0h800v800H0z"/>
+    <path fill="#5d6c98" d="M0 260h110v-60h90v90h80v-70h120v50h70v-90h110v70h90v-40h130v400H0z"/>
+    <g stroke="#120c10" stroke-width="6" stroke-linejoin="round">
+      <path fill="#c97b63" d="M-10 250H250V560H-10z"/><path fill="#7a4b52" d="M-10 226H262V258H-10z"/>
+      <path fill="#6f7fae" d="M560 200H820V560H560z"/><path fill="#43507a" d="M548 176H820V208H548z"/>
+      <path fill="#ffd76b" d="M120 300h56v70h-56zM600 250h50v64h-50z"/><path fill="#39435f" d="M200 300h36v70h-36zM700 250h50v64h-50zM600 350h50v64h-50zM700 350h50v64h-50z"/>
+      <path fill="#5b3723" d="M130 440h70v120h-70z"/>
+      <path fill="#a9b0bf" d="M-10 556H810V640H-10z"/><path fill="#5c6377" d="M-10 636H810V810H-10z"/>
+      <path fill="#2e3346" d="M548 560V270q0-34-40-34h-34v14h32q26 0 26 24v286z"/><path fill="#ffe27a" d="M446 250h48l-10 24h-28z"/>
+    </g>
+    <path stroke="#8891a6" stroke-width="5" d="M100 560v76M260 560v76M420 560v76M580 560v76M740 560v76"/>
+    <circle cx="470" cy="300" r="190" fill="url(#lamp)"/>
+    <path fill="#8fa3c9" d="M90 722q90-26 180 0t-70 26-110-26zM560 690q70-20 150 4t-90 20-60-24z"/>
+  </svg>
+  <div class="rain" aria-hidden="true"></div>
+  <div class="stStage"><svg class="mat" viewBox="0 0 300 70" aria-hidden="true"><path d="M20 20 H280 L298 62 H2Z" fill="#d9a566" stroke="#120c10" stroke-width="6" stroke-linejoin="round"/><path d="M60 30 l-10 24 M230 28 l14 26" stroke="#a87642" stroke-width="5"/></svg><div id="stPet"></div></div>
+  <section id="stCard" class="card">
+    <button id="stPrev" class="round" aria-label="الحيوان السابق"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <h1 id="stTitle"></h1>
+    <button id="stNext" class="round" aria-label="الحيوان التالي"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <p id="stText"></p>
+    <label for="stName" id="stLab"></label>
+    <input id="stName" maxlength="14" placeholder="اكتب الاسم هنا" autocomplete="off">
+    <p id="stCost"></p>
+    <button id="stTake" class="big"></button>
+  </section>
+  <section id="stEmpty" class="card" hidden><h1>أنقذت الجميع!</h1><p>لم يبقَ أي حيوان في الشارع. أحسنت يا بطل.</p></section>
+</main>
+
+<main id="home" class="view" hidden>
+  <div id="scene">
+    <svg class="bg" viewBox="0 0 800 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path fill="#ffe3b8" d="M0 0h800v800H0z"/><path fill="#ffd79d" d="M40 0h40v560H40zM120 0h40v560h-40zM200 0h40v560h-40zM280 0h40v560h-40zM360 0h40v560h-40zM440 0h40v560h-40zM520 0h40v560h-40zM600 0h40v560h-40zM680 0h40v560h-40zM760 0h40v560h-40z"/>
+      <path fill="#e8925f" d="M0 560h800v240H0z"/><path stroke="#cf7846" stroke-width="5" d="M0 610h800M0 670h800M0 740h800M120 560v50M420 560v50M650 560v50M260 610v60M560 610v60M90 670v70M400 670v70M700 670v70"/>
+      <path fill="#fff" stroke="#120c10" stroke-width="6" d="M-10 540h820v24H-10z"/>
+      <ellipse cx="400" cy="690" rx="250" ry="58" fill="#7cc9f5" stroke="#120c10" stroke-width="6"/><ellipse cx="400" cy="690" rx="205" ry="42" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="22 16"/>
+    </svg>
+    <div id="decor" aria-hidden="true"></div>
+    <div id="stage"><div id="house" aria-hidden="true"></div><div id="petBox"></div>
+      <svg id="tub" viewBox="0 0 400 150" hidden aria-hidden="true"><g stroke="#120c10" stroke-width="8" stroke-linejoin="round"><path d="M80 130l-14 18M320 130l14 18"/><path fill="#fff" d="M20 34H380C380 104 350 136 300 136H100C50 136 20 104 20 34z"/><path fill="#ff9db5" d="M34 78q166 34 332 0-6 20-16 34-150 26-300 0-10-14-16-34z" stroke-width="5"/><rect x="6" y="20" width="388" height="24" rx="12" fill="#fff"/></g><g fill="#e6f8ff" stroke="#7cc3e8" stroke-width="4"><circle cx="60" cy="18" r="16"/><circle cx="92" cy="12" r="11"/><circle cx="330" cy="16" r="15"/><circle cx="300" cy="14" r="10"/></g></svg>
+    </div>
+  </div>
+  <div id="info"><div class="nameRow"><h1 id="nm"></h1><button id="ren" class="round" aria-label="غيّر الاسم"><svg viewBox="0 0 24 24"><path d="M5 19l1-5L16 4l4 4L10 18z"/></svg></button><span id="dy"></span></div><div id="meters"></div></div>
+  <p id="say" role="status"></p>
+  <div id="dock">
+    <div id="tray" hidden></div>
+    <div id="tools">
+      <button data-t="wash" data-ic="tub"><span>حمّام</span></button>
+      <button data-t="med" data-ic="syrup"><span>دواء</span></button>
+      <button data-t="food" data-ic="soup"><span>طعام</span></button>
+      <button data-t="sleep" data-ic="moon"><span>نوم</span></button>
+      <button data-t="jump" data-ic="jump"><span>نزهة</span></button>
+    </div>
+  </div>
+</main>
+
+<div id="shop" class="sheet" hidden><div class="panel"><div class="ph"><h2 id="shT"></h2><button class="round" data-close aria-label="إغلاق المتجر"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="tabs" role="tablist"></div><div id="goods" class="grid"></div></div></div>
+<div id="album" class="sheet" hidden><div class="panel"><div class="ph"><h2>أصدقائي</h2><button class="round" data-close aria-label="إغلاق الألبوم"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p>اكتب لكل صديق الاسم الذي تحبه، واضغط على صورته لزيارته.</p><div id="pals" class="grid"></div></div></div>
+
+<div id="nameDlg" class="dim" hidden><form id="nmForm" class="card"><label for="nmIn">ما الاسم الجديد؟</label><input id="nmIn" maxlength="14" autocomplete="off"><button class="big">حفظ</button></form></div>
+<div id="cheer" class="dim" hidden><div class="card"><div id="chImg" class="pic"></div><h2 id="chT"></h2><p id="chP"></p><button id="chOk" class="big">رائع!</button></div></div>
+
+<div id="jump" hidden>
+  <canvas id="cv" aria-label="نزهة القفز"></canvas>
+  <div id="hud"><div class="pill"><b id="hM">٠</b> <span>متر</span></div><div class="pill"><svg viewBox="0 0 24 24"><use href="#star"/></svg><b id="hS">٠</b></div><div class="pill" id="hH" aria-label="القلوب"></div></div>
+  <button id="bPause" class="round" aria-label="إيقاف مؤقت"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  <div id="jPause" class="dim" hidden><div class="card"><h2>استراحة قصيرة</h2><p>حرّك إصبعك أو الفأرة يمينًا ويسارًا، أو استخدم مفاتيح الأسهم.</p><button id="bResume" class="big">تابع القفز</button><button id="bQuit" class="alt">العودة إلى البيت</button></div></div>
+  <div id="over" class="dim" hidden><div class="card"><div id="oImg" class="pic"></div><h2 id="oTitle"></h2><p class="score">كسبت <b id="oM"></b> نقطة</p><p id="oInfo"></p><button id="bAgain" class="big">اقفز مرة أخرى</button><button id="bHome" class="alt">العودة إلى البيت</button></div></div>
+</div>
+
+<div id="ghost" hidden></div>
+<div id="curtain" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M64 10A42 42 0 1 0 90 62 34 34 0 0 1 64 10z" fill="#ffe27a"/></svg><b id="curT"></b></div>
+<p id="toast" role="status"></p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.500l2.900 6 6.600.900-4.800 4.600 1.200 6.500L12 17.400l-5.900 3.100 1.200-6.500L2.500 9.400l6.600-.900z" fill="#ffc928" stroke="#120c10" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.500C5 15.500 2.500 12 2.500 8.500A4.800 4.800 0 0 1 12 6.700a4.800 4.800 0 0 1 9.500 1.800C21.500 12 19 15.500 12 20.500z" fill="#ff5d73" stroke="#120c10" stroke-width="2" stroke-linejoin="round"/></symbol>
+</svg>
+<script src="art.js"></script>
+<script src="data.js"></script>
+<script src="jump.js"></script>
+<script src="home.js"></script>
+</body>
+</html>
