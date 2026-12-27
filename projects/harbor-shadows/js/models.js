@@ -209,5 +209,5 @@ function poseSoldier(m,spd,pitch,crouch,dt,air,o){
   m.hips.position.y=lerp(.9+Math.abs(Math.sin(m.ph))*.035*a-.01,.52,c); m.torso.rotation.x=pitch-lerp(a*.16,.1,c); m.torso.rotation.y=Math.sin(m.ph)*.05*a;
   m.torso.position.y=.04+(spd<.2?Math.sin(t*1.7+m.ph)*.006:0); m.head.rotation.x=-pitch*.35;
   // ذراعا الآلة: تأرجح مع المشي وانقضاض عند الضربة
-  if(m.arms.length){const L=m.lg=lerp(m.lg||0,o&&o.lunge>0?1:0,Math.min(1,dt*16));m.arms.forEach(([u,f],i)=>{const s=Math.sin(m.ph+i*Math.PI+Math.PI);u.rotation.x=lerp(.12+s*a*.7,i?1.0:.7,L);u.rotation.z=(i?1:-1)*lerp(.12,-.18,L);f.rotation.x=lerp(.1+Math.max(0,s)*a*.5+Math.sin(t*2.1+m.ph+i)*.05,i?.3:.15,L)});m.head.rotation.y=spd<.3?Math.sin(t*.9+m.ph)*.35:0}
+  if(m.arms.length){const K=m.kind;if(K===2){m.torso.rotation.x-=.38;m.head.rotation.x+=.34;m.hips.position.y-=.05}const L=m.lg=lerp(m.lg||0,o&&o.lunge>0?1:0,Math.min(1,dt*16));m.arms.forEach(([u,f],i)=>{const s=Math.sin(m.ph+i*Math.PI+Math.PI);u.rotation.x=lerp(.12+s*a*.7,i?1.0:.7,L);if(K===3&&i){u.rotation.x=.55;f.rotation.x=-.5-m.torso.rotation.x;u.rotation.z=.1;return}if(K===2&&spd>1)u.rotation.x=lerp(-.7+s*.35,1.1,L);u.rotation.z=(i?1:-1)*lerp(.12,-.18,L);f.rotation.x=lerp(.1+Math.max(0,s)*a*.5+Math.sin(t*2.1+m.ph+i)*.05,i?.3:.15,L)});m.head.rotation.y=spd<.3?Math.sin(t*.9+m.ph)*.35:0}
 }

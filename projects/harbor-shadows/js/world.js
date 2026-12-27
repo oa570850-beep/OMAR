@@ -95,11 +95,11 @@ class World{
       this.P(-13.2,0,-18.3,3.6,1,.5,'concrete',0xcfc6b8);this.P(11.8,0,0,.5,1.05,3.4,'concrete',0xcfc6b8);this.P(-27.5,0,-1.5,.6,1.1,4,'concrete',0xcfc6b8);this.P(26.5,0,-14,3.4,1.1,.6,'concrete',0xcfc6b8);
       this.lamp(-29,-10);this.lamp(-9.8,-14.8);this.lamp(20,-11);
       this.crane(-24,-28.2)});
-    this.ship(); this.lighthouse(-74,-62); this.points=[[-22,-15],[0,2.4],[22,15]]; this.lobby=[-29.2,0,17.6,.62];
+    this.ship(); Mach.shipDetail(this); this.lighthouse(-74,-62); this.points=[[-22,-15],[0,2.4],[22,15]]; this.lobby=[-29.2,0,17.6,.62];
   }
   cont2(x,y,z){this.B(x,y,z,6.1,2.6,2.5,'metal',CC[1],{no:1})}
   ship(){const o={no:1},z=-46;this.B(4,-3,z,78,9,15,'metal',0x2f3d42,o);this.B(4,-3,z+7.55,78,3.4,.1,'plain',0xa23a24,o);this.B(4,6,z+7.3,78,1,.3,'plain',0xe8dcc0,o);this.B(34,6,z,10,12,13,'plaster',0xeee6d6,o);this.B(34,15.4,z,11,1.6,15,'plain',0x2b3a3c,o);this.B(37,18,z,3,5,3,'plain',0xc4472b,o);
-    for(let i=0;i<8;i++)for(let j=0;j<4;j++)for(let k=0;k<1+(i*7+j*5)%4;k++)this.B(-28+i*6.6,6+k*2.6,z-4.8+j*3.1,6.1,2.55,2.6,'metal',CC[(i*3+j*5+k*2)%7],o)}
+    for(let i=0;i<8;i++)for(let j=0;j<4;j++)for(let k=0;k<(i<2?1:1+(i*7+j*5)%4);k++)this.B(-28+i*6.6,6+k*2.6,z-4.8+j*3.1,6.1,2.55,2.6,'metal',CC[(i*3+j*5+k*2)%7],o)}
   lighthouse(x,z){const M=this.m;this.B(x,-3,z,16,5,16,'concrete',0x7a6e62,{no:1});for(let i=0;i<6;i++)M.geo(new THREE.CylinderGeometry(3-.3*(i+1),3-.3*i,5,18),new THREE.Matrix4().makeTranslation(x,4.5+i*5,z),'plain',i%2?0xc4472b:0xf0e6d2);M.geo(new THREE.CylinderGeometry(1.2,1.2,3,12),new THREE.Matrix4().makeTranslation(x,33.5,z),'glow',0xfff0c0);M.geo(new THREE.ConeGeometry(2,2,14),new THREE.Matrix4().makeTranslation(x,36,z),'plain',0x2b3235)}
   // ——— الخريطة 2: السوق القديم ———
   souk(){
@@ -126,7 +126,7 @@ class World{
     M.box(-X,0,-5.2,X,.012,5.2,'asphalt',0x9a8470,0);
     this.sym(()=>{
       // السكة والقطار
-      for(const q of[-.72,.72])this.P(0,0,3+q,2*X,.1,.09,'plain',0x6d6a66,{no:1,ao:0});for(let i=0;i<48;i++)this.P(-X+.8+i*1.5,0,3,.3,.05,2.3,'plain',0x5b4232,{no:1,ao:0});
+      Mach.track(this,X,3);
       this.car(-20,3,'loco',0xa03c26);this.car(-8.4,3,'box',0x3f666a);this.car(8.2,3,'flat');this.car(20.2,3,'tank',0xcfc6b0);
       // الرصيف والمظلة
       this.P(0,0,8,42,.4,4,'concrete',0xd8c8b2);this.P(0,.4,6.15,42,.012,.22,'plain',0xe0a83c,{no:1,ao:0});
@@ -144,6 +144,7 @@ class World{
       this.crate(-23.4,13.2,1.3);this.crate(-24.8,13.4,1);this.crate(25,7.4);this.crate(14.6,12.6,1.2);this.barrel(13.4,12.4,0x1f6f78);this.barrel(-12.4,12.2);this.barrel(-13.1,12.3,0xd9a441);this.barrel(31.8,3.8);this.P(-30.5,0,3.4,.6,1.1,4,'concrete',0xd8c8b2);this.P(29.6,0,17.5,3,1.1,.6,'concrete',0xd8c8b2);
       this.lamp(-21.8,11);this.lamp(16,11.4);this.lamp(-33,6);this.palm(33.5,19.5,6.5);this.palm(-33.8,12,5.6);
     });
+    Mach.viaduct(this,-41);
     // تلال صخرية في الأفق
     for(let i=0;i<18;i++){const a=i/18*6.283+this.r()*.2,R=88+this.r()*60,h=14+this.r()*24,w=10+this.r()*16;for(let k=0;k<3;k++)M.geo(World.rock(w*(.92-k*.12),w*(1.05-k*.12),h/3,i*7+k),new THREE.Matrix4().makeTranslation(Math.cos(a)*R,h/6+k*h/3,Math.sin(a)*R),'sand',[0xb5694a,0xc98260,0xa85c42][(k+i)%3])}
     this.points=[[-16,7.4],[0,0],[16,-7.4]];
