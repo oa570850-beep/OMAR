@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ظلال المرفأ</title>
+<meta name="claude:search" content="Harbor Shadows (ظلال المرفأ) is a playable 3D first-person shooter in Arabic, in the style of modern mobile military shooters. The player picks one of five modes (team deathmatch, domination, free-for-all, battle royale, survival waves), customizes weapons with attachments, and fights computer opponents. It has touch and keyboard controls, a sunset harbor lobby, ranks, daily missions and score streaks.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="load"><p>ظلال المرفأ، جارٍ التحميل</p></div>
+
+<main id="lobby" hidden>
+  <header>
+    <h1>ظلال المرفأ</h1>
+    <div class="who"><b id="lv">1</b><div><input id="nm" type="text" maxlength="16" aria-label="اسم اللاعب" autocomplete="off"><span><em id="rk"></em> <small id="xpt"></small></span><i><u id="xpb"></u></i></div></div>
+  </header>
+  <nav id="tabs"><button data-t="play">اللعب</button><button data-t="gun">الترسانة</button><button data-t="op">المقاتل</button><button data-t="quest">المهام</button><button data-t="set">الإعدادات</button></nav>
+  <section id="panel"></section>
+  <button id="start" class="go">ابدأ المعركة</button>
+</main>
+
+<div id="hud" hidden dir="ltr">
+  <div id="vig"></div><div id="scope" hidden></div><div id="arcs"></div>
+  <div id="xh"><i></i><i></i><i></i><i></i><b></b></div><div id="hm"></div><div id="rl" hidden><u></u></div>
+  <canvas id="mm" width="264" height="264"></canvas>
+  <button id="top" data-b="score" aria-label="النتائج"><b id="sl"></b><span id="sc"></span><b id="sr"></b></button><div id="pts"></div>
+  <button id="bPause" data-b="pause" data-i="pause" aria-label="إيقاف مؤقت"></button>
+  <div id="feed" dir="rtl"></div><div id="medals" dir="rtl"></div><div id="ptn"></div><div id="toast" dir="rtl"></div>
+  <div id="life"><b id="hpv"></b><i><u id="hpb"></u></i><i class="ar"><u id="arb"></u></i></div>
+  <button id="gun" data-b="swap" aria-label="تبديل السلاح"><span id="gn"></span><b id="am"></b><small id="rs"></small></button>
+  <div id="streaks"><button id="st0" data-b="st0" data-i="radar" aria-label="رادار"><kbd>3</kbd></button><button id="st1" data-b="st1" data-i="strike" aria-label="غارة"><kbd>4</kbd></button><button id="st2" data-b="st2" data-i="drone" aria-label="مسيّرة"><kbd>5</kbd></button><button id="bSkill" data-b="skill" aria-label="المهارة"></button></div>
+  <button id="take" data-b="take" dir="rtl" hidden><span></span><kbd>F</kbd></button>
+  <div id="stick"><i id="nub"></i></div>
+  <button class="tb" id="bFire" data-b="fire" data-i="fire" aria-label="إطلاق"></button><button class="tb" id="bFire2" data-b="fire" data-i="fire" aria-label="إطلاق بالإبهام الأيسر"></button>
+  <button class="tb" id="bAds" data-b="ads" data-i="ads" aria-label="تصويب"></button><button class="tb" id="bJump" data-b="jump" data-i="jump" aria-label="قفز"></button>
+  <button class="tb" id="bCr" data-b="crouch" data-i="crouch" aria-label="انحناء"></button><button class="tb" id="bRel" data-b="reload" data-i="reload" aria-label="تلقيم"></button>
+  <button class="tb" id="bNade" data-b="nade" data-i="nade" aria-label="قنبلة"><em id="nd"></em></button>
+  <div id="dead" dir="rtl" hidden><b id="dby"></b><span id="dtm"></span></div><div id="board" dir="rtl" hidden></div>
+</div>
+
+<div id="ups" class="ov" hidden><div><h2 id="upt"></h2><p>اختر ترقية قبل الموجة التالية</p><div id="upl" class="modes"></div></div></div>
+<div id="pause" class="ov" hidden><div><h2>إيقاف مؤقت</h2><div id="pset"></div><button id="resume" class="go">متابعة</button><button id="quit" class="alt">مغادرة المباراة</button></div></div>
+<div id="end" hidden><div><h2 id="et"></h2><p id="es"></p><div id="en" class="nums"></div><div id="ex"></div><div id="eb"></div><div class="btns"><button id="again" class="go">مباراة أخرى</button><button id="home" class="alt">الردهة</button></div></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/models.js"></script>
+<script src="js/world.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
