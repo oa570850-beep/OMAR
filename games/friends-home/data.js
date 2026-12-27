@@ -30,9 +30,6 @@ for (const c of CAST) {
   } else c.src = `img/${c.id}.webp`;
   c.box = { w: c.w };
 }
-// موضع اليد المجروحة: المركز وعرض الذراع وميلها
-const HAND = { panda: [258, 330, 66, 38], penguin: [297, 298, 44, -17], cow: [262, 366, 54, 0], chick: [292, 306, 46, -42] };
-for (const c of CAST) { if (HAND[c.id]) c.hand = HAND[c.id]; else { const [x, y, , h] = c.vb, k = 440 / h, f = c.id === 'frog'; c.hand = [((f ? 65 : 61) - x) * k, ((f ? 208 : 193) - y) * k, 28 * k, f ? 4 : 18]; } }
 const byId = Object.fromEntries(CAST.map(c => [c.id, c]));
 
 const wrap = (inner, vb = '0 0 100 100', cls = '') => `<svg class="${cls}" viewBox="${vb}" aria-hidden="true"><g stroke="${K}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${inner}</g></svg>`;
@@ -54,6 +51,24 @@ const ICON = {
   cotton: pa('M88 12 L48 56 M94 24 L56 64', 'none', 'stroke-width="9"') + pa('M88 12 L48 56 M94 24 L56 64', 'none', 'stroke="#c9d6df" stroke-width="3"') + pa('M20 62 q-6 -18 14 -20 q12 -10 22 4 q16 6 8 22 q2 18 -16 18 q-16 10 -24 -6 q-12 -6 -4 -18Z', '#fff'),
   cream: `<g transform="rotate(38 50 50)">` + pa('M30 6 H70 L64 70 H36Z', '#5cc9b0') + rc(26, 2, 48, 12, 4, '#fff') + rc(40, 70, 20, 16, 4, '#fff') + pa('M50 26 v20 M40 36 h20', 'none', 'stroke="#fff" stroke-width="8"') + '</g>',
   gauze: el(42, 46, 32, 32, '#fffdf6') + el(42, 46, 18, 18, '#fff', 'stroke-width="4"') + el(42, 46, 6, 6, '#d9cdb8', 'stroke-width="4"') + pa('M42 78 H92 V62 H70', '#fffdf6') + pa('M80 64 v12', 'none', 'stroke-width="3" stroke-dasharray="3 6"'),
+  brush: `<g transform="rotate(-35 50 50)">` + rc(4, 46, 92, 13, 6, '#4b9bff') + rc(62, 28, 30, 20, 4, '#fff') + pa('M69 30 v16 M77 30 v16 M85 30 v16', 'none', 'stroke-width="3"') + '</g>' + el(74, 14, 7, 7, '#cdefff', 'stroke-width="3"') + el(90, 24, 5, 5, '#cdefff', 'stroke-width="3"'),
+  pick: pa('M12 88 L62 38 Q74 26 84 34 Q90 42 80 48', 'none', 'stroke-width="15"') + pa('M12 88 L62 38 Q74 26 84 34 Q90 42 80 48', 'none', 'stroke="#c9d6df" stroke-width="6"') + pa('M14 86 L36 64', 'none', 'stroke="#ff9db5" stroke-width="8"'),
+  fill: pa('M20 34 C20 12 42 14 50 20 C58 14 80 12 80 34 C80 56 72 60 68 82 C66 92 58 90 56 78 C54 64 46 64 44 78 C42 90 34 92 32 82 C28 60 20 56 20 34Z', '#fff') + pa('M72 10 q2 12 14 14 q-12 2 -14 14 q-2 -12 -14 -14 q12 -2 14 -14Z', '#ffc928', 'stroke-width="3"'),
+  ice: pa('M22 36 C8 60 18 90 50 90 C82 90 92 60 78 36 C64 28 36 28 22 36Z', '#9fdcff') + rc(34, 12, 32, 20, 6, '#4b9bff') + pa('M50 44 v34 M35 52 l30 18 M65 52 l-30 18', 'none', 'stroke="#fff" stroke-width="6"'),
+  splint: rc(18, 8, 18, 84, 6, '#d9a05b') + rc(64, 8, 18, 84, 6, '#d9a05b') + rc(10, 24, 80, 13, 5, '#fff') + rc(10, 62, 80, 13, 5, '#fff'),
+  cast: pa('M16 42 H84 L76 90 H24Z', '#7cb8e8') + pa('M12 42 C16 24 32 32 40 22 C52 10 66 22 70 30 C82 26 90 34 88 42 Q50 54 12 42Z', '#fff') + pa('M60 24 L84 4', 'none', 'stroke-width="9"'),
+  drops: pa('M34 44 H66 V84 Q66 92 58 92 H42 Q34 92 34 84Z', '#8ad0ff') + rc(30, 32, 40, 14, 4, '#fff') + pa('M42 32 V20 Q42 6 50 6 Q58 6 58 20 V32Z', '#ff7fa0') + pa('M50 56 q-10 14 0 20 q10 -6 0 -20Z', '#fff', 'stroke-width="3"') + pa('M82 60 q-9 14 0 18 q9 -4 0 -18Z', '#6cc4ff', 'stroke-width="3"'),
+  patch: pa('M6 26 L34 40 M94 22 L68 38', 'none', 'stroke-width="7"') + pa('M26 38 Q50 28 76 38 Q80 78 50 84 Q22 78 26 38Z', '#3a3f63') + pa('M50 70 C36 60 36 48 44 48 Q50 48 50 54 Q50 48 56 48 C64 48 64 60 50 70Z', '#ff5d73', 'stroke-width="3"'),
+  tweeze: pa('M80 10 Q48 30 18 88 M90 20 Q70 52 18 88', 'none', 'stroke-width="13"') + pa('M80 10 Q48 30 18 88 M90 20 Q70 52 18 88', 'none', 'stroke="#c9d6df" stroke-width="5"') + el(85, 14, 9, 9, '#c9d6df'),
+  steth: pa('M22 10 V34 Q22 56 40 56 Q58 56 58 34 V10 M40 56 V68 Q40 88 58 88 Q74 88 74 70', 'none', 'stroke-width="12"') + pa('M22 10 V34 Q22 56 40 56 Q58 56 58 34 V10 M40 56 V68 Q40 88 58 88 Q74 88 74 70', 'none', 'stroke="#ff7fa0" stroke-width="5"') + el(76, 58, 15, 15, '#c9d6df') + el(76, 58, 6, 6, '#fff', 'stroke-width="3"'),
+  oil: pa('M30 40 H70 Q82 52 82 66 Q82 92 50 92 Q18 92 18 66 Q18 52 30 40Z', '#ffd35c') + rc(36, 14, 28, 26, 6, '#8a5a36') + pa('M50 52 q-13 18 0 26 q13 -8 0 -26Z', '#fff', 'stroke-width="3"'),
+  bottle: rc(18, 28, 64, 64, 20, '#ff7d8b') + rc(38, 8, 24, 22, 5, '#fff') + pa('M50 76 C32 62 32 46 42 46 Q50 46 50 54 Q50 46 58 46 C68 46 68 62 50 76Z', '#fff', 'stroke-width="3"'),
+  cloth: pa('M12 30 Q30 14 50 26 Q70 38 90 22 L86 74 Q68 88 50 76 Q32 64 14 82Z', '#8ad0ff') + pa('M26 44 q12 -8 24 0 M50 58 q12 8 24 0', 'none', 'stroke="#fff" stroke-width="5"') + pa('M30 84 v8 M70 84 v8', 'none', 'stroke="#2f9be0" stroke-width="6"'),
+  powder: pa('M30 36 H70 L74 90 H26Z', '#ffb7d0') + pa('M30 36 Q30 14 50 14 Q70 14 70 36Z', '#fff') + el(42, 26, 2, 2, K, NS) + el(50, 22, 2, 2, K, NS) + el(58, 26, 2, 2, K, NS) + rc(36, 52, 28, 22, 5, '#fff', 'stroke-width="3"') + el(14, 20, 5, 5, '#fff', 'stroke-width="3"') + el(84, 14, 6, 6, '#fff', 'stroke-width="3"') + el(20, 40, 4, 4, '#fff', 'stroke-width="3"'),
+  tissue: rc(12, 48, 76, 42, 8, '#7ac7f0') + pa('M32 50 Q30 26 44 10 Q50 24 62 14 Q74 30 68 50Z', '#fff') + pa('M28 50 h44') + el(32, 70, 6, 6, '#fff', NS) + el(52, 70, 6, 6, '#fff', NS) + el(72, 70, 6, 6, '#fff', NS),
+  steam: pa('M16 50 H74 V72 Q74 90 56 90 H34 Q16 90 16 72Z', '#ff8a5c') + pa('M74 56 q18 0 14 14 q-4 10 -16 8') + pa('M30 40 q-8 -10 0 -18 q8 -8 0 -16 M46 40 q-8 -10 0 -18 q8 -8 0 -16 M62 40 q-8 -10 0 -18 q8 -8 0 -16', 'none', 'stroke="#8ec7ea" stroke-width="6"'),
+  glass: pa('M22 12 H78 L70 90 H30Z', '#e6f8ff') + pa('M26 38 Q38 30 50 38 T74 38 L70 88 H31Z', '#6cc4ff', 'stroke-width="3"') + el(42, 58, 4, 4, '#fff', NS) + el(56, 70, 5, 5, '#fff', NS),
+  spray: pa('M34 44 H70 V84 Q70 92 62 92 H42 Q34 92 34 84Z', '#5cc9b0') + pa('M40 44 V30 H66 V44 M40 30 H22 V20 H66 V30', '#fff') + pa('M12 14 l-6 -4 M10 25 h-7 M12 34 l-6 4', 'none', 'stroke="#2f9be0"') + pa('M52 56 v22 M41 67 h22', 'none', 'stroke="#fff" stroke-width="7"'),
   // أدوات
   sponge: rc(12, 32, 76, 46, 14, '#ffd43b') + el(32, 48, 5, 4, '#e0a400', NS) + el(56, 60, 6, 5, '#e0a400', NS) + el(70, 45, 4, 4, '#e0a400', NS) + el(28, 28, 12, 12, '#fff', 'stroke-width="4"') + el(50, 22, 15, 15, '#fff', 'stroke-width="4"') + el(72, 28, 10, 10, '#fff', 'stroke-width="4"'),
   shower: pa('M78 90 V34 Q78 12 56 12 Q38 12 38 28', 'none', 'stroke-width="15"') + pa('M78 90 V34 Q78 12 56 12 Q38 12 38 28', 'none', 'stroke="#c9d6df" stroke-width="6"') + pa('M14 46 Q14 28 38 28 Q62 28 62 46Z', '#c9d6df') + pa('M22 58 v10 M38 58 v14 M54 58 v10 M30 78 v8 M46 78 v8', 'none', 'stroke="#2f9be0" stroke-width="6"'),
@@ -84,6 +99,7 @@ const WEAR = {
   beanie: ['hat', 'قبعة صوف', 25, pa('M-50 -4 C-52 -66 52 -66 50 -4Z', '#4b9bff') + rc(-56, -18, 112, 26, 12, '#fff') + el(0, -60, 14, 14, '#fff') + pa('M-24 -22 v-20 M0 -22 v-26 M24 -22 v-20', 'none', 'stroke="#256fc4"')],
   party: ['hat', 'قبعة حفلة', 35, pa('M-34 2 L0 -84 L34 2 Q0 14 -34 2Z', '#ff5d73') + pa('M-24 -22 Q0 -12 25 -20 M-13 -50 Q0 -44 14 -48', 'none', 'stroke="#ffd43b" stroke-width="8"') + el(0, -84, 11, 11, '#ffd43b')],
   flower: ['hat', 'زهرة', 20, `<g transform="translate(-30 -2)">` + [0, 1, 2, 3, 4].map(i => el(Math.cos(i * 1.257) * 17, Math.sin(i * 1.257) * 17, 13, 13, '#ff9db5')).join('') + el(0, 0, 10, 10, '#ffd43b') + '</g>'],
+  night: ['hat', '', 0, pa('M-46 -2 C-46 -52 6 -84 52 -50 C70 -36 76 -18 74 2 C62 -22 50 -28 46 -4Z', '#7a8cff') + pa('M-30 -34 l8 8 M0 -50 l4 10 M28 -48 l-2 10', 'none', 'stroke="#ffe27a" stroke-width="7"') + rc(-54, -14, 108, 22, 11, '#fff') + el(74, 8, 12, 12, '#fff')],
   crown: ['hat', 'تاج', 150, pa('M-42 4 L-50 -46 L-22 -22 L0 -58 L22 -22 L50 -46 L42 4 Q0 14 -42 4Z', '#ffd43b') + el(0, -8, 7, 8, '#ff4d5e', 'stroke-width="3"') + el(-26, -9, 5, 5, '#4b9bff', 'stroke-width="3"') + el(26, -9, 5, 5, '#4b9bff', 'stroke-width="3"')],
   scarf: ['neck', 'وشاح', 30, pa('M18 6 L40 58 L64 50 L48 2Z', '#e2574c') + pa('M-56 -10 Q0 14 56 -10 Q64 8 52 14 Q0 34 -52 14 Q-64 8 -56 -10Z', '#ff6b5e') + pa('M-26 2 v18 M4 6 v18 M32 0 v18', 'none', 'stroke="#fff" stroke-width="7"')],
   bow: ['neck', 'ربطة أنيقة', 30, pa('M0 8 L-38 -14 V30Z M0 8 L38 -14 V30Z', '#7a5cff') + el(0, 8, 11, 11, '#ffd43b')],
@@ -96,12 +112,13 @@ const GOODS = [
   { id: 'apple', t: 'food', name: 'تفاحة', cost: 4, fill: 25 }, { id: 'carrot', t: 'food', name: 'جزرة', cost: 4, fill: 25 }, { id: 'corn', t: 'food', name: 'ذرة', cost: 5, fill: 30 },
   { id: 'fish', t: 'food', name: 'سمكة', cost: 7, fill: 40 }, { id: 'honey', t: 'food', name: 'عسل', cost: 8, fill: 40 }, { id: 'cake', t: 'food', name: 'كعكة', cost: 12, fill: 55 },
   { id: 'wood', t: 'house', name: 'بيت خشبي', cost: 60 }, { id: 'color', t: 'house', name: 'بيت ملوّن', cost: 160, need: 1 }, { id: 'castle', t: 'house', name: 'قلعة', cost: 350, need: 2 },
-  ...Object.entries(WEAR).map(([id, w]) => ({ id, t: 'wear', name: w[1], cost: w[2], need: w[2] >= 120 ? 2 : 0 })),
+  ...Object.entries(WEAR).filter(([, w]) => w[2]).map(([id, w]) => ({ id, t: 'wear', name: w[1], cost: w[2], need: w[2] >= 120 ? 2 : 0 })),
   { id: 'plant', t: 'decor', name: 'نبتة', cost: 25 }, { id: 'ball', t: 'decor', name: 'كرة', cost: 30 }, { id: 'frame', t: 'decor', name: 'لوحة', cost: 40 }, { id: 'lights', t: 'decor', name: 'أعلام الزينة', cost: 70 },
 ];
 const good = Object.fromEntries(GOODS.map(o => [o.id, o]));
 
 const G5 = `stroke="${K}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"`;
+const FXS = `<path d="M0 -34 L10 -12 34 -9 17 8 21 32 0 21 -21 32 -17 8 -34 -9 -10 -12Z" fill="#ffc928" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>`;
 const HEART = 'M0 34 C-44 6 -40 -30 -18 -30 Q0 -30 0 -10 Q0 -30 18 -30 C40 -30 44 6 0 34Z';
 function wearSvg(c, wear, behind) {
   let s = ''; const [hx, hy, hw] = c.head, [nx, ny, nw] = c.neck, [a, b, r] = c.eyes;
@@ -122,19 +139,6 @@ function mudAt(c) {
   return [[x - d * .22, y - d * .6], [x + d * .72, y + d * .48], [x - d * .7, y + d * .56], [c.neck[0] + 22, 352], [c.neck[0] - 34, 392]];
 }
 const BLOB = 'M-30 -4 C-34 -26 -12 -30 -2 -22 C10 -34 34 -22 28 -4 C40 10 22 30 6 22 C-6 34 -32 22 -30 -4Z';
-// الجرح في إطار محلي عرض الذراع فيه ٦٠: أوساخ، ثم خدوش، ثم مرهم، ثم لفات شاش
-function handSvg(c, h) {
-  const [x, y, w, a] = c.hand, N = 5, n = h.wrap * N; let s = '';
-  if (h.wrap < 1) s += `<g data-h="sore" opacity="${h.sore}"><ellipse rx="25" ry="21" fill="#ff8f8f" opacity=".75"/><path d="M-15 -10 L5 -15 M-17 2 L14 -4 M-9 14 L13 9" stroke="#d92f45" stroke-width="6" stroke-linecap="round"/></g>`
-    + `<g data-h="cream" opacity="${h.cream}"><path d="M-22 -6 q4 -16 18 -12 q16 -6 22 6 q12 10 0 18 q-8 14 -22 8 q-18 4 -18 -20Z" fill="#fff" stroke="#8fd8c4" stroke-width="4"/><path d="M-12 0 q10 -12 22 0" fill="none" stroke="#8fd8c4" stroke-width="4" stroke-linecap="round"/></g>`
-    + `<g data-h="dirt" opacity="${h.dirt}" fill="#8a5a36" stroke="#5e3a20" stroke-width="3"><path transform="translate(-13 8) scale(.42)" d="${BLOB}"/><path transform="translate(14 -9) scale(.36) rotate(80)" d="${BLOB}"/><path transform="translate(10 14) scale(.24)" d="${BLOB}"/></g>`;
-  for (let i = 0; i < N; i++) { // كل لفة تمتد من جانب إلى آخر
-    const k = Math.max(0, Math.min(1, n - i)); if (!k) continue; const t = -30 + i * 12, r = i % 2 ? 1 : -1, X = r > 0 ? -35 : 35 - 70 * k;
-    s += `<rect x="${X}" y="${t}" width="${70 * k}" height="15" rx="5" fill="#fffdf6" stroke="${K}" stroke-width="4" transform="rotate(${i % 2 ? 4 : -4})"/>`;
-  }
-  if (h.wrap >= 1) s += `<g transform="translate(6 2) scale(.24)"><path d="${HEART}" fill="#ff5d73" stroke="${K}" stroke-width="12"/></g>`;
-  return `<g class="hand" transform="translate(${x} ${y}) rotate(${a}) scale(${w / 60})">${s}</g>`;
-}
 // رسم الحيوان كاملًا: حالته ومرضه وطينه ورغوته وملابسه
 function petSvg(id, st, o = {}) {
   const c = byId[id], [a, b, r] = c.eyes, sick = st.hp < 40, weak = st.hp < 80, S = r * 1.12, wear = st.wear || {};
@@ -144,28 +148,32 @@ function petSvg(id, st, o = {}) {
       const o = e === a ? -1 : 1, lo = (k - .1) * r * 1.1, hi = (k - 1.05) * r, X = y => Math.sqrt(S * S - y * y), p = `${e[0] + o * X(lo)} ${e[1] + lo}`, q = `${e[0] - o * X(hi)} ${e[1] + hi}`;
       return `<path d="M${p} A${S} ${S} 0 0 ${o < 0 ? 1 : 0} ${q}Z" fill="${c.lid}"/><path d="M${p} L${q}" stroke="${K}" stroke-width="8" stroke-linecap="round"/>`;
     })();
-  const lids = o.sleep ? lid(a, 1) + lid(b, 1) : sick ? lid(a, .62) + lid(b, .62) : weak ? lid(a, .22) + lid(b, .22) : lid(a, 1, 'blink') + lid(b, 1, 'blink');
-  const by = r * 1.75, brow = weak && !o.sleep && !wear.eyes ? `<path d="M${a[0] - r * .7} ${a[1] - by + 8} L${a[0] + r * .6} ${a[1] - by - r * .4} M${b[0] + r * .7} ${b[1] - by + 8} L${b[0] - r * .6} ${b[1] - by - r * .4}" stroke="${id === 'penguin' ? '#fff' : K}" stroke-width="9" stroke-linecap="round"/>` : '';
+  const smile = e => `<circle cx="${e[0]}" cy="${e[1]}" r="${S}" fill="${c.lid}"/><path d="M${e[0] - r * .8} ${e[1] + r * .3} q${r * .8} ${-r * 1.1} ${r * 1.6} 0" fill="none" stroke="${K}" stroke-width="9" stroke-linecap="round"/>`;
+  const lids = o.happy ? smile(a) + smile(b) : o.sleep ? lid(a, 1) + lid(b, 1) : sick ? lid(a, .62) + lid(b, .62) : weak ? lid(a, .22) + lid(b, .22) : lid(a, 1, 'blink') + lid(b, 1, 'blink');
+  const by = r * 1.75, brow = weak && !o.sleep && !o.happy && !wear.eyes ? `<path d="M${a[0] - r * .7} ${a[1] - by + 8} L${a[0] + r * .6} ${a[1] - by - r * .4} M${b[0] + r * .7} ${b[1] - by + 8} L${b[0] - r * .6} ${b[1] - by - r * .4}" stroke="${id === 'penguin' ? '#fff' : K}" stroke-width="9" stroke-linecap="round"/>` : '';
   const mud = mudAt(c).map(([x, y], i) => `<g data-mud="${i}" opacity="${st.mud[i]}" transform="translate(${x} ${y}) rotate(${i * 70})"><path d="${BLOB}" fill="#8a5a36" stroke="#5e3a20" stroke-width="5"/><circle cx="38" cy="22" r="6" fill="#8a5a36"/><circle cx="-6" cy="-6" r="5" fill="#a97549"/></g>`
-    + `<g data-foam="${i}" opacity="${st.foam[i]}" transform="translate(${x} ${y})" stroke="#7cc3e8" stroke-width="4" fill="#fff"><circle cx="-22" cy="6" r="18"/><circle cx="20" cy="10" r="20"/><circle cx="0" cy="-12" r="24"/><circle cx="4" cy="16" r="15"/></g>`
+    + `<g data-foam="${i}" opacity="${st.foam[i]}" transform="translate(${x} ${y})" stroke="#7cc3e8" stroke-width="4" fill="#fff"><circle cx="-22" cy="6" r="18"/><circle cx="20" cy="10" r="20"/><circle cx="0" cy="-12" r="24"/><circle cx="4" cy="16" r="15"/><circle cx="-30" cy="-10" r="11" fill="#ffe3f1"/><circle cx="26" cy="-14" r="12" fill="#e3f4ff"/><path d="M-6 -22 q6 -6 12 -2" stroke="#fff" fill="none"/></g>`
     + `<g data-wet="${i}" opacity="${st.wet[i]}" transform="translate(${x} ${y})" stroke="${K}" stroke-width="4" fill="#7cd0ff"><path d="M-24 -20 q-13 20 0 25 q13 -5 0 -25Z M14 -30 q-13 20 0 25 q13 -5 0 -25Z M4 6 q-13 20 0 25 q13 -5 0 -25Z"/></g>`).join('');
+  // تاج من الرغوة يكبر مع الفرك
+  const sum = st.foam.reduce((q, v) => q + v, 0) / 5, [fx0, fy0, fw0] = c.head, crown = o.happy ? `<g data-crown opacity="${Math.min(1, sum * 1.6)}" transform="translate(${fx0} ${fy0 + 6}) scale(${fw0 / 300})" fill="#fff" stroke="#7cc3e8" stroke-width="5"><circle cx="-62" cy="6" r="30"/><circle cx="62" cy="6" r="30"/><circle cx="-30" cy="-16" r="36"/><circle cx="32" cy="-16" r="36"/><circle cx="0" cy="-44" r="34" fill="#ffeaf5"/><circle cx="12" cy="-78" r="19"/><circle cx="0" cy="4" r="34" stroke="none"/></g>` : '';
   const [hx, hy, hw] = c.head, mx = (a[0] + b[0]) / 2;
-  const wound = st.wound ? handSvg(c, st.hand) : st.hp < 100 ? handSvg(c, { dirt: 0, sore: 0, cream: 0, wrap: 1 }) : '';
-  const cold = sick && !o.sleep ? `<path class="drop" d="M${a[0] - r * 2.1} ${a[1] - 20} q-15 24 0 30 q15 -6 0 -30Z" fill="#7cd0ff" stroke="${K}" stroke-width="5"/>` : '';
-  const pack = sick && !wear.hat && !o.street ? `<g ${G5} transform="translate(${hx} ${hy + 4}) scale(${hw / 330})">${rc(-52, -30, 104, 46, 22, '#9fdcff')}${rc(-16, -42, 32, 16, 5, '#4b9bff')}</g>` : '';
-  return `<svg class="pet ${sick ? 'sick' : weak ? 'weak' : 'well'}" viewBox="0 0 ${c.w} 440" role="img" aria-label="${c.name}">${wearSvg(c, wear, true)}<g class="skin"><image href="${c.src}" width="${c.w}" height="440"/>${lids}</g>${mud}${wound}${brow}${wearSvg(c, wear, false)}${pack}${cold}</svg>`;
+  const wound = st.wound || st.hp < 100 ? illSvg(c, st) : '';
+  const cold = sick && !o.sleep && !o.happy ? `<path class="drop" d="M${a[0] - r * 2.1} ${a[1] - 20} q-15 24 0 30 q15 -6 0 -30Z" fill="#7cd0ff" stroke="${K}" stroke-width="5"/>` : '';
+  const pack = sick && !wear.hat && !o.street && !o.happy ? `<g ${G5} transform="translate(${hx} ${hy + 4}) scale(${hw / 330})">${rc(-52, -30, 104, 46, 22, '#9fdcff')}${rc(-16, -42, 32, 16, 5, '#4b9bff')}</g>` : '';
+  return `<svg class="pet ${sick ? 'sick' : weak ? 'weak' : 'well'}" viewBox="0 0 ${c.w} 440" role="img" aria-label="${c.name}">${wearSvg(c, wear, true)}<g class="skin"><image href="${c.src}" width="${c.w}" height="440"/>${lids}</g>${mud}${wound}${brow}${wearSvg(c, wear, false)}${pack}${cold}${crown}</svg>`;
 }
 
 // ===== الحفظ =====
 const KEY = 'friends-home-1';
 const save = { pts: 0, best: 0, sound: true, pets: {}, cur: null, guest: null, own: {}, food: { apple: 2 }, decor: {}, names: {} };
-const FRESH = () => ({ day: 1, hp: 8, food: 15, joy: 10, mud: [1, 1, 1, 1, 1], foam: [0, 0, 0, 0, 0], wet: [0, 0, 0, 0, 0], wound: true, hand: { dirt: 1, sore: 1, cream: 0, wrap: 0 }, done: {}, healed: false, house: 'box', wear: {} });
+const FRESH = () => ({ day: 1, hp: 8, food: 15, joy: 10, mud: [1, 1, 1, 1, 1], foam: [0, 0, 0, 0, 0], wet: [0, 0, 0, 0, 0], wound: true, cure: [0, 0, 0], done: {}, healed: false, house: 'box', wear: {} });
 function adopt(d) {
   if (!d || typeof d !== 'object') return;
   for (const k of ['pts', 'best']) if (Number.isFinite(d[k])) save[k] = d[k];
   if (d.sound === false) save.sound = false;
   for (const k of ['own', 'food', 'decor', 'names']) if (d[k] && typeof d[k] === 'object') save[k] = d[k];
   save.pets = {}; for (const c of CAST) if (d.pets?.[c.id]) save.pets[c.id] = { ...FRESH(), ...d.pets[c.id] };
+  for (const p of Object.values(save.pets)) if (!Array.isArray(p.cure) || p.cure.length !== 3) p.cure = [0, 0, 0];
   if (byId[d.guest] && !save.pets[d.guest]) save.guest = d.guest;
   save.cur = save.pets[d.cur] ? d.cur : Object.keys(save.pets)[0] || null;
 }

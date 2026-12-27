@@ -82,14 +82,33 @@ input::placeholder{color:#8a8088}
 #act i,.track{display:block;height:14px;border:2px solid var(--ink);border-radius:9px;background:#fff;overflow:hidden;margin-top:4px}#act b,.track b{display:block;height:100%;width:0;background:var(--sun)}
 .busy #tools,.busy #ren{opacity:.45;pointer-events:none}
 #dusk,#night{position:absolute;inset:0;pointer-events:none}#dusk{background:#ff8a3c;opacity:0;transition:opacity 1.5s;mix-blend-mode:multiply}[data-ph="2"] #dusk{opacity:.3}
-#night{background:radial-gradient(circle at 20% 25%,#fff 0 2px,#0000 3px),radial-gradient(circle at 70% 33%,#fff 0 2px,#0000 3px),radial-gradient(circle at 45% 28%,#fff 0 1.5px,#0000 2.5px),radial-gradient(circle at 88% 27%,#fff 0 2px,#0000 3px),#141a52b8;opacity:0;transition:opacity 1.5s}#night.on{opacity:1}
+#night{background:radial-gradient(circle at 20% 25%,#fff 0 2px,#0000 3px),radial-gradient(circle at 70% 33%,#fff 0 2px,#0000 3px),radial-gradient(circle at 45% 28%,#fff 0 1.5px,#0000 2.5px),radial-gradient(circle at 88% 27%,#fff 0 2px,#0000 3px),#141a5285;opacity:0;transition:opacity 1.5s}#night.on{opacity:1}
 #moonN{position:absolute;width:64px;transform:translate(-50%,0);left:88%;top:34%}
 .zz{position:fixed;z-index:39;color:#fff;font-size:30px;pointer-events:none;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
 #ghost svg{transition:transform .3s}
 #ghost{position:fixed;z-index:40;width:84px;height:84px;transform:translate(-50%,-50%);pointer-events:none}
 .fx{position:fixed;z-index:39;width:38px;height:38px;pointer-events:none}
 
-/* علاج اليد */
+/* الحمّام */
+#bath{position:absolute;inset:0;opacity:0;transition:opacity .5s;background:linear-gradient(#ffffff66 0 0) 0 0/100% 4px,repeating-linear-gradient(#0000 0 54px,#fff 54px 58px),repeating-linear-gradient(90deg,#9fe0ee 0 54px,#fff 54px 58px);pointer-events:none}.bathing #bath{opacity:1}
+#bath .floor{position:absolute;inset:auto 0 0;height:30%;background:repeating-conic-gradient(#ffd1e0 0 25%,#fff0f5 0 50%) 0 0/84px 84px;border-top:6px solid var(--ink)}
+#bath .mirror{position:absolute;top:200px;left:max(5%,calc(50% - 300px));width:86px;height:110px;border-radius:50%;border:5px solid var(--ink);background:linear-gradient(120deg,#e8fbff 40%,#fff 40% 52%,#e8fbff 52%);box-shadow:0 0 0 7px #ffc928,0 0 0 11px var(--ink)}
+.bubs i{position:absolute;bottom:22%;width:34px;height:34px;border-radius:50%;border:3px solid #fff;background:radial-gradient(circle at 32% 30%,#fff 0 12%,#ffc9e855 14% 45%,#a8e4ff77);opacity:0}
+.bathing .bubs i{animation:rise 5s linear infinite}.bubs i:nth-child(1){left:8%}.bubs i:nth-child(2){left:22%;animation-delay:-1.2s!important;width:22px;height:22px}.bubs i:nth-child(3){left:36%;animation-delay:-3s!important}.bubs i:nth-child(4){left:52%;animation-delay:-2.1s!important;width:18px;height:18px}.bubs i:nth-child(5){left:66%;animation-delay:-4s!important;width:44px;height:44px}.bubs i:nth-child(6){left:78%;animation-delay:-.6s!important}.bubs i:nth-child(7){left:90%;animation-delay:-2.7s!important;width:24px;height:24px}.bubs i:nth-child(8){left:45%;animation-delay:-4.4s!important;width:28px;height:28px}
+@keyframes rise{0%{transform:none;opacity:0}12%{opacity:.95}50%{transform:translate(18px,-28vh)}85%{opacity:.8}100%{transform:translate(-8px,-56vh) scale(1.2);opacity:0}}
+.bathing #house,.bathing #decor,.inBed #house{visibility:hidden}.bathing .sick,.bathing .weak{animation:happy 1.6s ease-in-out infinite}.bathing .skin{filter:none}
+#tub{overflow:visible}.duck{animation:bob 1.8s ease-in-out infinite}@keyframes bob{50%{transform:translateY(5px) rotate(2deg)}}
+#showerH{position:absolute;width:calc(var(--P)*.6);left:calc(var(--P)*-.3);bottom:calc(var(--P)*1.2);display:none;pointer-events:none}
+#fall{position:absolute;display:none;pointer-events:none;width:calc(var(--P)*.56);left:calc(var(--P)*-.28);bottom:12%;height:122%;background:repeating-linear-gradient(90deg,#0000 0 14px,#6cc4ffaa 14px 18px);-webkit-mask:repeating-linear-gradient(#000 0 20px,#0000 20px 40px);mask:repeating-linear-gradient(#000 0 20px,#0000 20px 40px);animation:fall .4s linear infinite}@keyframes fall{to{-webkit-mask-position:0 40px;mask-position:0 40px}}
+.raining #showerH,.raining #fall{display:block}.raining #say{display:none}
+
+/* السرير */
+.bed{position:absolute;display:none;width:calc(var(--P)*1.5);left:calc(var(--P)*-.75);bottom:-16%;pointer-events:none}.inBed .bed{display:block}
+.inBed #petBox{bottom:6%}.inBed .pet{animation:breathe 3s ease-in-out infinite}#bedF{animation:tuck 1.3s cubic-bezier(.3,.8,.4,1) both}
+@keyframes tuck{from{transform:translateY(34%);opacity:0}40%{opacity:1}to{transform:none}}
+.ache{animation:ache .7s infinite}@keyframes ache{50%{opacity:.25}}
+
+/* مشهد العلاج المقرّب */
 #clinic{position:fixed;inset:0;z-index:18;background:#bfeee0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 14px 18px}
 #clZoom{flex:1;width:100%;max-width:560px;min-height:0;border:5px solid #0000;border-radius:34px;overflow:hidden;touch-action:none;transition:border-color .3s,background .3s}
 .in #clZoom{border-color:var(--ink);background:#e9fbf5}
