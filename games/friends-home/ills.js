@@ -61,8 +61,42 @@ const ILL = {
     steps: [['glass', 'غرغرة', 'ساعده على الغرغرة بالماء والملح.', 8, 'غررررغررر!'], ['spray', 'بخاخ', 'رشّ الدواء في الحلق.', 8, 'طعمه مثل النعناع.'], ['honey', 'عسل', 'أعطه العسل الدافئ ليهدأ الحلق.', 8, 'لذيذ جدًا!']],
     draw: (a, b, c) => pain(1 - b) + jaws(op(1 - b, '<ellipse cy="-4" rx="19" ry="14" fill="#ff3b4e"/>') + `<path d="M-5 -26 Q-6 -8 0 -4 Q6 -8 5 -26Z" fill="${b < .7 ? '#ff5d6e' : '#ffa3ae'}" stroke="${K}" stroke-width="3"/><path d="M-27 -17 l5 12 7 -17Z M27 -17 l-5 12 -7 -17Z" fill="#fff" stroke="${K}" stroke-width="3"/>` + (a < 1 ? germ(-17, 6, .6 * (1 - a)) + germ(17, 5, .6 * (1 - a)) : '') + op(c * .8, '<path d="M-20 18 Q0 4 20 18 Q0 28 -20 18Z" fill="#ffc22e"/>') + (c >= 1 ? shine(20, 8, .6) : '')) },
 };
+// الفم مغلق في البيت، ولا يُفتح إلا في مشهد العلاج: يظهر مكانه احمرار الألم فقط
+ILL.panda.shut = ILL.dino.shut = () => pain(1) + `<g transform="translate(30 4)">${red(.5, 15, 11)}</g>`;
+// ----- جروح الجسم: أربعة لكل حيوان، ولكل جرح ثلاث خطوات -----
+const dirt = o => op(o, `<g fill="#8a5a36" stroke="#5e3a20" stroke-width="7"><path transform="translate(-14 9) scale(.4)" d="${BLOB}"/><path transform="translate(15 -10) scale(.34) rotate(80)" d="${BLOB}"/></g>`);
+const slash = (o, d) => op(o, red(.6) + `<path d="${d}" fill="none" stroke="#d92f45" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`);
+const CUTS = [
+  { part: 'خدش الجبين', say: 'هنا خدش يؤلمني.', done: 'صار الجبين نظيفًا!',
+    steps: [['cotton', 'تنظيف', 'امسح الأوساخ عن الخدش.', 4.5, 'آه… برفق.'], ['cream', 'مرهم', 'ادهن المرهم على الخدش.', 4.5, 'بارد ومريح!'], ['band', 'لاصق', 'ضع اللاصق على الخدش.', 4, 'ما أجمله!']],
+    draw: (a, b, c) => (c < 1 ? slash(1 - b * .7, 'M-17 -12 L6 -16 M-18 1 L15 -4 M-9 14 L14 9') + salve(b) + dirt(1 - a) : '') + plaster(c, .72) },
+  { part: 'جرح البطن', say: 'بطني مجروح هنا.', done: 'جرح البطن ملفوف!',
+    steps: [['cloth', 'غسل', 'اغسل الجرح بقطعة قماش مبللة.', 4.5, 'الماء دافئ.'], ['spray', 'تعقيم', 'رشّ المعقّم على الجرح.', 4.5, 'يلسع قليلًا!'], ['gauze', 'لفّ', 'لفّ الشاش على الجرح.', 5, 'أشعر بتحسن.']],
+    draw: (a, b, c) => (c < 1 ? slash(1 - b * .6, 'M-22 8 L-11 -9 L0 7 L11 -9 L22 6') + op(b * .8, '<path d="M-20 -10 q8 -10 16 -2 q10 -10 18 2 q12 6 4 16 q-10 10 -20 4 q-14 6 -20 -4Z" fill="#cdf1ff" stroke="#7cc3e8" stroke-width="3"/>') + dirt(1 - a) : '') + (c > 0 ? strips(c, 4) : '') },
+  { part: 'كدمة الذراع', say: 'ذراعي متورمة.', done: 'زال ورم الذراع!',
+    steps: [['ice', 'ثلج', 'ضع الثلج على الكدمة.', 4.5, 'برررد!'], ['cream', 'مرهم', 'ادهن المرهم على الكدمة.', 4.5, 'خفّ الألم.'], ['band', 'لاصق', 'ضع اللاصق على الكدمة.', 4, 'شكرًا لك!']],
+    draw: (a, b, c) => (c < 1 ? at(0, 0, 1 - a * .3, `<ellipse rx="26" ry="23" fill="#a65bd0" opacity=".75"/><ellipse cx="-3" cy="-2" rx="15" ry="13" fill="#ff6f8f" opacity=".9"/>`) + op(1 - a, at(34, -26, .22, FXS)) + salve(b) : '') + plaster(c, .72) },
+  { part: 'جرح القدم', say: 'دخلت شوكة صغيرة هنا.', done: 'خرجت الشوكة من القدم!',
+    steps: [['tweeze', 'ملقط', 'اسحب الشوكة الصغيرة بالملقط.', 4.5, 'آي!'], ['cotton', 'تنظيف', 'نظّف مكان الشوكة بالقطنة.', 4.5, 'هذا أفضل.'], ['band', 'لاصق', 'ضع اللاصق على القدم.', 4, 'سأمشي من جديد!']],
+    draw: (a, b, c) => (c < 1 ? op(1 - b * .8, red(.85, 25, 19) + '<circle r="5" fill="#a81f33"/>') : '') + (a < 1 ? at(a * 14, -a * 44, .8, `<path d="M-8 -44 Q12 -30 1 4 Q-12 -14 -8 -44Z" fill="#8a5a36" stroke="${K}" stroke-width="5"/>`, 16) : '') + plaster(c, .72) },
+];
 for (const c of CAST) { const i = ILL[c.id]; c.ill = i; c.hand = i.at; if (c.vb) { const [x, y, , h] = c.vb, k = 440 / h, [a, b, w, r] = i.at; c.hand = [(a - x) * k, (b - y) * k, w * k, r]; } }
-function illSvg(c, st) {
-  const [x, y, w, r] = c.hand, v = st.wound ? st.cure : [1, 1, 1];
-  return `<g class="ill" transform="translate(${x} ${y}) rotate(${r}) scale(${w / 60})">${c.ill.draw(...v)}</g>`;
+// مواضع الجروح: الجبين والبطن والذراع والقدم. ينتقل الجرح إلى الجهة الأخرى إذا وقع على مكان الألم الأساسي، ويُحذف إذا بقي فوقه
+for (const c of CAST) {
+  const [a, b] = c.eyes, d = Math.min(b[0] - a[0], 170), [mx, my] = c.mid || [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], [nx, , nw] = c.neck, h = c.hand;
+  const hit = ([x, y]) => Math.hypot(x - h[0], y - h[1]) < h[2] * .62 + 34;
+  c.cuts = [[mx + d * .34, my - d * .56, 42, 10], [nx - 2, 338, 44, 0], [nx - nw * .43, 318, 38, -14], [nx + nw * .36, 404, 38, 8]].map(p => !hit(p) ? p : hit([2 * nx - p[0], p[1]]) ? null : [2 * nx - p[0], p[1], p[2], -p[3]]);
+  // مكان الألم عند هؤلاء كبير أو في الوسط، فمواضع جروحهم محددة يدويًا
+  if (c.id === 'frog') c.cuts = [[nx, 100, 42, 10], null, [nx - 92, 344, 38, -14], [nx + 104, 408, 38, 8]];
+  if (c.id === 'koala') c.cuts = [null, [nx, 356, 44, 0], [nx - 82, 338, 38, -14], [nx + 62, 404, 38, 8]];
+  if (c.id === 'dino') c.cuts[1] = [nx, 356, 44, 0];
 }
+const cutsLeft = (c, st) => c.cuts.map((q, i) => i).filter(i => c.cuts[i] && st.cuts[i][2] < 1);
+const hurtOf = (c, st) => st.wound || cutsLeft(c, st).length > 0;
+// i = -1 مكان الألم الأساسي، ٠ فأكثر جروح الجسم. open يفتح الفم
+function sore(c, st, i) { return i < 0 ? { i, pos: c.hand, ill: c.ill, v: st.cure } : { i, pos: c.cuts[i], ill: CUTS[i], v: st.cuts[i] }; }
+function soreSvg(c, st, i, open) {
+  const { pos: [x, y, w, r], ill, v } = sore(c, st, i), t = i < 0 && !st.wound ? [1, 1, 1] : v;
+  return `<g data-s="${i}" transform="translate(${x} ${y}) rotate(${r}) scale(${w / 60})">${ill.shut && !open ? (st.wound ? ill.shut() : '') : ill.draw(...t)}</g>`;
+}
+const illSvg = (c, st, open) => c.cuts.map((q, i) => q ? soreSvg(c, st, i) : '').join('') + soreSvg(c, st, -1, open);

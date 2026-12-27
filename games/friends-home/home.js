@@ -76,6 +76,7 @@ function hint() {
   if (p.hp < 100) {
     if (cleanOf(p) < 60) return 'أحتاج إلى حمّام دافئ.';
     if (p.wound) return ill().say;
+    if (aching(p)) return 'عندي جروح في جسمي.';
     if (!p.done.syrup) return 'حان وقت الدواء.';
   }
   if (p.food < 60) return 'أشعر بالجوع.';
@@ -97,24 +98,27 @@ function drawHome() {
   const inTub = tool === 'wash' || tool === 'rinse'; $('petBox').classList.toggle('inTub', inTub); $('tub').toggleAttribute('hidden', !inTub);
   $('home').classList.toggle('bathing', isBath()); $('home').classList.toggle('raining', tool === 'rinse');
   $('home').classList.toggle('tall', !!tool && tool !== 'food' && tool !== 'med' || !!p.wear.hat);
-  const need = p.hp < 100 ? (cleanOf(p) < 60 ? 'wash' : p.wound || !p.done.syrup ? 'med' : p.food < 60 ? 'food' : ph === 2 ? 'sleep' : '') : p.food < 60 ? 'food' : cleanOf(p) < 60 ? 'wash' : p.joy < 60 && !p.done.jump ? 'jump' : ph === 2 ? 'sleep' : '';
+  const need = p.hp < 100 ? (cleanOf(p) < 60 ? 'wash' : aching(p) || !p.done.syrup ? 'med' : p.food < 60 ? 'food' : ph === 2 ? 'sleep' : '') : p.food < 60 ? 'food' : cleanOf(p) < 60 ? 'wash' : p.joy < 60 && !p.done.jump ? 'jump' : ph === 2 ? 'sleep' : '';
   for (const b of $('tools').children) { b.setAttribute('aria-pressed', b.dataset.t === (isBath() ? 'wash' : tool)); b.classList.toggle('need', !tool && b.dataset.t === need); }
-  if (p.wound && !tool && !busy) { // كبسة على مكان الألم نفسه
-    const c = byId[id], [x, y, w] = c.hand, b = document.createElement('button'), size = Math.max(58, w / 440 * $('petBox').offsetHeight * 1.35);
-    b.id = 'spot'; b.style.cssText = `left:${x / c.w * 100}%;top:${y / 4.4}%;width:${size}px;height:${size}px`; b.setAttribute('aria-label', 'عالج ' + ill().part);
-    const l = document.createElement('span'); l.textContent = 'عالج ' + ill().part; b.append(l);
-    b.onpointerdown = e => e.stopPropagation(); b.onclick = () => { audio(); sfx.pop(); openClinic(); }; $('petBox').append(b);
+  if (aching(p) && !tool && !busy) { // كبسة على كل مكان يؤلمه
+    const c = byId[id], main = nextSore(p);
+    for (const i of [...cutsLeft(c, p), ...(p.wound ? [-1] : [])]) {
+      const { pos: [x, y, w], ill: I } = sore(c, p, i), b = document.createElement('button'), size = Math.max(i < 0 ? 54 : 40, w / 440 * $('petBox').offsetHeight * (i < 0 ? 1.35 : 1.1));
+      b.className = 'spot'; if (i === main) b.id = 'spot'; b.dataset.i = i; b.style.cssText = `left:${x / c.w * 100}%;top:${y / 4.4}%;width:${size}px;height:${size}px`; b.setAttribute('aria-label', 'عالج ' + I.part);
+      if (i === main) { const l = document.createElement('span'); l.textContent = 'عالج ' + I.part; b.append(l); }
+      b.onpointerdown = e => e.stopPropagation(); b.onclick = () => { audio(); sfx.pop(); openClinic(i); }; $('petBox').append(b);
+    }
   }
-  const Q = $('quick').children; Q[2].classList.toggle('hot', p.wound || (p.hp < 100 && !p.done.syrup)); Q[1].classList.toggle('hot', cleanOf(p) < 60); Q[0].classList.toggle('hot', p.wound); Q[0].querySelector('span').textContent = p.wound ? 'قرّب الجرح' : $('home').classList.contains('zoomed') ? 'أبعد' : 'قرّب';
+  const Q = $('quick').children; Q[2].classList.toggle('hot', aching(p) || (p.hp < 100 && !p.done.syrup)); Q[1].classList.toggle('hot', cleanOf(p) < 60); Q[0].classList.toggle('hot', aching(p)); Q[0].querySelector('span').textContent = aching(p) ? 'قرّب الجرح' : $('home').classList.contains('zoomed') ? 'أبعد' : 'قرّب';
   drawTray(); if (isBath()) bathDemo();
 }
 function drawTray() {
   const p = pet(); let h = '';
   const it = (id, name, n, off) => `<button data-item="${id}" ${off ? 'disabled' : ''}>${wrap(ICON[id])}<span>${name}</span>${n === undefined ? '' : `<em>${n}</em>`}</button>`;
   if (tool === 'food') h = it('soup', 'حساء') + GOODS.filter(o => o.t === 'food' && save.food[o.id] > 0).map(o => it(o.id, o.name, num(save.food[o.id]))).join('') + `<button data-buy="food">${wrap(ICON.shop)}<span>اشترِ</span></button>`;
-  if (tool === 'med') h = it('therm', 'الحرارة') + it('band', ill().part, undefined, !p.wound) + it('syrup', 'الدواء', undefined, p.done.syrup || p.hp >= 100);
+  if (tool === 'med') h = it('therm', 'الحرارة') + it('band', p.wound ? ill().part : 'الجروح', undefined, !aching(p)) + it('syrup', 'الدواء', undefined, p.done.syrup || p.hp >= 100);
   if (tool === 'wash') h = it('sponge', 'إسفنجة'); if (tool === 'rinse') h = it('shower', 'ماء'); if (tool === 'dry') h = it('towel', 'منشفة');
-  $('tray').innerHTML = h; $('tray').hidden = !h; $('home').classList.toggle('open', !!h);
+  $('tray').innerHTML = h; $('tray').hidden = !h; $('home').classList.toggle('open', !!h); $('tray').classList.toggle('fits', $('tray').scrollWidth <= $('tray').clientWidth + 1);
 }
 function setTool(t) { tool = t; $('ghost').hidden = true; }
 $('tools').onclick = e => {
@@ -166,7 +170,7 @@ async function autoRub() {
 // ----- الأزرار السريعة: قرّب الجرح، نظّف -----
 $('quick').onclick = e => {
   const b = e.target.closest('button'); if (!b || busy) return; audio(); sfx.pop(); const p = pet(), q = b.dataset.q;
-  if (q === 'zoom') { if (p.wound) { if (isBath()) setTool(null); return openClinic(); } const on = $('home').classList.toggle('zoomed'); b.setAttribute('aria-pressed', on); drawHome(); return; }
+  if (q === 'zoom') { if (aching(p)) { if (isBath()) setTool(null); return openClinic(); } const on = $('home').classList.toggle('zoomed'); b.setAttribute('aria-pressed', on); drawHome(); return; }
   if (q === 'menu') return cureMenu();
   if (q === 'clean') {
     if (!isBath()) { const k = Object.keys(BATH).find(t => p[BATH[t][0]].some(v => v > 0)); if (!k) return toast('نظيف ولامع! لا حاجة إلى حمّام الآن.'); setTool(k); drawHome(); }
@@ -201,18 +205,18 @@ function move(e, base) {
 function ghost(id, x, y) { const h = $('ghost'); if (h.dataset.id !== id) { h.innerHTML = wrap(ICON[id]); h.dataset.id = id; } h.hidden = false; h.style.left = x + 'px'; h.style.top = y + 'px'; }
 
 // ----- صينية الطعام والدواء: سحب أو نقر -----
-let drag = null;
+let drag = null, dropped = false;
 $('tray').addEventListener('pointerdown', e => {
   const b = e.target.closest('button'); if (!b || b.disabled || busy || !b.dataset.item) return;
   audio(); drag = { id: b.dataset.item, x: e.clientX, y: e.clientY, far: false };
 });
 addEventListener('pointermove', e => {
   if (!drag) return; if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 12) drag.far = true; if (!drag.far) return; bathT = performance.now(); $('ghost').classList.remove('demo');
+  if (!isBath() && drag.id !== 'band') { const d = drag; drag = null; dropped = true; setTimeout(() => dropped = false, 400); return use(d.id, false, [e.clientX, e.clientY]); }
   ghost(drag.id, e.clientX, e.clientY);
   if (isBath()) { lastP ||= [e.clientX, e.clientY]; move(e, 0); }
 });
-let dropped = false;
-addEventListener('pointerup', e => { if (!drag) return; const d = drag; drag = null; lastP = null; $('ghost').hidden = true; if (d.far) { dropped = true; setTimeout(() => dropped = false, 50); if (!isBath() && overPet(e.clientX, e.clientY)) d.id === 'band' ? openClinic() : use(d.id, true); } });
+addEventListener('pointerup', e => { if (!drag) return; const d = drag; drag = null; lastP = null; $('ghost').hidden = true; if (d.far) { dropped = true; setTimeout(() => dropped = false, 50); if (!isBath() && overPet(e.clientX, e.clientY)) openClinic(); } });
 addEventListener('pointercancel', () => { drag = null; $('ghost').hidden = true; });
 $('tray').onclick = e => {
   const b = e.target.closest('button'); if (!b || b.disabled || busy || dropped) return;
@@ -220,7 +224,7 @@ $('tray').onclick = e => {
   const id = b.dataset.item;
   if (isBath()) return e.detail === 0 ? autoRub() : toast(BATH_TIP[tool], 2400);
   if (id === 'band') return openClinic();
-  use(id, false);
+  use(id, e.detail === 0);
 };
 // شريط يبيّن النشاط الجاري، ويحل محل الصينية حتى ينتهي
 function act(text, ms) {
@@ -234,78 +238,115 @@ const setMeter = (i, v) => { $('meters').children[i].querySelector('b').style.wi
 // حافة مقضومة تنزل مع كل لقمة
 function bitten(k) { let s = ''; for (let x = 0; x <= 100; x += 5) s += `${x}% ${k <= 0 ? 0 : k * 100 - Math.abs(Math.sin(x / 32 * Math.PI)) * 9}%,`; return `polygon(${s}100% 100%,0% 100%)`; }
 
-async function use(id, near) {
-  const p = pet(), o = good[id], n = nameOf(save.cur), f = byId[save.cur].f; if (busy) return;
+// الطعام والدواء والحرارة بيد اللاعب: يمسك الشيء ويقرّبه من الفم، وإذا أبعده أو رفع إصبعه يتوقف كل شيء
+let feed = null;
+async function use(id, auto, at) { // auto للوحة المفاتيح وحدها، و at موضع الإصبع إذا بدأ بالسحب من الصينية
+  const p = pet(), o = good[id], n = nameOf(save.cur), f = byId[save.cur].f, it = f ? 'فمها' : 'فمه'; if (busy) return;
   if ((id === 'soup' || o) && p.food >= 96) return toast('الشبع كامل الآن!');
   if (o && !(save.food[id] > 0)) return;
-  if (id === 'syrup' && p.wound) return toast(`عالج ${ill().part} أولًا.`);
-  busy = true; const [mx, my] = mouthAt();
-  if (!near) { const b = $('tray').querySelector(`[data-item="${id}"]`).getBoundingClientRect(); ghost(id, b.left + b.width / 2, b.top + b.height / 2); } else $('ghost').hidden = false;
-  if (id === 'therm') await measure(p, mx, my);
-  else if (id === 'syrup') await dose(p, mx, my, n, f);
-  else await meal(p, id, o, mx, my, n, f);
-  $('ghost').hidden = true; $('ghost').firstElementChild.style.clipPath = ''; $('ghost').dataset.id = ''; act();
-  store(); busy = false; if (id === 'syrup') setTool(null); drawHome();
+  if (id === 'syrup' && aching(p)) return toast(p.wound ? `عالج ${ill().part} أولًا.` : 'عالج كل الجروح أولًا.');
+  busy = true; $('toast').className = ''; const b = $('tray').querySelector(`[data-item="${id}"]`).getBoundingClientRect();
+  feed = { id, auto, on: !!at, x: at?.[0], y: at?.[1], t: 0, bite: false }; ghost(id, ...(at || [b.left + b.width / 2, b.top + b.height / 2]));
+  act(id === 'therm' ? `أمسك الميزان وضعه عند ${it}.` : id === 'syrup' ? `أمسك الدواء وقرّبه من ${it}.` : `أمسك الطعام وقرّبه من ${it}.`, 1); $('actB').getAnimations().forEach(a => a.cancel()); $('actB').style.width = 0; $('actX').hidden = false;
+  if (id === 'therm') await measure(p); else if (id === 'syrup') await dose(p); else await meal(p, id, o);
+  feed = null; $('ghost').hidden = true; $('ghost').classList.remove('demo'); $('ghost').firstElementChild.style.cssText = ''; $('ghost').dataset.id = ''; $('actX').hidden = true; act();
+  store(); busy = false; if (id === 'syrup' && p.done.syrup) setTool(null); drawHome();
 }
-// الأكل: ست لقمات، وبعد كل لقمة مضغ هادئ. نحو ١٤ ثانية
-async function meal(p, id, o, mx, my, n, f) {
-  const N = 6, fill = (o ? o.fill : 25) / N, fav = byId[save.cur].fav === id; if (o) { save.food[id]--; store(); }
-  act(f ? `${n} تأكل على مهلها…` : `${n} يأكل على مهله…`, 900 + N * 2250); $('say').textContent = fav ? 'ممم! هذا طعامي المفضل.' : 'ممم… لذيذ.';
-  await glide(mx, my + 62, 900);
-  for (let i = 1; i <= N; i++) {
+// يكرر step ما دام الشيء عند الفم. يعيد عدد المرات التي اكتملت
+async function feeding(N, step) {
+  const me = feed; let i = 0, n = 0;
+  while (feed === me && i < N) {
+    const [mx, my] = mouthAt(), R = Math.max(56, $('petBox').offsetHeight * .22);
+    if (me.auto || (me.on && Math.hypot(me.x - mx, me.y - my - 14) < R)) {
+      me.bite = true; $('ghost').classList.remove('demo'); await step(++i, mx, my); me.bite = false; $('actB').style.width = i / N * 100 + '%';
+      if (me.on && feed === me) ghost(me.id, me.x, me.y); me.t = performance.now(); continue;
+    }
+    if (!me.on && performance.now() - me.t > 1300) { n++; const k = (1 - Math.cos(n / 14)) / 2; ghost(me.id, mx + 70 - 52 * k, my + 120 - 90 * k); $('ghost').classList.add('demo'); } // مثال فقط
+    await wait(40);
+  }
+  return i;
+}
+const feedAt = (e, on) => { if (!feed || feed.auto) return; feed.on = on; feed.x = e.clientX; feed.y = e.clientY; feed.t = performance.now(); if (on && !feed.bite) { $('ghost').classList.remove('demo'); ghost(feed.id, e.clientX, e.clientY); } };
+addEventListener('pointerdown', e => { if (!e.target.closest('button')) feedAt(e, true); });
+addEventListener('pointermove', e => { if (feed?.on) feedAt(e, true); });
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, e => { if (feed?.on) feedAt(e, false); });
+$('actX').onclick = () => { sfx.pop(); feed = null; };
+
+// الأكل: ست لقمات، وبعد كل لقمة مضغ
+async function meal(p, id, o) {
+  const N = 6, fill = (o ? o.fill : 25) / N, fav = byId[save.cur].fav === id; let mx = 0, my = 0;
+  const ate = await feeding(N, async (i, x, y) => {
+    mx = x; my = y; if (i === 1) { if (o) save.food[id]--; $('say').textContent = fav ? 'ممم! هذا طعامي المفضل.' : 'ممم… لذيذ.'; }
     await glide(mx, my + 34, 380); tone(230, 150, .09, 'square', .05); fx('crumb', mx, my + 20, 2);
     if (o) $('ghost').firstElementChild.style.clipPath = bitten(i / N);
     await glide(mx, my + 62, 380); squish(3); // مضغ
     for (let k = 0; k < 3; k++) { tone(170, 130, .05, 'square', .02); await slow(420); }
     p.food = Math.min(100, p.food + fill); setMeter(1, p.food); store(); await slow(230);
-  }
+  });
+  if (ate && p.food >= 60) reward('fed', 8); if (ate < N) return;
   p.joy = Math.min(100, p.joy + (fav ? 14 : o ? 6 : 2)); if (fav) fx('heart', mx, my - 40, 5);
-  if (p.food >= 60) reward('fed', 8); toast(p.food >= 96 ? 'شبعت تمامًا! شكرًا لك.' : 'كان لذيذًا!');
+  toast(p.food >= 96 ? 'شبعت تمامًا! شكرًا لك.' : 'كان لذيذًا!');
 }
-async function dose(p, mx, my, n, f) {
-  act(f ? `${n} تشرب الدواء رشفة رشفة…` : `${n} يشرب الدواء رشفة رشفة…`, 10100); $('say').textContent = 'طعمه مرّ قليلًا، لكنني سأشربه.';
-  await glide(mx + 46, my + 44, 900);
-  for (let i = 0; i < 4; i++) { await glide(mx + 26, my + 16, 500); tone(420, 260, .22, 'sine', .07); $('ghost').firstElementChild.style.transform = 'rotate(-35deg)'; await slow(700); $('ghost').firstElementChild.style.transform = ''; await glide(mx + 46, my + 44, 400); squish(1); p.hp = Math.min(99, p.hp + 1); setMeter(0, p.hp); await slow(700); }
-  reward('syrup', 12); sfx.star(); fx('star', mx, my, 6); toast('بطل! اكتمل دواء اليوم.');
+async function dose(p) {
+  const N = 4; let mx = 0, my = 0;
+  const sips = await feeding(N, async (i, x, y) => {
+    mx = x; my = y; if (i === 1) $('say').textContent = 'طعمه مرّ قليلًا، لكنني سأشربه.';
+    await glide(mx + 26, my + 16, 500); tone(420, 260, .22, 'sine', .07); $('ghost').firstElementChild.style.transform = 'rotate(-35deg)'; await slow(700);
+    $('ghost').firstElementChild.style.transform = ''; await glide(mx + 46, my + 44, 400); squish(1); setMeter(0, Math.min(99, p.hp + i)); await slow(700);
+  });
+  if (sips < N) return;
+  p.hp = Math.min(99, p.hp + N); reward('syrup', 12); sfx.star(); fx('star', mx, my, 6); toast('بطل! اكتمل دواء اليوم.');
 }
-async function measure(p, mx, my) {
-  const hot = p.hp < 40, T = hot ? 39.5 : p.hp < 80 ? 38.2 : 37; act('نقيس الحرارة، انتظر قليلًا…', 6900); await glide(mx + 18, my + 34, 900);
-  for (let i = 0; i <= 12; i++) { $('say').textContent = `${(35 + (T - 35) * i / 12).toLocaleString('ar-EG', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} درجة`; tone(900, 900, .04, 'sine', .03); await slow(460); }
+async function measure(p) {
+  const hot = p.hp < 40, T = hot ? 39.5 : p.hp < 80 ? 38.2 : 37, N = 13;
+  const n = await feeding(N, async (i, mx, my) => {
+    await glide(mx + 18, my + 34, i === 1 ? 400 : 1); $('say').textContent = `${(35 + (T - 35) * (i - 1) / 12).toLocaleString('ar-EG', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} درجة`; tone(900, 900, .04, 'sine', .03); await slow(460);
+  });
+  if (n < N) return;
   tone(1200, 1200, .3, 'square', .04); reward('therm', 3); toast(hot ? 'الحرارة مرتفعة جدًا. الدواء والراحة ضروريان.' : p.hp < 80 ? 'الحرارة بدأت تنخفض.' : 'الحرارة ممتازة!', 3000);
 }
 
 // ----- العلاج: نقرّب المشهد على مكان الألم، ثم ثلاث خطوات خاصة بكل حيوان (ills.js) -----
 let cl = null;
 const ill = () => byId[save.cur].ill;
+const aching = p => hurtOf(byId[save.cur], p);
+const nextSore = p => p.wound ? -1 : cutsLeft(byId[save.cur], p)[0];
+const now = () => sore(byId[save.cur], pet(), cl.s); // الجرح المفتوح الآن في مشهد العلاج
+const nearBox = ([x, y, w]) => { const R = clamp(w * 1.6, 80, 215); return [x - R, y - R, R * 2, R * 2]; };
+const clArt = () => { $('clZoom').innerHTML = petSvg(save.cur, { ...pet(), mud: [0, 0, 0, 0, 0] }, { open: cl.s < 0 }); };
 const cureStep = v => Math.min(2, v.findIndex(x => x < 1) < 0 ? 2 : v.findIndex(x => x < 1));
 async function zoom(from, to, ms) { // تحريك viewBox هو التقريب نفسه
   const s = $('clZoom').firstElementChild, t0 = performance.now();
   for (; ;) { const k = calm ? 1 : Math.min(1, (performance.now() - t0) / (ms * pace)), e = k * k * (3 - 2 * k); s.setAttribute('viewBox', from.map((v, i) => v + (to[i] - v) * e).join(' ')); if (k >= 1) return; await new Promise(requestAnimationFrame); }
 }
-async function openClinic() {
-  const p = pet(), c = byId[save.cur], [x, y, w] = c.hand, R = clamp(w * 1.6, 95, 215); if (busy) return;
-  busy = true; $('toast').className = ''; setTool(null); drawHome(); $('clZoom').innerHTML = petSvg(save.cur, { ...p, mud: [0, 0, 0, 0, 0] }); $('clinic').hidden = false; $('clinic').classList.remove('in');
-  cl = { full: [-60, -60, c.w + 120, 560], near: [x - R, y - R, R * 2, R * 2], ready: false, auto: false }; drawClinic(); $('clSay').textContent = ill().say;
+async function openClinic(i = nextSore(pet())) {
+  if (busy || i === undefined) return; const c = byId[save.cur];
+  busy = true; $('toast').className = ''; setTool(null); drawHome();
+  cl = { s: i, full: [-60, -60, c.w + 120, 560], near: nearBox(sore(c, pet(), i).pos), ready: false, auto: false }; clArt(); $('clinic').hidden = false; $('clinic').classList.remove('in'); drawClinic(); $('clSay').textContent = now().ill.say;
   await zoom(cl.full, cl.near, 1900); $('clinic').classList.add('in'); cl.ready = true; busy = false; drawClinic(); clT = 0; demo();
 }
 function drawClinic() {
-  const v = pet().cure, k = cureStep(v), S = ill().steps; $('clT').textContent = S[k][2] + ' حرّك إصبعك على الجرح.'; $('clSay').textContent = S[k][4];
+  const { v, ill: I } = now(), k = cureStep(v), S = I.steps; $('clT').textContent = S[k][2] + ' حرّك إصبعك على الجرح.'; $('clSay').textContent = S[k][4];
   $('clSteps').innerHTML = S.map((s, i) => `<button data-c="${i}" class="${i < k ? 'ok' : ''}" ${i === k && cl.ready ? '' : 'disabled'}>${wrap(ICON[s[0]])}<span>${s[1]}${i < k ? ' ✓' : ''}</span></button>`).join(''); clBar();
 }
-function clBar() { const v = pet().cure; $('clB').style.width = v[cureStep(v)] * 100 + '%'; }
+function clBar() { const v = now().v; $('clB').style.width = v[cureStep(v)] * 100 + '%'; }
 function cure(dt, x, y) {
-  const p = pet(), v = p.cure, k = cureStep(v), s = ill().steps[k]; if (!cl?.ready) return;
+  if (!cl?.ready) return; const p = pet(), { v, ill: I } = now(), k = cureStep(v), s = I.steps[k];
   v[k] += dt / s[3] / pace; if (v[k] > .985) v[k] = 1;
-  $('clZoom').querySelector('.ill').outerHTML = illSvg(byId[save.cur], p); clBar();
+  $('clZoom').querySelector(`[data-s="${cl.s}"]`).outerHTML = soreSvg(byId[save.cur], p, cl.s, true); clBar();
   if (Math.random() < .08) { fx({ ice: 'drop', drops: 'drop', cotton: 'drop', cloth: 'drop', glass: 'drop', spray: 'drop', brush: 'bub', cream: 'bub', powder: 'bub', steam: 'bub' }[s[0]] || (k === 2 ? 'heart' : 'star'), x, y, 1); tone([520, 640, 360][k], [420, 760, 300][k], .1, 'sine', .035); }
   if (v[k] < 1) return;
   if (k === 2) return cured(p);
   cl.auto = false; $('ghost').hidden = true; sfx.star(); store(); drawClinic();
 }
 async function cured(p) {
-  cl.ready = cl.auto = false; busy = true; $('ghost').hidden = true; $('ghost').classList.remove('demo'); p.wound = false; reward('band', 15); store(); sfx.friend();
-  $('clT').textContent = 'أحسنت! ' + ill().done; $('clSay').textContent = 'شكرًا لك، لم تعد تؤلمني.'; $('clSteps').querySelectorAll('button').forEach(b => { b.disabled = true; b.className = 'ok'; });
-  const r = $('clZoom').getBoundingClientRect(); fx('heart', r.left + r.width / 2, r.top + r.height / 2, 8); await slow(2200); $('clinic').classList.remove('in');
+  cl.ready = cl.auto = false; busy = true; $('ghost').hidden = true; $('ghost').classList.remove('demo'); const I = now().ill, c = byId[save.cur]; if (cl.s < 0) { p.wound = false; reward('band', 15); } else gain(4); store(); cl.s < 0 ? sfx.friend() : sfx.star();
+  $('clT').textContent = 'أحسنت! ' + I.done; $('clSay').textContent = 'شكرًا لك، لم تعد تؤلمني.'; $('clSteps').querySelectorAll('button').forEach(b => { b.disabled = true; b.className = 'ok'; });
+  const r = $('clZoom').getBoundingClientRect(); fx('heart', r.left + r.width / 2, r.top + r.height / 2, 8); await slow(cl.s < 0 ? 2200 : 1300);
+  const next = nextSore(p); if (next !== undefined) { // ينتقل المشهد وحده إلى الجرح التالي، والعلاج بيد اللاعب
+    const from = cl.near; cl.s = next; cl.near = nearBox(sore(c, p, next).pos); clArt(); drawClinic(); $('clSay').textContent = now().ill.say; await zoom(from, cl.near, 1700); cl.ready = true; busy = false; clT = 0; drawClinic(); return;
+  }
+  $('clinic').classList.remove('in');
   await zoom(cl.near, cl.full, 1500); await slow(300); closeClinic();
 }
 function closeClinic() { $('clinic').hidden = true; $('ghost').hidden = true; $('ghost').classList.remove('demo'); if (cl) cl.auto = cl.ready = false; cl = null; busy = false; store(); drawHome(); }
@@ -313,9 +354,9 @@ $('clX').onclick = () => { if (!busy) closeClinic(); };
 let clT = 0, clOn = false;
 const clZ = $('clZoom');
 const clMove = e => {
-  if (!cl?.ready || cl.auto) return; $('ghost').classList.remove('demo'); const k = cureStep(pet().cure); ghost(ill().steps[k][0], e.clientX, e.clientY);
-  const now = performance.now(), dt = Math.min(.12, (now - clT) / 1000); clT = now; if (!clOn) return;
-  const m = clZ.firstElementChild.getScreenCTM(), q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()), [x, y, w] = byId[save.cur].hand;
+  if (!cl?.ready || cl.auto) return; $('ghost').classList.remove('demo'); const { v, ill: I, pos: [x, y, w] } = now(); ghost(I.steps[cureStep(v)][0], e.clientX, e.clientY);
+  const t = performance.now(), dt = Math.min(.12, (t - clT) / 1000); clT = t; if (!clOn) return;
+  const m = clZ.firstElementChild.getScreenCTM(), q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
   if (Math.hypot(q.x - x, q.y - y) < w * 1.1) cure(dt, e.clientX, e.clientY);
 };
 clZ.addEventListener('pointerdown', e => { audio(); clOn = true; clT = performance.now(); try { clZ.setPointerCapture(e.pointerId); } catch { } clMove(e); });
@@ -325,35 +366,36 @@ for (const t of ['pointerup', 'pointercancel', 'pointerleave']) clZ.addEventList
 async function demo() {
   const me = cl; if (!me || me.demo) return; me.demo = true; let n = 0;
   while (cl === me) {
-    if (me.ready && !me.auto && !clOn && performance.now() - clT > 1300) { const r = clZ.getBoundingClientRect(); n++; ghost(ill().steps[cureStep(pet().cure)][0], r.left + r.width / 2 + 18 + Math.sin(n / 9) * 40, r.top + r.height / 2 + 14 + Math.cos(n / 9) * 16); $('ghost').classList.add('demo'); }
+    if (me.ready && !me.auto && !clOn && performance.now() - clT > 1300) { const r = clZ.getBoundingClientRect(); n++; ghost(now().ill.steps[cureStep(now().v)][0], r.left + r.width / 2 + 18 + Math.sin(n / 9) * 40, r.top + r.height / 2 + 14 + Math.cos(n / 9) * 16); $('ghost').classList.add('demo'); }
     await wait(40);
   }
 }
 // لوحة المفاتيح وحدها (بلا إصبع أو فأرة): Enter على زر الخطوة يكملها
 async function autoCure() {
-  if (!cl?.ready || cl.auto) return; const me = cl, k = cureStep(pet().cure); me.auto = true;
-  while (cl === me && me.auto && me.ready) { const r = clZ.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; ghost(ill().steps[k][0], x, y); cure(.05, x, y); await slow(50); }
+  if (!cl?.ready || cl.auto) return; const me = cl, icon = now().ill.steps[cureStep(now().v)][0]; me.auto = true;
+  while (cl === me && me.auto && me.ready) { const r = clZ.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; ghost(icon, x, y); cure(.05, x, y); await slow(50); }
 }
 $('clSteps').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; audio(); if (e.detail === 0) return autoCure(); clT = 0; toast('ضع إصبعك على الجرح وحرّكه بنفسك.'); };
 
 // ----- قائمة العلاج -----
 function cureMenu() {
-  const p = pet(), c = byId[save.cur], [x, y, w] = c.hand, R = clamp(w * 1.3, 75, 190); setTool(null); drawHome();
+  const p = pet(), c = byId[save.cur], bad = aching(p); setTool(null); drawHome();
   const row = (id, pic, name, note, ok, off) => `<button data-m="${id}" class="${ok ? 'ok' : ''}" ${ok || off ? 'disabled' : ''}><i>${pic}</i><span><b>${name}</b><small>${note}</small></span><em>${ok ? '✓' : off ? '' : 'عالج'}</em></button>`;
+  const art = petSvg(save.cur, { ...p, mud: [0, 0, 0, 0, 0], foam: [0, 0, 0, 0, 0], wet: [0, 0, 0, 0, 0] }), all = [-1, 0, 1, 2, 3].filter(i => i < 0 || c.cuts[i]);
   $('cmT').textContent = `علاج ${nameOf(save.cur)}`;
-  $('cmList').innerHTML = row('spot', petSvg(save.cur, { ...p, mud: [0, 0, 0, 0, 0], foam: [0, 0, 0, 0, 0], wet: [0, 0, 0, 0, 0] }), ill().part, p.wound ? ill().steps.map(s => s[1]).join('، ثم ') : 'اكتمل العلاج', !p.wound)
+  $('cmList').innerHTML = all.map(i => { const { ill: I, v, pos: [x, y, w] } = sore(c, p, i), ok = i < 0 ? !p.wound : v[2] >= 1, R = clamp(w * 1.3, 60, 190); return row(i, art.replace(/viewBox="[^"]+"/, `viewBox="${x - R} ${y - R} ${R * 2} ${R * 2}"`), I.part, ok ? 'اكتمل العلاج' : I.steps.map(s => s[1]).join('، ثم '), ok); }).join('')
     + row('therm', wrap(ICON.therm), 'الحرارة', p.done.therm ? 'قيست اليوم' : 'قِس الحرارة بالميزان', p.done.therm)
-    + row('syrup', wrap(ICON.syrup), 'دواء اليوم', p.hp >= 100 ? 'لا حاجة إليه' : p.done.syrup ? 'اكتمل دواء اليوم' : p.wound ? `بعد علاج ${ill().part}` : 'أربع رشفات', p.done.syrup || p.hp >= 100, p.wound);
-  $('cmList').querySelector('.pet').setAttribute('viewBox', `${x - R} ${y - R} ${R * 2} ${R * 2}`); $('cureMenu').hidden = false;
+    + row('syrup', wrap(ICON.syrup), 'دواء اليوم', p.hp >= 100 ? 'لا حاجة إليه' : p.done.syrup ? 'اكتمل دواء اليوم' : bad ? 'بعد علاج كل الجروح' : 'أربع رشفات', p.done.syrup || p.hp >= 100, bad);
+  $('cureMenu').hidden = false;
 }
 $('cmX').onclick = () => { sfx.pop(); $('cureMenu').hidden = true; };
 $('cmList').onclick = e => {
   const b = e.target.closest('button'); if (!b || b.disabled || busy) return; audio(); sfx.pop(); $('cureMenu').hidden = true;
-  if (b.dataset.m === 'spot') return openClinic(); setTool('med'); drawHome(); use(b.dataset.m, false);
+  if (!isNaN(b.dataset.m)) return openClinic(+b.dataset.m); setTool('med'); drawHome(); use(b.dataset.m, e.detail === 0);
 };
 // + و− يغيّران التقريب حول مكان الألم
 function clScale(f) {
-  if (!cl?.ready) return; const [x, y] = byId[save.cur].hand, R = clamp(cl.near[2] / 2 * f, 55, 330); cl.near = [x - R, y - R, R * 2, R * 2];
+  if (!cl?.ready) return; const [x, y] = now().pos, R = clamp(cl.near[2] / 2 * f, 55, 330); cl.near = [x - R, y - R, R * 2, R * 2];
   $('clZoom').firstElementChild.setAttribute('viewBox', cl.near.join(' ')); sfx.pop();
 }
 $('clIn').onclick = () => clScale(.78); $('clOut').onclick = () => clScale(1.28);
@@ -361,7 +403,7 @@ $('clIn').onclick = () => clScale(.78); $('clOut').onclick = () => clScale(1.28)
 // ----- اليوم: صباح ثم ظهر ثم مساء بحسب ما اكتمل من العناية، والنوم في المساء فقط -----
 function left(p) {
   const l = []; if (cleanOf(p) < 60 || p.foam.some(v => v > 0) || p.wet.some(v => v > 0)) l.push('الحمّام');
-  if (p.hp < 100) { if (p.wound) l.push('علاج ' + ill().part); if (!p.done.syrup) l.push('الدواء'); }
+  if (p.hp < 100) { if (p.wound) l.push('علاج ' + ill().part); if (cutsLeft(byId[save.cur], p).length) l.push('علاج الجروح'); if (!p.done.syrup) l.push('الدواء'); }
   if (p.food < 60) l.push('الطعام'); if (!p.done.cuddle && !p.done.jump) l.push(p.hp < 100 ? 'مسح الرأس بحنان' : 'مسح الرأس أو النزهة'); return l;
 }
 const phase = p => { const n = left(p).length; return n === 0 ? 2 : n <= 2 && Object.keys(p.done).length ? 1 : 0; };

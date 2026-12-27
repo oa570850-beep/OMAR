@@ -159,7 +159,7 @@ function petSvg(id, st, o = {}) {
   // تاج من الرغوة يكبر مع الفرك
   const sum = st.foam.reduce((q, v) => q + v, 0) / 5, [fx0, fy0, fw0] = c.head, crown = o.happy ? `<g data-crown opacity="${Math.min(1, sum * 1.6)}" transform="translate(${fx0} ${fy0 + 6}) scale(${fw0 / 300})" fill="#fff" stroke="#7cc3e8" stroke-width="5"><circle cx="-62" cy="6" r="30"/><circle cx="62" cy="6" r="30"/><circle cx="-30" cy="-16" r="36"/><circle cx="32" cy="-16" r="36"/><circle cx="0" cy="-44" r="34" fill="#ffeaf5"/><circle cx="12" cy="-78" r="19"/><circle cx="0" cy="4" r="34" stroke="none"/></g>` : '';
   const [hx, hy, hw] = c.head, mx = (a[0] + b[0]) / 2;
-  const wound = st.wound || st.hp < 100 ? illSvg(c, st) : '';
+  const wound = st.wound || st.hp < 100 ? illSvg(c, st, o.open) : '';
   const cold = sick && !o.sleep && !o.happy ? `<path class="drop" d="M${a[0] - r * 2.1} ${a[1] - 20} q-15 24 0 30 q15 -6 0 -30Z" fill="#7cd0ff" stroke="${K}" stroke-width="5"/>` : '';
   const pack = sick && !wear.hat && !o.street && !o.happy ? `<g ${G5} transform="translate(${hx} ${hy + 4}) scale(${hw / 330})">${rc(-52, -30, 104, 46, 22, '#9fdcff')}${rc(-16, -42, 32, 16, 5, '#4b9bff')}</g>` : '';
   return `<svg class="pet ${sick ? 'sick' : weak ? 'weak' : 'well'}" viewBox="0 0 ${c.w} 440" role="img" aria-label="${c.name}">${wearSvg(c, wear, true)}<g class="skin"><image href="${c.src}" width="${c.w}" height="440"/>${lids}</g>${mud}${wound}${brow}${wearSvg(c, wear, false)}${pack}${cold}${crown}</svg>`;
@@ -168,7 +168,7 @@ function petSvg(id, st, o = {}) {
 // ===== الحفظ =====
 const KEY = 'friends-home-1';
 const save = { pts: 0, best: 0, sound: true, pets: {}, cur: null, guest: null, own: {}, food: { apple: 2 }, decor: {}, names: {} };
-const FRESH = () => ({ day: 1, hp: 8, food: 15, joy: 10, mud: [1, 1, 1, 1, 1], foam: [0, 0, 0, 0, 0], wet: [0, 0, 0, 0, 0], wound: true, cure: [0, 0, 0], done: {}, healed: false, house: 'box', wear: {} });
+const FRESH = () => ({ day: 1, hp: 8, food: 15, joy: 10, mud: [1, 1, 1, 1, 1], foam: [0, 0, 0, 0, 0], wet: [0, 0, 0, 0, 0], wound: true, cure: [0, 0, 0], cuts: [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], done: {}, healed: false, house: 'box', wear: {} });
 function adopt(d) {
   if (!d || typeof d !== 'object') return;
   for (const k of ['pts', 'best']) if (Number.isFinite(d[k])) save[k] = d[k];
@@ -176,6 +176,7 @@ function adopt(d) {
   for (const k of ['own', 'food', 'decor', 'names']) if (d[k] && typeof d[k] === 'object') save[k] = d[k];
   save.pets = {}; for (const c of CAST) if (d.pets?.[c.id]) save.pets[c.id] = { ...FRESH(), ...d.pets[c.id] };
   for (const p of Object.values(save.pets)) if (!Array.isArray(p.cure) || p.cure.length !== 3) p.cure = [0, 0, 0];
+  for (const p of Object.values(save.pets)) { if (!Array.isArray(p.cuts) || p.cuts.length !== 4 || p.cuts.some(v => !Array.isArray(v) || v.length !== 3)) p.cuts = FRESH().cuts; if (p.healed || p.hp >= 100) p.cuts = p.cuts.map(() => [1, 1, 1]); }
   if (byId[d.guest] && !save.pets[d.guest]) save.guest = d.guest;
   save.cur = save.pets[d.cur] ? d.cur : Object.keys(save.pets)[0] || null;
 }

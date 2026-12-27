@@ -80,6 +80,7 @@ input::placeholder{color:#8a8088}
 #tray em{position:absolute;top:-2px;right:3px;background:var(--pop);color:#fff;font-style:normal;font-size:13px;border-radius:99px;min-width:22px;border:2px solid var(--ink);line-height:1.3}
 #act{background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:6px 16px 12px;text-align:center;min-height:66px;box-shadow:0 4px 0 var(--ink);margin-bottom:6px}
 #act i,.track{display:block;height:14px;border:2px solid var(--ink);border-radius:9px;background:#fff;overflow:hidden;margin-top:4px}#act b,.track b{display:block;height:100%;width:0;background:var(--sun)}
+#act{position:relative}#act:has(#actX:not([hidden])){padding-left:62px}#actX{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:3px solid var(--ink);border-radius:50%;background:#fff;padding:7px}#actX svg{width:100%;height:100%;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}#actX[hidden]{display:none}
 .busy #tools,.busy #ren{opacity:.45;pointer-events:none}
 #dusk,#night{position:absolute;inset:0;pointer-events:none}#dusk{background:#ff8a3c;opacity:0;transition:opacity 1.5s;mix-blend-mode:multiply}[data-ph="2"] #dusk{opacity:.3}
 #night{background:radial-gradient(circle at 20% 25%,#fff 0 2px,#0000 3px),radial-gradient(circle at 70% 33%,#fff 0 2px,#0000 3px),radial-gradient(circle at 45% 28%,#fff 0 1.5px,#0000 2.5px),radial-gradient(circle at 88% 27%,#fff 0 2px,#0000 3px),#141a5285;opacity:0;transition:opacity 1.5s}#night.on{opacity:1}
@@ -99,10 +100,12 @@ input::placeholder{color:#8a8088}
 #stage,#petBox{transition:bottom .25s,height .35s,width .35s,left .35s}
 
 /* كبسة مكان الألم وقائمة العلاج */
-#spot{position:absolute;transform:translate(-50%,-50%);border:4px dashed #fff;border-radius:50%;background:#ff4d5e2e;padding:0;filter:drop-shadow(0 0 2px var(--ink));z-index:3}
+#home.busy *,#act{touch-action:none}
+.spot{position:absolute;transform:translate(-50%,-50%);border:4px dashed #fff;border-radius:50%;background:#ff4d5e2e;padding:0;filter:drop-shadow(0 0 2px var(--ink));z-index:3}
 #spot:before{content:"";position:absolute;inset:-4px;border-radius:50%;border:4px solid var(--pop);animation:ping 1.3s ease-out infinite}@keyframes ping{to{transform:scale(1.5);opacity:0}}
-#spot span{position:absolute;top:calc(100% + 3px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--sun);border:3px solid var(--ink);border-radius:99px;padding:3px 13px;font-size:16px;line-height:1.3}
-.busy #spot,.inBed #spot,.bathing #spot{display:none}
+#tray.fits,#tray.fits button{touch-action:none}
+#spot{z-index:4}#spot span{pointer-events:none;position:absolute;top:calc(100% + 3px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--sun);border:3px solid var(--ink);border-radius:99px;padding:3px 13px;font-size:16px;line-height:1.3}
+.busy .spot,.inBed .spot,.bathing .spot{display:none}
 #cureMenu .panel{max-width:460px}#cmList{display:grid;gap:10px;overflow-y:auto;padding:2px 2px 6px}
 #cmList button{display:flex;align-items:center;gap:12px;text-align:start;background:var(--paper);border:3px solid var(--ink);border-radius:22px;box-shadow:0 4px 0 var(--ink);padding:8px 10px}
 #cmList i{flex:none;width:92px;height:92px;border-radius:18px;border:3px solid var(--ink);background:#e9fbf5;overflow:hidden;padding:0;display:grid;place-items:center}#cmList i svg{width:100%;height:100%;overflow:hidden;animation:none}#cmList i svg:not(.pet){width:72%}
