@@ -9,9 +9,10 @@ import remove from '../../friends-home/store/delete.html'; // صفحة حذف ا
 import contact from '../../friends-home/store/contact.html'; // صفحة التواصل: <العنوان>/contact
 import inbox from './inbox.html'; // صندوق البلاغات والرسائل لصاحب اللعبة، يفتحه المفتاح INBOX_KEY
 import privacy from '../../friends-home/store/privacy.html'; // صفحة الخصوصية المطلوبة في المتجرين: <العنوان>/privacy
-export const RULES = { version: 1, levels: 600, perMap: 60, count: 3.5, fillWait: 15, silent: 20, pals: 30, keepDays: 180, maxMsg: 256, maxRate: 40, emotes: 8, acts: 6, reports: 3, muteDays: 7 }; // ثوانٍ
+export const RULES = { version: 2, games: 5, maps: 16, perMap: 60, span: 6000, count: 3.5, fillWait: 15, silent: 20, pals: 30, keepDays: 180, maxMsg: 256, maxRate: 40, emotes: 8, acts: 6, reports: 3, muteDays: 7 }; // ثوانٍ
 // مدة السباق، المعادلة نفسها في levels.js، وcheck.mjs يقارنهما
-export const raceTime = n => { const i = n - 1, w = Math.floor(i / RULES.perMap), k = i % RULES.perMap; return Math.round(45 + (120 + k * 8 + w * 15) * .12); };
+export const raceTime = n => 60 + (n - 1) % RULES.span % RULES.perMap;
+export const okLevel = n => Number.isInteger(n) && n > 0 && n <= RULES.games * RULES.span && (n - 1) % RULES.span < RULES.maps * RULES.perMap; // رقم المرحلة: اللعبة ثم الخريطة ثم المرحلة
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*' } });
 
 const ids = (u, k) => (u.searchParams.get(k) || '').split(',').filter(x => /^[a-z]{2,12}$/.test(x)).slice(0, 8), pct = v => Number.isFinite(v) ? Math.max(0, Math.min(100, Math.round(v))) : 50;
@@ -31,7 +32,7 @@ export default {
     if (u.pathname === '/delete') return new Response(remove, { headers: { 'content-type': 'text/html; charset=utf-8', 'referrer-policy': 'no-referrer', 'x-frame-options': 'DENY' } });
     if (u.pathname.startsWith('/acc/')) return account(req, env, u);
     if (u.pathname === '/health') return json({ ok: true, version: RULES.version });
-    if (+u.searchParams.get('v') !== RULES.version) return json({ error: 'version' }, 409);
+    if (+u.searchParams.get('v') !== (/^\/(quick|create|room)/.test(u.pathname) ? RULES.version : 1)) return json({ error: 'version' }, 409);
     const lobby = env.LOBBY.get(env.LOBBY.idFromName('main'));
     if (u.pathname === '/quick' && okSize) return json(await lobby.quick(size));
     if (u.pathname === '/create' && okSize) return json(await lobby.create(size, false));
@@ -86,7 +87,7 @@ export class Room extends DurableObject {
     ctx.blockConcurrencyWhile(async () => { this.info = await ctx.storage.get('info') || null; }); }
   async init(code, size, pub) {
     if (this.info && (this.seats.some(Boolean) || Date.now() - this.info.at < 60000)) return false;
-    this.info = { code, size, pub, at: Date.now() }; this.seats = Array(size).fill(null); this.phase = 'wait'; this.level = pub ? 1 + Math.floor(Math.random() * RULES.levels / RULES.perMap) * RULES.perMap + Math.floor(Math.random() * 5) : 1;
+    this.info = { code, size, pub, at: Date.now() }; this.seats = Array(size).fill(null); this.phase = 'wait'; this.level = pub ? 1 + Math.floor(Math.random() * RULES.games) * RULES.span + Math.floor(Math.random() * RULES.maps) * RULES.perMap + Math.floor(Math.random() * 5) : 1;
     await this.ctx.storage.put('info', this.info); await this.ctx.storage.setAlarm(Date.now() + 10 * 60000); return true;
   }
   async alarm() { if (this.seats.some(Boolean)) return this.ctx.storage.setAlarm(Date.now() + 10 * 60000); await this.close(); }
@@ -123,7 +124,7 @@ export class Room extends DurableObject {
       if (!p.f && Number.isFinite(m.d) && m.d > 0) p.f = Math.min(600000, Math.round(m.d));
       if (this.list().every(({ p }) => p.f)) this.finish();
     } else if (m?.t === 'again' && this.phase === 'wait') { p.ready = true; this.roster(); this.maybeStart(); }
-    else if (m?.t === 'level' && this.phase === 'wait' && !this.info.pub && i === this.host() && Number.isInteger(m.l) && m.l >= 1 && m.l <= RULES.levels) { this.level = m.l; this.roster(); }
+    else if (m?.t === 'level' && this.phase === 'wait' && !this.info.pub && i === this.host() && okLevel(m.l)) { this.level = m.l; this.roster(); }
     else if (m?.t === 'start' && this.phase === 'wait' && !this.info.pub && i === this.host()) this.begin();
   }
   leave(i, p) {
@@ -152,7 +153,7 @@ export class Room extends DurableObject {
   finish() {
     if (this.phase !== 'race') return; clearTimeout(this.timers.end); this.phase = 'wait';
     const better = (a, b) => a.f && b.f ? a.f < b.f : a.f ? true : b.f ? false : a.h > b.h, l = this.list().sort((a, b) => better(a.p, b.p) ? -1 : better(b.p, a.p) ? 1 : 0), rank = l.map(({ p, i }) => ({ i, a: p.a, h: p.h, f: p.f, r: 1 + l.filter(o => better(o.p, p)).length }));
-    if (l.some(({ p }) => p.f)) this.level = Math.min(RULES.levels, this.level + 1); // المرحلة التالية معًا
+    if (l.some(({ p }) => p.f) && okLevel(this.level + 1)) this.level++; // المرحلة التالية معًا
     for (const { p } of l) p.ready = false; this.all({ t: 'end', rank });
     const pals = [...new Set(l.map(({ p }) => p.pal).filter(Boolean))]; if (pals.length > 1) this.ctx.waitUntil(Promise.all(pals.map(c => this.env.PAL.get(this.env.PAL.idFromName(c)).played(pals.filter(x => x !== c)).catch(() => { })))); this.roster();
   }

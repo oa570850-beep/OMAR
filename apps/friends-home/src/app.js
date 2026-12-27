@@ -17,7 +17,7 @@ if (Capacitor.getPlatform() === 'android') App.addListener('backButton', () => {
   if (open('cureMenu')) return el('cmX').click();
   if (open('clinic')) return el('clX').click();
   if (open('net')) return el('nX').click();
-  if (open('jump')) return el('bPause').click();
+  if (open('play')) return el('bPause').click();
   if (open('actX')) return el('actX').click();
   App.minimizeApp();
 });

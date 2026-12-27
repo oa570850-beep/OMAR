@@ -481,7 +481,7 @@ function zzz(x, y) { const d = document.createElement('b'); d.className = 'zz'; 
 function cheer() {
   gain(50); sfx.friend(); setTimeout(sfx.friend, 500); const f = byId[save.cur].f, n = nameOf(save.cur);
   $('chImg').innerHTML = petSvg(save.cur, { ...pet(), mud: [0, 0, 0, 0, 0] }); $('chT').textContent = _g(f, 'شُفي {0}!', 'شُفيت {0}!', n);
-  $('chP').textContent = _('كسبت ٥٠ نقطة، وصار بإمكانك الخروج في نزهة القفز.'); 
+  $('chP').textContent = _('كسبت ٥٠ نقطة، وصار بإمكانك الذهاب إلى مدينة الألعاب.'); 
   save.guest = waiting()[0]?.id || null; $('chNew').hidden = !save.guest; if (save.guest) { $('chP').textContent += ' ' + _('ووصل حيوان مريض جديد ينتظر مساعدتك.'); streetId = save.guest; } store(); $('cheer').hidden = false;
   for (let i = 0; i < 5; i++) setTimeout(() => fx(i % 2 ? 'heart' : 'star', innerWidth * rnd(.15, .85), innerHeight * rnd(.2, .6), 7), i * 260);
 }
@@ -537,15 +537,16 @@ $('pals').oninput = e => { save.names[e.target.id.slice(2)] = e.target.value; st
 $('pals').onclick = e => { const b = e.target.closest('button'); if (!b) return; sfx.pop(); const id = b.dataset.pal; if (save.pets[id]) { save.cur = id; store(); go('home'); } else { streetId = id; go('street'); } };
 for (const b of document.querySelectorAll('[data-close]')) b.onclick = () => { sfx.pop(); go('home'); };
 
-// ----- نزهة القفز -----
+// ----- النزهة إلى مدينة الألعاب: لعب حر مع الحيوان الذي في البيت -----
 async function outing() {
-  pet().done.jump = 1;
+  pet().done.jump = 1; const lv = freeLv(ns?.gi || 0);
   if (busy) return; busy = true; const c = byId[save.cur];
-  try { await makeSprite(c, pet().wear); setTool(null); startJump(c); } catch { toast(_('تعذر بدء النزهة، حاول مرة أخرى.')); } busy = false;
+  try { await makeSprite(c, pet().wear); setTool(null); $('net').hidden = true; startPlay(c, lv); toast(lv.game.how, 3200); } catch { toast(_('تعذر بدء النزهة، حاول مرة أخرى.')); } busy = false;
 }
-function jumpDone(n) { const p = pet(); p.joy = Math.min(100, p.joy + 35); p.food = Math.max(5, p.food - 6); gain(n); $('oImg').innerHTML = petSvg(save.cur, { ...p, mud: [0, 0, 0, 0, 0] }); store(); }
+function outDone(n) { const p = pet(); p.joy = Math.min(100, p.joy + 35); p.food = Math.max(5, p.food - 6); gain(n); $('oImg').innerHTML = petSvg(save.cur, { ...p, mud: [0, 0, 0, 0, 0] }); store(); }
 $('bAgain').onclick = () => { audio(); outing(); };
-$('bHome').onclick = $('bQuit').onclick = () => { jumpMode('off'); go('home'); };
+$('bQuit').onclick = () => { playMode('off'); openNet(); };
+$('bHome').onclick = () => { playMode('off'); go('home'); };
 
 
 // ----- الإقلاع -----

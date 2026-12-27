@@ -18,13 +18,13 @@ function setLang(l) {
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); for (let n; (n = w.nextNode());) if (ARA.test(n.data) && !/SCRIPT|STYLE/.test(n.parentNode.tagName)) { const s = n.data.trim(); statics.push(() => { n.data = _(s); }); }
     for (const e of document.body.querySelectorAll('[aria-label],[placeholder]')) for (const k of ['aria-label', 'placeholder']) { const s = e.getAttribute(k); if (s && ARA.test(s)) statics.push(() => e.setAttribute(k, _(s))); }
     const own = (o, k) => { const s = o[k]; if (typeof s === 'string' && ARA.test(s)) statics.push(() => { o[k] = _(s); }); };
-    for (const c of CAST) own(c, 'name'); for (const w of MAPS) own(w, 'name'); for (const g of GOODS) own(g, 'name');
+    for (const c of CAST) own(c, 'name'); for (const w of MAPS) own(w, 'name'); for (const g of GOODS) own(g, 'name'); for (const m of GAMES) { own(m, 'name'); own(m, 'how'); }
     for (const I of [...Object.values(ILL), ...CUTS, TEETH]) { for (const k of ['part', 'st', 'say', 'done']) own(I, k); for (const s of I.steps) for (const k of [1, 2, 4]) own(s, k); }
   }
   for (const f of statics) f(); document.title = _('الحيوانات اللطيفة'); fitLabels();
 }
 // تصغير الكلمة الطويلة حتى تتسع لها كبستها، لأن أطوال الكلمات تختلف بين اللغات
-const FIT = '.palBtn span,.accBtn span,.sSpeed div button,#tools span,#nav span,#quick span,#tray span,#clSteps span,#cActs span,.pRow .btn,#tabs button,#meters span', fitted = new WeakMap(); let fitT = 0;
+const FIT = '.palBtn span,.accBtn span,.sSpeed div button,#tools span,#nav span,#quick span,#tray span,#clSteps span,#cActs span,.pRow .btn,#tabs button,#meters span,.mCard b,.mTop b,.nMap b', fitted = new WeakMap(); let fitT = 0;
 function fitLabels() {
   fitT = 0; const r = document.createRange();
   for (const e of document.querySelectorAll(FIT)) {
