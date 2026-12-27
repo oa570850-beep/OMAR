@@ -29,7 +29,8 @@ const sfx = {
 // ===== صورة القافز: تُرسم مرة عند بدء النزهة مع ملابسه وحافة بيضاء كالملصق =====
 let sprite = null;
 const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
-async function makeSprite(c, wear) {
+const makeSprite = async (c, wear) => { sprite = await spriteOf(c, wear); };
+async function spriteOf(c, wear) {
   const b = c.box, h = c.h * 2.5, k = h / 440, m = 60, w = b.w * k, layers = [];
   const full = inner => `data:image/svg+xml,` + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w + m * 2}" height="${h + m * 2}" viewBox="${-m / k} ${-m / k} ${b.w + m * 2 / k} ${440 + m * 2 / k}">${inner}</svg>`);
   const [back, im, front] = await Promise.all([load(full(wearSvg(c, wear, true))), load(c.src), load(full(wearSvg(c, wear, false)))]);
@@ -39,7 +40,7 @@ async function makeSprite(c, wear) {
   y.drawImage(a, 0, 0); y.globalCompositeOperation = 'source-in'; y.fillStyle = '#fff'; y.fillRect(0, 0, s.width, s.height);
   for (let i = 0; i < 24; i++) z.drawImage(s, Math.cos(i / 24 * 6.283) * 6, Math.sin(i / 24 * 6.283) * 6);
   z.drawImage(a, 0, 0);
-  sprite = { im: o, w: o.width / 2.5, h: o.height / 2.5, m: m / 2.5 };
+  return { im: o, w: o.width / 2.5, h: o.height / 2.5, m: m / 2.5 };
 }
 
 // ===== الشاشة =====
@@ -47,7 +48,8 @@ const cv = $('cv'), g = cv.getContext('2d');
 let S = 1, VW = 400, VH = 720, FW = 400, ox = 0; // FW عرض ساحة اللعب، ox إزاحتها عن حافة الشاشة
 function resize() {
   const w = innerWidth || 400, h = innerHeight || 720, d = Math.min(devicePixelRatio || 1, 2), old = FW;
-  S = Math.min(h / 720, w / 340); VW = w / S; VH = h / S; FW = clamp(VW, 340, 520); ox = (VW - FW) / 2;
+  const race = !!G?.race; // ساحة السباق بعرض واحد على كل الأجهزة
+  S = Math.min(h / 720, w / (race ? 400 : 340)); VW = w / S; VH = h / S; FW = race ? 400 : clamp(VW, 340, 520); ox = (VW - FW) / 2;
   cv.width = w * d; cv.height = h * d; g.setTransform(S * d, 0, 0, S * d, 0, 0);
   if (G && old !== FW) { const k = FW / old; for (const l of [G.plats, G.items, G.foes, [G.p]]) for (const o of l) o.x *= k; }
 }
@@ -56,35 +58,38 @@ function resize() {
 const GRAV = 1500, JUMP = 800, INK = '#120c10';
 let G = null, mode = 'off', keys = {}, aim = null, clock = 0;
 
-function startJump(c) {
-  const hearts = c.pow.hearts || 3;
-  G = { c, pow: c.pow, plats: [], items: [], foes: [], bits: [], hearts, max: hearts, stars: 0, nextHeart: 30, top: 0, cam: -VH * .72, gen: 0, foeAt: -2600, rocketAt: -rnd(1800, 2800), giftAt: -1200, shieldAt: -rnd(3200, 4500), t: 0, dead: false,
-    p: { x: FW / 2, y: 0, vx: 0, vy: 0, boost: 0, inv: 0, shield: !!c.pow.shield, sq: 0 } };
+function seeded(a) { return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function startJump(c, race) { // race: {seed, t0, end, others} من online.js، والقدرات الخاصة ملغاة فيه ليتساوى الجميع
+  const pow = race ? {} : c.pow, hearts = pow.hearts || 3, rand = race ? seeded(race.seed) : Math.random, rr = (a, b) => a + rand() * (b - a);
+  if (race) { G = { race, plats: [], items: [], foes: [], p: {} }; resize(); }
+  G = { c, pow, race, rand, plats: [], items: [], foes: [], bits: [], hearts, max: hearts, stars: 0, nextHeart: 30, top: 0, cam: -VH * .72, gen: 0, foeAt: -2600, rocketAt: -rr(1800, 2800), giftAt: -1200, shieldAt: -rr(3200, 4500), t: 0, dead: false,
+    p: { x: FW / 2, y: 0, vx: 0, vy: 0, boost: 0, inv: 0, shield: !!pow.shield, sq: 0 } };
   G.plats.push({ x: FW / 2, y: 0, w: FW * 1.2, k: 'ground' });
   spawn();
-  G.p.vy = -JUMP * (c.pow.jump || 1);
-  if (c.pow.launch) { G.p.boost = .9; toast(_('رشّة ماء!')); sfx.rocket(); }
+  G.p.vy = -JUMP * (pow.jump || 1);
+  if (pow.launch) { G.p.boost = .9; toast(_('رشّة ماء!')); sfx.rocket(); }
   aim = null; jumpMode('play'); drawHud(); sfx.jump();
 }
 
-function spawn() {
+function spawn() { // كل عشوائية هنا من G.rand، حتى يرى المتسابقون الغيوم نفسها
+  const rr = (a, b) => a + G.rand() * (b - a);
   while (G.gen > G.cam - 300) {
     const m = -G.gen / 10, hard = clamp(m / 1200, 0, 1);
-    const y = G.gen -= rnd(78, 100 + hard * 48), w = rnd(84, 104) - hard * 24, x = rnd(w / 2 + 6, FW - w / 2 - 6);
-    const q = { x, y, w, k: 'cloud', vx: 0 };
-    if (m > 120 && Math.random() < .12 + hard * .35) q.vx = rnd(45, 80 + hard * 70) * (Math.random() < .5 ? -1 : 1);
+    const y = G.gen -= rr(78, 100 + hard * 48), w = rr(84, 104) - hard * 24, x = rr(w / 2 + 6, FW - w / 2 - 6);
+    const q = { x, x0: x, y, w, k: 'cloud', vx: 0 };
+    if (m > 120 && G.rand() < .12 + hard * .35) q.vx = rr(45, 80 + hard * 70) * (G.rand() < .5 ? -1 : 1);
     G.plats.push(q);
     // الغيوم الهشة زائدة دائمًا، فلا يعتمد الصعود عليها
-    if (m > 60 && Math.random() < .22 + hard * .15) G.plats.push({ x: (x + FW / 2 + rnd(-30, 30)) % (FW - 70) + 35, y: y - rnd(30, 50), w: 74, k: 'weak', vx: 0 });
+    if (m > 60 && G.rand() < .22 + hard * .15) G.plats.push({ x: (x + FW / 2 + rr(-30, 30)) % (FW - 70) + 35, y: y - rr(30, 50), w: 74, k: 'weak', vx: 0 });
     let used = true;
-    if (y < G.giftAt) { G.items.push({ k: 'gift', x, y: y - 36, r: 28, on: q }); G.giftAt = y - rnd(1800, 2800); }
-    else if (y < G.rocketAt) { G.items.push({ k: 'rocket', x, y: y - 34, r: 26, on: q }); G.rocketAt = y - rnd(3600, 5600); }
-    else if (y < G.shieldAt) { G.items.push({ k: 'shield', x, y: y - 34, r: 24, on: q }); G.shieldAt = y - rnd(4200, 6500); }
-    else if (Math.random() < .1) q.spring = rnd(-18, 18);
+    if (y < G.giftAt) { G.items.push({ k: 'gift', x, y: y - 36, r: 28, on: q }); G.giftAt = y - rr(1800, 2800); }
+    else if (y < G.rocketAt) { G.items.push({ k: 'rocket', x, y: y - 34, r: 26, on: q }); G.rocketAt = y - rr(3600, 5600); }
+    else if (y < G.shieldAt) { G.items.push({ k: 'shield', x, y: y - 34, r: 24, on: q }); G.shieldAt = y - rr(4200, 6500); }
+    else if (G.rand() < .1) q.spring = rr(-18, 18);
     else used = false;
-    if (!used && Math.random() < .5) G.items.push({ k: 'star', x, y: y - 34, r: 20, on: q });
-    else if (Math.random() < .28) { const sx = rnd(50, FW - 50); for (let i = 0; i < 3; i++) G.items.push({ k: 'star', x: sx, y: y - 46 - i * 32, r: 20 }); }
-    if (y < G.foeAt) { G.foes.push({ x: rnd(60, FW - 60), y: y - 48, vx: rnd(35, 60 + hard * 60) * (Math.random() < .5 ? -1 : 1), a: rnd(0, 6) }); G.foeAt = y - rnd(900, 1900 - hard * 700); }
+    if (!used && G.rand() < .5) G.items.push({ k: 'star', x, y: y - 34, r: 20, on: q });
+    else if (G.rand() < .28) { const sx = rr(50, FW - 50); for (let i = 0; i < 3; i++) G.items.push({ k: 'star', x: sx, y: y - 46 - i * 32, r: 20 }); }
+    if (y < G.foeAt) { G.foes.push({ x: rr(60, FW - 60), y: y - 48, vx: rr(35, 60 + hard * 60) * (G.rand() < .5 ? -1 : 1), a: rr(0, 6) }); G.foeAt = y - rr(900, 1900 - hard * 700); }
   }
 }
 
@@ -98,12 +103,12 @@ function hurt() {
   if (p.inv > 0 || p.boost > 0) return;
   p.inv = 1.6; p.vy = Math.max(p.vy, -150); sfx.hit();
   if (p.shield) { p.shield = false; burst(p.x, p.y - 40, '#9be7ff', 16); toast(_('حماك الدرع!')); return; }
-  G.hearts--; burst(p.x, p.y - 40, '#ff5d73', 12); drawHud();
+  burst(p.x, p.y - 40, '#ff5d73', 12); if (G.race) return; G.hearts--; drawHud();
   if (G.hearts <= 0) end();
 }
 
 function step(dt) {
-  const p = G.p, W = G.pow; G.t += dt;
+  const p = G.p, W = G.pow; G.t += dt; if (G.out > 0) { G.out -= dt; return; }
   const top = 480 * (W.speed || 1), dir = (keys.r ? 1 : 0) - (keys.l ? 1 : 0);
   let want = dir * top;
   if (!dir && aim !== null) want = clamp((aim - p.x) * 11, -top, top);
@@ -119,7 +124,8 @@ function step(dt) {
   p.y += p.vy * dt;
 
   for (const q of G.plats) {
-    if (q.vx) { q.x += q.vx * dt; if (q.x < q.w / 2 || q.x > FW - q.w / 2) { q.vx = -q.vx; q.x = clamp(q.x, q.w / 2, FW - q.w / 2); } }
+    if (q.vx && G.race) { const L = FW - q.w, u = ((q.x0 - q.w / 2 + q.vx * G.t) % (2 * L) + 2 * L) % (2 * L); q.x = q.w / 2 + (u > L ? 2 * L - u : u); } // موضعها من ساعة السباق وحدها
+    else if (q.vx) { q.x += q.vx * dt; if (q.x < q.w / 2 || q.x > FW - q.w / 2) { q.vx = -q.vx; q.x = clamp(q.x, q.w / 2, FW - q.w / 2); } }
     if (q.fall) { q.fall += dt; q.y += 420 * q.fall * dt * 2; continue; }
     q.dip = Math.max(0, (q.dip || 0) - dt * 4);
     if (p.vy > 0 && was <= q.y && p.y >= q.y && Math.abs(p.x - q.x) < q.w / 2 + 17) {
@@ -139,7 +145,7 @@ function step(dt) {
     i.gone = true;
     if (i.k === 'star') {
       G.stars += W.stars || 1; sfx.star(); burst(i.x, i.y, '#ffc928', 5, 120);
-      if (G.stars >= G.nextHeart) { G.nextHeart += 30; if (G.hearts < 5) { G.hearts++; G.max = Math.max(G.max, G.hearts); toast(_('٣٠ نجمة! قلب إضافي')); sfx.friend(); } }
+      if (!G.race && G.stars >= G.nextHeart) { G.nextHeart += 30; if (G.hearts < 5) { G.hearts++; G.max = Math.max(G.max, G.hearts); toast(_('٣٠ نجمة! قلب إضافي')); sfx.friend(); } }
       drawHud();
     } else if (i.k === 'rocket') { p.boost = 1.5 * (W.rocket || 1); sfx.rocket(); toast(_('انطلق!')); }
     else if (i.k === 'shield') { p.shield = true; sfx.pop(); toast(_('معك درع الآن')); }
@@ -155,13 +161,12 @@ function step(dt) {
   }
   for (const b of G.bits) { b.t -= dt; b.vy += 420 * dt; b.x += b.vx * dt; b.y += b.vy * dt; }
   G.cam = Math.min(G.cam, p.y - VH * .5);
-  if (-p.y / 10 > G.top) { G.top = -p.y / 10; $('hM').textContent = num(G.top); if (save.best > 50 && G.top > save.best && !G.rec) { G.rec = 1; toast(_('رقم قياسي جديد!')); sfx.friend(); } }
+  if (-p.y / 10 > G.top) { G.top = -p.y / 10; $('hM').textContent = num(G.top); if (!G.race && save.best > 50 && G.top > save.best && !G.rec) { G.rec = 1; toast(_('رقم قياسي جديد!')); sfx.friend(); } }
   const low = G.cam + VH + 150;
   G.plats = G.plats.filter(q => q.y < low); G.items = G.items.filter(i => !i.gone && i.y < low); G.foes = G.foes.filter(f => !f.gone && f.y < low); G.bits = G.bits.filter(b => b.t > 0);
   spawn();
   if (p.y > G.cam + VH + 90) {
-    G.hearts--; drawHud(); sfx.hit();
-    if (G.hearts <= 0) return end();
+    sfx.hit(); if (G.race) G.out = .8; else { G.hearts--; drawHud(); if (G.hearts <= 0) return end(); }
     p.y = G.cam + VH + 40; p.vy = -1380; p.inv = 2; p.vx = 0; toast(_('حاول من جديد!'));
   }
 }
@@ -210,8 +215,8 @@ function drawSky(cam) {
   if (rise * .3 < VH) hill(VH * .66 + rise * .3, 26, 95, .6, '#9ddfa0');
   if (rise * .5 < VH) hill(VH * .74 + rise * .5, 20, 70, 2.4, '#74cf7b');
 }
-function drawChar(x, y, k = 1, sx = 1, sy = 1, rot = 0) {
-  const s = sprite; if (!s) return;
+function drawChar(x, y, k = 1, sx = 1, sy = 1, rot = 0, s = sprite) {
+  if (!s) return;
   g.save(); g.translate(x, y); g.rotate(rot); g.scale(k * sx, k * sy); g.drawImage(s.im, -s.w / 2, -s.h + s.m, s.w, s.h); g.restore();
 }
 function drawPlat(q) {
@@ -263,12 +268,14 @@ function draw() {
   const p = G.p;
   g.save(); g.translate(ox, -cam);
   G.plats.forEach(drawPlat); G.items.forEach(drawItem); G.foes.forEach(drawFoe);
+  if (G.race) drawRivals();
   for (const b of G.bits) { g.globalAlpha = clamp(b.t * 3, 0, 1); disc(b.x, b.y, b.r, b.c); } g.globalAlpha = 1;
   if (!(p.inv > 0 && Math.sin(clock * 30) > .3)) {
     const st = clamp(-p.vy / 6000, -.08, .12), q = p.sq * .2;
     if (p.boost > 0) { rocket(p.x - 24, p.y - 30); rocket(p.x + 24, p.y - 30); }
     drawChar(p.x, p.y + 3, 1, 1 - st + q, 1 + st - q, clamp(p.vx / 2400, -.22, .22));
   }
+  if (G.race) tag(p.x, p.y, _('أنت'), G.race.col);
   if (p.shield) { disc(p.x, p.y - 40, 54, '#c9f4ff22'); g.lineWidth = 4; g.strokeStyle = '#d9f8ff'; g.stroke(); }
   g.restore();
   if (ox > 4) for (const s of [0, 1]) { // جدران من الغيوم على الشاشات العريضة
@@ -281,7 +288,7 @@ function draw() {
 
 // ===== الواجهة =====
 function jumpMode(m) {
-  mode = m; $('jump').hidden = m === 'off'; $('jPause').hidden = m !== 'pause'; $('over').hidden = m !== 'over'; $('bPause').hidden = m !== 'play';
+  mode = m; $('jump').hidden = m === 'off'; $('jump').classList.toggle('race', !!G?.race && m !== 'off'); $('jPause').hidden = m !== 'pause'; $('over').hidden = m !== 'over'; $('bPause').hidden = m !== 'play';
   if (m === 'off') G = null;
   if (m === 'play') { resize(); acc = 0; } else { keys = {}; aim = null; }
 }
@@ -289,7 +296,7 @@ function drawHud() {
   $('hM').textContent = num(G.top); $('hS').textContent = num(G.stars);
   $('hH').innerHTML = Array.from({ length: G.max }, (_, i) => `<svg class="${i < G.hearts ? '' : 'gone'}" viewBox="0 0 24 24"><use href="#heart"/></svg>`).join('');
 }
-$('bPause').onclick = () => jumpMode('pause');
+$('bPause').onclick = () => G?.race ? quitRace() : jumpMode('pause');
 $('bResume').onclick = () => { audio(); jumpMode('play'); };
 
 const toField = e => e.clientX / S - ox;
@@ -299,18 +306,19 @@ for (const t of ['pointerup', 'pointercancel']) cv.addEventListener(t, e => { if
 const KEYS = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r' };
 addEventListener('keydown', e => {
   if (KEYS[e.code] && mode === 'play') { keys[KEYS[e.code]] = 1; aim = null; e.preventDefault(); }
-  if ((e.code === 'Escape' || e.code === 'KeyP') && !e.repeat) { if (mode === 'play') jumpMode('pause'); else if (mode === 'pause') jumpMode('play'); }
+  if ((e.code === 'Escape' || e.code === 'KeyP') && !e.repeat) { if (mode === 'play') $('bPause').click(); else if (mode === 'pause') jumpMode('play'); }
 });
 addEventListener('keyup', e => { if (KEYS[e.code]) keys[KEYS[e.code]] = 0; });
 addEventListener('blur', () => { keys = {}; });
-document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'play') jumpMode('pause'); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'play' && !G.race) jumpMode('pause'); });
 addEventListener('contextmenu', e => e.preventDefault());
 addEventListener('resize', resize);
 
 let last = 0, acc = 0;
 function frame(t) {
   const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
-  if (mode === 'play') { clock += dt; acc += dt; while (acc >= 1 / 120 && mode === 'play') { step(1 / 120); acc -= 1 / 120; } }
+  if (G?.race) raceTick(dt);
+  if (mode === 'play' && !G.race?.hold) { clock += dt; acc += dt; while (acc >= 1 / 120 && mode === 'play') { step(1 / 120); acc -= 1 / 120; } }
   if (mode !== 'off') draw();
   requestAnimationFrame(frame);
 }

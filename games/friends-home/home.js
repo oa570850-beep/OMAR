@@ -2,12 +2,15 @@
 const pet = () => save.pets[save.cur];
 const nameOf = id => (save.names[id] || '').trim() || byId[id].name;
 const healedN = () => Object.values(save.pets).filter(p => p.healed).length;
+const stageName = p => { const a = AGES[stageOf(p)]; return lang === 'ar' && byId[save.cur]?.f ? a[3] : _(a[2]); };
+const ageOf = p => p.day === 1 ? _('سنة') : p.day === 2 ? _('سنتان') : p.day < 11 ? _('{0} سنوات', num(p.day)) : _('{0} سنة', num(p.day));
 const cleanOf = p => Math.round(100 - p.mud.reduce((a, v) => a + v, 0) * 20);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 // إيقاع اللعبة: كل المدد بالميلي ثانية، وpace يضربها كلها (أكبر = أبطأ)
 let pace = .28, night = .55; // night للنوم وحده
 const slow = ms => wait(ms * pace);
-const BATH = { wash: ['mud', 'sponge', .15], rinse: ['foam', 'shower', .26], dry: ['wet', 'towel', .28] }; // [الطبقة، الأداة، السرعة القصوى في الثانية]
+// الحمّام كله عشر ثوانٍ من الفرك: [الطبقة، الأداة، الثواني]
+const BATH = { wash: ['mud', 'sponge', 4.5], rinse: ['foam', 'shower', 3], dry: ['wet', 'towel', 2.5] };
 const bathTip = () => ({ wash: _('ضع إصبعك على الطين وافركه بنفسك.'), rinse: _('مرّر الماء بإصبعك على الرغوة.'), dry: _('مرّر المنشفة بإصبعك على القطرات.') })[tool];
 const isBath = () => !!BATH[tool];
 let view = 'street', tool = null, busy = false, streetId = null, tab = 'house';
@@ -89,11 +92,11 @@ function hint() {
 function drawHome() {
   const p = pet(), id = save.cur; if (!p) return go('street');
   $('pts').textContent = num(save.pts);
-  $('nm').textContent = nameOf(id); const ph = phase(p); $('dy').textContent = _('اليوم {0}، {1}', num(p.day), [_('الصباح'), _('الظهر'), _('المساء')][ph]); $('home').dataset.ph = ph;
+  $('nm').textContent = nameOf(id); const ph = phase(p); $('dy').textContent = [stageName(p), ageOf(p), [_('الصباح'), _('الظهر'), _('المساء')][ph]].join(' · '); $('home').dataset.ph = ph;
   $('meters').innerHTML = [[_('الصحة'), p.hp, '#ff5d73'], [_('الشبع'), p.food, '#ff9f2e'], [_('النظافة'), cleanOf(p), '#35b6f0'], [_('السعادة'), p.joy, '#9b6bff']].map(([n, v, c]) => `<div role="meter" aria-label="${n}" aria-valuenow="${Math.round(v)}" aria-valuemin="0" aria-valuemax="100"><span>${n}</span><i><b style="width:${v}%;background:${c}"></b></i></div>`).join('');
   $('house').innerHTML = wrap(HOUSE[p.house] || HOUSE.box, '0 0 300 260');
   $('decor').innerHTML = Object.keys(save.decor).filter(k => ICON[k]).map(k => wrap(ICON[k], k === 'lights' ? '0 20 100 44' : '0 0 100 100', 'd-' + k)).join('');
-  $('petBox').innerHTML = petSvg(id, isBath() ? { ...p, wear: {} } : p, { happy: isBath() }); $('petBox').style.setProperty('--ar', byId[id].w / 440);
+  $('petBox').innerHTML = petSvg(id, isBath() ? { ...p, wear: {} } : p, { happy: isBath() }); $('petBox').style.setProperty('--ar', byId[id].w / 440); $('home').style.setProperty('--g', AGES[stageOf(p)][1]);
   $('say').textContent = hint();
   const inTub = tool === 'wash' || tool === 'rinse'; $('petBox').classList.toggle('inTub', inTub); $('tub').toggleAttribute('hidden', !inTub);
   $('home').classList.toggle('bathing', isBath()); $('home').classList.toggle('raining', tool === 'rinse');
@@ -117,13 +120,14 @@ function drawTray() {
   const it = (id, name, n, off) => `<button data-item="${id}" ${off ? 'disabled' : ''}>${wrap(ICON[id])}<span>${name}</span>${n === undefined ? '' : `<em>${n}</em>`}</button>`;
   if (tool === 'food') h = it('soup', _('حساء')) + GOODS.filter(o => o.t === 'food' && save.food[o.id] > 0).map(o => it(o.id, o.name, num(save.food[o.id]))).join('') + `<button data-buy="food">${wrap(ICON.shop)}<span>${_('اشترِ')}</span></button>`;
   if (tool === 'med') h = it('therm', _('الحرارة')) + it('band', p.wound ? ill().part : _('الجروح'), undefined, !aching(p)) + it('syrup', _('الدواء'), undefined, p.done.syrup || p.hp >= 100);
-  if (tool === 'wash') h = it('sponge', _('إسفنجة')); if (tool === 'rinse') h = it('shower', _('ماء')); if (tool === 'dry') h = it('towel', _('منشفة'));
+  if (tool === 'wash') h = it('sponge', _('إسفنجة')) + it('brush', _('الأسنان')); if (tool === 'rinse') h = it('shower', _('ماء')); if (tool === 'dry') h = it('towel', _('منشفة'));
   $('tray').innerHTML = h; $('tray').hidden = !h; $('home').classList.toggle('open', !!h); $('tray').classList.toggle('fits', $('tray').scrollWidth <= $('tray').clientWidth + 1);
 }
 function setTool(t) { tool = t; $('ghost').hidden = true; }
 $('tools').onclick = e => {
   const b = e.target.closest('button'); if (!b || busy) return; audio(); sfx.pop(); const t = b.dataset.t, p = pet();
   if (t === 'sleep') return sleep(e.detail === 0);
+  if (t === 'jump' && online.ok) return openNet();
   if (t === 'jump') { if (p.hp < 100) return toast(_g(byId[save.cur].f, '{0} ما زال يحتاج إلى الراحة. تبدأ النزهة بعد الشفاء.', '{0} ما زالت تحتاج إلى الراحة. تبدأ النزهة بعد الشفاء.', nameOf(save.cur)), 2600); return outing(); }
   if (t === 'wash' && !isBath()) { if (p.mud.every(v => v <= 0)) for (const k of ['rinse', 'dry']) if (p[BATH[k][0]].some(v => v > 0)) { setTool(k); return drawHome(); } if (cleanOf(p) >= 99) return toast(_('نظيف ولامع! لا حاجة إلى حمّام الآن.')); }
   setTool(tool === t || (t === 'wash' && isBath()) ? null : t); drawHome();
@@ -161,9 +165,9 @@ async function bathDemo() {
 async function autoRub() {
   if (busy) return; busy = true; let n = 0;
   while (isBath() && view === 'home') {
-    const [key, icon, rate] = BATH[tool], i = pet()[key].findIndex(v => v > 0); if (i < 0) break;
+    const [key, icon, sec] = BATH[tool], i = pet()[key].findIndex(v => v > 0); if (i < 0) break;
     const [x, y] = toScreen(mudAt(byId[save.cur])[i]); n++; const gx = x + Math.cos(n / 5) * 20, gy = y + Math.sin(n / 5) * 14;
-    ghost(icon, gx, gy); rub(i, rate * .065, gx, gy); await slow(50);
+    ghost(icon, gx, gy); rub(i, .2 / sec, gx, gy); await wait(40);
   }
   busy = false; $('ghost').hidden = true; store(); drawHome();
 }
@@ -172,6 +176,7 @@ $('quick').onclick = e => {
   const b = e.target.closest('button'); if (!b || busy) return; audio(); sfx.pop(); const p = pet(), q = b.dataset.q;
   if (q === 'zoom') { if (aching(p)) { if (isBath()) setTool(null); return openClinic(); } const on = $('home').classList.toggle('zoomed'); b.setAttribute('aria-pressed', on); drawHome(); return; }
   if (q === 'menu') return cureMenu();
+  if (q === 'teeth') return brushTeeth();
   if (q === 'clean') {
     if (!isBath()) { const k = Object.keys(BATH).find(t => p[BATH[t][0]].some(v => v > 0)); if (!k) return toast(_('نظيف ولامع! لا حاجة إلى حمّام الآن.')); setTool(k); drawHome(); }
     return toast(bathTip(), 2400);
@@ -192,9 +197,9 @@ function move(e, base) {
   const d = Math.hypot(e.clientX - lastP[0], e.clientY - lastP[1]) + base; lastP = [e.clientX, e.clientY];
   if (busy) return; const q = overPet(e.clientX, e.clientY); if (!q) return;
   if (isBath()) { // الفرك محدود بالزمن: السرعة في تحريك اليد لا تنهي الحمّام أسرع
-    const now = performance.now(), dt = Math.min(.12, (now - rubT) / 1000), most = BATH[tool][2] * dt / pace; rubT = now;
+    const now = performance.now(), dt = Math.min(.12, (now - rubT) / 1000), most = 5 * dt / BATH[tool][2]; rubT = now;
     const near = mudAt(byId[save.cur]).map(([x, y], i) => [Math.hypot(q.x - x, q.y - y), i]).filter(([k, i]) => k < 80 && pet()[BATH[tool][0]][i] > 0).sort((a, b) => a[0] - b[0])[0];
-    if (near) rub(near[1], Math.min(most, d / 160), e.clientX, e.clientY); return;
+    if (near) rub(near[1], Math.min(most, d / 90), e.clientX, e.clientY); return;
   }
   if (tool) return;
   stroke += d; if (stroke > 160) { // المسح على الرأس
@@ -207,7 +212,7 @@ function ghost(id, x, y) { const h = $('ghost'); if (h.dataset.id !== id) { h.in
 // ----- صينية الطعام والدواء: سحب أو نقر -----
 let drag = null, dropped = false;
 $('tray').addEventListener('pointerdown', e => {
-  const b = e.target.closest('button'); if (!b || b.disabled || busy || !b.dataset.item) return;
+  const b = e.target.closest('button'); if (!b || b.disabled || busy || !b.dataset.item || b.dataset.item === 'brush') return;
   audio(); drag = { id: b.dataset.item, x: e.clientX, y: e.clientY, far: false };
 });
 addEventListener('pointermove', e => {
@@ -221,7 +226,7 @@ addEventListener('pointercancel', () => { drag = null; $('ghost').hidden = true;
 $('tray').onclick = e => {
   const b = e.target.closest('button'); if (!b || b.disabled || busy || dropped) return;
   if (b.dataset.buy) { tab = 'food'; return go('shop'); }
-  const id = b.dataset.item;
+  const id = b.dataset.item; if (id === 'brush') return brushTeeth();
   if (isBath()) return e.detail === 0 ? autoRub() : toast(bathTip(), 2400);
   if (id === 'band') return openClinic();
   use(id, e.detail === 0);
@@ -313,12 +318,14 @@ const aching = p => hurtOf(byId[save.cur], p);
 const nextSore = p => p.wound ? -1 : cutsLeft(byId[save.cur], p)[0];
 const now = () => sore(byId[save.cur], pet(), cl.s); // الجرح المفتوح الآن في مشهد العلاج
 const nearBox = ([x, y, w]) => { const R = clamp(w * 1.6, 80, 215); return [x - R, y - R, R * 2, R * 2]; };
-const clArt = () => { $('clZoom').innerHTML = petSvg(save.cur, { ...pet(), mud: [0, 0, 0, 0, 0] }, { open: cl.s < 0 }); };
+const clArt = () => { $('clZoom').innerHTML = petSvg(save.cur, { ...pet(), mud: [0, 0, 0, 0, 0] }, { open: cl.s < 0, teeth: cl.s === 't' }); };
 const cureStep = v => Math.min(2, v.findIndex(x => x < 1) < 0 ? 2 : v.findIndex(x => x < 1));
 async function zoom(from, to, ms) { // تحريك viewBox هو التقريب نفسه
   const s = $('clZoom').firstElementChild, t0 = performance.now();
   for (; ;) { const k = calm ? 1 : Math.min(1, (performance.now() - t0) / (ms * pace)), e = k * k * (3 - 2 * k); s.setAttribute('viewBox', from.map((v, i) => v + (to[i] - v) * e).join(' ')); if (k >= 1) return; await new Promise(requestAnimationFrame); }
 }
+// تنظيف الأسنان: مشهد العلاج نفسه مقرّبًا على الفم، ومتاح في أي وقت
+function brushTeeth() { const p = pet(); if (busy) return; p.teeth = [0, 0, 0]; openClinic('t'); }
 async function openClinic(i = nextSore(pet())) {
   if (busy || i === undefined) return; const c = byId[save.cur];
   busy = true; $('toast').className = ''; setTool(null); drawHome();
@@ -326,7 +333,7 @@ async function openClinic(i = nextSore(pet())) {
   await zoom(cl.full, cl.near, 1900); $('clinic').classList.add('in'); cl.ready = true; busy = false; drawClinic(); clT = 0; demo();
 }
 function drawClinic() {
-  const { v, ill: I } = now(), k = cureStep(v), S = I.steps; $('clT').textContent = S[k][2] + ' ' + _('حرّك إصبعك على الجرح.'); $('clSay').textContent = S[k][4];
+  const { v, ill: I } = now(), k = cureStep(v), S = I.steps; $('clT').textContent = S[k][2] + ' ' + (cl.s === 't' ? _('حرّك إصبعك على الأسنان.') : _('حرّك إصبعك على الجرح.')); $('clSay').textContent = S[k][4];
   $('clSteps').innerHTML = S.map((s, i) => `<button data-c="${i}" class="${i < k ? 'ok' : ''}" ${i === k && cl.ready ? '' : 'disabled'}>${wrap(ICON[s[0]])}<span>${s[1]}${i < k ? ' ✓' : ''}</span></button>`).join(''); clBar();
 }
 function clBar() { const v = now().v; $('clB').style.width = v[cureStep(v)] * 100 + '%'; }
@@ -334,16 +341,16 @@ function cure(dt, x, y) {
   if (!cl?.ready) return; const p = pet(), { v, ill: I } = now(), k = cureStep(v), s = I.steps[k];
   v[k] += dt / s[3] / pace; if (v[k] > .985) v[k] = 1;
   $('clZoom').querySelector(`[data-s="${cl.s}"]`).outerHTML = soreSvg(byId[save.cur], p, cl.s, true); clBar();
-  if (Math.random() < .08) { fx({ ice: 'drop', drops: 'drop', cotton: 'drop', cloth: 'drop', glass: 'drop', spray: 'drop', brush: 'bub', cream: 'bub', powder: 'bub', steam: 'bub' }[s[0]] || (k === 2 ? 'heart' : 'star'), x, y, 1); tone([520, 640, 360][k], [420, 760, 300][k], .1, 'sine', .035); }
+  if (Math.random() < .08) { fx({ ice: 'drop', drops: 'drop', cotton: 'drop', cloth: 'drop', glass: 'drop', spray: 'drop', brush: 'bub', paste: 'bub', cream: 'bub', powder: 'bub', steam: 'bub' }[s[0]] || (k === 2 ? 'heart' : 'star'), x, y, 1); tone([520, 640, 360][k], [420, 760, 300][k], .1, 'sine', .035); }
   if (v[k] < 1) return;
   if (k === 2) return cured(p);
   cl.auto = false; $('ghost').hidden = true; sfx.star(); store(); drawClinic();
 }
 async function cured(p) {
-  cl.ready = cl.auto = false; busy = true; $('ghost').hidden = true; $('ghost').classList.remove('demo'); const I = now().ill, c = byId[save.cur]; if (cl.s < 0) { p.wound = false; reward('band', 15); } else gain(4); store(); cl.s < 0 ? sfx.friend() : sfx.star();
-  $('clT').textContent = _('أحسنت! {0}', I.done); $('clSay').textContent = _('شكرًا لك، لم تعد تؤلمني.'); $('clSteps').querySelectorAll('button').forEach(b => { b.disabled = true; b.className = 'ok'; });
+  cl.ready = cl.auto = false; busy = true; $('ghost').hidden = true; $('ghost').classList.remove('demo'); const I = now().ill, c = byId[save.cur]; if (cl.s < 0) { p.wound = false; reward('band', 15); } else if (cl.s === 't') { reward('teeth', 8); p.joy = Math.min(100, p.joy + 8); } else gain(4); store(); cl.s < 0 ? sfx.friend() : sfx.star();
+  $('clT').textContent = _('أحسنت! {0}', I.done); $('clSay').textContent = cl.s === 't' ? _('أسناني بيضاء ولامعة!') : _('شكرًا لك، لم تعد تؤلمني.'); $('clSteps').querySelectorAll('button').forEach(b => { b.disabled = true; b.className = 'ok'; });
   const r = $('clZoom').getBoundingClientRect(); fx('heart', r.left + r.width / 2, r.top + r.height / 2, 8); await slow(cl.s < 0 ? 2200 : 1300);
-  const next = nextSore(p); if (next !== undefined) { // ينتقل المشهد وحده إلى الجرح التالي، والعلاج بيد اللاعب
+  const next = cl.s === 't' ? undefined : nextSore(p); if (next !== undefined) { // ينتقل المشهد وحده إلى الجرح التالي، والعلاج بيد اللاعب
     const from = cl.near; cl.s = next; cl.near = nearBox(sore(c, p, next).pos); clArt(); drawClinic(); $('clSay').textContent = now().ill.say; await zoom(from, cl.near, 1700); cl.ready = true; busy = false; clT = 0; drawClinic(); return;
   }
   $('clinic').classList.remove('in');
@@ -375,7 +382,7 @@ async function autoCure() {
   if (!cl?.ready || cl.auto) return; const me = cl, icon = now().ill.steps[cureStep(now().v)][0]; me.auto = true;
   while (cl === me && me.auto && me.ready) { const r = clZ.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; ghost(icon, x, y); cure(.05, x, y); await slow(50); }
 }
-$('clSteps').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; audio(); if (e.detail === 0) return autoCure(); clT = 0; toast(_('ضع إصبعك على الجرح وحرّكه بنفسك.')); };
+$('clSteps').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; audio(); if (e.detail === 0) return autoCure(); clT = 0; toast(cl.s === 't' ? _('حرّك إصبعك على الأسنان.') : _('ضع إصبعك على الجرح وحرّكه بنفسك.')); };
 
 // ----- قائمة العلاج -----
 function cureMenu() {
@@ -384,6 +391,7 @@ function cureMenu() {
   const art = petSvg(save.cur, { ...p, mud: [0, 0, 0, 0, 0], foam: [0, 0, 0, 0, 0], wet: [0, 0, 0, 0, 0] }), all = [-1, 0, 1, 2, 3].filter(i => i < 0 || c.cuts[i]);
   $('cmT').textContent = _('علاج {0}', nameOf(save.cur));
   $('cmList').innerHTML = all.map(i => { const { ill: I, v, pos: [x, y, w] } = sore(c, p, i), ok = i < 0 ? !p.wound : v[2] >= 1, R = clamp(w * 1.3, 60, 190); return row(i, art.replace(/viewBox="[^"]+"/, `viewBox="${x - R} ${y - R} ${R * 2} ${R * 2}"`), I.part, ok ? _('اكتمل العلاج') : I.steps.map(s => s[1]).join(' · '), ok); }).join('')
+    + row('t', wrap(ICON.brush), _('الأسنان'), TEETH.steps.map(s => s[1]).join(' · '), false)
     + row('therm', wrap(ICON.therm), _('الحرارة'), p.done.therm ? _('قيست اليوم') : _('قِس الحرارة بالميزان'), p.done.therm)
     + row('syrup', wrap(ICON.syrup), _('دواء اليوم'), p.hp >= 100 ? _('لا حاجة إليه') : p.done.syrup ? _('اكتمل دواء اليوم') : bad ? _('بعد علاج كل الجروح') : _('أربع رشفات'), p.done.syrup || p.hp >= 100, bad);
   $('cureMenu').hidden = false;
@@ -391,7 +399,7 @@ function cureMenu() {
 $('cmX').onclick = () => { sfx.pop(); $('cureMenu').hidden = true; };
 $('cmList').onclick = e => {
   const b = e.target.closest('button'); if (!b || b.disabled || busy) return; audio(); sfx.pop(); $('cureMenu').hidden = true;
-  if (!isNaN(b.dataset.m)) return openClinic(+b.dataset.m); setTool('med'); drawHome(); use(b.dataset.m, e.detail === 0);
+  if (b.dataset.m === 't') return brushTeeth(); if (!isNaN(b.dataset.m)) return openClinic(+b.dataset.m); setTool('med'); drawHome(); use(b.dataset.m, e.detail === 0);
 };
 // + و− يغيّران التقريب حول مكان الألم
 function clScale(f) {
@@ -460,11 +468,13 @@ async function sleep(auto) {
   const heal0 = p.hp, up = p.hp < 100 ? 15 : 0;
   for (let i = 0; i < 7; i++) { tone(song[i], song[i], 1.300, 'sine', .06); const [x, y] = toScreen([byId[save.cur].w * .8, 60]); zzz(x, y); if (i > 1) $('say').textContent = 'Zzz…'; p.hp = Math.min(100, heal0 + up * (i + 1) / 7); setMeter(0, p.hp); await slow(L / 7); }
   const heal = p.hp >= 100 && !p.healed; if (heal) p.healed = true;
-  gain(5); p.day++; p.done = {}; p.food = Math.max(5, p.food - 45); p.joy = Math.max(5, p.joy - 12);
+  const young = stageOf(p); gain(5); p.day++; p.done = {}; p.food = Math.max(5, p.food - 45); p.joy = Math.max(5, p.joy - 12);
   for (let n = 0; n < 2; n++) { const i = Math.random() * 5 | 0; p.mud[i] = Math.min(1, p.mud[i] + .8); }
   store();
-  await curtain(_('صباح الخير! اليوم {0}', num(p.day)), 1800 * night, () => { act(); $('night').className = ''; $('night').hidden = true; $('home').classList.remove('inBed'); busy = false; drawHome(); });
-  if (heal) cheer(); else toast(heal0 < 100 ? _('نوم عميق، والصحة تتحسن قليلًا قليلًا.') : _('نوم هانئ!'), 2800);
+  const grew = stageOf(p) > young;
+  await curtain(grew ? _g(byId[save.cur].f, 'كبر {0}! العمر الآن: {1}', 'كبرت {0}! العمر الآن: {1}', nameOf(save.cur), ageOf(p)) : _('صباح الخير! العمر الآن: {0}', ageOf(p)), 1800 * night, () => { act(); $('night').className = ''; $('night').hidden = true; $('home').classList.remove('inBed'); busy = false; drawHome(); });
+  if (grew) { gain(20); sfx.friend(); for (let i = 0; i < 4; i++) setTimeout(() => fx(i % 2 ? 'heart' : 'star', ...petMid(), 7), i * 260); $('petBox').animate([{ scale: AGES[young][1] / AGES[young + 1][1] }, { scale: 1.08, offset: .7 }, { scale: 1 }], { duration: calm ? 1 : 1100, easing: 'ease-out' }); }
+  if (heal) cheer(); else toast(grew ? _g(byId[save.cur].f, 'صار {0} الآن: {1}!', 'صارت {0} الآن: {1}!', nameOf(save.cur), stageName(p)) : heal0 < 100 ? _('نوم عميق، والصحة تتحسن قليلًا قليلًا.') : _('نوم هانئ!'), 2800);
 }
 function zzz(x, y) { const d = document.createElement('b'); d.className = 'zz'; d.textContent = 'Z'; d.style.left = x + 'px'; d.style.top = y + 'px'; document.body.append(d); d.animate([{ transform: 'scale(.5)', opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'translate(46px,-90px) scale(1.300)', opacity: 0 }], { duration: 2600 * night }).onfinish = () => d.remove(); }
 function cheer() {
@@ -518,7 +528,7 @@ $('goods').onclick = e => {
 function drawAlbum() {
   $('pals').innerHTML = CAST.map(c => {
     const p = save.pets[c.id];
-    return `<div class="pal ${p ? '' : 'out'}"><button data-pal="${c.id}" aria-label="${p ? _('اذهب إلى {0}', c.name) : _('أنقذ {0}', c.name)}">${p ? petSvg(c.id, p) : `<img src="${c.src}" alt="">`}</button><input id="n-${c.id}" maxlength="14" placeholder="${c.name}" aria-label="${_('اسم {0}', c.name)}" autocomplete="off"><small>${p ? (p.healed ? _('بصحة جيدة') : _('الصحة {0}٪', num(p.hp))) : _('في الشارع')}</small></div>`;
+    return `<div class="pal ${p ? '' : 'out'}" style="--g:${p ? AGES[stageOf(p)][1] : 1}"><button data-pal="${c.id}" aria-label="${p ? _('اذهب إلى {0}', c.name) : _('أنقذ {0}', c.name)}">${p ? petSvg(c.id, p) : `<img src="${c.src}" alt="">`}</button><input id="n-${c.id}" maxlength="14" placeholder="${c.name}" aria-label="${_('اسم {0}', c.name)}" autocomplete="off"><small>${p ? ageOf(p) + ' · ' + (p.healed ? _('بصحة جيدة') : _('الصحة {0}٪', num(p.hp))) : _('في الشارع')}</small></div>`;
   }).join('');
   for (const c of CAST) $('n-' + c.id).value = save.names[c.id] || '';
 }

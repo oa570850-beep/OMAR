@@ -91,12 +91,20 @@ for (const c of CAST) {
   if (c.id === 'koala') c.cuts = [null, [nx, 356, 44, 0], [nx - 82, 338, 38, -14], [nx + 62, 404, 38, 8]];
   if (c.id === 'dino') c.cuts[1] = [nx, 356, 44, 0];
 }
+// ----- تنظيف الأسنان: لكل الحيوانات، عشر ثوانٍ في المجموع -----
+const TEETH = { part: 'الأسنان', say: 'هيا ننظف أسناني!', done: 'الأسنان نظيفة ولامعة!',
+  steps: [['paste', 'معجون', 'ضع المعجون على الأسنان.', 7, 'رائحته مثل النعناع!'], ['brush', 'تفريش', 'نظّف الأسنان بالفرشاة.', 18, 'الفرشاة تدغدغني!'], ['glass', 'مضمضة', 'اشطف الفم بالماء.', 10.7, 'غررررغررر!']],
+  draw: (a, b, c) => jaws([-24, -8, 8, 24].map(x => `<rect x="${x - 8}" y="${-24 + Math.abs(x) * .28}" width="16" height="17" rx="5" fill="#fff" stroke="${K}" stroke-width="3"/>`).join('') + [-15, 0, 15].map(x => `<rect x="${x - 7.5}" y="${11 - Math.abs(x) * .2}" width="15" height="12" rx="4" fill="#fff" stroke="${K}" stroke-width="3"/>`).join('')
+    + op(1 - b, '<path d="M-30 -10 h12 M-14 -11 h12 M2 -11 h12 M18 -10 h12 M-20 16 h10 M-5 19 h10 M10 16 h10" stroke="#e8b92e" stroke-width="6" stroke-linecap="round"/><circle cx="-14" cy="-6" r="4" fill="#5cb85c"/><circle cx="20" cy="-5" r="3.5" fill="#c97b3b"/>') + (b < 1 ? germ(-22, 3, .5 * (1 - b)) + germ(9, 3, .55 * (1 - b)) : '')
+    + op(a * (1 - b), [-24, -8, 8, 24].map(x => `<path d="M${x - 6} -13 q3 -6 6 0 q3 6 6 0" fill="none" stroke="#4bc6a8" stroke-width="6" stroke-linecap="round"/>`).join('')) + op(b * (1 - c), '<g fill="#fff" stroke="#8fd3ee" stroke-width="2.5"><circle cx="-24" cy="-3" r="8"/><circle cx="-10" cy="4" r="10"/><circle cx="8" cy="-2" r="9"/><circle cx="22" cy="5" r="8"/><circle cx="0" cy="14" r="8"/><circle cx="-18" cy="13" r="6"/></g>')
+    + (c > .3 ? op(c, shine(-20, -12, .7) + shine(12, -10, .85) + shine(2, 14, .5)) : '')) };
+for (const c of CAST) { const [a, b] = c.eyes, d = Math.min(b[0] - a[0], 170), [x, y] = c.mid || [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; c.mouth = c.ill.shut ? c.hand : [x, y + d * .5, Math.max(46, d * .42), 0]; }
 const cutsLeft = (c, st) => c.cuts.map((q, i) => i).filter(i => c.cuts[i] && st.cuts[i][2] < 1);
 const hurtOf = (c, st) => st.wound || cutsLeft(c, st).length > 0;
 // i = -1 مكان الألم الأساسي، ٠ فأكثر جروح الجسم. open يفتح الفم
-function sore(c, st, i) { return i < 0 ? { i, pos: c.hand, ill: c.ill, v: st.cure } : { i, pos: c.cuts[i], ill: CUTS[i], v: st.cuts[i] }; }
+function sore(c, st, i) { return i === 't' ? { i, pos: c.mouth, ill: TEETH, v: st.teeth ||= [0, 0, 0] } : i < 0 ? { i, pos: c.hand, ill: c.ill, v: st.cure } : { i, pos: c.cuts[i], ill: CUTS[i], v: st.cuts[i] }; }
 function soreSvg(c, st, i, open) {
   const { pos: [x, y, w, r], ill, v } = sore(c, st, i), t = i < 0 && !st.wound ? [1, 1, 1] : v;
   return `<g data-s="${i}" transform="translate(${x} ${y}) rotate(${r}) scale(${w / 60})">${ill.shut && !open ? (st.wound ? ill.shut() : '') : ill.draw(...t)}</g>`;
 }
-const illSvg = (c, st, open) => c.cuts.map((q, i) => q ? soreSvg(c, st, i) : '').join('') + soreSvg(c, st, -1, open);
+const illSvg = (c, st, open, teeth) => c.cuts.map((q, i) => q ? soreSvg(c, st, i) : '').join('') + (teeth && c.ill.shut ? '' : soreSvg(c, st, -1, open)) + (teeth ? soreSvg(c, st, 't') : '');

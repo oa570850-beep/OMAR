@@ -52,6 +52,7 @@ const ICON = {
   cotton: pa('M88 12 L48 56 M94 24 L56 64', 'none', 'stroke-width="9"') + pa('M88 12 L48 56 M94 24 L56 64', 'none', 'stroke="#c9d6df" stroke-width="3"') + pa('M20 62 q-6 -18 14 -20 q12 -10 22 4 q16 6 8 22 q2 18 -16 18 q-16 10 -24 -6 q-12 -6 -4 -18Z', '#fff'),
   cream: `<g transform="rotate(38 50 50)">` + pa('M30 6 H70 L64 70 H36Z', '#5cc9b0') + rc(26, 2, 48, 12, 4, '#fff') + rc(40, 70, 20, 16, 4, '#fff') + pa('M50 26 v20 M40 36 h20', 'none', 'stroke="#fff" stroke-width="8"') + '</g>',
   gauze: el(42, 46, 32, 32, '#fffdf6') + el(42, 46, 18, 18, '#fff', 'stroke-width="4"') + el(42, 46, 6, 6, '#d9cdb8', 'stroke-width="4"') + pa('M42 78 H92 V62 H70', '#fffdf6') + pa('M80 64 v12', 'none', 'stroke-width="3" stroke-dasharray="3 6"'),
+  paste: pa('M20 18 L80 18 L70 74 H30Z', '#fff') + pa('M24 34 H76 L73 52 H27Z', '#4bc6a8', 'stroke-width="3"') + rc(36, 74, 28, 16, 4, '#ff5d73') + pa('M16 10 H84 V20 H16Z', '#4bc6a8'),
   brush: `<g transform="rotate(-35 50 50)">` + rc(4, 46, 92, 13, 6, '#4b9bff') + rc(62, 28, 30, 20, 4, '#fff') + pa('M69 30 v16 M77 30 v16 M85 30 v16', 'none', 'stroke-width="3"') + '</g>' + el(74, 14, 7, 7, '#cdefff', 'stroke-width="3"') + el(90, 24, 5, 5, '#cdefff', 'stroke-width="3"'),
   pick: pa('M12 88 L62 38 Q74 26 84 34 Q90 42 80 48', 'none', 'stroke-width="15"') + pa('M12 88 L62 38 Q74 26 84 34 Q90 42 80 48', 'none', 'stroke="#c9d6df" stroke-width="6"') + pa('M14 86 L36 64', 'none', 'stroke="#ff9db5" stroke-width="8"'),
   fill: pa('M20 34 C20 12 42 14 50 20 C58 14 80 12 80 34 C80 56 72 60 68 82 C66 92 58 90 56 78 C54 64 46 64 44 78 C42 90 34 92 32 82 C28 60 20 56 20 34Z', '#fff') + pa('M72 10 q2 12 14 14 q-12 2 -14 14 q-2 -12 -14 -14 q12 -2 14 -14Z', '#ffc928', 'stroke-width="3"'),
@@ -160,7 +161,7 @@ function petSvg(id, st, o = {}) {
   // تاج من الرغوة يكبر مع الفرك
   const sum = st.foam.reduce((q, v) => q + v, 0) / 5, [fx0, fy0, fw0] = c.head, crown = o.happy ? `<g data-crown opacity="${Math.min(1, sum * 1.6)}" transform="translate(${fx0} ${fy0 + 6}) scale(${fw0 / 300})" fill="#fff" stroke="#7cc3e8" stroke-width="5"><circle cx="-62" cy="6" r="30"/><circle cx="62" cy="6" r="30"/><circle cx="-30" cy="-16" r="36"/><circle cx="32" cy="-16" r="36"/><circle cx="0" cy="-44" r="34" fill="#ffeaf5"/><circle cx="12" cy="-78" r="19"/><circle cx="0" cy="4" r="34" stroke="none"/></g>` : '';
   const [hx, hy, hw] = c.head, mx = (a[0] + b[0]) / 2;
-  const wound = st.wound || st.hp < 100 ? illSvg(c, st, o.open) : '';
+  const wound = o.teeth || st.wound || st.hp < 100 ? illSvg(c, st, o.open, o.teeth) : '';
   const cold = sick && !o.sleep && !o.happy ? `<path class="drop" d="M${a[0] - r * 2.1} ${a[1] - 20} q-15 24 0 30 q15 -6 0 -30Z" fill="#7cd0ff" stroke="${K}" stroke-width="5"/>` : '';
   const pack = sick && !wear.hat && !o.street && !o.happy ? `<g ${G5} transform="translate(${hx} ${hy + 4}) scale(${hw / 330})">${rc(-52, -30, 104, 46, 22, '#9fdcff')}${rc(-16, -42, 32, 16, 5, '#4b9bff')}</g>` : '';
   return `<svg class="pet ${sick ? 'sick' : weak ? 'weak' : 'well'}" viewBox="0 0 ${c.w} 440" role="img" aria-label="${c.name}">${wearSvg(c, wear, true)}<g class="skin"><image href="${c.src}" width="${c.w}" height="440"/>${lids}</g>${mud}${wound}${brow}${wearSvg(c, wear, false)}${pack}${cold}${crown}</svg>`;
@@ -169,7 +170,10 @@ function petSvg(id, st, o = {}) {
 // ===== الحفظ =====
 const KEY = 'friends-home-1';
 const save = { pts: 0, best: 0, sound: true, pets: {}, cur: null, guest: null, own: {}, food: { apple: 2 }, decor: {}, names: {} };
-const FRESH = () => ({ day: 1, hp: 8, food: 15, joy: 10, mud: [1, 1, 1, 1, 1], foam: [0, 0, 0, 0, 0], wet: [0, 0, 0, 0, 0], wound: true, cure: [0, 0, 0], cuts: [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], done: {}, healed: false, house: 'box', wear: {} });
+// ===== العمر والنمو: كل يوم في اللعبة سنة، ومن كل مرحلة [العمر الذي تبدأ فيه، الحجم، الاسم، الاسم للمؤنث] =====
+const AGES = [[1, .82, 'رضيع', 'رضيعة'], [3, .92, 'صغير', 'صغيرة'], [6, 1.02, 'شاب', 'شابة'], [10, 1.12, 'كبير', 'كبيرة']];
+const stageOf = p => AGES.reduce((k, a, i) => p.day >= a[0] ? i : k, 0);
+const FRESH = () => ({ day: 1, hp: 8, food: 15, joy: 10, mud: [1, 1, 1, 1, 1], foam: [0, 0, 0, 0, 0], wet: [0, 0, 0, 0, 0], wound: true, cure: [0, 0, 0], cuts: [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], teeth: [0, 0, 0], done: {}, healed: false, house: 'box', wear: {} });
 function adopt(d) {
   if (!d || typeof d !== 'object') return;
   for (const k of ['pts', 'best']) if (Number.isFinite(d[k])) save[k] = d[k];

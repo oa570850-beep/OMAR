@@ -19,7 +19,7 @@ function setLang(l) {
     for (const e of document.body.querySelectorAll('[aria-label],[placeholder]')) for (const k of ['aria-label', 'placeholder']) { const s = e.getAttribute(k); if (s && ARA.test(s)) statics.push(() => e.setAttribute(k, _(s))); }
     const own = (o, k) => { const s = o[k]; if (typeof s === 'string' && ARA.test(s)) statics.push(() => { o[k] = _(s); }); };
     for (const c of CAST) own(c, 'name'); for (const g of GOODS) own(g, 'name');
-    for (const I of [...Object.values(ILL), ...CUTS]) { for (const k of ['part', 'st', 'say', 'done']) own(I, k); for (const s of I.steps) for (const k of [1, 2, 4]) own(s, k); }
+    for (const I of [...Object.values(ILL), ...CUTS, TEETH]) { for (const k of ['part', 'st', 'say', 'done']) own(I, k); for (const s of I.steps) for (const k of [1, 2, 4]) own(s, k); }
   }
   for (const f of statics) f(); document.title = _('الحيوانات اللطيفة'); fitLabels();
 }
