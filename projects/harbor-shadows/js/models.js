@@ -43,7 +43,7 @@ const Mats = {
 };
 class Mesher{
   constructor(){this.b={}}
-  buf(m){return this.b[m]||(this.b[m]={p:[],n:[],u:[],c:[]})}
+  buf(m){if(this.fine&&m!=='glow'&&m!=='signs')m+='~';return this.b[m]||(this.b[m]={p:[],n:[],u:[],c:[]})}
   // صندوق بإحداثيات عالمية مع تظليل خفيف عند القاعدة
   box(x0,y0,z0,x1,y1,z1,mat,hex,ao=1){
     const b=this.buf(mat), c=lin(hex), k=1/(Mats.tile[mat]||1);
@@ -93,7 +93,7 @@ class Mesher{
     for(const m in this.b){const b=this.b[m],q=new THREE.BufferGeometry();
       q.setAttribute('position',new THREE.Float32BufferAttribute(b.p,3));q.setAttribute('normal',new THREE.Float32BufferAttribute(b.n,3));
       q.setAttribute('uv',new THREE.Float32BufferAttribute(b.u,2));q.setAttribute('color',new THREE.Float32BufferAttribute(b.c,3));
-      const h=new THREE.Mesh(q,Mats.get(m)); if(shadow){h.castShadow=m!=='glow'&&m!=='signs';if(m==='signs')h.renderOrder=3;h.receiveShadow=true} g.add(h)}
+      const h=new THREE.Mesh(q,Mats.get(m.replace('~',''))); if(shadow){h.castShadow=m!=='glow'&&m!=='signs'&&!m.endsWith('~');if(m==='signs')h.renderOrder=3;h.receiveShadow=true} g.add(h)}
     return g;
   }
 }
@@ -203,6 +203,7 @@ function buildSoldier(o,gunId,att,camo){
 }
 function poseSoldier(m,spd,pitch,crouch,dt,air,o){
   if(m.real) return Sol.pose(m,spd,pitch,crouch,dt,o);
+  if(m.kind===4) return Mach.poseWalker(m,spd,dt);
   m.ph+=dt*(2.2+spd*1.75)*(spd>.2?1:0); const a=Math.min(1,spd/4)*.75, c=m.cr=lerp(m.cr||0,crouch?1:0,Math.min(1,dt*9)), t=performance.now()/1000;
   m.legs.forEach(([th,k],i)=>{const s=Math.sin(m.ph+i*Math.PI), s2=Math.cos(m.ph+i*Math.PI);
     th.rotation.x=air?.5-i*.4:lerp(s*a+(spd<.2?(i?-.1:.12):0),1.35-i*.9+s*a*.4,c); k.rotation.x=air?-.7:lerp(-Math.max(0,s2)*a*1.35-(spd<.2?.06:.1),-1.6+i*.25,c)});

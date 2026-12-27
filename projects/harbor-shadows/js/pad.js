@@ -19,6 +19,7 @@ const Pad={
     // اهتزاز عند الإصابة والإطلاق
     const m=G.me,a=m.gun?m.gun.ammo:0;if(m.hp<this.hp-1)this.shake(p,.7,.5,160);else if(a===this.am-1)this.shake(p,.12,.3,45);this.hp=m.hp;this.am=a;
   },
+  buzz(s,w,d){const p=this.on&&this.find();if(p)this.shake(p,s,w,d)},
   shake(p,s,w,d){const v=p.vibrationActuator;if(v&&v.playEffect)try{const r=v.playEffect('dual-rumble',{duration:d,strongMagnitude:s,weakMagnitude:w});if(r&&r.catch)r.catch(()=>{})}catch(e){}},
   // يُستدعى بعد لوحة المفاتيح: العصا تغلبها حين تتحرك
   move(){if(!this.on||!(this.mx||this.my))return;I.mx=this.mx;I.my=this.my;I.sprint=this.run},

@@ -17,13 +17,13 @@ const Snd = {
   },
   vol(v){ if(this.out) this.out.gain.value=v },
   // المسافة والاتجاه بالنسبة إلى الكاميرا
-  place(pos){
+  place(pos,far){
     if(!pos||!window.G||!G.cam) return {v:1,p:0};
     const dx=pos.x-G.cam.position.x, dz=pos.z-G.cam.position.z, d=Math.hypot(dx,dz), y=G.look.yaw;
-    return {v:1/(1+d*.09+d*d*.0025), p:d<1?0:clamp((dx*Math.cos(y)-dz*Math.sin(y))/d,-1,1)*.8, d};
+    return {v:far?1/(1+d*.02):1/(1+d*.09+d*d*.0025), p:d<1?0:clamp((dx*Math.cos(y)-dz*Math.sin(y))/d,-1,1)*.8, d};
   },
   burst(o,pos){
-    const c=this.ctx; if(!c) return; const {v,p,d=0}=this.place(pos); if(v<.015) return;
+    const c=this.ctx; if(!c) return; const {v,p,d=0}=this.place(pos,o.far); if(v<.015) return;
     const t=c.currentTime+(o.at||0), s=c.createBufferSource(), f=c.createBiquadFilter(), g=c.createGain(), n=c.createStereoPanner?c.createStereoPanner():c.createGain();
     if(n.pan) n.pan.value=p; s.buffer=this.noise; f.type=o.type||'lowpass'; f.Q.value=o.q||.7;
     const f0=o.f/(1+d*.02); f.frequency.setValueAtTime(f0,t); f.frequency.exponentialRampToValueAtTime(Math.max(40,f0*(o.fe||.2)),t+o.len);
@@ -31,7 +31,7 @@ const Snd = {
     s.connect(f); f.connect(g); g.connect(n); n.connect(this.out); s.start(t,Math.random()*1.5,o.len+.02);
   },
   tone(o,pos){
-    const c=this.ctx; if(!c) return; const {v,p}=this.place(pos); if(v<.015) return;
+    const c=this.ctx; if(!c) return; const {v}=this.place(pos,o.far); if(v<.015) return;
     const t=c.currentTime+(o.at||0), s=c.createOscillator(), g=c.createGain(); s.type=o.w||'sine';
     s.frequency.setValueAtTime(o.f,t); if(o.fe) s.frequency.exponentialRampToValueAtTime(o.fe,t+o.len);
     g.gain.setValueAtTime(.0008,t); g.gain.linearRampToValueAtTime(o.v*v,t+(o.a||.004)); g.gain.exponentialRampToValueAtTime(.0008,t+o.len);
