@@ -59,10 +59,10 @@ const GRAV = 1500, JUMP = 800, INK = '#120c10';
 let G = null, mode = 'off', keys = {}, aim = null, clock = 0;
 
 function seeded(a) { return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-function startJump(c, race) { // race: {seed, t0, end, others} من online.js، والقدرات الخاصة ملغاة فيه ليتساوى الجميع
-  const pow = race ? {} : c.pow, hearts = pow.hearts || 3, rand = race ? seeded(race.seed) : Math.random, rr = (a, b) => a + rand() * (b - a);
+function startJump(c, race, lv) { // lv مرحلة من levels.js. race: {t0, end, others} من online.js، والقدرات الخاصة ملغاة فيه ليتساوى الجميع
+  const pow = race ? {} : c.pow, hearts = pow.hearts || 3, rand = lv ? seeded(lv.seed) : Math.random, rr = (a, b) => a + rand() * (b - a);
   if (race) { G = { race, plats: [], items: [], foes: [], p: {} }; resize(); }
-  G = { c, pow, race, rand, plats: [], items: [], foes: [], bits: [], hearts, max: hearts, stars: 0, nextHeart: 30, top: 0, cam: -VH * .72, gen: 0, foeAt: -2600, rocketAt: -rr(1800, 2800), giftAt: -1200, shieldAt: -rr(3200, 4500), t: 0, dead: false,
+  G = { c, pow, race, lv, rand, plats: [], items: [], foes: [], bits: [], hearts, max: hearts, stars: 0, nextHeart: 30, top: 0, cam: -VH * .72, gen: 0, foeAt: -2600, rocketAt: -rr(1800, 2800), giftAt: -1200, shieldAt: -rr(3200, 4500), t: 0, dead: false,
     p: { x: FW / 2, y: 0, vx: 0, vy: 0, boost: 0, inv: 0, shield: !!pow.shield, sq: 0 } };
   G.plats.push({ x: FW / 2, y: 0, w: FW * 1.2, k: 'ground' });
   spawn();
@@ -74,7 +74,7 @@ function startJump(c, race) { // race: {seed, t0, end, others} من online.js، 
 function spawn() { // كل عشوائية هنا من G.rand، حتى يرى المتسابقون الغيوم نفسها
   const rr = (a, b) => a + G.rand() * (b - a);
   while (G.gen > G.cam - 300) {
-    const m = -G.gen / 10, hard = clamp(m / 1200, 0, 1);
+    if (G.lv && G.gen < -G.lv.goal * 10 - 700) return; const m = -G.gen / 10 + (G.lv?.hard || 0), hard = clamp(m / 1200, 0, 1);
     const y = G.gen -= rr(78, 100 + hard * 48), w = rr(84, 104) - hard * 24, x = rr(w / 2 + 6, FW - w / 2 - 6);
     const q = { x, x0: x, y, w, k: 'cloud', vx: 0 };
     if (m > 120 && G.rand() < .12 + hard * .35) q.vx = rr(45, 80 + hard * 70) * (G.rand() < .5 ? -1 : 1);
@@ -161,7 +161,7 @@ function step(dt) {
   }
   for (const b of G.bits) { b.t -= dt; b.vy += 420 * dt; b.x += b.vx * dt; b.y += b.vy * dt; }
   G.cam = Math.min(G.cam, p.y - VH * .5);
-  if (-p.y / 10 > G.top) { G.top = -p.y / 10; $('hM').textContent = num(G.top); if (!G.race && save.best > 50 && G.top > save.best && !G.rec) { G.rec = 1; toast(_('رقم قياسي جديد!')); sfx.friend(); } }
+  if (-p.y / 10 > G.top) { G.top = -p.y / 10; if (G.lv && G.top >= G.lv.goal) { G.top = G.lv.goal; drawHud(); return G.race ? raceWon() : levelEnd(true); } $('hM').textContent = meters(); if (!G.race && !G.lv && save.best > 50 && G.top > save.best && !G.rec) { G.rec = 1; toast(_('رقم قياسي جديد!')); sfx.friend(); } }
   const low = G.cam + VH + 150;
   G.plats = G.plats.filter(q => q.y < low); G.items = G.items.filter(i => !i.gone && i.y < low); G.foes = G.foes.filter(f => !f.gone && f.y < low); G.bits = G.bits.filter(b => b.t > 0);
   spawn();
@@ -171,7 +171,9 @@ function step(dt) {
   }
 }
 
+const meters = () => num(G.top) + (G.lv ? '/' + num(G.lv.goal) : '');
 function end() {
+  if (G.lv) { G.dead = true; sfx.end(); return levelEnd(false); }
   G.dead = true; sfx.end();
   const m = Math.floor(G.top), rec = m > save.best;
   if (rec) save.best = m;
@@ -200,7 +202,7 @@ function hill(base, amp, len, off, f) {
   g.beginPath(); g.moveTo(0, VH + 5); for (let x = 0; x <= VW + 12; x += 12) g.lineTo(x, base - Math.sin((x - VW / 2) / len + off) * amp); g.lineTo(VW + 12, VH + 5); g.fillStyle = f; g.fill();
 }
 function drawSky(cam) {
-  const m = Math.max(0, -(cam + VH * .72) / 10); let i = 0; while (i < SKY.length - 2 && m > SKY[i + 1][0]) i++;
+  const m = Math.max(0, -(cam + VH * .72) / 10) + (G?.lv?.sky || 0); let i = 0; while (i < SKY.length - 2 && m > SKY[i + 1][0]) i++;
   const a = SKY[i], b = SKY[i + 1], t = clamp((m - a[0]) / (b[0] - a[0]), 0, 1), gr = g.createLinearGradient(0, 0, 0, VH);
   gr.addColorStop(0, mix(a[1], b[1], t)); gr.addColorStop(1, mix(a[2], b[2], t)); g.fillStyle = gr; g.fillRect(0, 0, VW, VH);
   const night = clamp((m - 600) / 250, 0, 1), rise = -(cam + VH * .72);
@@ -212,6 +214,7 @@ function drawSky(cam) {
   g.globalAlpha = .55 - night * .42;
   for (let k = 0; k < 6; k++) puff((k * .37 % 1) * VW, (k * 173 + rise * .16) % (VH + 160) - 90, 90 + k * 17 % 60, '#fff', 0);
   g.globalAlpha = 1;
+  if (G?.lv?.sky) return;
   if (rise * .3 < VH) hill(VH * .66 + rise * .3, 26, 95, .6, '#9ddfa0');
   if (rise * .5 < VH) hill(VH * .74 + rise * .5, 20, 70, 2.4, '#74cf7b');
 }
@@ -260,6 +263,11 @@ function drawFoe(f) {
   disc(x - 13, y + 1, 5, '#fff'); disc(x + 13, y + 1, 5, '#fff'); disc(x - 12, y + 2, 2.8, INK); disc(x + 12, y + 2, 2.8, INK);
   g.beginPath(); g.moveTo(x - 21, y - 8); g.lineTo(x - 7, y - 3); g.moveTo(x + 21, y - 8); g.lineTo(x + 7, y - 3); g.moveTo(x - 6, y + 11); g.quadraticCurveTo(x, y + 6, x + 6, y + 11); g.lineWidth = 3.5; g.stroke();
 }
+function finishLine(y) { // شريط مربعات بين علمين
+  const s = 20; for (let i = 0; i * s < FW; i++) for (const r of [0, 1]) { g.fillStyle = (i + r) % 2 ? '#fff' : INK; g.fillRect(i * s, y - 20 + r * s, s, s); }
+  g.lineWidth = 4; g.strokeStyle = INK; g.strokeRect(-4, y - 20, FW + 8, 40);
+  for (const x of [24, FW - 24]) { g.beginPath(); g.moveTo(x, y - 20); g.lineTo(x, y - 110); g.lineTo(x + (x < 99 ? 44 : -44), y - 92); g.lineTo(x, y - 74); g.fillStyle = '#ff5d73'; g.fill(); g.stroke(); }
+}
 function draw() {
   g.lineCap = g.lineJoin = 'round';
   const cam = G ? G.cam : -VH * .72;
@@ -267,6 +275,7 @@ function draw() {
   if (!G) { g.save(); g.translate(ox, VH * .72); drawPlat({ k: 'ground', y: 40 }); g.restore(); return; }
   const p = G.p;
   g.save(); g.translate(ox, -cam);
+  if (G.lv && cam < -G.lv.goal * 10 + 200) finishLine(-G.lv.goal * 10);
   G.plats.forEach(drawPlat); G.items.forEach(drawItem); G.foes.forEach(drawFoe);
   if (G.race) drawRivals();
   for (const b of G.bits) { g.globalAlpha = clamp(b.t * 3, 0, 1); disc(b.x, b.y, b.r, b.c); } g.globalAlpha = 1;
@@ -293,7 +302,7 @@ function jumpMode(m) {
   if (m === 'play') { resize(); acc = 0; } else { keys = {}; aim = null; }
 }
 function drawHud() {
-  $('hM').textContent = num(G.top); $('hS').textContent = num(G.stars);
+  $('hM').textContent = meters(); $('hS').textContent = num(G.stars);
   $('hH').innerHTML = Array.from({ length: G.max }, (_, i) => `<svg class="${i < G.hearts ? '' : 'gone'}" viewBox="0 0 24 24"><use href="#heart"/></svg>`).join('');
 }
 $('bPause').onclick = () => G?.race ? quitRace() : jumpMode('pause');

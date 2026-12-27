@@ -127,8 +127,7 @@ function setTool(t) { tool = t; $('ghost').hidden = true; }
 $('tools').onclick = e => {
   const b = e.target.closest('button'); if (!b || busy) return; audio(); sfx.pop(); const t = b.dataset.t, p = pet();
   if (t === 'sleep') return sleep(e.detail === 0);
-  if (t === 'jump' && online.ok) return openNet();
-  if (t === 'jump') { if (p.hp < 100) return toast(_g(byId[save.cur].f, '{0} ما زال يحتاج إلى الراحة. تبدأ النزهة بعد الشفاء.', '{0} ما زالت تحتاج إلى الراحة. تبدأ النزهة بعد الشفاء.', nameOf(save.cur)), 2600); return outing(); }
+  if (t === 'jump') return openNet();
   if (t === 'wash' && !isBath()) { if (p.mud.every(v => v <= 0)) for (const k of ['rinse', 'dry']) if (p[BATH[k][0]].some(v => v > 0)) { setTool(k); return drawHome(); } if (cleanOf(p) >= 99) return toast(_('نظيف ولامع! لا حاجة إلى حمّام الآن.')); }
   setTool(tool === t || (t === 'wash' && isBath()) ? null : t); drawHome();
 };

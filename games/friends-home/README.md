@@ -8,6 +8,7 @@
 | `ills.js` | المشكلات وعلاجها (`ILL`) والجروح الصغيرة (`CUTS`) |
 | `home.js` | الشارع والبيت والعناية والمتجر، وسرعة اللعبة (`pace` و`night`) |
 | `jump.js` | نزهة القفز والأصوات والحفظ |
+| `levels.js` | مراحل القفز الثلاثون وعوالمها |
 | `online.js` | اللعب الجماعي: الغرف والسباق (الخادم في `apps/friends-server`) |
 | `art.js` و`img/` | الرسوم والصور |
 | `i18n.js` و`lang/` | اللغات |
@@ -23,14 +24,15 @@
 
 - **مدة الحمّام:** ثواني كل مرحلة في `BATH` داخل `home.js`. ومدة الأسنان في `TEETH` داخل `ills.js`.
 - **العمر والنمو:** كل يوم في اللعبة سنة. مراحل العمر وأحجامها في `AGES` داخل `data.js`.
-- **مدة السباق:** `RULES.race` في `apps/friends-server/src/index.js`، و`RACE` في `online.js`.
+- **مراحل جديدة:** زِد العدد في `LEVELS` داخل `levels.js`، والعدد نفسه في `RULES.levels` داخل `apps/friends-server/src/index.js`، ثم شغّل `test-levels.mjs` لتتأكد أنها تُختم.
 
 ## بعد كل تعديل
 
 1. `node check.mjs`: يجد النصوص الناقصة والأخطاء في ثوانٍ.
 2. `NODE_PATH=$(npm root -g) node test.mjs`: يجرّب اللعبة بكل اللغات (يحتاج Playwright).
 3. `NODE_PATH=$(npm root -g) node test-online.mjs`: يجرّب السباق بلاعبين وثلاثة وأربعة (شغّل `npm install` مرة في `apps/friends-server`).
-4. لإصدار تحديث للمتجرين اتبع `apps/friends-home/README.md`.
+4. `NODE_PATH=$(npm root -g) node test-levels.mjs`: لاعب آلي يختم كل المراحل.
+5. لإصدار تحديث للمتجرين اتبع `apps/friends-home/README.md`.
 
 ## تقدّم اللاعبين
 

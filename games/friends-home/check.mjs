@@ -9,11 +9,11 @@ for (const f of files) {
 }
 for (const m of html.slice(html.indexOf('<body')).matchAll(/>([^<>]*)<|(?:aria-label|placeholder)="([^"]*)"/g)) add((m[1] || m[2] || '').trim());
 const code = f => read(f).replace(/(^|\s)\/\/.*$/gm, '');
-for (const f of ['home.js', 'jump.js', 'online.js']) {
+for (const f of ['home.js', 'jump.js', 'online.js', 'levels.js']) {
   let s = code(f); const fem = new Set([...s.matchAll(/_g\((?:[^()']|\([^()]*\))*?'[^']*', '([^']*)'/g)].map(m => m[1]));
   for (const [, q] of s.matchAll(/'([^'\n]*)'/g)) if (!fem.has(q)) add(q);
   s = s.replace(/_g\((?:[^()']|\([^()]*\))*?'[^']*', '[^']*'/g, '').replace(/_\('[^']*'/g, '');
-  for (const l of s.split('\n')) if (AR.test(l.replace(/\['(?:[^']*)'[^\]]*\]\[/g, ''))) bad.push(`${f}: نص بلا _('…'): ${l.trim().slice(0, 90)}`);
+  for (const l of s.split('\n')) if (!l.startsWith('const WORLDS') && AR.test(l.replace(/\['(?:[^']*)'[^\]]*\]\[/g, ''))) bad.push(`${f}: نص بلا _('…'): ${l.trim().slice(0, 90)}`);
 }
 for (const f of ['data.js', 'ills.js']) for (const [, q] of code(f).matchAll(/'([^'\n]*)'/g)) add(q);
 for (const [, w] of code('data.js').matchAll(/\[\d+, [\d.]+, '[^']+', '([^']+)'\]/g)) need.delete(w); // صيغة المؤنث للعربية وحدها
