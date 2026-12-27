@@ -1,0 +1,147 @@
+'use strict';
+// القطار والرافعات وآلات الحصار: نماذج مفصّلة في إحداثيات محلية، تُدمج في العالم أو تُربط بالمفاصل
+const Mach={
+  INK:0x23282a,STEEL:0x6f7476,DARK:0x15181a,
+  // لوحة لافتات واحدة: أرقام وعلامات تحذير [س، ص، عرض، ارتفاع] على 1024×512
+  RECT:{loco:[0,0,512,128],box:[512,0,512,128],tank:[0,128,512,128],crane:[512,128,512,128],haz:[0,256,1024,64],flame:[0,320,192,192],load:[192,320,512,96],arrow:[704,320,128,128]},
+  signs(){
+    const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d'),T=(k,t,f,col)=>{const r=this.RECT[k];x.font=f;x.fillStyle=col;x.textAlign='center';x.textBaseline='middle';x.fillText(t,r[0]+r[2]/2,r[1]+r[3]/2+4,r[2]-20)};
+    T('loco','417','700 118px Changa, sans-serif','#f3e4c6');T('box','م ظ 2048','700 84px Changa, sans-serif','#f3e4c6');T('tank','سائل قابل للاشتعال','700 56px Changa, sans-serif','#8e2a1c');T('crane','رافعة 07','700 92px Changa, sans-serif','#f3e4c6');T('load','الحمولة القصوى 40 طن','600 40px Changa, sans-serif','#f3e4c6');
+    x.save();x.beginPath();x.rect(0,256,1024,64);x.clip();x.fillStyle='#d9a21e';x.fillRect(0,256,1024,64);x.fillStyle='#17191a';for(let i=-1;i<18;i++){x.beginPath();x.moveTo(i*64,320);x.lineTo(i*64+32,320);x.lineTo(i*64+96,256);x.lineTo(i*64+64,256);x.fill()}x.restore();
+    x.save();x.translate(96,416);x.rotate(Math.PI/4);x.fillStyle='#f1ece0';x.fillRect(-64,-64,128,128);x.fillStyle='#b3301f';x.fillRect(-58,-58,116,116);x.restore();x.fillStyle='#f6f0e2';x.beginPath();x.moveTo(96,366);x.quadraticCurveTo(132,410,118,440);x.quadraticCurveTo(96,466,74,440);x.quadraticCurveTo(62,414,84,404);x.quadraticCurveTo(96,390,96,366);x.fill();
+    // تآكل الطلاء
+    x.globalCompositeOperation='destination-out';for(let i=0;i<900;i++){x.globalAlpha=Math.random()*.7;const s=Math.random()*5+.5;x.fillRect(Math.random()*1024,Math.random()*512,s,s*.6)}
+    const t=Gfx.tex(c,true);t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;return new THREE.MeshStandardMaterial({map:t,transparent:true,depthWrite:false,vertexColors:true,roughness:.7,metalness:.1,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+  },
+  sign(m,k,p,w,h,ry=0,rx=0){const r=this.RECT[k],g=new THREE.PlaneGeometry(w,h),u=g.attributes.uv;for(let i=0;i<4;i++)u.setXY(i,(r[0]+u.getX(i)*r[2])/1024,1-(r[1]+(1-u.getY(i))*r[3])/512);m.geo(g,new THREE.Matrix4().compose(V3(...p),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,0,'YXZ')),V3(1,1,1)),'signs',0xffffff)},
+  bar(m,a,b,w,h,hex,mat='paint'){const A=V3(...a),B=V3(...b),d=B.clone().sub(A),L=d.length(),M=new THREE.Matrix4().lookAt(B,A,Math.abs(d.y)>L*.99?V3(1,0,0):V3(0,1,0)),g=new THREE.BoxGeometry(w,h,L),u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*.12,u.getY(i)*L*.3);M.setPosition(A.add(B).multiplyScalar(.5));m.geo(g,M,mat,hex)},
+  // عارضة شبكية بأربعة أوتار وأقطار، على محور Z
+  truss(m,x,y,z0,z1,w,h,n,hex,t=.16){const c=[[-w/2,0],[w/2,0],[w/2,h],[-w/2,h]].map(q=>[x+q[0],y+q[1]]),s=(z1-z0)/n;for(const q of c)this.bar(m,[q[0],q[1],z0],[q[0],q[1],z1],t,t,hex);
+    for(let i=0;i<=n;i++){const z=z0+i*s;for(let k=0;k<4;k++){const a=c[k],b=c[(k+1)%4];this.bar(m,[a[0],a[1],z],[b[0],b[1],z],t*.6,t*.6,hex);if(i<n){const p=(i+k)%2;this.bar(m,[...(p?a:b),z],[...(p?b:a),z+s],t*.5,t*.5,hex)}}}},
+  rail(m,pts,h,hex,step=1.1){for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])/step));for(const k of[.55,1])m.limb([a[0],a[1]+h*k,a[2]],[b[0],b[1]+h*k,b[2]],.02,.02,hex,'plain',5);for(let j=0;j<=n;j++){const q=[0,1,2].map(e=>lerp(a[e],b[e],j/n));m.limb(q,[q[0],q[1]+h,q[2]],.018,.018,hex,'plain',4)}}},
+  ladder(m,x,z,y0,y1,nx,nz,hex){const w=.2;for(const s of[-1,1])m.limb([x-nz*s*w,y0,z+nx*s*w],[x-nz*s*w,y1,z+nx*s*w],.018,.018,hex,'plain',6);for(let y=y0+.2;y<y1;y+=.3)m.limb([x-nz*w,y,z+nx*w],[x+nz*w,y,z-nx*w],.014,.014,hex,'plain',4)},
+  // ——— عربات القطار ———
+  bogie(m,x){const S=this.STEEL,D=this.INK;for(const s of[-1,1]){
+      for(const a of[-.62,.62]){const c=[x+a,.46],z=s*.78;m.limb([c[0],c[1],z-s*.06],[c[0],c[1],z+s*.06],.36,.36,S,'steel',18).limb([c[0],c[1],z-s*.1],[c[0],c[1],z-s*.06],.4,.4,S,'steel',18).limb([c[0],c[1],z+s*.06],[c[0],c[1],z+s*.066],.29,.29,D,'steel',14).limb([c[0],c[1],z+s*.05],[c[0],c[1],z+s*.13],.11,.09,S,'steel',12);m.cb(c[0],.46,s*1.02,.24,.24,.18,D,'paint').limb([c[0],.46,s*1.1],[c[0],.46,s*1.14],.08,.08,S,'steel',10);
+        for(const q of[-.17,.17])m.limb([c[0]+q,.24,s*.9],[c[0]+q*.9,.66,s*.9],.03,.03,D,'steel',6)}
+      m.cb(x,.6,s*1.02,1.75,.13,.12,D,'paint').cb(x,.33,s*1.02,.62,.1,.12,D,'paint');this.bar(m,[x-.62,.56,s*1.02],[x-.28,.34,s*1.02],.1,.09,D);this.bar(m,[x+.62,.56,s*1.02],[x+.28,.34,s*1.02],.1,.09,D);
+      for(const q of[-.17,0,.17])for(let k=0;k<3;k++)m.limb([x+q,.38+k*.06,s*1.02],[x+q,.405+k*.06,s*1.02],.062,.062,S,'steel',7)}
+    for(const a of[-.62,.62])m.limb([x+a,.46,-.8],[x+a,.46,.8],.06,.06,S,'steel',10);m.cb(x,.55,0,.4,.2,2,D,'paint')},
+  coupler(m,x){const s=Math.sign(x);m.cb(x+s*.12,.62,0,.34,.2,.2,this.INK,'steel').cb(x+s*.32,.62,.05,.16,.26,.22,this.STEEL,'steel');for(const z of[-.42,.42]){let p=[x,.62,z];for(let i=1;i<=5;i++){const q=[x+s*i*.07,.62-Math.sin(i/5*3.14)*.2,z];m.limb(p,q,.025,.025,this.DARK,'plain',6);p=q}}},
+  car(type,hex){
+    const m=new Mesher(),D=this.INK,S=this.STEEL,L=9,W=2.8,b=(x,y,z,w,h,d,c,mt='paint',rx=0,rz=0)=>m.cb(x,y+h/2,z,w,h,d,c,mt,rx,rz);
+    for(const s of[-1,1]){this.bogie(m,s*2.95);this.coupler(m,s*4.55)}
+    if(type==='box'){
+      const cor=(x,z,w,d,y=.42,h=2.5)=>m.box(x-w/2,y,z-d/2,x+w/2,y+h,z+d/2,'metal',hex,0);
+      m.box(-L/2,.06,-1.1,L/2,.3,1.1,'paint',D,0);m.box(-L/2,.3,-1.3,L/2,.4,1.3,'wood',0x9a8468,0);
+      for(const s of[-1,1]){b(0,.26,s*1.38,L+.06,.18,.1,D);b(0,2.88,s*1.37,L+.06,.16,.14,hex);cor(s*4.43,0,.08,2.66);b(s*4.44,.3,1.33,.16,2.72,.16,hex);b(s*4.44,.3,-1.33,.16,2.72,.16,hex);
+        for(const q of[-1,1]){cor(q*3.05,s*1.33,2.8,.06);for(let i=0;i<4;i++)b(q*(1.68+i*.9),.4,s*1.395,.09,2.5,.07,hex);
+          // باب منزلق معلّق على سكة
+          cor(q*2.45,s*1.47,1.7,.05,.5,2.25);b(q*2.45,.5,s*1.5,1.72,.09,.05,D);b(q*2.45,2.68,s*1.5,1.72,.09,.05,D);b(q*1.63,.5,s*1.5,.08,2.25,.05,D);b(q*3.27,.5,s*1.5,.08,2.25,.05,D);this.bar(m,[q*1.66,.55,s*1.505],[q*3.24,2.68,s*1.505],.05,.03,D);b(q*1.78,1.45,s*1.53,.05,.35,.05,S,'steel');for(const w of[-.55,.55])m.limb([q*2.45+w,2.82,s*1.45],[q*2.45+w,2.82,s*1.53],.07,.07,S,'steel',10);
+          // تجويف العجلات داخل العربة
+          b(q*2.95,.38,s*1.05,2.2,.5,.5,0x57606a)}
+        b(0,2.76,s*1.5,6.8,.07,.09,D);this.sign(m,'box',[s*2.45,1.9,s*1.545],1.4,.35,s>0?0:Math.PI);this.ladder(m,s*4.52,s*.95,.45,2.95,s,0,S);b(s*4.52,1.2,-s*.5,.12,.5,.5,D);m.limb([s*4.62,1.45,-s*.5],[s*4.65,1.45,-s*.5],.22,.22,S,'steel',16)}
+      // سقف مقوّس بأضلاع وممشى
+      const R=[[-1.44,3.02],[-1.05,3.16],[-.5,3.25],[.5,3.25],[1.05,3.16],[1.44,3.02]];for(let i=0;i<5;i++){const a=R[i],c=R[i+1];const w=Math.hypot(c[0]-a[0],c[1]-a[1]);m.geo(new THREE.BoxGeometry(9.06,.05,w+.03),new THREE.Matrix4().makeRotationX(-Math.atan2(c[1]-a[1],c[0]-a[0])).setPosition(0,(a[1]+c[1])/2,(a[0]+c[0])/2),'paint',hex);for(let k=0;k<9;k++)this.bar(m,[-4.4+k*1.1,a[1]+.03,a[0]],[-4.4+k*1.1,c[1]+.03,c[0]],.07,.05,hex)}
+      for(const s of[-.17,0,.17])b(0,3.32,s,9,.03,.13,0x8a7a62,'wood');m.box(-4.5,2.96,-1.36,4.5,3.0,1.36,'wood',0x5f5344,0);
+    }else if(type==='flat'){
+      m.box(-L/2,.84,-1.36,L/2,1.05,1.36,'wood',0xa08a6c,0);for(const s of[-1,1]){b(0,.68,s*1.36,L,.3,.12,hex);b(s*4.47,.68,0,.12,.36,W,hex);for(let i=0;i<8;i++)b(-3.95+i*1.13,.7,s*1.45,.12,.26,.07,D);for(const x of[-1.45,.35])b(x,1.02,s*1.36,.09,1.05,.07,D)}
+      for(const z of[-.45,.45]){b(0,.42,z,4,.3,.12,D);this.bar(m,[-2.4,.6,z],[-1,.3,z],.08,.08,D);this.bar(m,[2.4,.6,z],[1,.3,z],.08,.08,D)}b(.2,.28,.95,1.1,.3,.35,D);m.limb([-1,.45,-.95],[.3,.45,-.95],.17,.17,D,'paint',16);
+      // أنابيب مجوّفة مربوطة
+      const pipe=(x,y)=>{m.limb([x,y,-1.2],[x,y,1.2],.3,.3,0x9a9f9b,'steel',24);for(const s of[-1,1])m.limb([x,y,s*1.2],[x,y,s*1.206],.24,.24,0x0c0d0e,'plain',20)};pipe(-.95,1.35);pipe(-.33,1.35);pipe(-.64,1.89);for(const z of[-.7,.7]){this.bar(m,[-1.4,1.1,z],[-.95,1.95,z],.03,.07,0xb8892c,'plain');this.bar(m,[-.95,2.0,z],[-.38,2.2,z],.03,.07,0xb8892c,'plain');this.bar(m,[-.35,2.2,z],[.3,1.1,z],.03,.07,0xb8892c,'plain')}
+    }else if(type==='tank'){
+      b(0,.68,0,L,.24,.7,D);for(const s of[-1,1]){b(0,.7,s*1.3,L,.14,.1,D);b(s*4.44,.66,0,.14,.3,2.7,D);b(s*3,.8,0,.5,.5,2.1,D)}
+      m.limb([-3.95,1.95,0],[3.95,1.95,0],1.2,1.2,hex,'paint',36);for(const s of[-1,1]){m.ball(s*3.95,1.95,0,.42,1.2,1.2,hex,'paint',30);m.limb([s*3.93,1.95,0],[s*3.99,1.95,0],1.225,1.225,hex,'paint',36)}
+      for(const a of[-2,2,0])m.limb([a-.02,1.95,0],[a+.02,1.95,0],1.212,1.212,hex,'paint',36);for(const a of[-3,3])m.limb([a-.09,1.95,0],[a+.09,1.95,0],1.23,1.23,D,'paint',36);
+      m.limb([0,3.05,0],[0,3.4,0],.42,.42,hex,'paint',20).limb([0,3.4,0],[0,3.46,0],.47,.47,D,'paint',20);for(let i=0;i<8;i++){const a=i*.785;m.limb([Math.cos(a)*.41,3.44,Math.sin(a)*.41],[Math.cos(a)*.41,3.5,Math.sin(a)*.41],.03,.03,S,'steel',6)}m.limb([.75,3.05,0],[.75,3.35,0],.09,.09,S,'steel',10);
+      for(const s of[-1,1]){b(s*1.35,3.16,0,1.5,.04,.8,0x4d5355,'steel');this.rail(m,[[s*2.05,3.18,-.4],[s*.65,3.18,-.4]],.55,S);this.rail(m,[[s*2.05,3.18,.4],[s*.65,3.18,.4]],.55,S);this.ladder(m,.0,s*1.28,.7,3.1,0,s,S);m.box(-3.95,1.62,s*1.2,3.95,1.64,s*1.215,'paint',D,0);
+        for(const q of[-1,1]){const y=2.05;this.sign(m,q>0?'tank':'flame',[q*(s>0?1:-1)*1.45,y,s*1.236],q>0?1.7:.62,q>0?.42:.62,s>0?0:Math.PI)}}
+      m.limb([0,.35,0],[0,.8,0],.14,.14,S,'steel',12).limb([0,.42,-.5],[0,.42,.5],.09,.09,S,'steel',10);m.limb([.0,.42,.5],[0,.42,.56],.17,.17,0x8a2f22,'paint',14);
+    }else{ // قاطرة ديزل: الكابينة عند ‎-X وغطاء المحرك نحو ‎+X
+      const C2=0xe6d6b4,G='glass';b(0,.72,0,L,.2,2.74,D);b(0,.64,0,L,.1,2.4,D);for(const s of[-1,1]){b(0,.86,s*1.36,L,.09,.07,C2);b(s*4.5,.3,0,.14,.62,2.72,hex);this.sign(m,'haz',[s*4.576,.62,0],2.7,.3,s*Math.PI/2);for(const z of[-1.15,1.15])for(let i=0;i<3;i++)b(s*4.4-s*i*.0,.22+i*.22,z,.34,.04,.42,D)}
+      for(const s of[-1,1])for(let i=0;i<5;i++)this.bar(m,[s*4.55,.3,-1.1+i*.55],[s*4.78,.1,-1.1+i*.55],.4,.05,D);
+      b(0,.22,0,2.6,.5,2.2,D);for(const s of[-1,1]){m.limb([-.9,.5,s*1.18],[.9,.5,s*1.18],.18,.18,S,'paint',16);for(const q of[-.9,.9])m.ball(q,.5,s*1.18,.08,.18,.18,S,'paint',12)}
+      // غطاء المحرك بأبواب وشبك تبريد
+      b(1.35,.92,0,5.9,1.72,1.9,hex);b(1.35,2.6,0,5.9,.14,1.66,hex);b(4.32,.95,0,.14,1.55,1.66,hex);m.box(-1.6,1.42,-.965,4.3,1.6,.965,'paint',C2,0);
+      for(const s of[-1,1]){for(let i=0;i<6;i++){const x=-1.05+i*.78;b(x,1.68,s*.962,.7,.82,.03,hex);m.limb([x+.27,2.05,s*.98],[x+.27,2.18,s*.98],.018,.018,S,'steel',6);for(const y of[1.76,2.42])b(x-.33,y-.04,s*.982,.05,.08,.025,S,'steel');if(i<4)for(let k=0;k<6;k++)b(x-.04,1.84+k*.085,s*.985,.44,.028,.03,D,'paint',s*.5)}
+        b(3.95,1.64,s*.965,.72,.9,.04,D,'steel');for(let k=0;k<10;k++)b(3.95,1.68+k*.086,s*.992,.7,.03,.03,S,'steel');
+        this.rail(m,[[-1.5,.92,s*1.32],[4.35,.92,s*1.32]],.95,C2);m.limb([4.4,.92,s*1.32],[4.4,1.87,s*1.32],.02,.02,C2,'plain',6)}
+      m.limb([3.6,2.74,0],[3.6,2.82,0],.62,.62,D,'steel',26);for(let i=0;i<6;i++)this.bar(m,[3.6+Math.cos(i*.524)*.58,2.84,Math.sin(i*.524)*.58],[3.6-Math.cos(i*.524)*.58,2.84,-Math.sin(i*.524)*.58],.03,.02,S,'steel');
+      m.limb([1.1,2.72,0],[1.1,3.14,0],.17,.15,D,'steel',16).limb([1.1,3.14,0],[1.1,3.18,0],.19,.19,D,'steel',16).limb([1.1,3.18,0],[1.1,3.185,0],.13,.13,0x050505,'plain',12);b(2.2,2.74,0,1,.16,.7,D);
+      // الكابينة: أعمدة وزجاج غائر
+      const cx=-2.75,cw=2.3,hz=1.32;b(cx,.92,0,cw,1.28,2.64,hex);m.box(cx-cw/2-.004,1.42,-hz-.004,cx+cw/2+.004,1.6,hz+.004,'paint',C2,0);for(const a of[-1,1])for(const s of[-1,1])b(cx+a*(cw/2-.08),2.18,s*(hz-.08),.16,.95,.16,hex);for(const s of[-1,1]){b(cx,2.18,s*(hz-.08),.1,.95,.14,hex);b(cx+s*(cw/2-.08),2.18,0,.14,.95,.12,hex);m.box(cx-cw/2+.1,2.18,s*(hz-.09)-.02,cx+cw/2-.1,3.12,s*(hz-.09)+.02,G,0x223036,0);m.box(cx+s*(cw/2-.09)-.02,2.18,-hz+.1,cx+s*(cw/2-.09)+.02,3.12,hz-.1,G,0x223036,0);b(cx,2.12,s*(hz+.02),cw-.1,.07,.1,C2);b(cx,3.12,s*(hz+.09),cw+.1,.05,.3,D,'paint',s*.25)}
+      b(cx,3.1,0,cw+.28,.12,2.86,D);b(cx,3.21,0,cw+.05,.1,2.2,D);b(cx,3.3,0,cw-.2,.06,1.4,D);for(const z of[-.12,.12])m.limb([cx+.2,3.45,z],[cx-.35,3.48,z],.03,.08,0xb39a55,'steel',12);b(cx+.75,3.36,.5,.5,.16,.4,D);m.limb([cx+.5,3.35,-.6],[cx+.5,3.55,-.6],.07,.06,0xd98a1e,'plain',12);
+      // المقدمة القصيرة والأنوار
+      b(-4.12,.92,0,.6,1.18,1.7,hex);m.box(-4.425,1.42,-.85,-3.9,1.6,.85,'paint',C2,0);for(const z of[-.5,.5]){m.limb([-4.4,1.86,z],[-4.47,1.86,z],.13,.13,D,'steel',16).limb([-4.47,1.86,z],[-4.475,1.86,z],.1,.1,0xffedc2,'glow',16);m.limb([4.38,2.3,z*.4],[4.42,2.3,z*.4],.1,.1,0xffedc2,'glow',14)}
+      this.rail(m,[[-4.4,.92,-1.3],[-4.4,.92,-.95]],.9,C2,.4);this.rail(m,[[-4.4,.92,.95],[-4.4,.92,1.3]],.9,C2,.4);for(const s of[-1,1])for(const q of[-1,1])m.limb([-3.96,.95,s*1.36],[-3.96,2.1,s*1.36],.02,.02,C2,'plain',6);
+      for(const s of[-1,1]){this.sign(m,'loco',[cx,1.86,s*(hz+.006)],1.3,.33,s>0?0:Math.PI)}
+    }return m},
+  // ——— رافعة الحاويات: الذراع تمتد نحو ‎-Z المحلي (البحر) ———
+  crane(){
+    const m=new Mesher(),h=0xb5432a,D=this.INK,S=this.STEEL,X=4.6,Z=3.4,H=17,C2=0xe6d6b4,bx=(a,b,w,c=h)=>this.bar(m,a,b,w,w,c);
+    for(const x of[-X,X]){for(const z of[-Z,Z]){bx([x,1.5,z],[x,H,z*.86],.75);m.cb(x,1.35,z,1.1,.5,1.1,h,'paint').cb(x,.95,z,2.6,.5,.7,D,'paint');for(const q of[-.85,-.3,.3,.85])m.limb([x+q,.42,z-.18],[x+q,.42,z+.18],.36,.36,S,'steel',20);for(const s of[-1,1])this.sign(m,'haz',[x,2.4,z+s*.381],.74,.5,s>0?0:Math.PI);m.cb(x,6.2,z*.96,.95,.18,.95,h,'paint').cb(x,11.8,z*.9,.95,.18,.95,h,'paint')}
+      bx([x,6.2,-Z*.95],[x,6.2,Z*.95],.6);bx([x,H,-Z],[x,H,Z],.75);bx([x,6.4,-Z*.94],[x,H-.4,Z*.87],.32);bx([x,1.7,Z],[x,6,-Z*.95],.26)}
+    for(const z of[-Z*.86,Z*.86]){bx([-X,H,z],[X,H,z],.8);bx([-X,6.2,z*1.1],[X,6.2,z*1.1],.45)}for(const s of[-1,1])bx([s*X,11.8,Z*.9],[-s*X,H-.4,Z*.87],.2);
+    m.box(-X,0,-Z-.7,X,.02,-Z-.62,'steel',S,0);m.box(-X,0,Z+.62,X,.02,Z+.7,'steel',S,0);
+    // الذراع المزدوجة الشبكية
+    for(const x of[-1.5,1.5])this.truss(m,x,H+.5,-26,15,.9,1.5,19,h,.17);for(let i=0;i<9;i++)bx([-1.5,H+2,-25.5+i*5],[1.5,H+2,-25.5+i*5],.2);
+    // إطار القمة وكوابل الشد
+    for(const x of[-1.5,1.5]){bx([x*1.9,H+.4,-Z*.86],[x*.6,H+12,0],.45);bx([x*1.9,H+.4,Z*.86],[x*.6,H+12,0],.4);for(const z of[-25,-15])m.limb([x*.6,H+12,0],[x,H+2.1,z],.07,.07,D,'plain',6);m.limb([x*.6,H+12,0],[x,H+2.1,14.2],.08,.08,D,'plain',6)}
+    bx([-.9,H+12,0],[.9,H+12,0],.5);bx([-1.9,H+6,-1.4],[1.9,H+6,-1.4],.25);m.limb([0,H+12.2,0],[0,H+12.7,0],.12,.12,0xff3a20,'glow',10);for(const x of[-1.5,1.5])m.limb([x,H+2.1,-26],[x,H+2.5,-26],.12,.12,0xff3a20,'glow',10);
+    // غرفة المحركات
+    m.box(-2.4,H+2.1,6,2.4,H+5.2,14,'metal',C2,0);m.cb(0,H+5.35,10,5.1,.25,8.4,D,'paint');for(const s of[-1,1]){for(let i=0;i<3;i++){m.box(s*2.4-.03,H+3.4,7+i*2.4,s*2.4+.03,H+4.4,8.2+i*2.4,'glass',0x223036,0);m.cb(s*2.42,H+3.35,7.6+i*2.4,.1,.08,1.4,D,'paint')}this.sign(m,'crane',[s*2.44,H+4.75,10],3.4,.7,s*Math.PI/2)}for(const z of[8,12])m.limb([1.2,H+5.4,z],[1.2,H+6.1,z],.35,.35,S,'steel',16);
+    this.rail(m,[[-2.7,H+2.05,5.4],[2.7,H+2.05,5.4],[2.7,H+2.05,14.6],[-2.7,H+2.05,14.6],[-2.7,H+2.05,5.4]],1,C2,1.6);m.box(-2.75,H+2,5.35,2.75,H+2.08,14.65,'steel',0x4d5355,0);this.rail(m,[[2.35,H+.6,-26],[2.35,H+.6,5]],1,C2,2);m.box(1.95,H+.55,-26,2.4,H+.6,5,'steel',0x4d5355,0);
+    // سلّم متعرج على الساق
+    for(let i=0;i<4;i++){const y=1.6+i*3.9,s=i%2?1:-1,x=X+.95;this.bar(m,[x,y,-s*1.9],[x,y+3.9,s*1.9],.6,.08,0x4d5355,'steel');this.rail(m,[[x+.3,y,-s*1.9],[x+.3,y+3.9,s*1.9]],.95,C2,1.2);m.box(x-.4,y+3.86,s*1.9-.5,x+.4,y+3.94,s*1.9+.5,'steel',0x4d5355,0)}
+    for(const x of[-X,X])for(const z of[-Z,Z]){m.cb(x,H-1,z*1.02,.6,.35,.2,D,'paint').cb(x,H-1,z*1.06,.5,.26,.04,0xfff0c8,'glow')}
+    this.sign(m,'load',[0,H,-Z*.86-.41],4.4,.62,Math.PI);this.sign(m,'load',[0,H,Z*.86+.41],4.4,.62);return m},
+  // عربة الرفع المتحركة مع الكابينة والحاوية
+  trolley(hex){const m=new Mesher(),D=this.INK,S=this.STEEL,H=17;m.cb(0,H+.35,0,2.5,.35,2.6,D,'paint');for(const x of[-1,1])for(const z of[-1,1])m.limb([x*1.05,H+.35,z*.95],[x*1.35,H+.35,z*.95],.24,.24,S,'steel',16);
+    m.cb(-1.2,H-1.5,2,1.7,.15,1.8,D,'paint').cb(-1.2,H+.1,2,1.8,.14,1.9,0xe6d6b4,'paint').box(-2,H-1.42,1.15,-.4,H+.05,2.85,'glass',0x24363d,0);for(const x of[-2,-.4])for(const z of[1.15,2.85])m.cb(x,H-.7,z,.1,1.55,.1,0xe6d6b4,'paint');
+    const y=9.6;for(const x of[-1.9,1.9])for(const z of[-.8,.8])m.limb([x*.45,H+.2,z],[x,y+3.1,z],.035,.035,this.DARK,'plain',6);m.cb(0,y+3,0,1.8,.4,1.6,0xd0a03a,'paint').cb(0,y+2.75,0,6,.22,.5,0xd0a03a,'paint');for(const x of[-2.95,2.95])m.cb(x,y+2.72,0,.25,.25,2.45,0xd0a03a,'paint');
+    m.box(-3.05,y,-1.25,3.05,y+2.6,1.25,'metal',hex,0);for(const x of[-3.03,3.03])for(const z of[-1.23,1.23])m.cb(x,y+1.3,z,.14,2.64,.14,hex,'paint');for(const z of[-1.23,1.23])for(const q of[.06,2.54])m.cb(0,y+q,z,6.1,.14,.14,hex,'paint');return m},
+  // ——— آلة الحصار: هيكل مدرّع بمفاصل ظاهرة ———
+  bot(o){
+    const A=o.cloth,V=0x24292b,G=o.gear,E=o.heavy?0xffa02a:0xff4022,S=0x8d9394,R={},P='paint',K='gun';
+    let m=new Mesher();
+    // الجذع: صفائح صدر مائلة، بطن مفصّل، نواة مضيئة، مشعّات خلفية
+    m.cb(0,.36,.01,.36,.3,.24,V,K).cb(0,.44,-.1,.36,.17,.1,A,P,-.28).cb(0,.28,-.12,.26,.14,.07,A,P,.3).cb(0,.52,.02,.3,.07,.24,A,P);for(const s of[-1,1])m.cb(s*.165,.34,-.06,.07,.24,.17,A,P,0,s*.14).cb(s*.11,.49,-.145,.07,.02,.03,E,'glow').limb([s*.1,.23,-.02],[s*.07,.04,0],.024,.024,S,K,10).limb([s*.13,.2,.06],[s*.09,.02,.05],.016,.016,V,K,8);
+    m.limb([0,.36,-.145],[0,.36,-.172],.052,.046,V,K,16).limb([0,.36,-.172],[0,.36,-.176],.034,.034,E,'glow',14);for(let i=0;i<4;i++)m.limb([0,.04+i*.045,.0],[0,.065+i*.045,.0],.085,.085,V,K,16);m.cb(0,.0,0,.24,.11,.18,V,K).cb(0,.0,-.095,.14,.1,.04,A,P);
+    m.cb(0,.37,.18,.28,.28,.12,V,K);for(let i=0;i<5;i++)m.cb(0,.27+i*.05,.25,.22,.016,.05,S,K);for(const s of[-1,1])m.limb([s*.12,.46,.2],[s*.15,.68,.24],.032,.026,V,K,12).limb([s*.15,.68,.24],[s*.151,.685,.241],.018,.018,E,'glow',10).ball(s*.21,.44,0,.075,.075,.075,V,K,14);
+    for(const s of[-1,1]){let p=[s*.06,.52,.1];for(let i=1;i<=4;i++){const q=[s*(.06+i*.012),.52+Math.sin(i*.8)*.05,.1-i*.022];m.limb(p,q,.011,.011,0x7a2a1c,K,5);p=q}}
+    if(o.heavy){m.cb(0,.4,-.2,.3,.26,.05,G,P,-.1).cb(0,.62,.12,.42,.05,.12,G,P);for(const s of[-1,1])m.cb(s*.22,.62,.12,.06,.16,.1,G,P)}
+    R.torso=m;
+    // الرأس: خوذة مائلة وشق استشعار وعدسة جانبية
+    m=new Mesher();m.limb([0,-.05,.01],[0,.05,.01],.045,.05,V,K,12).cb(0,.12,.01,.17,.15,.2,V,K).cb(0,.185,-.01,.19,.07,.22,A,P,-.12).cb(0,.06,-.09,.13,.07,.06,A,P,.35).cb(0,.128,-.105,.15,.032,.02,E,'glow').cb(0,.128,-.1,.178,.056,.02,0x0a0c0d,K);for(const s of[-1,1])m.cb(s*.1,.11,.01,.03,.12,.15,A,P,0,-s*.1).limb([s*.1,.13,.03],[s*.125,.13,.03],.035,.03,V,K,12);
+    m.limb([.055,.15,-.1],[.055,.15,-.135],.024,.02,V,K,12).limb([.055,.15,-.135],[.055,.15,-.137],.015,.015,E,'glow',10).limb([-.08,.2,.07],[-.1,.42,.1],.007,.003,V,K,5).limb([-.05,.2,.08],[-.06,.33,.1],.006,.003,V,K,5);R.head=m;
+    // الذراع: كتف مدرّع، مكبس، مخلب ثلاثي
+    const arm=s=>{const a=new Mesher();a.ball(0,0,0,.062,.062,.062,V,K,14).cb(s*.045,.045,0,.15,.075,.2,G,P,0,-s*.3).cb(s*.085,-.02,0,.045,.13,.17,A,P,0,-s*.14).limb([s*.02,-.02,0],[s*.05,-.24,.02],.04,.034,V,K,12).limb([s*.06,-.06,.05],[s*.075,-.22,.055],.014,.014,S,K,8);
+      if(o.heavy)a.cb(s*.07,.1,0,.18,.05,.24,G,P,0,-s*.3);return a},fore=s=>{const a=new Mesher();a.ball(0,0,0,.048,.048,.048,S,K,14).cb(0,-.015,-.14,.095,.1,.24,A,P).cb(0,.04,-.15,.06,.03,.2,G,P).limb([0,0,0],[0,0,-.3],.03,.038,V,K,12).limb([s*.055,.01,-.04],[s*.052,.0,-.26],.013,.013,S,K,8).limb([0,0,-.29],[0,0,-.33],.05,.05,V,K,14);
+      for(let i=0;i<3;i++){const t=i*2.094+Math.PI/2,c=Math.cos(t),q=Math.sin(t);a.ball(c*.042,q*.042,-.335,.018,.018,.018,S,K,8).limb([c*.042,q*.042,-.335],[c*.075,q*.075,-.42],.015,.012,V,K,8).limb([c*.075,q*.075,-.42],[c*.018,q*.018,-.55],.013,.002,0xc9ccc8,K,8)}a.limb([0,0,-.33],[0,0,-.335],.022,.022,E,'glow',10);return a};
+    R.arm=[arm(-1),arm(1)];R.fore=[fore(-1),fore(1)];
+    m=new Mesher();m.limb([-.055,0,0],[.055,0,0],.07,.07,V,K,16).limb([0,0,0],[0,-.42,0],.05,.04,V,K,12).cb(0,-.19,-.045,.13,.26,.07,A,P,.05).cb(0,-.17,.05,.1,.2,.05,A,P).limb([0,-.08,.075],[0,-.36,.06],.017,.017,S,K,8).limb([-.06,-.42,0],[.06,-.42,0],.058,.058,S,K,16).cb(0,-.41,-.065,.1,.12,.04,G,P,.1);R.thigh=m;
+    m=new Mesher();m.limb([0,0,0],[0,-.38,.01],.038,.03,V,K,12).cb(0,-.18,-.035,.115,.27,.075,A,P,-.07).cb(0,-.1,.055,.08,.15,.05,V,K).limb([0,-.05,.07],[0,-.36,.05],.014,.014,S,K,8).limb([-.045,-.385,0],[.045,-.385,0],.042,.042,S,K,14).cb(0,-.425,-.03,.12,.045,.18,V,K);for(const s of[-1,1])m.cb(s*.038,-.43,-.15,.05,.04,.12,A,P,.1);m.cb(0,-.43,.085,.05,.04,.08,A,P,-.15);if(o.heavy)m.cb(0,-.2,-.08,.14,.2,.03,G,P,-.07);R.shin=m;
+    return this.rig([R.torso,R.head,R.arm[0],R.fore[0],R.arm[1],R.fore[1],R.thigh,R.shin,R.thigh,R.shin])},
+  // دمج القطع في شبكة واحدة لكل خامة، ولكل قطعة عظمتها
+  rig(parts){const out={};parts.forEach((p,i)=>{for(const k in p.b){const b=p.b[k],o=out[k]||(out[k]={p:[],n:[],u:[],c:[],j:[],w:[]});for(const q of['p','n','u','c'])for(const v of b[q])o[q].push(v);for(let v=0;v<b.p.length/3;v++){o.j.push(i,0,0,0);o.w.push(1,0,0,0)}}});
+    return Object.keys(out).map(k=>{const o=out[k],g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(o.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(o.n,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(o.u,2));g.setAttribute('color',new THREE.Float32BufferAttribute(o.c,3));g.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(o.j,4));g.setAttribute('skinWeight',new THREE.Float32BufferAttribute(o.w,4));g.boundingSphere=new THREE.Sphere(V3(0,1,0),1.5);
+      const M=this.sk||(this.sk={}),m=M[k]||(M[k]=Mats.get(k).clone());m.skinning=true;return[g,m,k]})},
+  build(o){
+    const G2=()=>new THREE.Group(),root=G2(),hips=G2(),torso=G2(),head=G2(),legs=[],arms=[];hips.position.y=.9;torso.position.y=.04;head.position.y=.56;root.add(hips);hips.add(torso);torso.add(head);
+    for(const s of[-1,1]){const t=G2(),k=G2(),u=G2(),f=G2();t.position.set(s*.1,-.02,0);k.position.y=-.42;t.add(k);hips.add(t);legs.push([t,k]);u.position.set(s*.23,.44,0);f.position.set(s*.05,-.24,.02);u.add(f);torso.add(u);arms.push([u,f])}
+    const bones=[torso,head,...arms[0],...arms[1],...legs[0],...legs[1]],skel=new THREE.Skeleton(bones,bones.map(()=>new THREE.Matrix4()));
+    for(const[g,m]of bodyParts(o)){const q=new THREE.SkinnedMesh(g,m);q.bind(skel,new THREE.Matrix4());root.add(q)}
+    return{root,hips,torso,head,legs,arms,skel,muzzle:null,ph:rnd(6)}}
+};
+World.prototype.car=function(x,z,type,hex){
+  const f=this.f,g={ghost:1},L=9,W=2.8;this.m.append(Mach.car(type,hex||0x4d5c50),new THREE.Matrix4().makeRotationY(f<0?Math.PI:0).setPosition(x*f,0,z*f));
+  // التصادم كما كان
+  if(type==='box'){this.P(x,0,z,L,.4,W-.5,'wood',0,g);this.P(x,.32,z,L,.08,W,'wood',0,g);this.P(x,3,z,L+.1,.14,W+.1,'metal',0,g);for(const s of[-1,1]){this.P(x+s*(L/2-.06),.4,z,.12,2.6,W,'metal',0,g);for(const q of[-1,1])this.P(x+s*3.05,.4,z+q*(W/2-.06),2.9,2.6,.12,'metal',0,g)}this.crate(x-3.4,z-.5,1,.4)}
+  else if(type==='flat'){this.P(x,.5,z,L,.55,W,'wood',0,g);this.P(x,0,z,L-1,.5,1.4,'plain',0,g);this.crate(x-2.6,z,1.3,1.05);this.crate(x+2.7,z+.2,1.1,1.05)}
+  else this.P(x,0,z,L,3.1,type==='tank'?2.4:2.5,'metal',0,g);
+};
+World.prototype.crane=function(x,z){
+  x*=this.f;z*=this.f;const r=z>0?Math.PI:0;this.m.append(Mach.crane(),new THREE.Matrix4().makeRotationY(r).setPosition(x,0,z));
+  const o=new THREE.Group(),t=Mach.trolley(CC[z>0?5:1]).build(true);o.position.set(x,0,z);o.rotation.y=r;o.add(t);t.position.z=-9;t.traverse(q=>{if(q.isMesh)q.castShadow=q.castShadow&&S.set.q>0});this.group.add(o);(this.moving=this.moving||[]).push({o:t,p:z>0?2:0});
+};
+World.prototype.tick=function(t){for(const m of this.moving||[])m.o.position.z=-11+Math.sin(t*.07+m.p)*9};

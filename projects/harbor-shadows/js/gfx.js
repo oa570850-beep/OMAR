@@ -18,7 +18,7 @@ const Gfx={
   img:{},
   loadImg(k,u){return new Promise(r=>{const i=new Image();i.onload=()=>{this.img[k]=i;r()};i.onerror=()=>r();i.src=u})},
   // خامة لكل نوع: خشونة ومعدنية وقوة النتوء
-  P:{concrete:[.86,0,1],asphalt:[.92,0,1],metal:[.52,.35,1],crate:[.82,0,1],plaster:[.93,0,.8],wood:[.78,0,1],sand:[.97,0,1],grass:[.98,0,1],brick:[.9,0,1.2],plain:[.62,.12,0]},
+  P:{concrete:[.86,0,1],asphalt:[.92,0,1],metal:[.52,.35,1],crate:[.82,0,1],plaster:[.93,0,.8],wood:[.78,0,1],sand:[.97,0,1],grass:[.98,0,1],brick:[.9,0,1.2],plain:[.62,.12,0],paint:[.5,.25,.45],steel:[.4,.65,.5],glass:[.06,.55,0]},
   material(k,cv){
     const p=this.P[k]||[.8,0,1],m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:p[0],metalness:p[1],envMapIntensity:.55}),c=this.img[k+'_c'],n=this.img[k+'_n'];
     if(c){m.map=this.tex(c,true)}else if(cv)m.map=this.tex(cv,true);

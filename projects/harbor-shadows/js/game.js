@@ -78,7 +78,7 @@ function newActor(o){
   }
   G.actors.push(a); return a;
 }
-function removeActor(a){if(a.m.real)Sol.free(a.m);G.scene.remove(a.root,a.sh,a.mk);const i=G.actors.indexOf(a);if(i>=0)G.actors.splice(i,1)}
+function removeActor(a){if(a.m.real)Sol.free(a.m);else if(a.m.skel)a.m.skel.dispose();G.scene.remove(a.root,a.sh,a.mk);const i=G.actors.indexOf(a);if(i>=0)G.actors.splice(i,1)}
 function spawnPos(a){
   const W=G.map; let best=null,bs=-1e9; const foes=G.actors.filter(b=>b.alive&&b!==a&&enemyOf(a,b));
   for(let i=0;i<22;i++){const p=W.rand();let s=rnd(6),d=60;for(const f of foes){const e=Math.hypot(f.pos.x-p.x,f.pos.z-p.z);if(e<d)d=e}
@@ -108,7 +108,7 @@ function kill(t,by,o){
   t.alive=false; t.hp=0; t.d++; t.dead=G.time; t.resp=G.time+3.2; const self=!by||by===t;
   if(!self){by.k++;by.streak++;by.score+=100+(o.head?25:0);if(G.mode==='tdm')G.sc[by.team]++}
   if(t.root){t.fallY=rnd(-.6,.6);t.sh.visible=false;t.mk.visible=false;t.fl.visible=false}
-  if(!t.me) FX.part(chestOf(t),t.look&&t.look.bot?18:10,t.look&&t.look.bot?0xffb060:0xa8482e,2.4,1.5);
+  if(!t.me) FX.part(chestOf(t),t.look&&t.look.bot?18:10,t.look&&t.look.bot?0xffb060:0xa8482e,2.4,1.5); if(t.look&&t.look.bot){const c=V3(t.pos.x,t.pos.y+1.1,t.pos.z);FX.puff(c,.3,1.5,.22,0xffb45a,true);for(let i=0;i<3;i++)FX.puff(V3(c.x+rnd(.3)-.15,c.y+rnd(.3),c.z+rnd(.3)-.15),.4,1.7,1.5+i*.5,0x2b2a29,false,.7)}
   UI.feed(self?null:by,t,o.nade?'قنبلة':o.w||'',o.head);
   if(by&&by.me&&!self) playerKill(t,o);
   if(t.me){S.st.d++;Snd.tone({f:220,fe:60,len:.8,v:.25,w:'sawtooth'});G.killer=self?null:by;I.fire=false;
@@ -274,7 +274,7 @@ function updBot(a,dt){
   }else a.spd=lerp(a.spd,0,Math.min(1,dt*10));
   if(G.mode!=='br'&&!mel&&G.time-a.hurtAt>5)a.hp=Math.min(a.max,a.hp+dt*30);
   if(a.flT>0){a.flT-=dt;if(a.flT<=0)a.fl.visible=false}
-  a.pos.y=lerp(a.pos.y,W.floor(a.pos.x,a.pos.z,a.pos.y,.1),Math.min(1,dt*14));a.root.position.copy(a.pos);a.root.rotation.set(0,a.yaw,0);a.sh.position.set(a.pos.x,a.pos.y+.035,a.pos.z);poseSoldier(a.m,a.spd,a.pitch+(q.lunge?-.5:0),a.crouch,dt,false,{aim:!!vis,reload:a.relT>0});
+  a.pos.y=lerp(a.pos.y,W.floor(a.pos.x,a.pos.z,a.pos.y,.1),Math.min(1,dt*14));a.root.position.copy(a.pos);a.root.rotation.set(0,a.yaw,0);a.sh.position.set(a.pos.x,a.pos.y+.035,a.pos.z);poseSoldier(a.m,a.spd,a.pitch+(q.lunge?-.5:0),a.crouch,dt,false,{aim:!!vis,reload:a.relT>0,lunge:q.lunge||0});
   const show=enemyOf(a,G.me)?(G.time<(G.pulse||0)||G.time<(G.radar||0)&&G.time-a.seen<1.5):true;a.mk.visible=show;if(show)a.mk.position.set(a.pos.x,a.pos.y+(a.crouch?1.6:2.15)*(a.scale||1),a.pos.z);
 }
 function updDrone(dt){const d=G.drone;if(!d)return;const m=G.me,t=G.time;if(t>d.end||!m.alive){G.scene.remove(d.o);G.drone=null;return}
@@ -315,7 +315,7 @@ function updMode(dt){
       else if(!p.cap&&!c[0]&&!c[1]&&p.own>=0)p.pr=p.own===0?1:-1;
       p.ring.material.color=lin([0xf0e3c8,0x4fb3bf,0xe0452b][p.own+1]);for(const k in p.mk)p.mk[k].visible=+k===p.own;if(p.own>=0)G.sc[p.own]+=dt*.34}
     if(Math.max(...G.sc)>=M.goal||G.limit<=0)return endMatch(G.sc[0]>G.sc[1])}
-  if(G.mode==='siege'){if(G.toSpawn>0&&G.time>G.spT&&G.actors.length<15){G.spT=G.time+.55;G.toSpawn--;const w=G.wave,el=w%3===0&&G.toSpawn<Math.ceil(w/3),a=newActor({team:1,name:el?'هيكل ثقيل':'هيكل',look:{bot:1,cloth:el?0x5a2a20:0x4a5654,vest:0x232a2b,gear:el?0xc4472b:0x7a8a86,scarf:0},gunId:'shazya',max:(55+w*13)*(el?3.2:1),scale:el?1.35:0,speed:(rnd(2.9,3.7)+w*.11)*(el?.8:1),mdmg:(13+w*1.2)*(el?1.6:1)*(.7+S.diff*.2)});spawn(a);a.safe=0}
+  if(G.mode==='siege'){if(G.toSpawn>0&&G.time>G.spT&&G.actors.length<15){G.spT=G.time+.55;G.toSpawn--;const w=G.wave,el=w%3===0&&G.toSpawn<Math.ceil(w/3),a=newActor({team:1,name:el?'هيكل ثقيل':'هيكل',look:{bot:1,heavy:el?1:0,cloth:el?0x5b5f58:pick([0x59645c,0x6b6654,0x4f5a62]),vest:0x232a2b,gear:el?0x7d3222:0x8b8672,scarf:0},gunId:'shazya',max:(55+w*13)*(el?3.2:1),scale:el?1.35:0,speed:(rnd(2.9,3.7)+w*.11)*(el?.8:1),mdmg:(13+w*1.2)*(el?1.6:1)*(.7+S.diff*.2)});spawn(a);a.safe=0}
     if(!G.toSpawn&&!G.actors.some(a=>!a.me&&a.alive)&&!G.brk&&G.me.alive){G.brk=true;mission('waves');G.me.score+=150;Snd.capture(true);later(1.2,()=>{if(G.state==='play'&&G.me.alive)UI.upgrades()})}}
   if(G.mode==='br')updBR(dt);
 }
@@ -378,6 +378,6 @@ G.frame=function(now){
     if(G.op3){G.op3.root.visible=false} if(G.fill)G.fill.visible=false;
     if(dt>0){pollKeys(dt);if(G.state==='play'){updPlayer(dt);updMode(dt)}for(const a of G.actors.slice())if(!a.me&&(G.state==='play'||!a.alive))updBot(a,dt);updNades(dt);updDrone(dt);for(let i=Q.length-1;i>=0;i--)if(G.time>=Q[i].t){const f=Q[i].f;Q.splice(i,1);f()}UI.hud(dt)} }
   if(G.state==='lobby'&&G.fill)G.fill.visible=true;
-  FX.update(dt); if(G.map.sea)G.map.sea.material.uniforms.t.value=G.time; G.map.dome.position.copy(G.cam.position);
+  FX.update(dt); G.map.tick(G.time); if(G.map.sea)G.map.sea.material.uniforms.t.value=G.time; G.map.dome.position.copy(G.cam.position);
   G.flash.intensity=Math.max(0,G.flash.intensity-raw*60); Gfx.render();
 };

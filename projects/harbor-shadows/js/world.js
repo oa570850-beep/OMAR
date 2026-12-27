@@ -80,7 +80,7 @@ class World{
   harbor(){
     const X=34,Z=23; this.border(X,Z,1.1,'concrete',0xb8aca0); // حاجز منخفض يكشف البحر
     for(const s of[-1,1]){this.B(0,1.1,s*(Z+.5),2*X+2,9,1,'plain',0,{ghost:1});this.B(s*(X+.5),1.1,0,1,9,2*Z,'plain',0,{ghost:1})}
-    this.m.box(-X-14,-3,-Z-6,X+14,0,Z+6,'asphalt',0x857d74,0);
+    this.m.box(-X-14,-3,-Z-10,X+14,0,Z+10,'asphalt',0x857d74,0);
     for(let i=-4;i<=4;i++){this.B(i*7.6,.005,-15.4,3.6,.012,.18,'plain',0xe8d9b0,{no:1,ao:0});this.B(i*7.6,.005,15.4,3.6,.012,.18,'plain',0xe8d9b0,{no:1,ao:0})}
     // المستودع المركزي
     const wh=0xd8c4a4; for(const s of[-1,1]){this.wall(-9,s*7,9,s*7,5,.35,'brick',wh,[{t:s>0?5:13,w:2.8,b:3},{t:s>0?12.5:5.5,w:2.4,a:1.1,b:2.3}]);this.wall(s*9,-6.8,s*9,6.8,5,.35,'brick',wh,[{t:6.8,w:4,b:3.4}])}
@@ -94,10 +94,9 @@ class World{
       this.crate(-10.9,-9.4);this.crate(-10.8,-10.7,1);this.crate(12.6,-9.6);this.crate(-24.3,-7.2,1.3);this.crate(-25.6,-7.2,1);this.barrel(-9.6,-17.6);this.barrel(-9,-18.2,0xd9a441);this.barrel(12.4,-17);this.crate(-3,-20.8,1.3);this.crate(20.4,-17.5);
       this.P(-13.2,0,-18.3,3.6,1,.5,'concrete',0xcfc6b8);this.P(11.8,0,0,.5,1.05,3.4,'concrete',0xcfc6b8);this.P(-27.5,0,-1.5,.6,1.1,4,'concrete',0xcfc6b8);this.P(26.5,0,-14,3.4,1.1,.6,'concrete',0xcfc6b8);
       this.lamp(-29,-10);this.lamp(-9.8,-14.8);this.lamp(20,-11);
-      this.crane(-24,-27)});
+      this.crane(-24,-28.2)});
     this.ship(); this.lighthouse(-74,-62); this.points=[[-22,-15],[0,2.4],[22,15]]; this.lobby=[-29.2,0,17.6,.62];
   }
-  crane(x,z){x*=this.f;z*=this.f;const h=0xc4472b,o={no:1};for(const a of[-3,3])for(const b of[-2,2])this.B(x+a,0,z+b,.6,15,.6,'plain',h,o);for(const y of[5,14]){this.B(x,y,z-2,6.6,.5,.5,'plain',h,o);this.B(x,y,z+2,6.6,.5,.5,'plain',h,o)}this.B(x,15,z,2,1.4,30,'plain',h,o);this.B(x,16.4,z,1.2,6,1.2,'plain',h,o);this.B(x,13.4,z+3,2.4,1.8,2.4,'plain',0xe8dcc0,o);this.B(x,8,z+Math.sign(z)*9,.08,7,.08,'plain',0x222222,o);this.cont2(x,5.4,z+Math.sign(z)*9)}
   cont2(x,y,z){this.B(x,y,z,6.1,2.6,2.5,'metal',CC[1],{no:1})}
   ship(){const o={no:1},z=-46;this.B(4,-3,z,78,9,15,'metal',0x2f3d42,o);this.B(4,-3,z+7.55,78,3.4,.1,'plain',0xa23a24,o);this.B(4,6,z+7.3,78,1,.3,'plain',0xe8dcc0,o);this.B(34,6,z,10,12,13,'plaster',0xeee6d6,o);this.B(34,15.4,z,11,1.6,15,'plain',0x2b3a3c,o);this.B(37,18,z,3,5,3,'plain',0xc4472b,o);
     for(let i=0;i<8;i++)for(let j=0;j<4;j++)for(let k=0;k<1+(i*7+j*5)%4;k++)this.B(-28+i*6.6,6+k*2.6,z-4.8+j*3.1,6.1,2.55,2.6,'metal',CC[(i*3+j*5+k*2)%7],o)}
@@ -122,26 +121,13 @@ class World{
     this.points=[[-24,-3.6],[0,5],[24,3.6]]; 
   }
   // ——— الخريطة 4: محطة القطار ———
-  car(x,z,type,hex){
-    const o={no:1},f=this.f,L=9,W=2.8,lim=(a,b,r,c,m='plain')=>this.m.limb([a[0]*f,a[1],a[2]*f],[b[0]*f,b[1],b[2]*f],r,r,c,m,16);
-    for(const a of[-3.2,-2.1,2.1,3.2])for(const s of[-1,1])lim([x+a,.36,z+s*1.12],[x+a,.36,z+s*1.26],.34,0x2a2a2a);
-    if(type==='box'){ // عربة شحن مفتوحة من الجانبين يمكن عبورها
-      this.P(x,0,z,L,.4,W-.5,'wood',0x7a6048);this.P(x,.32,z,L,.08,W,'wood',0x8a6c4e);this.P(x,3,z,L+.1,.14,W+.1,'metal',hex);
-      for(const s of[-1,1]){this.P(x+s*(L/2-.06),.4,z,.12,2.6,W,'metal',hex);for(const q of[-1,1])this.P(x+s*3.05,.4,z+q*(W/2-.06),2.9,2.6,.12,'metal',hex);this.P(x,2.7,z+s*(W/2-.06),3.2,.3,.12,'metal',hex,o)}
-      this.crate(x-3.4,z-.5,1,.4);
-    }else if(type==='flat'){this.P(x,.5,z,L,.55,W,'wood',0x8a6c4e);this.P(x,0,z,L-1,.5,1.4,'plain',0x2f3335);this.crate(x-2.6,z,1.3,1.05);this.crate(x+2.7,z+.2,1.1,1.05);lim([x-.9,1.35,z-1.1],[x-.9,1.35,z+1.1],.3,0x8a8f8c);lim([x-.2,1.35,z-1.1],[x-.2,1.35,z+1.1],.3,0x8a8f8c);lim([x-.55,1.87,z-1.1],[x-.55,1.87,z+1.1],.3,0x9aa09c)
-    }else if(type==='tank'){this.P(x,.45,z,L,.3,W-.4,'plain',0x2f3335,o);lim([x-4.1,1.95,z],[x+4.1,1.95,z],1.22,hex,'plain');for(const a of[-4.1,4.1])this.m.ball((x+a)*f,1.95,z*f,.35,1.22,1.22,hex,'plain',16);for(const a of[-2.4,0,2.4])lim([x+a-.07,1.95,z],[x+a+.07,1.95,z],1.25,0x3b3f3d);lim([x,3.1,z],[x,3.45,z],.4,0x3b3f3d);this.P(x,0,z,L,3.1,2.4,'plain',0,{ghost:1})
-    }else{ // قاطرة
-      this.P(x,0,z,L,3.1,2.5,'plain',0,{ghost:1});this.P(x,.45,z,L,.35,W,'plain',0x2f3335,o);this.P(x+1.2,.8,z,6.2,2,2.1,'plain',hex,o);this.P(x+1.2,1.5,z,6.25,.35,2.16,'plain',0xf0e3c8,o);this.P(x-2.9,.8,z,2.6,2.7,2.7,'plain',hex,o);this.P(x-2.9,3.5,z,2.9,.14,2.9,'plain',0x2f3335,o);
-      this.P(x-2.9,2.2,z,1.8,.8,2.76,'plain',0x1c3338,o);this.P(x-4.22,2.2,z,.06,.8,2.1,'plain',0x1c3338,o);for(let i=0;i<7;i++)this.P(x-.9+i*.62,1.95,z,.3,.6,2.14,'plain',0x2f3335,o);for(const s of[-1,1])this.P(x-4.24,1.3,z+s*.8,.08,.26,.26,'glow',0xffe9b8,{no:1,ao:0});lim([x+2,2.8,z],[x+2,3.4,z],.22,0x2f3335)}
-  }
   station(){
     const X=36,Z=22,o={no:1},M=this.m,A=0xdcae84,B2=0xc98e68;this.border(X,Z,4.2,'brick',0xd0a486);M.box(-210,-1,-210,210,0,210,'sand',0xcfa37e,0);
     M.box(-X,0,-5.2,X,.012,5.2,'asphalt',0x9a8470,0);
     this.sym(()=>{
       // السكة والقطار
       for(const q of[-.72,.72])this.P(0,0,3+q,2*X,.1,.09,'plain',0x6d6a66,{no:1,ao:0});for(let i=0;i<48;i++)this.P(-X+.8+i*1.5,0,3,.3,.05,2.3,'plain',0x5b4232,{no:1,ao:0});
-      this.car(-20,3,'loco',0xc4472b);this.car(-8.4,3,'box',0x1f6f78);this.car(8.2,3,'flat');this.car(20.2,3,'tank',0xe2d6bc);
+      this.car(-20,3,'loco',0xa03c26);this.car(-8.4,3,'box',0x3f666a);this.car(8.2,3,'flat');this.car(20.2,3,'tank',0xcfc6b0);
       // الرصيف والمظلة
       this.P(0,0,8,42,.4,4,'concrete',0xd8c8b2);this.P(0,.4,6.15,42,.012,.22,'plain',0xe0a83c,{no:1,ao:0});
       for(let i=-2;i<=2;i++){this.P(i*8,.4,8.6,.3,3.5,.3,'plain',0x2c5a5e);this.P(i*8,3.6,8,.16,.18,4.6,'plain',0x2c5a5e,o)}

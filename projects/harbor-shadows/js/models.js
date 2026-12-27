@@ -13,7 +13,7 @@ const Tex = {
   blot(x,s,n,a){for(let i=0;i<n;i++){const X=Math.random()*s,Y=Math.random()*s,r=s*(.06+Math.random()*.2);for(const ox of[-s,0,s])for(const oy of[-s,0,s]){const g=x.createRadialGradient(X+ox,Y+oy,0,X+ox,Y+oy,r);g.addColorStop(0,`rgba(0,0,0,${a})`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(X+ox-r,Y+oy-r,r*2,r*2)}}}
 };
 const Mats = {
-  tile:{concrete:4,asphalt:7,metal:2.4,crate:1.3,plaster:4,wood:2,sand:8,brick:2,plain:1,grass:8},
+  tile:{concrete:4,asphalt:7,metal:2.4,crate:1.3,plaster:4,wood:2,sand:8,brick:2,plain:1,grass:8,paint:3,steel:1.5},
   cache:null,
   get(k){
     if(!this.cache){
@@ -28,8 +28,12 @@ const Mats = {
         sand:(x,s)=>{base(x,s,'#e3d3b4');T.blot(x,s,24,.05);T.grain(x,s,5000,.09)},
         grass:(x,s)=>{base(x,s,'#cfd0b4');T.blot(x,s,40,.09);T.grain(x,s,7000,.17)},
         brick:(x,s)=>{base(x,s,'#b9ab98');for(let r=0;r<8;r++)for(let c=-1;c<5;c++){const v=200+Math.random()*45|0;x.fillStyle=`rgb(${v},${v-14},${v-34})`;x.fillRect(c*64+(r%2)*32+1,r*32+1,61,29)}T.grain(x,s,2200,.1)},
-        plain:null};
+        // طلاء معدني متآكل: خدوش وسيلان صدأ
+        paint:(x,s)=>{base(x,s,'#eeebe5');T.blot(x,s,14,.06);T.grain(x,s,900,.03);const R=Math.random;for(let i=0;i<34;i++){const X=R()*s,Y=R()*s,r=.8+R()*R()*5;for(const dx of[-s,0,s])for(const dy of[-s,0,s]){const g=x.createRadialGradient(X+dx,Y+dy,0,X+dx,Y+dy,r);g.addColorStop(0,'rgba(78,40,22,.75)');g.addColorStop(.55,'rgba(120,66,36,.5)');g.addColorStop(1,'rgba(120,66,36,0)');x.fillStyle=g;x.fillRect(X+dx-r,Y+dy-r,2*r,2*r)}if(i%3===0){const L=14+R()*40,g=x.createLinearGradient(0,Y,0,Y+L);g.addColorStop(0,'rgba(110,60,32,.4)');g.addColorStop(1,'rgba(110,60,32,0)');x.fillStyle=g;x.fillRect(X-1,Y,1.5+R()*2,L)}}x.lineWidth=.5;for(let i=0;i<46;i++){x.strokeStyle=R()<.5?'rgba(60,56,50,.3)':'rgba(255,255,255,.5)';const a=R()*s,b=R()*s;x.beginPath();x.moveTo(a,b);x.lineTo(a+R()*30-15,b+R()*6-3);x.stroke()}},
+        steel:(x,s)=>{base(x,s,'#d8d6d2');T.blot(x,s,22,.14);T.grain(x,s,3000,.07);x.fillStyle='rgba(120,74,44,.14)';for(let i=0;i<30;i++)x.fillRect(Math.random()*s,Math.random()*s,Math.random()*22,Math.random()*9)},
+        glass:null,plain:null};
       this.cache={}; for(const n in defs) this.cache[n]=Gfx.material(n,n==='sand'?Gfx.ground([176,166,150],[238,230,214],26):n==='grass'?Gfx.ground([140,146,112],[226,216,178],44,1.3):n==='crate'&&Gfx.img.wood_c?Sol.crate():defs[n]&&T.canvas(defs[n]));
+      this.cache.signs=Mach.signs();
       this.cache.glow=new THREE.MeshBasicMaterial({vertexColors:true});
       const gc=T.canvas((x,s)=>{x.fillStyle='#e8e8e8';x.fillRect(0,0,s,s);T.grain(x,s,9000,.10);x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=.5;for(let i=0;i<26;i++){const a=Math.random()*s,b=Math.random()*s;x.beginPath();x.moveTo(a,b);x.lineTo(a+Math.random()*26-13,b+Math.random()*8-4);x.stroke()}});
       this.cache.gun=new THREE.MeshStandardMaterial({vertexColors:true,map:Gfx.tex(gc,true),normalMap:Gfx.normalFrom(gc,.9),roughness:.42,metalness:.4,envMapIntensity:.85});
@@ -69,13 +73,17 @@ class Mesher{
     for(const x of S2)for(const y of S2)for(const z of S2)face([pt(0,[x,y,z]),pt(1,[x,y,z]),pt(2,[x,y,z])]);
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));return g;
   }
+  // دمج نموذج محلي داخل العالم
+  append(o,M){const N=new THREE.Matrix3().getNormalMatrix(M),v=V3(0,0,0);for(const k in o.b){const s=o.b[k],d=this.buf(k);for(let i=0;i<s.p.length;i+=3){v.set(s.p[i],s.p[i+1],s.p[i+2]).applyMatrix4(M);d.p.push(v.x,v.y,v.z);v.set(s.n[i],s.n[i+1],s.n[i+2]).applyMatrix3(N).normalize();d.n.push(v.x,v.y,v.z);d.c.push(s.c[i],s.c[i+1],s.c[i+2])}for(const u of s.u)d.u.push(u)}return this}
   cb(x,y,z,w,h,d,hex,mat='plain',rx=0,rz=0){
-    return this.geo(mat==='glow'?new THREE.BoxGeometry(w,h,d):this.chamfer(w,h,d,Math.min(w,h,d)*.2),new THREE.Matrix4().compose(V3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,0,rz)),V3(1,1,1)),mat,hex);
+    const g=mat==='glow'?new THREE.BoxGeometry(w,h,d):this.chamfer(w,h,d,Math.min(w,h,d,.4)*.2);
+    if(mat==='paint'||mat==='steel'){const u=g.attributes.uv,o=(Math.abs(x*7.3+y*3.1+z*5.7))%1;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*.06+o,u.getY(i)*.06+o)}
+    return this.geo(g,new THREE.Matrix4().compose(V3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,0,rz)),V3(1,1,1)),mat,hex);
   }
   limb(a,b,r1,r2,hex,mat='plain',seg=14){
     const A=V3(...a),B=V3(...b),d=B.clone().sub(A),L=d.length();
     const q=new THREE.Quaternion().setFromUnitVectors(V3(0,1,0),d.normalize());
-    return this.geo(new THREE.CylinderGeometry(r2,r1,L,seg),new THREE.Matrix4().compose(A.add(B).multiplyScalar(.5),q,V3(1,1,1)),mat,hex);
+    return this.geo(new THREE.CylinderGeometry(r2,r1,L,seg,1,Math.max(r1,r2)<.045&&L>.25),new THREE.Matrix4().compose(A.add(B).multiplyScalar(.5),q,V3(1,1,1)),mat,hex);
   }
   ball(x,y,z,rx,ry,rz,hex,mat='plain',seg=12){
     return this.geo(new THREE.SphereGeometry(1,seg,Math.max(6,seg*.7|0)),new THREE.Matrix4().compose(V3(x,y,z),new THREE.Quaternion(),V3(rx,ry,rz)),mat,hex);
@@ -85,7 +93,7 @@ class Mesher{
     for(const m in this.b){const b=this.b[m],q=new THREE.BufferGeometry();
       q.setAttribute('position',new THREE.Float32BufferAttribute(b.p,3));q.setAttribute('normal',new THREE.Float32BufferAttribute(b.n,3));
       q.setAttribute('uv',new THREE.Float32BufferAttribute(b.u,2));q.setAttribute('color',new THREE.Float32BufferAttribute(b.c,3));
-      const h=new THREE.Mesh(q,Mats.get(m)); if(shadow){h.castShadow=m!=='glow';h.receiveShadow=true} g.add(h)}
+      const h=new THREE.Mesh(q,Mats.get(m)); if(shadow){h.castShadow=m!=='glow'&&m!=='signs';if(m==='signs')h.renderOrder=3;h.receiveShadow=true} g.add(h)}
     return g;
   }
 }
@@ -161,15 +169,9 @@ function buildView(id,att,camo,op){
 // ——— الجنود ———
 const BodyCache={};
 function bodyParts(o){
-  const k=[o.cloth,o.vest,o.gear,o.scarf,o.bot].join(); if(BodyCache[k]) return BodyCache[k];
-  const S1=0xb98563,B=0x1b1a18; const C=o.cloth,V=o.vest,G1=o.gear, R={};
-  if(o.bot){ // آلة الحصار
-    const m=new Mesher(); m.cb(0,.3,0,.34,.42,.24,C).cb(0,.32,-.13,.2,.22,.04,V).ball(0,.32,-.15,.05,.05,.02,0xff4a22,'glow').cb(0,.06,0,.2,.14,.16,V);
-    for(const s of[-1,1]) m.ball(s*.24,.44,0,.1,.1,.1,G1).limb([s*.24,.42,0],[s*.27,.2,-.2],.05,.04,V).limb([s*.27,.2,-.2],[s*.2,.26,-.52],.05,.025,C).limb([s*.2,.26,-.52],[s*.17,.24,-.7],.022,.002,0xd9d4c8);
-    R.torso=m.build(); const h=new Mesher(); h.cb(0,.1,0,.2,.2,.22,G1).cb(0,.11,-.112,.17,.045,.01,0xff4a22,'glow').limb([.07,.2,.04],[.1,.36,.07],.008,.004,V); R.head=h.build();
-    const t=new Mesher(); t.limb([0,0,0],[0,-.42,0],.07,.05,V).ball(0,-.43,0,.065,.065,.065,G1); R.thigh=t.build();
-    const n=new Mesher(); n.limb([0,0,0],[0,-.4,0],.045,.055,C).cb(0,-.42,-.05,.12,.07,.27,V); R.shin=n.build();
-  }else{
+  const k=[o.cloth,o.vest,o.gear,o.scarf,o.bot,o.heavy].join(); if(BodyCache[k]) return BodyCache[k];
+  const S1=0xb98563,B=0x1b1a18; if(o.bot)return BodyCache[k]=Mach.bot(o); const C=o.cloth,V=o.vest,G1=o.gear, R={};
+  {
     const m=new Mesher();
     m.ball(0,.03,0,.185,.16,.135,C).limb([0,-.02,0],[0,.24,0],.165,.175,C,'plain',14).ball(0,.27,0,.195,.29,.135,C).ball(0,.3,-.01,.185,.21,.155,V).cb(0,.24,-.13,.27,.26,.06,V).cb(0,.28,.13,.27,.32,.07,V);
     for(const x of[-.09,0,.09]) m.cb(x,.16,-.175,.075,.13,.045,G1).cb(x,.215,-.18,.078,.03,.05,V);
@@ -190,12 +192,14 @@ function bodyParts(o){
 }
 function buildSoldier(o,gunId,att,camo){
   if(Sol.gltf&&!o.bot) return Sol.build(o,gunId,att||{},camo);
+  if(o.bot) return Mach.build(o);
   const p=bodyParts(o), root=new THREE.Group(), hips=new THREE.Group(), torso=new THREE.Group(), head=new THREE.Group(), legs=[];
   hips.position.y=.9; root.add(hips); torso.position.y=.04; torso.add(p.torso.clone()); hips.add(torso); head.position.y=.56; head.add(p.head.clone()); torso.add(head);
   for(const s of[-1,1]){const t=new THREE.Group(),k=new THREE.Group();t.position.set(s*.1,-.02,0);t.add(p.thigh.clone());k.position.y=-.42;k.add(p.shin.clone());t.add(k);hips.add(t);legs.push([t,k])}
   let muzzle=null;
   if(!o.bot){const g=buildGun(gunId,att,camo);g.obj.position.set(.09,.3,-.34);torso.add(g.obj);muzzle=g}
-  return {root,hips,torso,head,legs,muzzle,ph:rnd(6)};
+  const arms=[];
+  return {root,hips,torso,head,legs,arms,muzzle,ph:rnd(6)};
 }
 function poseSoldier(m,spd,pitch,crouch,dt,air,o){
   if(m.real) return Sol.pose(m,spd,pitch,crouch,dt,o);
@@ -204,4 +208,6 @@ function poseSoldier(m,spd,pitch,crouch,dt,air,o){
     th.rotation.x=air?.5-i*.4:lerp(s*a+(spd<.2?(i?-.1:.12):0),1.35-i*.9+s*a*.4,c); k.rotation.x=air?-.7:lerp(-Math.max(0,s2)*a*1.35-(spd<.2?.06:.1),-1.6+i*.25,c)});
   m.hips.position.y=lerp(.9+Math.abs(Math.sin(m.ph))*.035*a-.01,.52,c); m.torso.rotation.x=pitch-lerp(a*.16,.1,c); m.torso.rotation.y=Math.sin(m.ph)*.05*a;
   m.torso.position.y=.04+(spd<.2?Math.sin(t*1.7+m.ph)*.006:0); m.head.rotation.x=-pitch*.35;
+  // ذراعا الآلة: تأرجح مع المشي وانقضاض عند الضربة
+  if(m.arms.length){const L=m.lg=lerp(m.lg||0,o&&o.lunge>0?1:0,Math.min(1,dt*16));m.arms.forEach(([u,f],i)=>{const s=Math.sin(m.ph+i*Math.PI+Math.PI);u.rotation.x=lerp(.12+s*a*.7,i?1.0:.7,L);u.rotation.z=(i?1:-1)*lerp(.12,-.18,L);f.rotation.x=lerp(.1+Math.max(0,s)*a*.5+Math.sin(t*2.1+m.ph+i)*.05,i?.3:.15,L)});m.head.rotation.y=spd<.3?Math.sin(t*.9+m.ph)*.35:0}
 }
