@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>بيت الأصدقاء</title>
-<meta name="claude:search" content="لعبة عناية بالحيوانات: ينقذ اللاعب حيوانًا مريضًا من الشارع، ويسميه، ويأخذه إلى البيت فيغسله ويداويه ويطعمه حتى يشفى بعد أيام، ويجمع نقاطًا يشتري بها بيوتًا وملابس وطعامًا. An Arabic virtual pet care and animal rescue game, similar to Tamagotchi or My Talking pets, with 12 cute sticker-style animals, a shop and a jumping mini-game.">
+<meta name="claude:search" content="لعبة عناية بالحيوانات: ينقذ اللاعب حيوانًا مريضًا من الشارع، ويسميه، ويأخذه إلى البيت فيغسله ويعالج يده المجروحة ويطعمه حتى يشفى بعد أيام، ويجمع نقاطًا يشتري بها بيوتًا وملابس وطعامًا. An Arabic virtual pet care and animal rescue game, similar to Tamagotchi or My Talking pets, with 12 cute sticker-style animals, a shop and a jumping mini-game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Lalezar&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -65,8 +65,11 @@
     </div>
   </div>
   <div id="info"><div class="nameRow"><h1 id="nm"></h1><button id="ren" class="round" aria-label="غيّر الاسم"><svg viewBox="0 0 24 24"><path d="M5 19l1-5L16 4l4 4L10 18z"/></svg></button><span id="dy"></span></div><div id="meters"></div></div>
+  <div id="dusk" aria-hidden="true"></div>
+  <div id="night" aria-hidden="true" hidden><svg id="moonN" viewBox="0 0 100 100"><path d="M64 10A42 42 0 1 0 90 62 34 34 0 0 1 64 10z" fill="#ffe27a"/></svg></div>
   <p id="say" role="status"></p>
   <div id="dock">
+    <div id="act" role="status" hidden><span id="actT"></span><i><b id="actB"></b></i></div>
     <div id="tray" hidden></div>
     <div id="tools">
       <button data-t="wash" data-ic="tub"><span>حمّام</span></button>
@@ -81,8 +84,14 @@
 <div id="shop" class="sheet" hidden><div class="panel"><div class="ph"><h2 id="shT"></h2><button class="round" data-close aria-label="إغلاق المتجر"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="tabs" role="tablist"></div><div id="goods" class="grid"></div></div></div>
 <div id="album" class="sheet" hidden><div class="panel"><div class="ph"><h2>أصدقائي</h2><button class="round" data-close aria-label="إغلاق الألبوم"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p>اكتب لكل صديق الاسم الذي تحبه، واضغط على صورته لزيارته.</p><div id="pals" class="grid"></div></div></div>
 
+<div id="clinic" hidden>
+  <div id="clZoom"></div>
+  <button id="clX" class="round" aria-label="العودة إلى البيت"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <p id="clSay"></p>
+  <div class="card"><p id="clT" role="status"></p><i class="track"><b id="clB"></b></i><div id="clSteps"></div></div>
+</div>
 <div id="nameDlg" class="dim" hidden><form id="nmForm" class="card"><label for="nmIn">ما الاسم الجديد؟</label><input id="nmIn" maxlength="14" autocomplete="off"><button class="big">حفظ</button></form></div>
-<div id="cheer" class="dim" hidden><div class="card"><div id="chImg" class="pic"></div><h2 id="chT"></h2><p id="chP"></p><button id="chOk" class="big">رائع!</button></div></div>
+<div id="cheer" class="dim" hidden><div class="card"><div id="chImg" class="pic"></div><h2 id="chT"></h2><p id="chP"></p><button id="chNew" class="big">ساعد الصديق الجديد</button><button id="chOk" class="alt">ابقَ هنا قليلًا</button></div></div>
 
 <div id="jump" hidden>
   <canvas id="cv" aria-label="نزهة القفز"></canvas>
