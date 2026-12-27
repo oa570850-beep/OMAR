@@ -31,19 +31,19 @@ const Mats = {
         // طلاء معدني متآكل: خدوش وسيلان صدأ
         paint:(x,s)=>{base(x,s,'#eeebe5');T.blot(x,s,14,.06);T.grain(x,s,900,.03);const R=Math.random;for(let i=0;i<34;i++){const X=R()*s,Y=R()*s,r=.8+R()*R()*5;for(const dx of[-s,0,s])for(const dy of[-s,0,s]){const g=x.createRadialGradient(X+dx,Y+dy,0,X+dx,Y+dy,r);g.addColorStop(0,'rgba(78,40,22,.75)');g.addColorStop(.55,'rgba(120,66,36,.5)');g.addColorStop(1,'rgba(120,66,36,0)');x.fillStyle=g;x.fillRect(X+dx-r,Y+dy-r,2*r,2*r)}if(i%3===0){const L=14+R()*40,g=x.createLinearGradient(0,Y,0,Y+L);g.addColorStop(0,'rgba(110,60,32,.4)');g.addColorStop(1,'rgba(110,60,32,0)');x.fillStyle=g;x.fillRect(X-1,Y,1.5+R()*2,L)}}x.lineWidth=.5;for(let i=0;i<46;i++){x.strokeStyle=R()<.5?'rgba(60,56,50,.3)':'rgba(255,255,255,.5)';const a=R()*s,b=R()*s;x.beginPath();x.moveTo(a,b);x.lineTo(a+R()*30-15,b+R()*6-3);x.stroke()}},
         steel:(x,s)=>{base(x,s,'#d8d6d2');T.blot(x,s,22,.14);T.grain(x,s,3000,.07);x.fillStyle='rgba(120,74,44,.14)';for(let i=0;i<30;i++)x.fillRect(Math.random()*s,Math.random()*s,Math.random()*22,Math.random()*9)},
-        glass:null,plain:null};
+        glass:null,room:null,plain:null};
       this.cache={}; for(const n in defs) this.cache[n]=Gfx.material(n,n==='sand'?Gfx.ground([176,166,150],[238,230,214],26):n==='grass'?Gfx.ground([140,146,112],[226,216,178],44,1.3):n==='crate'&&Gfx.img.wood_c?Sol.crate():defs[n]&&T.canvas(defs[n]));
-      this.cache.signs=Mach.signs();
+      this.cache.signs=Mach.signs();this.cache.neon=new THREE.MeshBasicMaterial({vertexColors:true,map:Neon.sheet()});
       this.cache.glow=new THREE.MeshBasicMaterial({vertexColors:true});
       const gc=T.canvas((x,s)=>{x.fillStyle='#e8e8e8';x.fillRect(0,0,s,s);T.grain(x,s,9000,.10);x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=.5;for(let i=0;i<26;i++){const a=Math.random()*s,b=Math.random()*s;x.beginPath();x.moveTo(a,b);x.lineTo(a+Math.random()*26-13,b+Math.random()*8-4);x.stroke()}});
-      this.cache.gun=new THREE.MeshStandardMaterial({vertexColors:true,map:Gfx.tex(gc,true),normalMap:Gfx.normalFrom(gc,.9),roughness:.42,metalness:.4,envMapIntensity:.85});
+      this.cache.gun=new THREE.MeshPhysicalMaterial({clearcoat:.45,clearcoatRoughness:.12,vertexColors:true,map:Gfx.tex(gc,true),normalMap:Gfx.normalFrom(gc,.9),roughness:.42,metalness:.4,envMapIntensity:.85});Neon.patch(this.cache.gun,3,130);
     }
     return this.cache[k];
   }
 };
 class Mesher{
   constructor(){this.b={}}
-  buf(m){if(this.fine&&m!=='glow'&&m!=='signs')m+='~';return this.b[m]||(this.b[m]={p:[],n:[],u:[],c:[]})}
+  buf(m){if(this.fine&&m!=='glow'&&m!=='signs'&&m!=='neon')m+='~';return this.b[m]||(this.b[m]={p:[],n:[],u:[],c:[]})}
   // صندوق بإحداثيات عالمية مع تظليل خفيف عند القاعدة
   box(x0,y0,z0,x1,y1,z1,mat,hex,ao=1){
     const b=this.buf(mat), c=lin(hex), k=1/(Mats.tile[mat]||1);
@@ -93,7 +93,7 @@ class Mesher{
     for(const m in this.b){const b=this.b[m],q=new THREE.BufferGeometry();
       q.setAttribute('position',new THREE.Float32BufferAttribute(b.p,3));q.setAttribute('normal',new THREE.Float32BufferAttribute(b.n,3));
       q.setAttribute('uv',new THREE.Float32BufferAttribute(b.u,2));q.setAttribute('color',new THREE.Float32BufferAttribute(b.c,3));
-      const h=new THREE.Mesh(q,Mats.get(m.replace('~',''))); if(shadow){h.castShadow=m!=='glow'&&m!=='signs'&&!m.endsWith('~');if(m==='signs')h.renderOrder=3;h.receiveShadow=true} g.add(h)}
+      const h=new THREE.Mesh(q,Mats.get(m.replace('~',''))); if(shadow){if(m.endsWith('~'))h.layers.set(1);h.castShadow=!/glow|signs|neon|room|~/.test(m);if(m==='signs')h.renderOrder=3;h.receiveShadow=true} g.add(h)}
     return g;
   }
 }

@@ -67,8 +67,9 @@ const NAMES = ['ذئب','شاهين','نورس','عقرب','برق','طوفان'
 const SAVE_KEY = 'harbor-shadows-v1';
 const S = Object.assign({name:'القائد', xp:0, op:'rami', skill:'pulse', gun:'saqr', sec:'shazya', mode:'tdm', map:{}, diff:1, camp:{done:{}}, v:0,
   att:{}, camo:{}, gk:{}, st:{k:0,d:0,w:0,m:0}, day:'', prog:{}, done:{},
-  set:{sens:1, adsSens:.7, vol:.7, q:1, auto:1, music:1, padInv:0}},
+  set:{sens:1, adsSens:.7, vol:.7, q:1, auto:1, music:1, padInv:0, mb:matchMedia('(prefers-reduced-motion:reduce)').matches?0:1}},
   (()=>{try{return JSON.parse(localStorage.getItem(SAVE_KEY))||{}}catch(e){return {}}})());
+if(S.set.mb===undefined)S.set.mb=matchMedia('(prefers-reduced-motion:reduce)').matches?0:1;
 if(S.v<2){S.v=2;S.set.auto=0} // الإطلاق التلقائي متوقف افتراضيًا
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S))}catch(e){}}
 const levelOf = xp => 1+Math.floor(Math.sqrt(xp/150));

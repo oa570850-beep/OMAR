@@ -2,7 +2,7 @@
 // الحملة: ثماني مراحل متتابعة بأهداف ونقاط حفظ. الإحداثيات بالأمتار على خريطة كل مرحلة
 // أنواع الخطوات: go بلوغ، clear تطهير، use عمل يدوي، hold تثبيت موقع، live صمود، wreck تدمير، tank صهريج، boss زعيم
 const CAMP=[
-  {id:'pier',n:'الرصيف السابع',place:'المرفأ الشرقي',time:'05:40 صباحًا',map:'harbor',gun:'saqr',sec:'shazya',att:{sight:'dot'},start:[-31,19],mates:2,par:210,
+  {id:'pier',n:'الرصيف السابع',place:'المرفأ الشرقي',time:'05:40 قبيل الشروق، مطر',map:'harbor@rainy',gun:'saqr',sec:'shazya',att:{sight:'dot'},start:[-31,19],mates:2,par:210,
    brief:'رست سفينة «الفنار» بلا إذن، وحمولتها مخفية. ادخل الرصيف مع ياسر وسمر، وصوّر سجلّ الشحنات، ثم انسحب قبل وصول الإمداد.',
    steps:[
     {k:'go',p:[-21,12],r:4.5,t:'تقدّم بين الحاويات',say:[['نوف','كتيبة الفنار، الرصيف أمامكم. تقدّموا بهدوء.'],['ياسر','خلفك مباشرة.']],hint:'move'},
@@ -181,12 +181,12 @@ const C={
 };
 // ——— الطقس: مطر وبرق، أو غبار ———
 const Weather={
+  bolt(W,T,t,dt){if(!W.bolt)W.bolt=t+6;if(t>W.bolt){W.bolt=t+rnd(7,16);W.fl=.32;later(rnd(.6,2),()=>Snd.thunder())}W.fl=Math.max(0,(W.fl||0)-dt);W.sun.intensity=T.sunI*(W.fl>.22||W.fl>.02&&W.fl<.12?3.6:1)},
   step(t,dt){const W=G.map,T=W&&W.theme;if(!T||!T.rain&&!T.dust)return;let r=W.fall;
-    if(!r){const n=T.rain?700:420,g=new THREE.BufferGeometry(),p=new Float32Array(n*(T.rain?6:3)),R=T.rain?16:22;for(let i=0;i<n;i++){const x=rnd(-R,R),y=rnd(0,12),z=rnd(-R,R);if(T.rain)p.set([x,y,z,x+.03,y+.42,z+.02],i*6);else p.set([x,y,z],i*3)}g.setAttribute('position',new THREE.BufferAttribute(p,3));
-      r=W.fall=T.rain?new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0x9fc0c8,transparent:true,opacity:.3,depthWrite:false})):new THREE.Points(g,new THREE.PointsMaterial({color:0xdcb888,size:.05,transparent:true,opacity:.55,depthWrite:false}));r.frustumCulled=false;r.R=R;r.n=n;W.group.add(r);W.bolt=t+6}
+    if(!r&&!T.rain){const n=420,g=new THREE.BufferGeometry(),p=new Float32Array(n*3),R=22;for(let i=0;i<n;i++){const x=rnd(-R,R),y=rnd(0,12),z=rnd(-R,R);p.set([x,y,z],i*3)}g.setAttribute('position',new THREE.BufferAttribute(p,3));
+      r=W.fall=new THREE.Points(g,new THREE.PointsMaterial({color:0xdcb888,size:.05,transparent:true,opacity:.55,depthWrite:false}));r.frustumCulled=false;r.R=R;r.n=n;W.group.add(r)}
+    if(T.rain){if(T.bolt)this.bolt(W,T,t,dt);return}
     const a=r.geometry.attributes.position,p=a.array,c=G.cam.position,R=r.R;r.position.set(c.x,Math.max(0,c.y-5),c.z);
-    if(T.rain){for(let i=0;i<r.n;i++){const j=i*6;p[j+1]-=17*dt;p[j+4]-=17*dt;if(p[j+1]<-.5){p[j+1]+=12;p[j+4]+=12}}
-      if(t>W.bolt){W.bolt=t+rnd(7,16);W.fl=.32;later(rnd(.6,2),()=>Snd.thunder())}W.fl=Math.max(0,(W.fl||0)-dt);W.sun.intensity=T.sunI*(W.fl>.22||W.fl>.02&&W.fl<.12?3.6:1)}
-    else for(let i=0;i<r.n;i++){const j=i*3;p[j]+=(5+i%5)*dt;p[j+1]+=Math.sin(t*2+i)*.5*dt;p[j+2]+=1.6*dt;if(p[j]>R)p[j]-=2*R;if(p[j+2]>R)p[j+2]-=2*R}
+    for(let i=0;i<r.n;i++){const j=i*3;p[j]+=(5+i%5)*dt;p[j+1]+=Math.sin(t*2+i)*.5*dt;p[j+2]+=1.6*dt;if(p[j]>R)p[j]-=2*R;if(p[j+2]>R)p[j+2]-=2*R}
     a.needsUpdate=true}
 };

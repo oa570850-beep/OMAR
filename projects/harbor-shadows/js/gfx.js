@@ -18,17 +18,24 @@ const Gfx={
   img:{},
   loadImg(k,u){return new Promise(r=>{const i=new Image();i.onload=()=>{this.img[k]=i;r()};i.onerror=()=>r();i.src=u})},
   // خامة لكل نوع: خشونة ومعدنية وقوة النتوء
-  P:{concrete:[.86,0,1],asphalt:[.92,0,1],metal:[.52,.35,1],crate:[.82,0,1],plaster:[.93,0,.8],wood:[.78,0,1],sand:[.97,0,1],grass:[.98,0,1],brick:[.9,0,1.2],plain:[.62,.12,0],paint:[.5,.25,.45],steel:[.4,.65,.5],glass:[.06,.55,0]},
+  P:{concrete:[.85,0,1],asphalt:[.62,0,1],metal:[.46,.35,1],crate:[.82,0,1],plaster:[.85,0,.8],wood:[.74,0,1],sand:[.92,0,1],grass:[.95,0,1],brick:[.85,0,1.2],plain:[.6,.12,0],paint:[.38,.4,.45],steel:[.34,.75,.5],glass:[.04,.5,0],room:[.04,0,0]},
+  // نوع السطح في وحدة النيون: 1 أرض، 2 جدار، 3 طلاء
+  K:{asphalt:1,sand:1,grass:1,concrete:2,plaster:2,brick:2,wood:2,crate:2,metal:3,paint:3,room:5},
+  COAT:{paint:[1,.05],metal:[.4,.12]},
   material(k,cv){
-    const p=this.P[k]||[.8,0,1],m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:p[0],metalness:p[1],envMapIntensity:.55}),c=this.img[k+'_c'],n=this.img[k+'_n'];
+    const p=this.P[k]||[.8,0,1],coat=this.COAT[k],m=new THREE[coat?'MeshPhysicalMaterial':'MeshStandardMaterial']({vertexColors:true,roughness:p[0],metalness:p[1],envMapIntensity:.55}),c=this.img[k+'_c'],n=this.img[k+'_n'];
     if(c){m.map=this.tex(c,true)}else if(cv)m.map=this.tex(cv,true);
-    if(n)m.normalMap=this.tex(n);else if(c){const q=document.createElement('canvas');q.width=q.height=512;q.getContext('2d').drawImage(c,0,0,512,512);m.normalMap=this.normalFrom(q,2)}else if(cv)m.normalMap=this.normalFrom(cv,2.2); if(m.normalMap)m.normalScale.set(p[2],p[2]); return m;
+    if(n)m.normalMap=this.tex(n);else if(c){const q=document.createElement('canvas');q.width=q.height=512;q.getContext('2d').drawImage(c,0,0,512,512);m.normalMap=this.normalFrom(q,2)}else if(cv)m.normalMap=this.normalFrom(cv,2.2); if(m.normalMap)m.normalScale.set(p[2],p[2]);if(coat){m.clearcoat=coat[0];m.clearcoatRoughness=coat[1]}if(this.K[k])Neon.patch(m,this.K[k]);return m;
   },
   // ——— البيئة المنعكسة ———
   env(W){
     if(this.envT)this.envT.dispose();const g=new THREE.PMREMGenerator(G.r),s=new THREE.Scene(),d=W.dome.clone(),t=W.theme;s.add(d);
     const gr=new THREE.Mesh(new THREE.CircleGeometry(380,24).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:lin(t.gnd).multiplyScalar(t.night?.25:.75)}));gr.position.y=-14;s.add(gr);
-    const tm=G.r.toneMapping;G.r.toneMapping=THREE.NoToneMapping;this.envT=g.fromScene(s,.015,1,500);G.r.toneMapping=tm;g.dispose();G.scene.environment=G.vs.environment=this.envT.texture;
+    // أشرطة ضوء ملوّنة على الجانبين ووهج دافئ في آخر الشارع، مع اللافتات والمصابيح في أماكنها
+    if(t.night){const q=(x,y,z,w,h,c,k)=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:lin(c).multiplyScalar(k),side:THREE.DoubleSide}));o.position.set(x,y,z);o.lookAt(0,2,0);s.add(o)},N=t.neon;for(const e of[-1,1])for(let i=-2;i<=2;i++){q(i*19,5+Math.abs(i)*1.5,e*33,13,.9,N[(i+4+(e>0?1:0))%N.length],7);q(i*17+4,10,e*38,1,8,N[(i+3+(e>0?2:0))%N.length],3)}q(62,4,0,46,9,0xff9a4a,2.6);
+      for(const n of W.neons||[])if(n.on){const o=new THREE.Mesh(new THREE.PlaneGeometry(n.w,n.w/4),new THREE.MeshBasicMaterial({color:n.c.clone().multiplyScalar(5),side:THREE.DoubleSide}));o.position.set(...n.p);o.lookAt(n.p[0]+n.n[0],n.p[1],n.p[2]+n.n[1]);s.add(o)}
+      for(const l of W.lamps||[])q(l[0],l[1],l[2],1.4,1.4,0xffc27a,9)}
+    const tm=G.r.toneMapping;G.r.toneMapping=THREE.NoToneMapping;this.envT=g.fromScene(s,.012,1,500);s.traverse(o=>{if(o.geometry){o.geometry.dispose();o.material.dispose()}});G.r.toneMapping=tm;g.dispose();G.scene.environment=G.vs.environment=this.envT.texture;
   },
   // ——— الظلال ———
   shadow(){
@@ -48,7 +55,8 @@ const Gfx={
     if(r.toneMapping!==tm){r.toneMapping=tm;const f=o=>{for(const m of[].concat(o.material||[]))m.needsUpdate=true};G.scene.traverse(f);G.vs.traverse(f)}
     if(!on)return;const w=Math.max(2,Math.floor(G.w*G.pr)),h=Math.max(2,Math.floor(G.h*G.pr)),L={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,depthBuffer:false,stencilBuffer:false},HF=Object.assign({},L,{type:THREE.HalfFloatType});
     const t={main:new THREE.WebGLRenderTarget(w,h,Object.assign({},HF,{depthBuffer:true})),b1:new THREE.WebGLRenderTarget(w>>2,h>>2,HF),b2:new THREE.WebGLRenderTarget(w>>2,h>>2,HF),b3:new THREE.WebGLRenderTarget(w>>4,h>>4,HF),b4:new THREE.WebGLRenderTarget(w>>4,h>>4,HF),out:new THREE.WebGLRenderTarget(w,h,L)};
-    t.main.depthTexture=new THREE.DepthTexture(w,h,THREE.UnsignedIntType);if(q>1)t.ao=new THREE.WebGLRenderTarget(w>>1,h>>1,L);this.post={t,w,h};
+    t.main.depthTexture=new THREE.DepthTexture(w,h,THREE.UnsignedIntType);if(S.set.mb)t.mb=new THREE.WebGLRenderTarget(w,h,Object.assign({},HF,{depthBuffer:true}));{const k=q>1?.5:.36;t.rf=new THREE.WebGLRenderTarget(Math.max(2,w*k|0),Math.max(2,h*k|0),Object.assign({},HF,{depthBuffer:true,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter}))}this.pv=null;
+    if(q>1)t.ao=new THREE.WebGLRenderTarget(w>>1,h>>1,L);this.post={t,w,h};
     if(!this.quad){this.qs=new THREE.Scene();this.qc=new THREE.OrthographicCamera(-1,1,1,-1,0,1);this.quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2));this.quad.frustumCulled=false;this.qs.add(this.quad);
       const M=(fs,u,o)=>new THREE.ShaderMaterial(Object.assign({depthTest:false,depthWrite:false,toneMapped:false,uniforms:Object.fromEntries(Object.entries(u).map(([k,v])=>[k,{value:v}])),vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'varying vec2 u;'+fs},o));
       this.m={
@@ -58,6 +66,9 @@ const Gfx={
           float r=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5)*6.283,o=0.;float R=.75/(pj.y*c.z);for(int i=0;i<12;i++){float f=(float(i)+.5)/12.;float t=r+float(i)*2.4;vec2 q=u+vec2(cos(t)*pj.y/pj.x,sin(t))*R*f*.5;vec3 v=P(q)-c;float l=length(v)+1e-4;o+=max(0.,dot(v/l,n)-.12)*smoothstep(1.1,.25,l);}
           gl_FragColor=vec4(vec3(mix(clamp(1.-o/12.*2.6,0.,1.),1.,smoothstep(40.,70.,c.z))),1.);}`,{d:null,px:new THREE.Vector2(),cn:new THREE.Vector2(),pj:new THREE.Vector2()}),
         mul:M(`uniform sampler2D a;uniform vec2 px;void main(){float s=0.;for(int i=0;i<4;i++)for(int j=0;j<4;j++)s+=texture2D(a,u+(vec2(float(i),float(j))-1.5)*px).r;gl_FragColor=vec4(vec3(s/16.),1.);}`,{a:null,px:new THREE.Vector2()},{blending:THREE.CustomBlending,blendSrc:THREE.ZeroFactor,blendDst:THREE.SrcColorFactor,transparent:true}),
+        // ضبابية الحركة من العمق وموضع الكاميرا السابق؛ المقاتلون والآلات خارجها (قناة ألفا أقل من 0.7)
+        mb:M(`uniform sampler2D a,d;uniform mat4 m;uniform float k;uniform vec2 px;void main(){vec4 c=texture2D(a,u);gl_FragColor=c;if(c.a<.7)return;vec4 q=m*vec4(vec3(u,texture2D(d,u).x)*2.-1.,1.);vec2 v=(u-(q.xy/q.w*.5+.5))*k;float l=length(v);if(l<px.x*.8)return;v*=min(1.,.03/l);
+          float j=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5)-.5,w=1.;vec3 s=c.rgb;for(int i=0;i<8;i++){vec4 e=texture2D(a,u+v*((float(i)+.5+j)/8.-.5));if(e.a>.7){s+=min(e.rgb,vec3(6.));w+=1.;}}gl_FragColor=vec4(s/w,1.);}`,{a:null,d:null,m:new THREE.Matrix4(),k:1,px:new THREE.Vector2()}),
         br:M(`uniform sampler2D a;uniform vec2 px;uniform float th;void main(){vec3 c=vec3(0.);for(int i=0;i<2;i++)for(int j=0;j<2;j++)c+=min(texture2D(a,u+(vec2(float(i),float(j))*2.-1.)*px).rgb,vec3(12.));c*=.25;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(th,th*2.2,l),1.);}`,{a:null,px:new THREE.Vector2(),th:1}),
         bl:M(`uniform sampler2D a;uniform vec2 dr;void main(){vec3 c=texture2D(a,u).rgb*.204;c+=(texture2D(a,u+dr*1.41).rgb+texture2D(a,u-dr*1.41).rgb)*.304;c+=(texture2D(a,u+dr*3.29).rgb+texture2D(a,u-dr*3.29).rgb)*.094;gl_FragColor=vec4(c,1.);}`,{a:null,dr:new THREE.Vector2()}),
         fin:M(`uniform sampler2D a,b,c;uniform float t,night,hurt;uniform vec2 px;vec3 aces(vec3 x){x*=.62;return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
@@ -69,15 +80,19 @@ const Gfx={
           float a1=texture2D(a,u+vec2(-px.x,px.y)).a,a2=texture2D(a,u+px).a,a3=texture2D(a,u-px).a,a4=texture2D(a,u+vec2(px.x,-px.y)).a;vec2 d=vec2(-((a1+a2)-(a3+a4)),((a1+a3)-(a2+a4)));float r=max((a1+a2+a3+a4)*.03125,.0078);d=clamp(d/(min(abs(d.x),abs(d.y))+r),-8.,8.)*px;
           vec3 A=.5*(texture2D(a,u+d*(1./3.-.5)).rgb+texture2D(a,u+d*(2./3.-.5)).rgb),B=A*.5+.25*(texture2D(a,u-d*.5).rgb+texture2D(a,u+d*.5).rgb);float b=dot(B,vec3(.299,.587,.114));gl_FragColor=vec4(b<lo||b>hi?A:B,1.);}`,{a:null,px:new THREE.Vector2()})}}
   },
-  pass(m,rt,u){for(const k in u){const v=m.uniforms[k];if(v.value&&v.value.isVector2)v.value.set(u[k][0],u[k][1]);else v.value=u[k]}this.quad.material=m;G.r.setRenderTarget(rt);G.r.render(this.qs,this.qc)},
+  pass(m,rt,u){for(const k in u){const v=m.uniforms[k];if(v.value&&v.value.isVector2)v.value.set(u[k][0],u[k][1]);else if(v.value&&v.value.isMatrix4)v.value.copy(u[k]);else v.value=u[k]}this.quad.material=m;G.r.setRenderTarget(rt);G.r.render(this.qs,this.qc)},
   render(){
     const r=G.r,p=this.post;this.shadow();if(!p){r.setRenderTarget(null);r.clear();r.render(G.scene,G.cam);r.clearDepth();if(G.hold.visible)r.render(G.vs,G.vc);return}
-    const t=p.t,m=this.m,w=p.w,h=p.h,c=G.cam;r.setRenderTarget(t.main);r.clear();r.render(G.scene,c);
+    const t=p.t,m=this.m,w=p.w,h=p.h,c=G.cam;let src=t.main;Neon.reflect();r.setRenderTarget(t.main);r.clear();r.render(G.scene,c);
     if(t.ao){const y=Math.tan(c.fov*Math.PI/360);this.pass(m.ao,t.ao,{d:t.main.depthTexture,px:[1/w,1/h],cn:[c.near,c.far],pj:[y*c.aspect,y]});this.pass(m.mul,t.main,{a:t.ao.texture,px:[2/w,2/h]})}
-    r.setRenderTarget(t.main);r.clearDepth();if(G.hold.visible)r.render(G.vs,G.vc);
-    this.pass(m.br,t.b1,{a:t.main.texture,px:[1/w,1/h],th:G.map.theme.night?.55:1.05});this.pass(m.bl,t.b2,{a:t.b1.texture,dr:[4/w,0]});this.pass(m.bl,t.b1,{a:t.b2.texture,dr:[0,4/h]});
+    const vp=(this.vp||(this.vp=new THREE.Matrix4())).multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse);
+    if(t.mb&&this.pv&&G.dt>0&&G.state==='play'&&!G.paused&&c.position.distanceToSquared(this.pc)<4){const M=(this.mm||(this.mm=new THREE.Matrix4())).copy(vp).invert().premultiply(this.pv),ads=G.me&&G.me.adsP||0;
+      this.pass(m.mb,t.mb,{a:t.main.texture,d:t.main.depthTexture,m:M,k:.011/clamp(G.dt,.004,.05)*(1-ads*.65),px:[1/w,1/h]});src=t.mb}
+    if(t.mb){(this.pv||(this.pv=new THREE.Matrix4())).copy(vp);(this.pc||(this.pc=new THREE.Vector3())).copy(c.position)}
+    r.setRenderTarget(src);r.clearDepth();if(G.hold.visible)r.render(G.vs,G.vc);
+    this.pass(m.br,t.b1,{a:src.texture,px:[1/w,1/h],th:G.map.theme.night?.95:1.15});this.pass(m.bl,t.b2,{a:t.b1.texture,dr:[4/w,0]});this.pass(m.bl,t.b1,{a:t.b2.texture,dr:[0,4/h]});
     this.pass(m.bl,t.b3,{a:t.b1.texture,dr:[16/w,0]});this.pass(m.bl,t.b4,{a:t.b3.texture,dr:[0,16/h]});
-    this.pass(m.fin,t.out,{a:t.main.texture,b:t.b1.texture,c:t.b4.texture,t:(G.time%7)*.37,night:G.map.theme.night?1:0,hurt:G.state==='play'&&!G.me.alive?1:0});this.pass(m.fx,null,{a:t.out.texture,px:[1/w,1/h]});
+    this.pass(m.fin,t.out,{a:src.texture,b:t.b1.texture,c:t.b4.texture,t:(G.time%7)*.37,night:G.map.theme.night?1:0,hurt:G.state==='play'&&!G.me.alive?1:0});this.pass(m.fx,null,{a:t.out.texture,px:[1/w,1/h]});
   }
 };
 // ——— الجنود الواقعيون (شبكة وهيكل وحركات من assets/soldier.js) ———
@@ -94,7 +109,7 @@ await new Promise((ok,no)=>{const t=document.createElement('script');t.src='asse
   mats(o){const k=[o.cloth,o.vest,o.gear,o.scarf].join();if(this.cache[k])return this.cache[k];const F=this.fab||(this.fab={c:Gfx.img.fabric&&Gfx.tex(Gfx.img.fabric,true),n:Gfx.img.fabric_n&&Gfx.tex(Gfx.img.fabric_n),s:Gfx.img.skin&&Gfx.tex(Gfx.img.skin,true)});if(F.s)F.s.flipY=false;
     const sh=(h,f)=>{const c=new THREE.Color(h);const q={};c.getHSL(q);c.setHSL(q.h,q.s*.75,clamp(q.l*f,0,1));return c.getHex()},P=o.camo||[sh(o.cloth,1.4),sh(o.cloth,.75),sh(o.gear,1.15),sh(o.cloth,2)];
     const cm=this.camo(P);cm.repeat.set(1.2,1.2);const m={camo:new THREE.MeshStandardMaterial({map:cm,normalMap:F.n||null,roughness:.93,metalness:0,envMapIntensity:.8}),gear:new THREE.MeshStandardMaterial({map:F.c||null,normalMap:F.n||null,vertexColors:true,roughness:.78,metalness:.02,envMapIntensity:.8}),skin:new THREE.MeshStandardMaterial({map:F.s||null,color:F.s?0xffffff:0xb98563,roughness:.62,envMapIntensity:.4})};
-    if(F.n){m.camo.normalScale.set(.7,.7);m.gear.normalScale.set(.9,.9)} m.S={};for(const n of['camo','gear','skin']){m.S[n]=m[n].clone();m.S[n].skinning=true} m.v=lin(o.vest);m.f=lin(o.scarf).multiplyScalar(.45);m.g={};return this.cache[k]=m},
+    if(F.n){m.camo.normalScale.set(.7,.7);m.gear.normalScale.set(.9,.9)} m.S={};for(const n of['camo','gear','skin']){m.S[n]=m[n].clone();m.S[n].skinning=true;m.S[n].opacity=.5} m.v=lin(o.vest);m.f=lin(o.scarf).multiplyScalar(.45);m.g={};return this.cache[k]=m},
   // ألوان السترة واللثام لكل زي
   tint(geo,m){if(!geo.attributes.color)return geo;const k=geo.uuid;if(m.g[k])return m.g[k];const g=geo.clone(),a=geo.attributes.color,c=new Float32Array(a.count*3);for(let i=0;i<a.count;i++){let r=a.getX(i),q=a.getY(i),b=a.getZ(i);if(a.normalized&&r>1){r/=255;q/=255;b/=255}if(r>.98&&q>.98){r=m.v.r*1.6;q=m.v.g*1.6;b=m.v.b*1.6}else if(r>.98){r=m.f.r;q=m.f.g;b=m.f.b}else{r*=2;q*=2;b*=2}c[i*3]=r;c[i*3+1]=q;c[i*3+2]=b}g.setAttribute('color',new THREE.BufferAttribute(c,3));return m.g[k]=g},
   // ألواح خشب حقيقية بإطار ومسامير

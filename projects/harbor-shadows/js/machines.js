@@ -144,7 +144,7 @@ const Mach={
   // دمج القطع في شبكة واحدة لكل خامة، ولكل قطعة عظمتها
   rig(parts){const out={};parts.forEach((p,i)=>{for(const k in p.b){const b=p.b[k],o=out[k]||(out[k]={p:[],n:[],u:[],c:[],j:[],w:[]});for(const q of['p','n','u','c'])for(const v of b[q])o[q].push(v);for(let v=0;v<b.p.length/3;v++){o.j.push(i,0,0,0);o.w.push(1,0,0,0)}}});
     return Object.keys(out).map(k=>{const o=out[k],g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(o.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(o.n,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(o.u,2));g.setAttribute('color',new THREE.Float32BufferAttribute(o.c,3));g.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(o.j,4));g.setAttribute('skinWeight',new THREE.Float32BufferAttribute(o.w,4));g.boundingSphere=new THREE.Sphere(V3(0,1,0),1.5);
-      const M=this.sk||(this.sk={}),m=M[k]||(M[k]=Mats.get(k).clone());m.skinning=true;if(k!=='glow'){m.envMapIntensity=1.8;m.color.setScalar(k==='paint'?1.5:1.25)}return[g,m,k]})},
+      const M=this.sk||(this.sk={}),m=M[k]||(M[k]=(o=>{const s=Mats.get(k),c=s.clone();c.opacity=.5;return s.userData.nk?Neon.patch(c,s.userData.nk,60):c})());m.skinning=true;if(k!=='glow'){m.envMapIntensity=1.8;m.color.setScalar(k==='paint'?1.5:1.25)}return[g,m,k]})},
   build(o){
     if(o.bot===4)return this.buildWalker(o);
     const G2=()=>new THREE.Group(),root=G2(),hips=G2(),torso=G2(),head=G2(),legs=[],arms=[];hips.position.y=.9;torso.position.y=.04;head.position.y=.56;root.add(hips);hips.add(torso);torso.add(head);
@@ -154,6 +154,7 @@ const Mach={
     return{root,hips,torso,head,legs,arms,skel,kind:o.bot,muzzle:null,ph:rnd(6)}}
 };
 World.prototype.car=function(x,z,type,hex){
+  (this.cars=this.cars||[]).push({x:x*this.f,z:z*this.f,g:type==='loco'?new THREE.Color(.03,.3,.42):null});
   const f=this.f,g={ghost:1},L=9,W=2.8;this.m.append(Mach.car(type,hex||0x4d5c50),new THREE.Matrix4().makeRotationY(f<0?Math.PI:0).setPosition(x*f,0,z*f));
   if(type==='loco'){
     const l=Mach.live(this),fan=new Mesher(),o=new THREE.Group();for(let i=0;i<6;i++)Mach.bar(fan,[Math.cos(i*1.047)*.1,0,Math.sin(i*1.047)*.1],[Math.cos(i*1.047)*.56,.02,Math.sin(i*1.047)*.56],.16,.02,Mach.STEEL,'steel');
@@ -225,7 +226,7 @@ Object.assign(Mach,{
       el?{name:'هيكل ثقيل',max:hp*3.2,scale:1.35,speed:v*.8,mdmg:(13+w*1.2)*1.6*D}:t===2?{name:'عدّاء',max:hp*.55,scale:.88,speed:Math.min(6,v+1.9),mdmg:(13+w*1.2)*.65*D}:t===3?{name:'قاذف',max:hp*.9,scale:0,speed:v*.9,mdmg:(13+w*1.2)*D}:{name:'هيكل',max:hp,scale:0,speed:v,mdmg:(13+w*1.2)*D})},
   // دخان وشرر من الآلة المتضررة
   hurt(a){const q=a.ai;if(a.hp>a.max*.45||G.time<(q.smk||0))return;q.smk=G.time+rnd(.22,.5);const p=V3(a.pos.x+rnd(-.12,.12),a.pos.y+1.35*(a.scale||1),a.pos.z+rnd(-.12,.12));if(p.distanceTo(G.cam.position)>32)return;FX.puff(p,.12,.75,.9,0x2b2a29,false,.9);if(Math.random()<.5){FX.part(p,4,0xffc46a,1.4,.8);Snd.burst({type:'bandpass',f:3800,q:3,len:.05,v:.18},a.pos)}},
-  foot(a){if(a.look.bot===4)return this.sStep(a.pos);const h=a.look.heavy;Snd.burst({f:h?420:900,len:h?.2:.09,v:h?1.5:.6},a.pos);Snd.tone({f:h?120:a.look.bot===2?420:240,fe:h?70:a.look.bot===2?560:320,len:.09,v:h?.22:.07,w:'square'},a.pos)}
+  foot(a){Neon.splash(a.pos,a.look.bot===4||a.look.heavy);if(a.look.bot===4)return this.sStep(a.pos);const h=a.look.heavy;Snd.burst({f:h?420:900,len:h?.2:.09,v:h?1.5:.6},a.pos);Snd.tone({f:h?120:a.look.bot===2?420:240,fe:h?70:a.look.bot===2?560:320,len:.09,v:h?.22:.07,w:'square'},a.pos)}
 });
 Object.assign(Mach,{
   sWheels(P){Snd.burst({type:'bandpass',f:620,q:.8,len:.13,v:.9,far:1},P);Snd.burst({type:'bandpass',f:520,q:.8,len:.13,v:.7,at:.11,far:1},P);Snd.burst({f:260,fe:.6,len:.42,v:.55,far:1},P)},
