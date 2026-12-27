@@ -4,3 +4,7 @@ audio/ch*.wav
 audio/cuts*.json
 audio/lines.json
 audio/intro.wav
+audio/sfx.wav
+audio/hook_sfx.wav
+audio/whoosh.wav
+__pycache__/

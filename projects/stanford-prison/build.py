@@ -23,7 +23,7 @@ HEAD = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\nWrap
         "[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, "
         "Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, "
         "MarginR, MarginV, Encoding\n"
-        + STYLE.format(n="Cap", s=50, o="&H00101010", b="&HA0000000", bs=1, ow=6, sh=3, al=2, mv=38)
+        + STYLE.format(n="Cap", s=74, o="&H00101010", b="&HA0000000", bs=1, ow=6, sh=3, al=2, mv=38)
         + STYLE.format(n="Chapter", s=76, o="&H00281CE1", b="&H64000000", bs=3, ow=24, sh=0, al=5, mv=0)
         + "\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
 
@@ -86,7 +86,7 @@ if "--only" not in sys.argv:
     ms = int(hook * 1000)
     fc = (f"[1:a]adelay={ms}|{ms},volume=0.75[s];[0:a]asplit=2[v][k];"
           "[s][k]sidechaincompress=threshold=0.03:ratio=4:attack=15:release=300[d];"
-          "[v][d]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.85[a]")
+          "[v][d]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.8:level=false[a]")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", final, "-i", os.path.join(DIR, "audio", "sfx.wav"),
                     "-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
                     "-movflags", "+faststart", tmp], check=True)

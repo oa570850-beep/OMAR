@@ -209,6 +209,8 @@ def woman(cv, x, t, h=560, face=-1, who=None, mouth="flat", **kw):
 
 
 def big(cv, x, y, s, size, t, t0=0.3, color=YEL, stroke=10):
+    if sys.argv[1:2] == ["hook"]:  # اللقطة الافتتاحية لها نصّها الخاص
+        return
     p = pop(t, t0)
     if p > 0.05:
         text(cv, x, y, s, size * p, color=color, stroke=stroke, stroke_color=INK_)
