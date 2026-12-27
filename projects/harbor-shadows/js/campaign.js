@@ -71,11 +71,11 @@ const CAMP=[
     {k:'use',p:[24,-19.5],foes:[[14,-10,3]],t:'لغّم رصيف السفينة',act:'ازرع العبوة',dur:4,prop:'bomb',say:[['نوف','سقط! ضع العبوة عند السفينة.']]},
     {k:'go',p:[-31,19],r:4,limit:60,foes:[[-4,13,2]],t:'اهرب قبل الانفجار',say:[['ياسر','اركض! اركض!']]}]}];
 const HINT={
-  move:['W A S D للحركة، وShift للركض، ومسافة للقفز','المقبض الأيسر للحركة، وادفعه إلى الأعلى للركض'],
-  stance:['C نصف جلسة، وZ انبطاح: الدقة أعلى والإصابة أصعب','زرّا نصف الجلسة والانبطاح يرفعان دقتك ويصعّبان إصابتك'],
-  nade:['G قنبلة، وF لالتقاط سلاح من الأرض','زر القنبلة أسرع في تدمير المولّدات'],
-  quiet:['Z انبطاح: لا يراك الحارس إلا من قرب. وV سكين','ازحف منبطحًا: لا يراك الحارس إلا من قرب'],
-  boss:['مسافة للقفز فوق دهسته، والقلب المضيء نقطة ضعفه','اقفز فوق دهسته، وصوّب على قلبه المضيء']};
+  move:['{fwd} {left} {back} {right} للحركة، و{run} للركض، و{jump} للقفز','المقبض الأيسر للحركة، وادفعه إلى الأعلى للركض'],
+  stance:['{crouch} نصف جلسة، و{prone} انبطاح: الدقة أعلى والإصابة أصعب','زرّا نصف الجلسة والانبطاح يرفعان دقتك ويصعّبان إصابتك'],
+  nade:['{nade} قنبلة، و{take} لالتقاط سلاح من الأرض','زر القنبلة أسرع في تدمير المولّدات'],
+  quiet:['{prone} انبطاح: لا يراك الحارس إلا من قرب. و{melee} سكين','ازحف منبطحًا: لا يراك الحارس إلا من قرب'],
+  boss:['{jump} للقفز فوق دهسته، والقلب المضيء نقطة ضعفه','اقفز فوق دهسته، وصوّب على قلبه المضيء']};
 const C={
   DMG:[.28,.36,.5], sd:0, // sd: السقوط المتكرر في الخطوة نفسها يخفف الضرر قليلًا
   m:null, i:0, tg:[], few:false,
@@ -100,7 +100,7 @@ const C={
     if(s.k==='boss'){const a=newActor(Mach.bossSpec(5));spawn(a,W.near(...s.at));a.safe=0;if(again&&this.bh<.5)a.hp=a.max*.5;this.bh=1;G.boss=a;Mach.sStomp();Snd.whoosh()}
     if(s.k==='tank')for(const t of W.tanks||[])t.cool=0;
     for(const[x,z,n,k]of s.foes||[])for(let j=0;j<n;j++)this.foe(x,z,k);
-    if(!again)for(const l of s.say||[])this.lines.push(l);if(s.hint)UI.hint(HINT[s.hint][I.touch?1:0]);UI.obj(s.t);if(i&&!again){Snd.capture(true)}
+    if(!again)for(const l of s.say||[])this.lines.push(l);if(s.hint)UI.hint(Ctl.txt(HINT[s.hint][I.touch?1:0]));UI.obj(s.t);if(i&&!again){Snd.capture(true)}
   },
   clean(){for(const t of this.tg){G.scene.remove(t.o);this.unbox(t)}this.tg=[];if(this.prop){G.scene.remove(this.prop);this.prop=null}},
   unbox(t){const b=G.map.boxes,i=b.indexOf(t.b);if(i>=0)b.splice(i,1)},

@@ -9,13 +9,14 @@ const Pad={
     const p=this.find();if(!p){if(this.on){this.on=false;this.b=[];this.mx=this.my=0;I.fire=I.ads=false;if(G.state==='play'&&!G.paused)UI.pause(true)}return}
     if(!this.on){this.on=true;if(G.state==='play')UI.toast('اتصلت ذراع التحكم')}
     const was=this.b,now=p.buttons.map((b,i)=>i===6||i===7?b.value>this.TRIG||b.pressed:b.pressed),hit=i=>now[i]&&!was[i],off=i=>!now[i]&&was[i];this.b=now;
+    if(Ctl.cap&&Ctl.cap.kind==='pad'){for(let i=0;i<17;i++)if(hit(i)){Ctl.done(i);break}return}
     [this.mx,this.my]=this.stick(p.axes[0]||0,-(p.axes[1]||0));
     if(G.state!=='play'||G.paused){this.run=false;this.menu(hit,dt);return}
-    if(hit(9)){UI.pause(true);return}
+    const B=a=>Ctl.btn(a),H=a=>hit(B(a)),O=a=>off(B(a));if(H('pause')){UI.pause(true);return}
     const[x,y]=this.stick(p.axes[2]||0,p.axes[3]||0),l=Math.hypot(x,y),v=l*dt*3.4;I.lx-=x*v;I.ly-=y*v*.75*(S.set.padInv?-1:1);
-    if(hit(7))I.fire=true;if(off(7))I.fire=false;if(hit(6))I.ads=true;if(off(6))I.ads=false;
-    const f={0:'jump',1:'crouch',3:'swap',4:'nade',5:'skill',12:'st0',13:'st2',15:'st1',14:'take'};for(const i in f)if(hit(+i))press[f[i]]();if(off(1))I.cb=false;if(hit(11))melee();
-    if(hit(2)){if(G.mode==='br'||G.mode==='camp'&&(C.near||G.near))press.take();else press.reload()}if(hit(8)||off(8))press.score();if(hit(10))this.run=!this.run;if(this.my<.4)this.run=false;
+    if(H('fire'))I.fire=true;if(O('fire'))I.fire=false;if(H('ads'))I.ads=S.set.adsTog?!I.ads:true;if(O('ads')&&!S.set.adsTog)I.ads=false;
+    for(const a of['jump','crouch','prone','swap','nade','skill','st0','st1','st2','take','melee'])if(H(a))press[a]();if(O('crouch'))I.cb=false;
+    if(H('reload')){if(G.mode==='br'||G.mode==='camp'&&(C.near||G.near))press.take();else press.reload()}if(H('score')||O('score'))press.score();if(H('run'))this.run=!this.run;if(this.my<.4)this.run=false;
     // اهتزاز عند الإصابة والإطلاق
     const m=G.me,a=m.gun?m.gun.ammo:0;if(m.hp<this.hp-1)this.shake(p,.7,.5,160);else if(a===this.am-1)this.shake(p,.12,.3,45);this.hp=m.hp;this.am=a;
   },
@@ -28,7 +29,7 @@ const Pad={
   nav(x,y){const box=this.box();if(!box)return;const L=[...box.querySelectorAll('button,input[type=range]')].filter(e=>!e.disabled&&e.offsetParent);let c=document.activeElement;if(!L.includes(c))c=null;
     let n=null;if(!c)n=box.querySelector('.go')||L[0];else{const r=c.getBoundingClientRect(),cx=r.x+r.width/2,cy=r.y+r.height/2;let bd=1e9;for(const e of L){if(e===c)continue;const q=e.getBoundingClientRect(),dx=q.x+q.width/2-cx,dy=q.y+q.height/2-cy,a=dx*x+dy*y,s=Math.abs(dx*y)+Math.abs(dy*x);if(a<4)continue;const d=a+s*2.2;if(d<bd){bd=d;n=e}}}if(n){n.focus({focusVisible:true});n.scrollIntoView({block:'nearest'});Snd.ui()}},
   menu(hit,dt){
-    if(!$('load').hidden)return;const box=this.box();if(!box)return;
+    if(!$('load').hidden)return;if(Ctl.ed){if(hit(1))Ctl.close(true);return}const box=this.box();if(!box)return;
     if(box.id==='pause'&&(hit(9)||hit(1))){UI.pause(false);return}
     this.t-=dt;let x=(hit(15)?1:0)-(hit(14)?1:0),y=(hit(13)?1:0)-(hit(12)?1:0);if(!x&&!y&&Math.hypot(this.mx,this.my)>.6){if(this.t<=0){this.t=.22;if(Math.abs(this.mx)>Math.abs(this.my))x=Math.sign(this.mx);else y=-Math.sign(this.my)}}else if(Math.hypot(this.mx,this.my)<.3)this.t=0;
     const L=[...box.querySelectorAll('button,input[type=range]')].filter(e=>!e.disabled&&e.offsetParent);let c=document.activeElement;if(!L.includes(c))c=null;

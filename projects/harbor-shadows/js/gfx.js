@@ -39,8 +39,10 @@ const Gfx={
   },
   // ——— الظلال ———
   shadow(){
-    const W=G.map,s=W.sun;if(S.set.q===0&&this.shQ===W)return;const c=s.shadow.camera,d=s.userData.dir||(s.userData.dir=s.position.clone().normalize()),still=S.set.q===0;
-    const R=still?Math.hypot(W.X,W.Z)+4:G.glide&&G.me.pos.y>14?100:W.X>50?58:46,sz=S.set.q>1?3072:2048;
+    const W=G.map,s=W.sun,on=S.set.sh>0;if(s.castShadow!==on)s.castShadow=on;if(!on||S.set.q===0&&this.shQ===W)return;
+    if(this.shQ===W&&Perf.half()&&G.state==='play'&&this.fr&1&&G.cam.position.distanceToSquared(this.shP)<4)return;(this.shP||(this.shP=new THREE.Vector3())).copy(G.cam.position);
+    const c=s.shadow.camera,d=s.userData.dir||(s.userData.dir=s.position.clone().normalize()),still=S.set.q===0;
+    const R=still?Math.hypot(W.X,W.Z)+4:G.glide&&G.me.pos.y>14?100:W.X>50?58:46,sz=S.set.sh<2&&!still?1024:S.set.q>1?3072:2048;
     if(this.shR!==R||this.shQ!==W){this.shR=R;this.shQ=W;c.left=c.bottom=-R;c.right=c.top=R;c.near=1;c.far=R*2+150;c.updateProjectionMatrix();s.shadow.mapSize.set(sz,sz);if(s.shadow.map){s.shadow.map.dispose();s.shadow.map=null}s.shadow.bias=-.0004;s.shadow.normalBias=R/sz*1.7;}
     const p=tmp.set(0,0,0);if(!still){const f=fwd(G.state==='lobby'?G.cam.rotation.y:G.look.yaw,0,tmp2);p.set(G.cam.position.x+f.x*R*.55,0,G.cam.position.z+f.z*R*.55);
       // تثبيت على شبكة الخلايا لمنع ارتعاش الحواف
@@ -55,7 +57,7 @@ const Gfx={
     if(r.toneMapping!==tm){r.toneMapping=tm;const f=o=>{for(const m of[].concat(o.material||[]))m.needsUpdate=true};G.scene.traverse(f);G.vs.traverse(f)}
     if(!on)return;const w=Math.max(2,Math.floor(G.w*G.pr)),h=Math.max(2,Math.floor(G.h*G.pr)),L={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,depthBuffer:false,stencilBuffer:false},HF=Object.assign({},L,{type:THREE.HalfFloatType});
     const t={main:new THREE.WebGLRenderTarget(w,h,Object.assign({},HF,{depthBuffer:true})),b1:new THREE.WebGLRenderTarget(w>>2,h>>2,HF),b2:new THREE.WebGLRenderTarget(w>>2,h>>2,HF),b3:new THREE.WebGLRenderTarget(w>>4,h>>4,HF),b4:new THREE.WebGLRenderTarget(w>>4,h>>4,HF),out:new THREE.WebGLRenderTarget(w,h,L)};
-    t.main.depthTexture=new THREE.DepthTexture(w,h,THREE.UnsignedIntType);if(S.set.mb)t.mb=new THREE.WebGLRenderTarget(w,h,Object.assign({},HF,{depthBuffer:true}));{const k=q>1?.5:.36;t.rf=new THREE.WebGLRenderTarget(Math.max(2,w*k|0),Math.max(2,h*k|0),Object.assign({},HF,{depthBuffer:true,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter}))}this.pv=null;
+    t.main.depthTexture=new THREE.DepthTexture(w,h,THREE.UnsignedIntType);if(S.set.mb&&!(S.set.dyn&&Perf.lv>=2&&Perf.scale()<1))t.mb=new THREE.WebGLRenderTarget(w,h,Object.assign({},HF,{depthBuffer:true}));{const k=q>1?.5:.36;t.rf=new THREE.WebGLRenderTarget(Math.max(2,w*k|0),Math.max(2,h*k|0),Object.assign({},HF,{depthBuffer:true,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter}))}this.pv=null;
     if(q>1)t.ao=new THREE.WebGLRenderTarget(w>>1,h>>1,L);this.post={t,w,h};
     if(!this.quad){this.qs=new THREE.Scene();this.qc=new THREE.OrthographicCamera(-1,1,1,-1,0,1);this.quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2));this.quad.frustumCulled=false;this.qs.add(this.quad);
       const M=(fs,u,o)=>new THREE.ShaderMaterial(Object.assign({depthTest:false,depthWrite:false,toneMapped:false,uniforms:Object.fromEntries(Object.entries(u).map(([k,v])=>[k,{value:v}])),vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'varying vec2 u;'+fs},o));
@@ -81,12 +83,24 @@ const Gfx={
           vec3 A=.5*(texture2D(a,u+d*(1./3.-.5)).rgb+texture2D(a,u+d*(2./3.-.5)).rgb),B=A*.5+.25*(texture2D(a,u-d*.5).rgb+texture2D(a,u+d*.5).rgb);float b=dot(B,vec3(.299,.587,.114));gl_FragColor=vec4(b<lo||b>hi?A:B,1.);}`,{a:null,px:new THREE.Vector2()})}}
   },
   pass(m,rt,u){for(const k in u){const v=m.uniforms[k];if(v.value&&v.value.isVector2)v.value.set(u[k][0],u[k][1]);else if(v.value&&v.value.isMatrix4)v.value.copy(u[k]);else v.value=u[k]}this.quad.material=m;G.r.setRenderTarget(rt);G.r.render(this.qs,this.qc)},
+  // الطلاء اللامع طبقة إضافية: يُترك للجودة العالية على الهاتف
+  coats(){const on=!I.touch||S.set.q>1;for(const m of Neon.mats)if(m.isMeshPhysicalMaterial){if(m.userData.cc===undefined)m.userData.cc=m.clearcoat;const v=on?m.userData.cc:0;if(m.clearcoat!==v){m.clearcoat=v;m.needsUpdate=true}}},
+  // عمق المباني يُرسم أولًا بلا لون، فلا تُلوَّن الأسطح المحجوبة
+  depth(c){
+    const W=G.map;if(this.preW!==W){this.preW=W;const s=this.pre=new THREE.Scene();s.autoUpdate=false;const D=this.preM||(this.preM=[THREE.FrontSide,THREE.BackSide,THREE.DoubleSide].map(side=>new THREE.MeshBasicMaterial({colorWrite:false,side,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1})));
+      for(const q of W.group.children){const m=q.material;if(!q.isMesh||q.isSkinnedMesh||q.isInstancedMesh||!m||!m.isMeshStandardMaterial||m.transparent||m.alphaTest||!(q.layers.mask&1))continue;const g=q.geometry;if((g.index?g.index.count:g.attributes.position.count)<900)continue;const o=new THREE.Mesh(g,D[m.side]);o.matrixAutoUpdate=false;o.matrixWorld=q.matrixWorld;o.userData.q=q;s.add(o)}}
+    for(const o of this.pre.children)o.visible=o.userData.q.visible;G.r.render(this.pre,c)},
+  // ترجمة كل المظلّلات قبل بدء اللعب كي لا يتقطّع أول انفجار أو قنبلة
+  warm(){if(G.fill)G.fill.visible=false;const r=G.r,g=new THREE.PlaneGeometry(.1,.1);if(!this.wm){this.wm=new THREE.Group();this.wm.visible=false;this.wm.add(new THREE.Mesh(g,G.nadeM()),new THREE.Mesh(g,Mach.ringM()));G.scene.add(this.wm)}
+    r.setRenderTarget(this.post?this.post.t.main:null);r.compile(G.scene,G.cam);r.compile(G.vs,G.vc);if(this.post){this.quad.material=this.m.mb;r.compile(this.qs,this.qc)}r.setRenderTarget(null)},
+  fr:0,
   render(){
-    const r=G.r,p=this.post;this.shadow();if(!p){r.setRenderTarget(null);r.clear();r.render(G.scene,G.cam);r.clearDepth();if(G.hold.visible)r.render(G.vs,G.vc);return}
-    const t=p.t,m=this.m,w=p.w,h=p.h,c=G.cam;let src=t.main;Neon.reflect();r.setRenderTarget(t.main);r.clear();r.render(G.scene,c);
+    this.fr++;G.scene.updateMatrixWorld();
+    const r=G.r,p=this.post;this.shadow();if(!p){r.setRenderTarget(null);r.clear();this.depth(G.cam);r.render(G.scene,G.cam);r.clearDepth();if(G.hold.visible)r.render(G.vs,G.vc);return}
+    const t=p.t,m=this.m,w=p.w,h=p.h,c=G.cam;let src=t.main;Neon.reflect();r.setRenderTarget(t.main);r.clear();this.depth(c);r.render(G.scene,c);
     if(t.ao){const y=Math.tan(c.fov*Math.PI/360);this.pass(m.ao,t.ao,{d:t.main.depthTexture,px:[1/w,1/h],cn:[c.near,c.far],pj:[y*c.aspect,y]});this.pass(m.mul,t.main,{a:t.ao.texture,px:[2/w,2/h]})}
     const vp=(this.vp||(this.vp=new THREE.Matrix4())).multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse);
-    if(t.mb&&this.pv&&G.dt>0&&G.state==='play'&&!G.paused&&c.position.distanceToSquared(this.pc)<4){const M=(this.mm||(this.mm=new THREE.Matrix4())).copy(vp).invert().premultiply(this.pv),ads=G.me&&G.me.adsP||0;
+    if(t.mb&&Perf.blur()&&this.pv&&G.dt>0&&G.state==='play'&&!G.paused&&c.position.distanceToSquared(this.pc)<4&&vp.elements.some((v,i)=>Math.abs(v-this.pv.elements[i])>4e-4)){const M=(this.mm||(this.mm=new THREE.Matrix4())).copy(vp).invert().premultiply(this.pv),ads=G.me&&G.me.adsP||0;
       this.pass(m.mb,t.mb,{a:t.main.texture,d:t.main.depthTexture,m:M,k:.011/clamp(G.dt,.004,.05)*(1-ads*.65),px:[1/w,1/h]});src=t.mb}
     if(t.mb){(this.pv||(this.pv=new THREE.Matrix4())).copy(vp);(this.pc||(this.pc=new THREE.Vector3())).copy(c.position)}
     r.setRenderTarget(src);r.clearDepth();if(G.hold.visible)r.render(G.vs,G.vc);

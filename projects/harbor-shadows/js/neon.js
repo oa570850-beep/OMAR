@@ -68,7 +68,7 @@ const Neon={
       totalEmissiveRadiance+=rC;`,
   patch(m,k,drop=26){
     if(!this.U.nz.value){this.U.nz.value=this.noise();this.U.rf.value=this.U.rt.value=this.bk=this.black()}
-    const U=this.U;m.userData.nk=k;m.userData.nd=drop;this.mats.push(m);
+    const U=this.U;m.userData.nk=k;if(m.clearcoat&&I.touch&&S.set.q<2){m.userData.cc=m.clearcoat;m.clearcoat=0}m.userData.nd=drop;this.mats.push(m);
     m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);const q=S.set.q;s.defines=s.defines||{};
       s.vertexShader='varying vec3 vP,vG;varying vec2 vU;\n'+s.vertexShader.replace('#include <fog_vertex>','#include <fog_vertex>\nvP=(modelMatrix*vec4(transformed,1.)).xyz;vG=normalize(mat3(modelMatrix)*objectNormal);vU=uv;');
       let f=(q?'':'#define LQ\n')+`#define TAPS ${q>1?7:4}\n#define DROP ${drop.toFixed(1)}\n`+this.HEAD+s.fragmentShader;
@@ -96,7 +96,7 @@ const Neon={
     if(T.rain)this.rain(W);
     // أضواء حقيقية تتنقل بين أقرب المصادر إلى اللاعب بلا قفزات
     W.pool=[];const add=(n,src,I,D)=>{for(let i=0;i<Math.min(n,src.length);i++){const l=new THREE.PointLight(0xffffff,0,D,1.7);g.add(l);W.pool.push({l,src,I,cur:null,k:0})}};
-    if(nt){add(S.set.q?4:2,sg.filter(s=>s.on),S.set.q?1.15:.8,9);add(S.set.q?4:3,lp.map(p=>({p,c:lin(0xffbe78)})),2.1,14)}
+    const hi=S.set.q>1||S.set.q&&!I.touch;if(nt){add(hi?4:2,sg.filter(s=>s.on),hi?1.15:.95,9);add(hi?4:2,lp.map(p=>({p,c:lin(0xffbe78)})),2.1,14)}
   },
   halos(W){
     const L=[];for(const s of W.neons)if(s.on)L.push([s.p,s.c,s.w*1.05,.26]);for(const p of W.lamps||[])L.push([p,lin(0xffc27a),1.7,.5]);if(!L.length)return;
@@ -118,7 +118,8 @@ const Neon={
       vertexShader:`attribute vec2 q;uniform float tm;uniform sampler2D rt;uniform vec2 rb;varying float a;varying vec2 v;void main(){vec3 b=vec3(30.,16.,30.),w=vec3(-1.6,-15.-fract(position.x*7.)*4.,.7),o=position+w*tm;vec3 p=mod(o-cameraPosition+b*.5,b)-b*.5+cameraPosition;p.y+=2.;
         float d=distance(p,cameraPosition),h=texture2D(rt,p.xz/rb*.5+.5).g*16.;if(d<3.||p.y<h||p.y<0.){gl_Position=vec4(2.,2.,2.,1.);return;}
         vec3 u=normalize(w),s=normalize(cross(u,p-cameraPosition));p+=s*q.x*(.0022+d*.00042)-u*q.y*.27;v=q;a=smoothstep(3.,4.6,d)*(1.-smoothstep(11.,15.,d));gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
-      fragmentShader:'uniform vec3 c;varying float a;varying vec2 v;void main(){gl_FragColor=vec4(c,a*.34*(1.-v.y*.8)*(1.-v.x*v.x*.6));}'}));m.frustumCulled=false;m.layers.set(1);m.renderOrder=9;W.group.add(m)},
+      fragmentShader:'uniform vec3 c;varying float a;varying vec2 v;void main(){gl_FragColor=vec4(c,a*.34*(1.-v.y*.8)*(1.-v.x*v.x*.6));}'}));m.frustumCulled=false;m.layers.set(1);m.renderOrder=9;W.group.add(m);this.drops()},
+  drops(){const W=G.map,k=S.set.rain;if(W&&W.fall&&W.theme.rain){W.fall.visible=k>0;W.fall.geometry.setDrawRange(0,(k>1?2600:1000)*6)}},
   // ——— ظلال التلامس: مستوى واحد لكل جسم ———
   contact(){
     const n=64,g=new THREE.InstancedBufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([-1,0,-1,-1,0,1,1,0,1,1,0,-1],3));g.setIndex([0,1,2,0,2,3]);
@@ -151,7 +152,8 @@ const Neon={
     FX.part(tmp2.set(p.x,p.y+.04,p.z),big?12:5,0x9fb8c4,big?1.8:1,big?1:.6);FX.puff(tmp2.set(p.x,p.y+.12,p.z),.12,big?1.1:.6,.32,0x8fa6b4,false,.35)},
   // ——— الانعكاس المستوي: كاميرا معكوسة بنصف الدقة ———
   reflect(){
-    const U=this.U,r=G.r,R=Gfx.post&&Gfx.post.t.rf,c=G.cam;if(!R||Gfx.noRf||!U.wet.value||c.position.y<.05){U.rk.value=0;return}
+    const U=this.U,r=G.r,R=Gfx.post&&Gfx.post.t.rf,c=G.cam;if(!R||!Perf.ref()||!U.wet.value||c.position.y<.05){U.rk.value=0;this.rfW=null;return}
+    if(Perf.half()&&this.rfW===G.map&&this.rfR===R&&!(Gfx.fr&1)&&G.state==='play'&&c.position.distanceToSquared(this.rfP)<1)return;this.rfW=G.map;this.rfR=R;(this.rfP||(this.rfP=new THREE.Vector3())).copy(c.position);
     const v=this.vc||(this.vc=new THREE.PerspectiveCamera()),e=v.matrix.elements,m=c.matrixWorld.elements;c.updateMatrixWorld();v.matrixAutoUpdate=false;
     for(let k=0;k<4;k++){const s=k===0?-1:1;e[k*4]=m[k*4]*s;e[k*4+1]=-m[k*4+1]*s;e[k*4+2]=m[k*4+2]*s;e[k*4+3]=m[k*4+3]}
     v.matrixWorld.copy(v.matrix);v.matrixWorldNeedsUpdate=true;v.matrixWorldInverse.copy(v.matrixWorld).invert();v.near=c.near;v.far=c.far;v.fov=c.fov;v.aspect=c.aspect;

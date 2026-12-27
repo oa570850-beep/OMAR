@@ -286,7 +286,8 @@ Object.assign(Mach,{
     return vis&&d<9&&d>5?0:a.speed*(a.hp<a.max*.4?1.35:1)},
   // حلقة الصدمة: تصيب من يقف على الأرض حين تبلغه
   rings:[],
-  ring(p,R){if(!this.rg)this.rg=new THREE.RingGeometry(.86,1,48);const o=new THREE.Mesh(this.rg,new THREE.MeshBasicMaterial({color:lin(0xffb060),transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));o.rotation.x=-Math.PI/2;o.position.copy(p);G.scene.add(o);this.rings.push({o,p,R,r:1,hit:false})},
+  ringM:()=>new THREE.MeshBasicMaterial({color:lin(0xffb060),transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}),
+  ring(p,R){if(!this.rg)this.rg=new THREE.RingGeometry(.86,1,48);const o=new THREE.Mesh(this.rg,this.ringM());o.rotation.x=-Math.PI/2;o.position.copy(p);G.scene.add(o);this.rings.push({o,p,R,r:1,hit:false})},
   stepRings(dt){for(let i=this.rings.length-1;i>=0;i--){const g=this.rings[i],m=G.me,r0=g.r;g.r+=dt*9;g.o.scale.setScalar(g.r);g.o.material.opacity=.8*Math.max(0,1-g.r/g.R);if(m&&m.alive&&!g.hit&&G.state==='play'){const d=Math.hypot(m.pos.x-g.p.x,m.pos.z-g.p.z);if(d<=g.r&&d>=r0-.6&&d<g.R){g.hit=true;if(m.pos.y<g.p.y+.35){const b=G.actors.find(a=>a.boss);damage(m,(b?b.mdmg:25)*1.3,b&&b.alive?b:null,{w:'دهسة'})}}}if(g.r>=g.R||G.state==='lobby'){G.scene.remove(g.o);g.o.material.dispose();this.rings.splice(i,1)}}},
   // سقوط الزعيم: انفجارات متتابعة ثم إمداد
   bossDown(a,by){const p=a.pos.clone();for(let i=0;i<5;i++)later(.12+i*.28,()=>FX.boom(V3(p.x+rnd(-1.2,1.2),p.y+rnd(.4,2.2),p.z+rnd(-1.2,1.2))));G.boss=null;const m=G.me;if(m&&m.alive){m.score+=500;m.hp=m.max;for(const g of m.slots)if(g)g.res=g.st.res;m.nades=Math.max(m.nades,4);UI.medal('سقط الجبّار',500);UI.toast('سقط الجبّار: صحة كاملة وذخيرة وقنابل')}Pad.buzz(1,1,600)},
