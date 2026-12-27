@@ -155,7 +155,7 @@ button:disabled{opacity:.55;cursor:default}
     <button data-s="garage" data-ic="garage" aria-label="المرآب" title="المرآب"></button>
     <button data-s="tasks" data-ic="tasks" aria-label="المهمات" title="المهمات"><i id="dot" hidden></i></button>
     <button data-s="chal" data-ic="trophy" aria-label="التحديات" title="التحديات"></button>
-    <button data-s="gear" data-ic="gear" aria-label="الرسوم" title="الرسوم"></button>
+    <button data-s="gear" data-ic="gear" aria-label="الإعدادات: الصوت والرسوم" title="الإعدادات"></button>
     <button data-s="help" data-ic="help" aria-label="طريقة اللعب" title="طريقة اللعب"></button>
   </nav>
   <div class="duo"><fieldset><legend>الصعوبة</legend><div class="row" id="levels"></div></fieldset>
@@ -247,14 +247,14 @@ const IC={
  engine:'<path class="f" d="M14 15h16l5 6h5v16h-6l-4 4H17l-5-5v-5H8v-8h4v-6z"/><path d="M17 9h12M23 9v6"/>',tyre:'<circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="8"/><path d="M24 7v9M24 32v9M7 24h9M32 24h9"/>',flame:'<path class="f" d="M26 4c2 9 12 13 12 25a14 14 0 0 1-28 0c0-6 3-9 6-13 0 4 2 6 4 7 1-7 1-13 6-19z"/>',
  flag:'<path d="M11 43V6"/><path class="f" d="M11 8c9-5 15 5 27 0v19c-12 5-18-5-27 0z"/>',drift:'<g transform="rotate(28 30 15)"><rect class="f" x="23" y="4" width="14" height="22" rx="4"/></g><path d="M17 23c-1 8-5 9-3 18M27 29c-1 6-4 7-3 13"/>',up:'<path d="m11 25 13-13 13 13M11 38l13-13 13 13"/>',gauge:'<path d="M8 35a18 18 0 1 1 32 0"/><path d="m24 28 8-10"/><circle class="f" cx="24" cy="29" r="2.500"/>',
  shield:'<path d="M24 6 9 11v13c0 9 6 15 15 19 9-4 15-10 15-19V11z"/><path d="m17 24 5 5 9-10"/>',map:'<path d="M6 12l12-5 12 5 12-5v29l-12 5-12-5-12 5zM18 7v29M30 12v29"/>',target:'<circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="9"/><circle class="f" cx="24" cy="24" r="2.500"/>',clock:'<circle cx="24" cy="26" r="16"/><path d="M24 17v9l6 4M19 5h10"/>',swords:'<path d="M9 8l24 26M39 8 15 34M28 38l10-9M20 38l-10-9M34 34l6 6M14 34l-6 6"/>',
- next:'<path d="M30 9 15 24l15 15"/>',prev:'<path d="m18 9 15 15-15 15"/>',mount:'<path d="M5 39 18 15l8 13 5-8 12 19z"/>',skull:'<path d="M12 33c-9-13 0-26 12-26s21 13 12 26v6H12z"/><circle class="f" cx="18" cy="24" r="3"/><circle class="f" cx="30" cy="24" r="3"/><path d="M20 39v-5M28 39v-5"/>',bars:n=>[0,1,2].map(i=>`<rect class="${i<=n?'f':''}" x="${7+i*12}" y="${31-i*10}" width="9" height="${11+i*10}" rx="2"/>`).join(''),lapn:'<path d="M40 24a16 16 0 1 1-5-11.500"/><path class="f" d="M38 4v11H27z"/>'};
+ note:'<path d="M18 36V11l20-4v25"/><circle class="f" cx="13" cy="36" r="5"/><circle class="f" cx="33" cy="32" r="5"/>',horn:'<path class="f" d="M8 18v12h7l11 9V9L15 18z"/><path d="M32 18q5 6 0 12M37 12q9 12 0 24"/>',next:'<path d="M30 9 15 24l15 15"/>',prev:'<path d="m18 9 15 15-15 15"/>',mount:'<path d="M5 39 18 15l8 13 5-8 12 19z"/>',skull:'<path d="M12 33c-9-13 0-26 12-26s21 13 12 26v6H12z"/><circle class="f" cx="18" cy="24" r="3"/><circle class="f" cx="30" cy="24" r="3"/><path d="M20 39v-5M28 39v-5"/>',bars:n=>[0,1,2].map(i=>`<rect class="${i<=n?'f':''}" x="${7+i*12}" y="${31-i*10}" width="9" height="${11+i*10}" rx="2"/>`).join(''),lapn:'<path d="M40 24a16 16 0 1 1-5-11.500"/><path class="f" d="M38 4v11H27z"/>'};
 const ic=(n,a)=>`<svg class="ic" viewBox="0 0 48 48" aria-hidden="true">${a===undefined?IC[n]:IC[n](a)}</svg>`;
 document.querySelectorAll('[data-ic]').forEach(b=>b.insertAdjacentHTML('afterbegin',ic(b.dataset.ic)));
 
 /* ---------- التقدّم المحفوظ ---------- */
-let set={color:0,level:1,laps:3,mute:false,stage:12,map:0,coins:0,maps:[0],car:1,cars:[0,1],up:{e:0,g:0,n:0},stats:{},got:{},won:{},daily:'',best:{}};
+let set={color:0,level:1,laps:3,mute:false,music:.7,sfx:.9,stage:12,map:0,coins:0,maps:[0],car:1,cars:[0,1],up:{e:0,g:0,n:0},stats:{},got:{},won:{},daily:'',best:{}};
 const native=self.Native||null; // داخل تطبيق الهاتف فقط
-function load(txt){try{const o=JSON.parse(txt||'{}');if(typeof o.best==='number')o.best=o.best?{city:o.best}:{};for(const k in set)if(o[k]!==undefined&&typeof o[k]===typeof set[k])set[k]=Array.isArray(set[k])||typeof set[k]!=='object'?o[k]:{...set[k],...o[k]};
+function load(txt){try{const o=JSON.parse(txt||'{}');if(typeof o.best==='number')o.best=o.best?{city:o.best}:{};for(const k in set)if(o[k]!==undefined&&typeof o[k]===typeof set[k]&&o[k]!==null)set[k]=Array.isArray(set[k])||typeof set[k]!=='object'?o[k]:{...set[k],...o[k]};
   if(!set.maps.includes(set.map))set.map=0;if(!set.cars.includes(set.car)||!CARS[set.car])set.car=1;if(!COLORS[set.color])set.color=0}catch{}}
 try{load(localStorage.getItem('dune-rally'))}catch{}
 const save=()=>{const t=JSON.stringify(set);try{localStorage.setItem('dune-rally',t)}catch{}native?.Preferences?.set({key:'dune-rally',value:t}).catch(()=>{})};
@@ -283,14 +283,17 @@ async function pick(i){if(busy)return;busy=true;view=i;if(set.maps.includes(i)){
 let busy=false;
 async function race(c){if(busy)return;busy=true;closeSheet();try{await go(c?c.map:view)}finally{busy=false}game.start(c)}
 $('start').onclick=()=>{const m=MAPS[view];if(set.maps.includes(view))return race();if(set.coins<m.price)return;set.coins-=m.price;set.maps.push(view);set.map=view;save();drawMaps();chime()};
-const chime=()=>{game?.beep(880,.12);setTimeout(()=>game?.beep(1320,.2),90)};
+const chime=()=>Snd.play('buy');
 
 const SHEETS={
  tasks:['المهمات',box=>[...TASKS].sort((a,b)=>taskOf(b).ready-taskOf(a).ready||taskOf(a).all-taskOf(b).all).forEach(t=>{const o=taskOf(t),r=el('div','item',`${ic(t[1])}<div><b>${t[2]}</b><p><bdi>${Math.min(o.v,o.goal)} / ${o.goal}</bdi></p><div class="bar"><i style="width:${Math.min(100,o.v/o.goal*100)}%"></i></div></div>`),b=el('button','pay',o.all?ic('check'):`${o.ready?ic('gift'):ic('coin')}<span>${o.pay}</span>`);
    b.disabled=!o.ready;b.setAttribute('aria-label',o.all?`${t[2]}: اكتملت`:o.ready?`استلم ${o.pay} عملة`:`المكافأة ${o.pay} عملة`);b.onclick=()=>{set.coins+=o.pay;set.got[o.k]=o.tier+1;save();chime();openSheet('tasks')};r.append(b);box.append(r)})],
  chal:['التحديات',box=>{const d=dailyIx();CHAL.map((c,i)=>i).sort((a,b)=>(b===d)-(a===d)||a-b).forEach(i=>{const c=CHAL[i],day=i===d&&set.daily!==today(),r=el('div','item'+(i===d?' day':''),`${ic(c.ic)}<div><b>${c.name}</b>${i===d?'<em>تحدي اليوم</em>':''}<p>${c.text}</p><p class="meta">${MAPS[c.map].name}<span>${ic('coin')}${(set.won[i]?Math.round(c.reward/4):c.reward)+(day?150:0)}</span>${set.won[i]?ic('check'):''}</p></div>`),b=el('button','pay',ic('play'));
    b.setAttribute('aria-label',`ابدأ تحدي ${c.name}`);b.onclick=()=>race(c);r.append(b);box.append(r)})}],
- gear:['الرسوم',box=>{box.append(el('label','range','<b>مرحلة الرسوم</b><span id="stagename"></span><input type="range" id="stage" min="1" max="12" step="1">'),el('p','','أنزل المؤشر إذا كانت الحركة بطيئة على جهازك.'));$('stage').oninput=e=>{game?.setStage(+e.target.value);save()};game?.setStage(set.stage)}],
+ gear:['الإعدادات',box=>{const vol=(k,i,n)=>{const l=el('label','range',`<b>${ic(i)} ${n}</b><span></span><input type="range" min="0" max="100" step="5">`),v=l.querySelector('input'),show=()=>l.children[1].textContent=set.mute||!set[k]?'صامت':`${Math.round(set[k]*100)}%`;v.value=set.mute?0:set[k]*100;show();
+   v.oninput=()=>{if(set.mute){set.mute=false;game?.muted()}set[k]=v.value/100;save();[...box.querySelectorAll('.vol')].forEach(q=>q.sync());if(k==='sfx')Snd.play('coin',{k:2})};l.classList.add('vol');l.sync=show;box.append(l)};
+  vol('music','note','الموسيقى');vol('sfx','horn','المؤثرات والمحرّك');
+  box.append(el('label','range',`<b>${ic('gear')} مرحلة الرسوم</b><span id="stagename"></span><input type="range" id="stage" min="1" max="12" step="1">`),el('p','','أنزل مرحلة الرسوم إذا كانت الحركة بطيئة على جهازك.'));$('stage').oninput=e=>{game?.setStage(+e.target.value);save()};game?.setStage(set.stage)}],
  help:['طريقة اللعب',box=>box.append(el('dl','keys','<dt>الأسهم أو WASD</dt><dd>القيادة والفرملة</dd><dt>المسافة</dt><dd>انجراف، ويملأ النيترو</dd><dt>Shift</dt><dd>نيترو</dd><dt>R</dt><dd>العودة إلى وسط الطريق</dd><dt>P أو Esc</dt><dd>إيقاف مؤقت</dd>'),el('div','legend',[['left','يسار'],['right','يمين'],['brake','فرامل'],['drift','انجراف'],['nitro','نيترو']].map(([k,t])=>`<span>${document.querySelector(`#touch [data-k=${k}]`).innerHTML}${t}</span>`).join('')),el('p','','على الهاتف تتسارع السيارة وحدها. اجمع العملات من الطريق لفتح الخرائط وتطوير السيارة.')) ]};
 // المرآب: صالة عرض، والسيارة الحقيقية تظهر بجانب اللوحة
 const STATS=[['gauge','السرعة',.9,1.12],['up','التسارع',.95,1.24],['tyre','التماسك',.9,1.2],['mount','الأرض الوعرة',0,1]];
@@ -301,7 +304,7 @@ function drawGarage(){const c=CARS[shown],own=set.cars.includes(shown),b=$('take
   $('need').textContent=own?(shown===set.car?'سيارتك الحالية':'في مرآبك. اضغط لاختيارها'):set.coins<c.price?`تحتاج إلى ${c.price-set.coins} عملة أخرى`:'';
   $('ups').replaceChildren(...UPS.map(([k,i,name,text])=>{const n=set.up[k],r=el('div','item',`${ic(i)}<div><b>${name}</b><p>${text}</p><div class="pips">${[0,1,2].map(q=>`<i class="${q<n?'on':''}"></i>`).join('')}</div></div>`),b=el('button','pay',n>2?ic('check'):`${ic('coin')}<span>${UPCOST[n]}</span>`);
     b.disabled=n>2||set.coins<UPCOST[n];b.setAttribute('aria-label',n>2?`${name}: أعلى مستوى`:`طوّر ${name} مقابل ${UPCOST[n]} عملة`);b.onclick=()=>{set.coins-=UPCOST[n];set.up[k]++;save();chime();drawGarage()};r.append(b);return r}));wallet()}
-function turn(d){shown=(shown+d+CARS.length)%CARS.length;game?.paint();drawGarage()}
+function turn(d){shown=(shown+d+CARS.length)%CARS.length;game?.paint();drawGarage();Snd.play('rev',{id:CARS[shown].ex})}
 function openGarage(){if(!game)return;$('menu').hidden=true;$('garage').hidden=false;$('garage').scrollTop=0;drawGarage();$('nextcar').focus()}
 function closeGarage(){if(shown!==set.car){shown=set.car;game?.paint()}$('garage').hidden=true;$('menu').hidden=false;drawMaps()}
 $('nextcar').onclick=()=>turn(1);$('prevcar').onclick=()=>turn(-1);$('leave').onclick=closeGarage;
@@ -321,7 +324,114 @@ function choices(id,items,key,draw,after){
     return b}));
 }
 
-let gl=null,au=null,pmremShared=null;
+/* ---------- الصوت: كل شيء يُولَّد هنا، بلا ملفات ---------- */
+// محرّك كل سيارة: عدد الأسطوانات، دورات الخمول والحدّ الأعلى، رنين العادم، الخشونة، تفاوت الاشتعال
+const V8=[0,.1,.25,.4,.5,.625,.75,.9],MOTOR={
+ chrome:{n:4,lo:900,hi:6600,res:[150,430,900],rough:.25,gain:.8},wing:{n:6,lo:950,hi:7900,res:[130,390,1050],rough:.3},sedan:{n:6,lo:750,hi:6600,res:[110,300,700],rough:.12,gain:.8},classic:{n:4,off:[0,.22,.5,.76],lo:800,hi:5200,res:[120,520,1300],rough:.5},
+ muscle:{n:8,off:V8,lo:650,hi:6100,res:[72,165,410],rough:.42,gain:1.15,pop:1},pickup:{n:6,lo:700,hi:4600,res:[85,240,1500],rough:.6},offroad:{n:6,off:[0,.15,.33,.5,.68,.83],lo:680,hi:4700,res:[80,210,1300],rough:.6},rally:{n:4,off:[0,.24,.5,.77],lo:1100,hi:7400,res:[125,480,1250],rough:.5,turbo:1,pop:1},
+ open:{n:6,lo:850,hi:7200,res:[120,360,850],rough:.2},ev:{n:0,lo:500,hi:9000,res:[],rough:0,gain:1.05},hyper:{n:12,lo:1000,hi:8800,res:[140,520,1500],rough:.28,pop:1},formula:{n:6,lo:3200,hi:12500,res:[210,760,1900],rough:.35,turbo:1,gain:.85}};
+// موسيقى كل خريطة: السرعة، القرار، سلّم المقام بأنصاف الأبعاد (تُسمع أرباعها)، الإيقاع، ولحنان من ثماني خطوات للمازورة
+const _=null,TUNES={
+ menu:{bpm:84,root:50,scale:[0,2,3,5,7,8,10],beat:'D---T---D-T-T---',soft:1,a:[[0,_,2,_,4,_,3,2],[1,_,2,1,0,_,_,_],[4,_,5,4,3,_,2,_],[3,2,1,_,0,_,_,_]],b:[[7,_,6,5,4,_,_,_],[5,_,4,3,2,_,_,_],[3,_,4,3,2,_,1,_],[2,1,0,_,0,_,_,_]],bass:[0,3,4,0]},
+ city:{bpm:116,root:50,scale:[0,1,4,5,7,8,10],beat:'D-T---T-D---T-tt',a:[[0,_,1,2,_,1,0,_],[2,_,3,2,1,_,0,_],[4,_,3,2,_,3,2,1],[2,1,0,_,0,_,_,_]],b:[[4,4,_,5,4,_,3,_],[5,_,4,3,2,_,3,_],[4,_,3,2,1,2,3,2],[1,_,0,_,0,_,_,_]],bass:[0,0,3,0]},
+ corniche:{bpm:104,root:52,scale:[0,2,3,5,7,8,10],beat:'D--T--T-D--T--T-',a:[[4,_,_,3,_,_,2,_],[3,_,2,_,1,_,_,_],[2,_,_,1,_,_,0,_],[1,_,2,_,0,_,_,_]],b:[[7,_,_,6,_,_,5,_],[6,_,5,_,4,_,_,_],[5,_,_,4,_,_,3,_],[2,_,1,_,0,_,_,_]],bass:[0,5,3,4]},
+ desert:{bpm:110,root:50,scale:[0,1.5,3,5,7,8,10],beat:'D-T--D-DT---T-t-',a:[[0,1,2,_,1,_,0,_],[1,_,2,3,_,2,1,_],[3,_,2,1,_,2,1,0],[1,_,0,_,0,_,_,_]],b:[[3,_,4,3,_,2,3,_],[4,_,5,4,3,_,2,_],[3,4,3,2,1,_,2,_],[1,_,0,_,0,_,_,_]],bass:[0,0,3,0]},
+ snow:{bpm:122,root:47,scale:[0,1,3,5,7,8,10],beat:'D--T-T--D--TT-t-',a:[[0,_,4,_,3,_,2,_],[3,_,2,1,0,_,_,_],[4,_,7,_,6,_,5,_],[4,_,3,_,4,_,_,_]],b:[[7,_,6,7,_,6,5,_],[6,_,5,4,_,3,4,_],[5,_,4,3,_,2,1,_],[2,1,0,_,0,_,_,_]],bass:[0,5,6,0]}};
+const AIR={city:['highpass',1500,.05,.7],corniche:['lowpass',420,.17,.09],desert:['bandpass',380,.13,.13],snow:['bandpass',620,.14,.17]}; // مرشّح، تردد، شدّة، سرعة التموّج
+const Snd=(()=>{
+  let c=null,m=null,plucks={},eng=null,riv=[],air=null,airId='',tune=null,step=0,bar=0,next=0,timer=0,gear=1,rev=0,wasGas=false,wasBoost=false,dead=false,last={};
+  const N=(k,v)=>k.setTargetAtTime(v,c.currentTime,.05);
+  const gain=(v,to)=>{const g=c.createGain();g.gain.value=v;if(to)g.connect(to);return g};
+  const filt=(type,f,q,to)=>{const b=c.createBiquadFilter();b.type=type;b.frequency.value=f;b.Q.value=q;b.connect(to);return b};
+  const buf=(len,fn)=>{const b=c.createBuffer(1,Math.max(1,Math.round(len*c.sampleRate)),c.sampleRate);fn(b.getChannelData(0),c.sampleRate);return b};
+  const loopOf=(b,to,rate=1)=>{const s=c.createBufferSource();s.buffer=b;s.loop=true;s.playbackRate.value=rate;s.connect(to);s.start(0,Math.random()*b.duration);return s};
+  // دورات احتراق كاملة تُكتب حلقيًا فلا يُسمع موضع الإعادة
+  function motorBuf(k,rpm){const C=k.n?16:1;return buf(k.n?C*120/rpm:.4,(d,sr)=>{const L=d.length;
+    if(!k.n){for(let i=0;i<L;i++){const p=i/L*6.28318;d[i]=.4*Math.sin(p*24)+.2*Math.sin(p*61)+.13*Math.sin(p*97+Math.sin(p*3))+.1*Math.sin(p*145)}return}
+    const T=L/C,tau=k.res.map((f,i)=>sr*[.016,.008,.0035][i]),len=Math.floor(sr*.05);
+    // ست نبضات متقاربة تُحسب مرة ثم تُوزَّع، بدل حساب كل احتراق
+    const pulses=Array.from({length:6},()=>{const o=new Float32Array(len),jit=1+(Math.random()-.5)*k.rough*.06;for(let i=0;i<len;i++){let v=0;for(let r=0;r<k.res.length;r++)v+=[k.res[0]<100?.6:.85,.85,.6][r]*Math.exp(-i/tau[r])*Math.sin(6.28318*k.res[r]*jit*i/sr);o[i]=v+(Math.random()*2-1)*Math.exp(-i/(sr*.0028))*k.rough*.5}return o});
+    for(let q=0;q<C;q++)for(let j=0;j<k.n;j++){const at=Math.floor((q+(k.off?k.off[j]:j/k.n))*T),amp=1+(((j*7+3)%5)/5-.4)*k.rough*.5+(Math.random()-.5)*k.rough*.25,o=pulses[Math.floor(Math.random()*6)];for(let i=0;i<len;i++)d[(at+i)%L]+=o[i]*amp}
+    let pk=0,dc=0;for(let i=0;i<L;i++)dc+=d[i]/L;for(let i=0;i<L;i++){d[i]-=dc;pk=Math.max(pk,Math.abs(d[i]))}for(let i=0;i<L;i++)d[i]=Math.tanh(d[i]/pk*2.8)*.75})}
+  const motors={},motor=id=>motors[id]??=(k=>({k,lo:k.n?k.lo*1.8:2500,hi:k.hi*.8}))(MOTOR[id]);
+  const bufs=id=>{const q=motor(id);q.a??=motorBuf(q.k,q.lo);q.b??=motorBuf(q.k,q.hi);return q};
+  function setEngine(id){if(!c||eng?.id===id)return;const q=bufs(id);if(eng){const o=eng;N(o.g.gain,0);setTimeout(()=>{o.sa.stop();o.sb.stop();o.g.disconnect()},400)}
+    const g=gain(0,m.sfx),sh=filt('peaking',750,.6,g),lp=filt('lowpass',900,.7,sh),ga=gain(1,lp),gb=gain(0,lp);sh.gain.value=7;eng={id,q,g,lp,ga,gb,sa:loopOf(q.a,ga),sb:loopOf(q.b,gb)}}
+  const spin=(e,rpm)=>{const q=e.q,x=clamp((rpm-q.lo)/(q.hi-q.lo),0,1);N(e.sa.playbackRate,rpm/q.lo);N(e.sb.playbackRate,rpm/q.hi);N(e.ga.gain,Math.cos(x*1.5708));N(e.gb.gain,Math.sin(x*1.5708))};
+  function hiss(o){const{t=c.currentTime,d=.3,f=1000,f2=f,q=1,type='bandpass',v=.3,a=.004,to=m.sfx}=o,s=c.createBufferSource(),g=gain(0,to),b=filt(type,f,q,g);s.buffer=m.noise;s.loop=true;s.connect(b);b.frequency.setValueAtTime(f,t);b.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0005,t+d);s.start(t,Math.random()*1.5);s.stop(t+d+.02)}
+  function tone(o){const{t=c.currentTime,d=.3,f=440,f2=f,v=.25,type='sine',a=.004,to=m.sfx}=o,s=c.createOscillator(),g=gain(0,to);s.type=type;s.frequency.setValueAtTime(f,t);s.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0005,t+d);s.connect(g);s.start(t);s.stop(t+d+.02)}
+  const bell=(f,t,v=.2,d=.5)=>{tone({f,t,d,v});tone({f:f*2.76,t,d:d*.45,v:v*.35});tone({f:f*5.4,t,d:d*.2,v:v*.16})};
+  const FX={
+    click:()=>tone({f:900,f2:560,d:.07,v:.3,type:'triangle'}),deny:()=>tone({f:190,f2:140,d:.2,v:.34,type:'triangle'}),
+    coin:(t,{k=0})=>{const f=1050*2**([0,2,4,7,9][k%5]/12);bell(f,t,.13,.22);bell(f*1.5,t+.055,.15,.36)},
+    buy:t=>{hiss({t,d:.05,f:5200,q:2,v:.22});[0,4,7,12].forEach((n,i)=>bell(660*2**(n/12),t+.05+i*.07,.15,.5))},
+    count:t=>{tone({t,f:440,d:.24,v:.3,type:'triangle'});tone({t,f:880,d:.12,v:.1})},go:t=>{tone({t,f:880,d:.65,v:.3,type:'triangle'});tone({t,f:1320,d:.5,v:.13})},
+    lap:t=>[0,7,12].forEach((n,i)=>bell(587*2**(n/12),t+i*.09,.18,.5)),last:t=>[0,0,7,12,7,12].forEach((n,i)=>bell(587*2**(n/12),t+i*.1,.17,.45)),
+    hit:(t,{v=1})=>{tone({t,f:120,f2:42,d:.24,v:.6*v});hiss({t,f:900,f2:280,d:.2,q:.8,v:.5*v});tone({t,f:317,f2:300,d:.16,v:.09*v,type:'square'})},
+    bump:(t,{v=1})=>{tone({t,f:170,f2:70,d:.13,v:.42*v});hiss({t,f:1900,f2:700,d:.1,q:1,v:.26*v});tone({t,f:523,d:.1,v:.05*v,type:'square'})},
+    nitro:t=>{hiss({t,f:350,f2:3800,d:.55,q:.7,v:.5,a:.05});tone({t,f:62,f2:36,d:.5,v:.55})},
+    pop:(t,{v=1})=>{const n=1+Math.floor(Math.random()*3);for(let i=0;i<n;i++){const u=t+i*(.05+Math.random()*.05);hiss({t:u,f:1300,f2:320,d:.07,q:.9,v:.4*v});tone({t:u,f:155,f2:60,d:.07,v:.38*v})}},
+    shift:t=>{hiss({t,f:720,f2:240,d:.09,q:.8,v:.6});tone({t,f:210,f2:120,d:.06,v:.16})},blow:t=>hiss({t,f:3400,f2:1300,d:.3,q:1.3,v:.55,a:.015}),
+    whoosh:(t,{pan=0})=>{const p=c.createStereoPanner();p.pan.value=pan;p.connect(m.sfx);hiss({t,f:480,f2:1500,d:.42,q:.8,v:.85,a:.14,to:p});setTimeout(()=>p.disconnect(),900)},
+    out:t=>[7,3,0].forEach((n,i)=>tone({t:t+i*.13,f:330*2**(n/12),d:.2,v:.2,type:'triangle'})),reset:t=>hiss({t,f:2400,f2:380,d:.35,q:.8,v:.7}),
+    win:t=>{[0,4,7,12,7,12,16].forEach((n,i)=>{const u=t+[0,.13,.26,.39,.62,.75,.88][i];tone({t:u,f:392*2**(n/12),d:i===6?1:.24,v:.18,type:'sawtooth',to:m.brass});tone({t:u,f:196*2**(n/12),d:i===6?1:.24,v:.13,type:'triangle'})});
+      for(let i=0;i<5;i++)hiss({t:t+.3+i*.27,f:900+i*130,f2:1500,d:1.6,q:.8,v:.12,a:.4});for(let i=0;i<46;i++)hiss({t:t+.4+Math.random()*2.3,f:1700+Math.random()*1300,d:.03,q:2,v:.13})}, // نفير وهتاف وتصفيق
+    done:t=>[0,4,7].forEach((n,i)=>bell(523*2**(n/12),t+i*.12,.17,.6)),lose:t=>[5,3,0].forEach((n,i)=>tone({t:t+i*.2,f:294*2**(n/12),d:.4,v:.2,type:'triangle'})),
+    rev:(t,{id})=>{const q=bufs(id),s=c.createBufferSource(),g=gain(0,m.sfx),f=filt('lowpass',2200,.7,g);s.buffer=q.b;s.loop=true;s.connect(f);const r=s.playbackRate,a=q.k.lo/q.hi*1.15,z=q.k.hi*.72/q.hi;r.setValueAtTime(a,t);r.setTargetAtTime(z,t+.08,.1);r.setTargetAtTime(a,t+.48,.2);g.gain.setTargetAtTime(.36*(q.k.gain||1),t,.03);g.gain.setTargetAtTime(0,t+.75,.14);s.start(t);s.stop(t+1.7)}};
+  function play(n,o={}){if(!c||set.mute||c.state!=='running')return;const now=c.currentTime,gap={hit:.12,bump:.15,pop:.12,whoosh:.35,click:.04}[n]||0;if(gap&&now-(last[n]||-9)<gap)return;last[n]=now;FX[n](now+.005,o)}
+  // عود: وتر منقور يُحسب مرة لكل بضع نغمات ثم تُضبط سرعته
+  const pluck=k=>plucks[k]??=buf(1.7,(d,sr)=>{const f=440*2**((k-69)/12),n=Math.ceil(sr/f+.48),r=new Float32Array(n);let p=0;for(let i=0;i<n;i++)r[i]=Math.random()*2-1;for(let q=0;q<2;q++)for(let i=0;i<n;i++)r[i]=(r[i]+r[(i+1)%n])*.5;
+    for(let i=0;i<d.length;i++){const j=i%n,v=r[j];r[j]=(v*.52+r[(j+1)%n]*.48)*.9965;p=p*.6+v*.4;d[i]=(v*.6+p*.6)*Math.min(1,(d.length-i)/(sr*.2))}});
+  function oud(k,t,v,to=m.mel){const b=Math.round(k/3)*3,s=c.createBufferSource(),g=gain(v,to);s.buffer=pluck(b);const f=440*2**((b-69)/12),sr=c.sampleRate;s.playbackRate.value=2**((k-b)/12)*f*(Math.ceil(sr/f+.48)-.48)/sr;s.connect(g);s.start(t)}
+  const drum=(h,t,v)=>{if(h==='D'){tone({t,f:128,f2:58,d:.3,v:.62*v,to:m.drum});hiss({t,f:420,f2:200,d:.05,v:.2*v,to:m.drum})}else{const s=h==='T'?1:.45;hiss({t,f:2700,f2:2100,d:.075,q:1.8,v:.5*v*s,to:m.drum});tone({t,f:430,f2:360,d:.07,v:.17*v*s,to:m.drum})}};
+  function pad(k,t,d,v){for(const x of[-.06,.05]){const o=c.createOscillator(),g=gain(0,m.pad);o.type='sawtooth';o.frequency.value=440*2**((k+x-69)/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.35);g.gain.linearRampToValueAtTime(0,t+d*1.15);o.connect(g);o.start(t);o.stop(t+d*1.2)}}
+  function sched(){if(!c||!tune||c.state!=='running')return;if(next<c.currentTime-.3)next=c.currentTime+.06; // بعد توقّف طويل لا تتراكم النغمات
+    while(next<c.currentTime+.2){const q=TUNES[tune],hot=last.hot&&!q.soft,sx=60/(q.bpm*(hot?1.07:1))/4,sect=Math.floor(bar/4)%6,ln=q.soft?(sect%3===1?q.b:sect%3===2?null:q.a):[null,q.a,q.a,q.b,null,q.b][sect],deg=n=>q.root+12*Math.floor(n/7)+q.scale[((n%7)+7)%7],v=.92+Math.random()*.16;
+      const h=q.beat[step];if(h!=='-')drum(h,next+Math.random()*.004,(q.soft?.42:1)*v);if(!q.soft&&step%2===0&&(hot||sect>1))hiss({t:next,f:7200,d:.03,q:1.2,v:(step%4===2?.11:.05)*v,to:m.drum});if(hot&&step%4===0)tone({t:next,f:92,f2:44,d:.14,v:.4,to:m.drum});
+      if(ln&&step%2===0){const n=ln[bar%4][step/2];if(n!==null){oud(deg(n)+12,next,(q.soft?.34:.4)*v);if(!q.soft&&sect>=2)oud(deg(n),next+.006,.2*v);if(Math.random()<.16)oud(deg(n+1)+12,next+sx*.5,.13)}}
+      const b=q.bass[bar%4];if(step%16===0||(!q.soft&&(step===6||step===8||step===14)))tone({t:next,f:440*2**((deg(b)-12-69)/12),d:q.soft?1.1:.24,v:q.soft?.2:.27,type:'triangle',to:m.mel});
+      if(step===0&&(q.soft||sect%2===1||sect===4)){pad(deg(b)+12,next,sx*16,.028);pad(deg(b+4)+12,next,sx*16,.022);if(q.soft)pad(deg(b+2)+12,next,sx*16,.018)}
+      next+=sx;if(++step>15){step=0;bar++}}}
+  function song(id){if(tune===id)return;tune=id;step=bar=0;last.hot=false;if(c){next=c.currentTime+.25;m.song.gain.cancelScheduledValues(c.currentTime);m.song.gain.setValueAtTime(0,c.currentTime);m.song.gain.linearRampToValueAtTime(1,c.currentTime+.9)}}
+  function setAir(id){if(!c||airId===id)return;airId=id;if(air){const o=air;N(o.g.gain,0);setTimeout(()=>{o.s.stop();o.l.stop();o.g.disconnect()},500)}
+    const[type,f,v,w]=AIR[id],g=gain(v*.6,m.air),b=filt(type,f,.6,g),l=c.createOscillator(),lg=gain(v*.38,g.gain);l.frequency.value=w;l.connect(lg);l.start();const lf=gain(type==='highpass'?0:f*.35,b.frequency);l.connect(lf);air={g,l,s:loopOf(m.noise,b)}}
+  function wake(){
+    if(dead)return;if(c){if(!document.hidden&&c.state!=='running')c.resume();return}
+    try{c=new(window.AudioContext||webkitAudioContext)({latencyHint:'interactive'})}catch{dead=true;return}
+    const lim=c.createDynamicsCompressor();lim.threshold.value=-10;lim.ratio.value=8;lim.attack.value=.003;lim.release.value=.18;const soft=c.createWaveShaper(),cv=new Float32Array(2049);for(let i=0;i<2049;i++){const x=(i-1024)/1024,y=Math.abs(x);cv[i]=Math.sign(x)*(y<.6?y:.6+.36*Math.tanh((y-.6)/.36))}soft.curve=cv;soft.connect(c.destination);lim.connect(gain(.8,soft)); // حدّ ناعم قبل السماعة
+    m={lim,main:gain(set.mute?0:1,lim)};m.sfx=gain(set.sfx,m.main);m.music=gain(set.music*1.3,m.main);m.duck=filt('lowpass',18000,.3,m.music);m.song=gain(1,m.duck);m.air=gain(1,m.sfx);
+    m.noise=buf(2.6,d=>{for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1});
+    // صدى قصير يعطي العود والطبلة مكانًا
+    const rv=c.createConvolver();rv.buffer=(()=>{const b=c.createBuffer(2,c.sampleRate*1.5,c.sampleRate);for(let h=0;h<2;h++){const d=b.getChannelData(h);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3.2}return b})();const wet=gain(.2,m.song);rv.connect(wet);
+    m.mel=gain(1,m.song);m.mel.connect(rv);m.drum=gain(.72,m.song);const ds=gain(.3,rv);m.drum.connect(ds);m.pad=filt('lowpass',900,.4,m.song);m.brass=filt('lowpass',2400,.6,m.sfx);
+    const hum=(type,f,q)=>{const g=gain(0,m.sfx),b=filt(type,f,q,g);loopOf(m.noise,b);return{g,b}};m.skid=hum('bandpass',1050,5);m.skid2=hum('bandpass',1900,7);m.wind=hum('bandpass',520,.4);m.road=hum('lowpass',240,.5);m.wet=hum('highpass',2600,.4);m.dirt=hum('bandpass',760,.6);m.jet=hum('bandpass',850,.6);m.scrape=hum('bandpass',2300,2.5);
+    timer=setInterval(sched,40);if(tune){const t=tune;tune=null;song(t)}}
+  // كل إطار: s يحمل حالة السيارة والعالم
+  function frame(s){
+    if(!c||c.state!=='running')return;const live=s.mode==='race',me=s.me,drive=live&&!me.done;song(s.mode==='menu'?'menu':s.map);setAir(s.map);setEngine(CARS[me.id].ex);if(s.count){const w=s.rivals.find(r=>!motor(CARS[r.car.id].ex).b);if(w)bufs(CARS[w.car.id].ex)} // يُجهَّز محرك منافس واحد كل إطار أثناء العدّ
+    last.hot=s.hot&&live;
+    N(m.main.gain,set.mute?0:1);N(m.sfx.gain,set.sfx);N(m.music.gain,set.music*(live?1.15:1.3));N(m.duck.frequency,s.mode==='pause'?500:18000);N(m.air.gain,s.mode==='pause'?.25:live?.8:1);
+    const k=eng.q.k,G=[0,14,27,41,56,71,94],v=Math.abs(me.v),was=gear;let goal;
+    if(s.count)goal=s.gas?.62:0,gear=1;else if(!k.n)goal=clamp(v/92,0,1);else{while(gear<6&&v>G[gear])gear++;while(gear>1&&v<G[gear-1]*.84)gear--;goal=clamp(v/G[gear],.05,1.02);if(gear===1)goal=Math.max(goal,me.power?.3:0)}
+    rev+=(goal-rev)*(1-Math.exp(-s.dt*(s.count?7:16)));const rpm=k.lo+rev*(k.hi-k.lo),gas=drive&&(me.power||me.boost)||s.count&&s.gas;
+    if(drive&&!s.count){if(gear>was&&k.n){play('shift');if(k.pop&&rev>.6)play('pop',{v:.55})}if(wasGas&&!gas&&rev>.55){if(k.turbo)play('blow');if(k.pop)play('pop',{v:.7})}if(me.boost&&!wasBoost)play('nitro')}wasGas=gas;wasBoost=me.boost;
+    spin(eng,rpm*(1+(gas?0:-.01)));N(eng.lp.frequency,(k.n?450:1200)+rev*(gas?4200:1500)+(gas?900:0));N(eng.g.gain,live?(k.gain||1)*(me.done?.06:gas?.23:.13)*(.7+rev*.45):0);
+    const slip=drive?clamp((Math.abs(me.side)-2.6)/11,0,1):0,ice=s.map==='snow'?.25:1,off=drive&&s.off?clamp(v/30,0,1):0,q=live?clamp(v/75,0,1.2):0;
+    N(m.skid.g.gain,slip*.42*ice*(1-off));N(m.skid2.g.gain,slip*slip*.2*ice*(1-off));N(m.skid.b.frequency,880+slip*330+Math.sin(c.currentTime*31)*45);N(m.skid2.b.frequency,1750+slip*420);
+    N(m.dirt.g.gain,off*.34+(s.map==='snow'?q*.09+slip*.24:0));N(m.wind.g.gain,q*q*.13);N(m.wind.b.frequency,380+q*620);N(m.road.g.gain,q*.3);N(m.wet.g.gain,s.wet?q*.045:0);N(m.jet.g.gain,live&&me.boost?.24:0);N(m.scrape.g.gain,drive&&s.wall?clamp(v/40,0,1)*.2:0);
+    // أقرب منافسَين: مسافة واتجاه وتغيّر النبرة عند المرور
+    const near=live?s.rivals.sort((a,b)=>a.d-b.d).slice(0,2):[];
+    for(let i=0;i<2;i++){const r=near.find(r=>riv[i]?.car===r.car)||near.find(r=>!riv.some(q=>q?.car===r.car));let e=riv[i];if(e&&(!r||e.car!==r.car)&&!e.off){e.off=true;N(e.g.gain,0);const o=e;setTimeout(()=>{o.sa.stop();o.sb.stop();o.p.disconnect()},400);e=riv[i]=null}
+      if(!r)continue;if(!e){const q=bufs(CARS[r.car.id].ex),p=c.createStereoPanner(),g=gain(0,p),lp=filt('lowpass',1500,.5,g),ga=gain(1,lp),gb=gain(0,lp);p.connect(m.sfx);e=riv[i]={car:r.car,q,p,g,lp,ga,gb,sa:loopOf(q.a,ga),sb:loopOf(q.b,gb),side:Math.sign(r.fwd)}}
+      const w=r.car.v,n=G.findIndex((x,j)=>j&&w<=x),z=clamp(w/G[n<0?6:n],.1,1),K=e.q.k;spin(e,(K.lo+z*(K.hi-K.lo))*clamp(1+(v-w)*Math.sign(r.fwd)/340,.8,1.25));
+      N(e.p.pan,clamp(r.side/9,-.85,.85));N(e.g.gain,.26*(K.gain||1)/(1+(r.d/7)**2));N(e.lp.frequency,clamp(4200-r.d*70,500,4200));
+      const sd=Math.sign(r.fwd);if(sd&&sd!==e.side){e.side=sd;if(r.d<9&&Math.abs(v-w)>5)play('whoosh',{pan:clamp(r.side/4,-.8,.8)})}}}
+  addEventListener('pointerdown',wake,true);addEventListener('keydown',wake,true);addEventListener('touchend',wake,true);
+  document.addEventListener('visibilitychange',()=>{if(!c)return;document.hidden?c.suspend():c.resume()});
+  document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(b&&!b.closest('#touch'))play('click')},true);
+  return{wake,play,frame,get ctx(){return c},get bus(){return m}}})();
+
+let gl=null,pmremShared=null;
 function boot(map){
 seed=map.seed;const ctrl=new AbortController(),signal=ctrl.signal;let alive=true;
 /* ---------- المراحل: كل بند من بنود الرسوم يبدأ أثره عند رقمه ---------- */
@@ -855,7 +965,7 @@ const coinMesh=new THREE.InstancedMesh(merge([[new THREE.CylinderGeometry(.55,.5
 coinMesh.frustumCulled=false;scene.add(coinMesh);const coinM=new THREE.Matrix4(),coinQ=new THREE.Quaternion(),coinS=new V3(),coinP=new V3(),UP=new V3(0,1,0);
 function coins(now){coinQ.setFromAxisAngle(UP,calm?0:now*.003);COINS.forEach((c,i)=>{coinM.compose(coinP.set(c.x,.95,c.z),coinQ,coinS.setScalar(c.off?0:1));coinMesh.setMatrixAt(i,coinM)});coinMesh.instanceMatrix.needsUpdate=true}
 function collect(){for(const c of COINS){const g=(((c.s-me.s)%LEN)+LEN*1.5)%LEN-LEN/2;
-  if(c.off){if(Math.abs(g)>LEN*.4)c.off=0}else if(Math.abs(g)<2.6&&Math.abs(c.lat-me.lat)<1.75){c.off=1;run.pick++;beep(1180+run.pick%5*110,.09)}}}
+  if(c.off){if(Math.abs(g)>LEN*.4)c.off=0}else if(Math.abs(g)<2.6&&Math.abs(c.lat-me.lat)<1.75){c.off=1;run.pick++;Snd.play('coin',{k:run.pick})}}}
 
 /* ---------- المتسابقون ---------- */
 const NAMES=['سالم','نورة','خالد','ليلى','ماجد'], AIC=['#e2b45c','#3f8f97','#ece8de','#c9764e','#6f8f6a'], SKILL=[1.02,1,.98,.965,.95];
@@ -885,33 +995,17 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{const k=CODE[e.code];if(k)keys[k]=false},{signal});
 const release=()=>{for(const k in keys)keys[k]=false;document.querySelectorAll('#touch .on').forEach(b=>b.classList.remove('on'))};
 addEventListener('blur',()=>{release();if(mode==='race')pause()},{signal});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mode==='race')pause();au?.ctx.suspend()}},{signal});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mode==='race')pause()}},{signal});
 addEventListener('contextmenu',e=>e.preventDefault(),{signal});
 document.querySelectorAll('#touch button').forEach(b=>{const k=b.dataset.k,on=v=>e=>{e.preventDefault();keys[k]=v;b.classList.toggle('on',v)};
   b.addEventListener('pointerdown',e=>{on(true)(e);try{b.setPointerCapture(e.pointerId)}catch{}},{signal});for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,on(false),{signal})});
-function rescue(){const p=spot(me.s,0);Object.assign(me,{x:p.x,z:p.z,h:Math.atan2(p.tx,p.tz),vx:0,vz:0,v:0,lat:0})}
+function rescue(){Snd.play('reset');const p=spot(me.s,0);Object.assign(me,{x:p.x,z:p.z,h:Math.atan2(p.tx,p.tz),vx:0,vz:0,v:0,lat:0})}
 function say(t,d=1.2){$('msg').textContent=t;msgT=d}
 
 /* ---------- الصوت ---------- */
-function sound(){
-  if(au){au.ctx.resume();return}
-  try{const ctx=new(window.AudioContext||webkitAudioContext)(),out=ctx.createGain();out.connect(ctx.destination);
-    const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=600;const eg=ctx.createGain();eg.gain.value=0;lp.connect(eg).connect(out);
-    const osc=[['sawtooth',1],['square',.5],['sawtooth',1.51]].map(([type,m])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;g.gain.value=m===1?.5:.3;o.connect(g).connect(lp);o.start();return[o,m]});
-    const buf=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-    const noise=(type,f,q)=>{const s=ctx.createBufferSource(),b=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=buf;s.loop=true;b.type=type;b.frequency.value=f;b.Q.value=q;g.gain.value=0;s.connect(b).connect(g).connect(out);s.start();return g};
-    au={ctx,out,osc,lp,eg,skid:noise('bandpass',1500,3),wind:noise('lowpass',700,.5)}}catch{}
-}
-function beep(f,d=.18){if(!au)return;const t=au.ctx.currentTime,o=au.ctx.createOscillator(),g=au.ctx.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(au.out);o.start();o.stop(t+d)}
-function tune(){
-  if(!au)return;const t=au.ctx.currentTime,on=mode==='race'&&!set.mute;
-  au.out.gain.setTargetAtTime(on?.55:0,t,.05);
-  const g=[0,14,27,41,56,90];let n=1;while(me.v>g[n]&&n<5)n++;
-  const rev=clamp((me.v-g[n-1]*.55)/(g[n]-g[n-1]*.55),0,1),f=48+rev*92;
-  au.osc.forEach(([o,m])=>o.frequency.setTargetAtTime(f*m,t,.05));
-  au.lp.frequency.setTargetAtTime(350+rev*900+(me.power?700:0),t,.06);au.eg.gain.setTargetAtTime(me.power?.2:.11,t,.08);
-  au.skid.gain.setTargetAtTime(clamp((Math.abs(me.side)-3)/14,0,.22),t,.05);
-  au.wind.gain.setTargetAtTime(me.v/80*.16+(me.boost?.3:0),t,.1)}
+// يجمع حالة السباق لوحدة الصوت مرة كل إطار
+function tune(dt){const fx=Math.sin(me.h),fz=Math.cos(me.h);Snd.frame({mode,me,dt,map:map.id,count:mode==='race'&&count>0,gas:keys.gas||(touch&&!keys.brake),off:Math.abs(me.lat)>HALF+1,wall:Math.abs(me.lat)>WALL-.75,wet:map.flags[2]&&!map.snow,hot:laps<90&&laps>1&&me.s>(laps-1)*LEN&&!me.done,
+  rivals:cars.filter(c=>!c.me).map(c=>{const x=c.x-me.x,z=c.z-me.z;return{car:c,d:Math.hypot(x,z),fwd:x*fx+z*fz,side:z*fx-x*fz}})})}
 
 /* ---------- القيادة ---------- */
 function drive(dt){
@@ -944,7 +1038,7 @@ function drive(dt){
     if(vn>0){me.vx-=nx*s*vn*1.25;me.vz-=nz*s*vn*1.25;const loss=1-clamp(vn*.018,.002,.4);me.vx*=loss;me.vz*=loss;
       const along=Math.atan2(t.x,t.z),d=Math.atan2(Math.sin(along-me.h),Math.cos(along-me.h));if(Math.abs(d)<1.5)me.h+=d*Math.min(1,dt*4+vn*.01);
       if(vn>3&&run.hitT<=0){run.hits++;run.hitT=.8;native?.Haptics?.impact({style:'MEDIUM'}).catch(()=>{})}
-      if(vn>4){shake=Math.min(1,vn/16);puff(me,6);if(vn>6)beep(70,.12)}}}
+      if(vn>4){shake=Math.min(1,vn/16);puff(me,6);if(vn>3)Snd.play('hit',{v:clamp(vn/14,.3,1)})}}}
   if(me.v>8&&Math.sin(me.h)*T[me.i].x+Math.cos(me.h)*T[me.i].z<-.35)say('اتجاه معاكس',.3);
   if((slide&&Math.abs(l)>4)||(off&&sp>10))if(Math.random()<dt*40)puff(me,1);
 }
@@ -972,7 +1066,7 @@ function bump(){
     if(ow*1.6<ol){const s=Math.sign(l||1)*ow/2;nudge(A,0,-s);nudge(B,0,s);
       for(const[c,q]of[[A,-s],[B,s]])if(!c.auto){const t=T[c.i],w=(c.vx*-t.z+c.vz*t.x)*Math.sign(q);if(w<0){c.vx-=-t.z*Math.sign(q)*w*1.2;c.vz-=t.x*Math.sign(q)*w*1.2}}}
     else{const F=g>0?B:A,R=g>0?A:B,dv=R.v-F.v;nudge(R,-ol/2,0);nudge(F,ol/2,0);
-      if(dv>0){speed(R,R.v-dv*.7);speed(F,F.v+dv*.5);if((!R.auto||!F.auto)&&dv>4){shake=Math.min(.6,dv/30);beep(90,.1)}}}}}
+      if(dv>0){speed(R,R.v-dv*.7);speed(F,F.v+dv*.5);if((!R.auto||!F.auto)&&dv>4){shake=Math.min(.6,dv/30);Snd.play('bump',{v:clamp(dv/16,.35,1)})}}}}}
 function nudge(c,ds,dl){if(c.auto){c.s+=ds;c.lat=clamp(c.lat+dl,-WALL+1,WALL-1)}else{const t=T[c.i];c.x+=t.x*ds-t.z*dl;c.z+=t.z*ds+t.x*dl;track(c)}}
 function speed(c,v){if(!c.auto&&Math.abs(c.v)>.1){const k=v/c.v;if(k>0&&k<3){c.vx*=k;c.vz*=k}}c.v=v}
 
@@ -1092,13 +1186,13 @@ let rule=null,run={},level=1;
 const RANK=['المركز الأول. أحسنت!','المركز الثاني','المركز الثالث','المركز الرابع','المركز الخامس','المركز السادس'];
 function show(id){for(const k of['menu','paused','over','garage'])$(k).hidden=k!==id;$('hud').hidden=id==='menu'||id==='over'}
 function start(c=null){
-  bank();rule=c;havePrev=false;sound();const free=rule&&['coins','drift','out'].includes(rule.type);
+  bank();rule=c;havePrev=false;Snd.wake();const free=rule&&['coins','drift','out'].includes(rule.type);
   laps=free?99:rule?rule.laps:set.laps;level=rule?.level??set.level;
   for(const f of fleet)f.mesh.visible=false;if(me.id!==set.car){shown=set.car;paint()}cars=[me,...fleet.slice(1,1+(rule?rule.rivals:5))];for(const f of cars)f.mesh.visible=true;
   run={pick:0,hits:0,drift:0,nitro:0,top:0,pass:0,place:cars.length-1,hitT:0,out:20,live:true};COINS.forEach(q=>q.off=0);
   grid();mode='race';count=3.6;hist=4;release();show('');$('posbox').hidden=cars.length<2;$('obj').hidden=!rule;document.activeElement?.blur()}
 function pause(){if(me.done||mode!=='race')return;mode='pause';release();$('goal').textContent=rule?rule.text:'';show('paused');$('resume').focus()}
-function resume(){sound();mode='race';show('');document.activeElement?.blur()}
+function resume(){Snd.wake();mode='race';show('');document.activeElement?.blur()}
 function menu(){bank();rule=null;mode='menu';for(const f of fleet)f.mesh.visible=true;cars=[...fleet];grid();show('menu');drawMaps();if(current!==view)pick(view)}
 // تُحفظ العملات والإحصاءات حتى لو غادر اللاعب قبل خط النهاية
 function bank(){if(!run.live)return;run.live=false;set.coins+=run.pick;stat('pick',run.pick);stat('drift',run.drift);stat('nitro',run.nitro);stat('pass',run.pass);set.stats.top=Math.max(set.stats.top||0,run.top);save()}
@@ -1113,7 +1207,7 @@ function end(ok){
   $('prize').innerHTML=`${ic('coin')}<b>${prize+got}</b><span>${[prize?`${prize} جائزة`:'',got?`${got} من الطريق`:'',...notes].filter(Boolean).join(' + ')}</span>`;
   $('lapinfo').textContent=(rule&&!ok?rule.text+'. ':'')+(bestLap?`أسرع لفة: ${fmt(bestLap)}${rec?' (رقمك الجديد)':''}`:'');
   $('table').hidden=cars.length<2||laps===99;
-  ok===false?beep(180,.4):(beep(660,.2),setTimeout(()=>beep(880,.4),180));table();show('over');$('again2').focus()}
+  Snd.play(ok===false?'lose':ok||place<1?'win':place<3?'done':'lose');table();show('over');$('again2').focus()}
 function objective(){
   const t=rule.type,left=rule.limit?Math.max(0,rule.limit-clock):0,n=t==='coins'?run.pick:t==='drift'?Math.floor(run.drift):0;
   return t==='out'?`${ic('skull')}<b>${Math.ceil(run.out)}</b>`:t==='clean'?`${ic('shield')}<b>${Math.max(0,3-run.hits)}</b>`:t==='win'?`${ic('trophy')}<b>1</b>`:`${rule.goal?`${ic(t==='coins'?'coin':'drift')}<b>${n}/${rule.goal}</b>`:''}${ic('clock')}<b>${Math.ceil(left)}</b>`}
@@ -1121,16 +1215,16 @@ function judge(dt){ // قواعد التحديات
   const t=rule.type;
   if(rule.limit&&clock>=rule.limit)return end(false);
   if(t==='coins'&&run.pick>=rule.goal||t==='drift'&&run.drift>=rule.goal)return end(true);
-  if(t==='out'&&(run.out-=dt)<=0){run.out=20;const last=order().pop();if(last===me)return end(false);last.mesh.visible=false;cars=cars.filter(c=>c!==last);say(`خرج ${last.name}`,1.6);beep(300,.25);if(cars.length<2)end(true)}}
+  if(t==='out'&&(run.out-=dt)<=0){run.out=20;const last=order().pop();if(last===me)return end(false);last.mesh.visible=false;cars=cars.filter(c=>c!==last);say(`خرج ${last.name}`,1.6);Snd.play('out');if(cars.length<2)end(true)}}
 function step(dt){
-  if(count>0){count=Math.max(0,count-dt);const n=Math.ceil(count);if(n<hist){hist=n;if(n>0&&n<4){say(String(n),1);beep(440)}else if(!n){say('انطلق!',1);beep(880,.5)}}}
+  if(count>0){count=Math.max(0,count-dt);const n=Math.ceil(count);if(n<hist){hist=n;if(n>0&&n<4){say(String(n),1);Snd.play('count')}else if(!n){say('انطلق!',1);Snd.play('go')}}}
   else clock+=dt;
   for(const c of cars)c.auto?bot(c,dt):drive(dt);
   bump();
   if(!me.auto&&!count){collect();const n=Math.floor(me.s/LEN);run.hitT-=dt;run.top=Math.max(run.top,me.v*3.6);
     if((run.tick=(run.tick||0)+dt)>.5){run.tick=0;const p=order().indexOf(me);if(clock>2&&p<run.place)run.pass+=run.place-p;run.place=p}
     if(n>lapsDone){const t=clock-lapStart;lapStart=clock;lapsDone=n;if(!bestLap||t<bestLap)bestLap=t;
-      if(n<laps){say(n===laps-1?'اللفة الأخيرة':`اللفة ${n+1}`,1.6);beep(660)}}
+      if(n<laps){say(n===laps-1?'اللفة الأخيرة':`اللفة ${n+1}`,1.6);Snd.play(n===laps-1?'last':'lap')}}
     if(rule)judge(dt)}
   for(const c of cars)if(!c.done&&c.s>=laps*LEN){c.done=clock;if(c.me){const p=order().indexOf(me);end(rule?(rule.type==='time'?clock<=rule.limit:rule.type==='win'?p===0:p<3&&run.hits<=3):undefined)}else if(me.done)table()}
 }
@@ -1146,7 +1240,7 @@ function frame(now){
   if(mode!=='pause'){for(const c of cars)pose(c,mode==='race'?dt:0);
     for(const s of dust)if(s.visible){const u=s.userData;u.t-=dt;s.visible=u.t>0;s.position.y+=dt*1.2;s.scale.setScalar(1.2+(.8-u.t)*4);s.material.opacity=clamp(u.t,0,.7)}
     coins(now);camera(dt,now)}
-  tune();
+  tune(dt);
   U.uT.value=(now*.001)%600;
   // اتجاه الشارع يقود صورة البيئة والسماء
   const p=spot(me.s+18);let da=Math.atan2(p.tx,p.tz)-street;da=Math.atan2(Math.sin(da),Math.cos(da));street+=mode==='menu'?da:da*(1-Math.exp(-3*dt));
@@ -1167,11 +1261,10 @@ $('again1').onclick=$('again2').onclick=()=>start(rule);
 $('quit1').onclick=$('quit2').onclick=menu;$('resume').onclick=resume;$('pause').onclick=pause;
 const muted=()=>{$('mute').setAttribute('aria-pressed',set.mute);$('waves').style.display=set.mute?'none':''};
 $('mute').onclick=e=>{set.mute=!set.mute;save();muted();e.currentTarget.blur()};muted();
-const chimeBeep=(f,d)=>{sound();if(au&&!set.mute){au.out.gain.setTargetAtTime(.5,au.ctx.currentTime,.01);const o=au.ctx.createOscillator(),g=au.ctx.createGain(),t=au.ctx.currentTime;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(au.ctx.destination);o.start();o.stop(t+d)}};
 paint();setStage(clamp(Math.round(set.stage)||12,1,12));mode='menu';grid();show('menu');
 /*TEST*/
 requestAnimationFrame(frame);
-return{start,setStage,paint,beep:chimeBeep,back(){if(mode==='race'&&!me.done){pause();return true}if(mode==='pause'){resume();return true}if(mode==='race'){menu();return true}return false},
+return{start,setStage,paint,muted,back(){if(mode==='race'&&!me.done){pause();return true}if(mode==='pause'){resume();return true}if(mode==='race'){menu();return true}return false},
   dispose(){ // تحرير الذاكرة قبل بناء خريطة أخرى
     alive=false;ctrl.abort();const bin=new Set([sky]);scene.traverse(o=>bin.add(o));for(const o of bin){o.geometry?.dispose();for(const m of[].concat(o.material||[])){m.map?.dispose();m.dispose()}o.isInstancedMesh&&o.dispose()}
     for(const t of[mainRT,mirRT,blurRT,...mips,...ups,...envRT,noiseTex,atlas,U.tS.value])t.dispose();for(const m of[fxBlur,fxBright,fxDown,fxUp,fxFinal])m.dispose();mainRT.depthTexture.dispose();fsGeo.dispose();renderer.renderLists.dispose()}}
