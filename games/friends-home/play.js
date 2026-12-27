@@ -3,12 +3,12 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 // ===== الصوت =====
-let ac;
+let ac, woke = 0; // woke آخر محاولة تشغيل: أول صوت بعد أول لمسة لا يضيع
 function audio() {
-  try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume().catch(() => { }); } catch { }
+  try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') { woke = performance.now(); ac.resume().catch(() => { }); } } catch { }
 }
 function tone(f0, f1, t, type = 'sine', vol = .13, wait = 0) {
-  vol *= save.set.vol ?? 1; if (!save.sound || !ac || ac.state !== 'running') return;
+  vol *= save.set.vol ?? 1; if (!save.sound || !ac || ac.state !== 'running' && performance.now() - woke > 400) return;
   const o = ac.createOscillator(), g = ac.createGain(), s = ac.currentTime + wait;
   o.type = type; o.frequency.setValueAtTime(f0, s); o.frequency.exponentialRampToValueAtTime(f1, s + t);
   g.gain.setValueAtTime(vol, s); g.gain.exponentialRampToValueAtTime(.001, s + t);
@@ -59,7 +59,7 @@ function seeded(a) { return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a 
 const rr = (a, b) => a + G.rand() * (b - a); // عشوائية ثابتة لكل مرحلة، حتى يرى المتسابقون الطريق نفسه
 const hardNow = () => clamp(G.lv.hard + (G.lv.free ? G.t / 150 : 0), 0, 1);
 function startPlay(c, lv, race = null) { // lv من levels.js. race: {t0, end, others} من online.js، والقدرات الخاصة ملغاة فيه ليتساوى الجميع
-  const pow = race ? {} : c.pow, hearts = pow.hearts || 3, field = lv.game.id === 'catch' || lv.game.id === 'pop';
+  const pow = race ? {} : c.pow, hearts = pow.hearts || 3, field = lv.game.id === 'catch' || ['pop', 'stack', 'tap', 'gp'].includes(lv.game.id);
   G = { id: lv.game.id, c, pow, race, lv, T: lv.map, rand: seeded(lv.seed), hearts, max: hearts, stars: 0, nextHeart: 30, top: 0, goal: lv.free ? Infinity : lv.goal, t: 0, inv: 0, stun: 0, boost: pow.boost && !field ? 1.6 : 0, shield: !!pow.shield || !!pow.boost && field, bits: [], aux: 0, p: {} };
   resize(); fingers.clear(); keys = {}; PLAY[G.id].start(G.p); if (G.boost) sfx.rocket(); playMode('play'); drawHud(); sfx.jump();
 }
@@ -77,7 +77,7 @@ function hurt(x, y, say) {
 // ما يلتقطه اللاعب: نجمة، هدية، درع، صاروخ
 function take(k, x, y) {
   if (k === 'star') {
-    G.stars += G.pow.stars || 1; sfx.star(); burst(x, y, '#ffc928', 5, 120);
+    G.stars += G.pow.stars || 1; sfx.star(); if (G.race) hitCharge(); burst(x, y, '#ffc928', 5, 120);
     if (!G.race && G.stars >= G.nextHeart) { G.nextHeart += 30; if (G.hearts < 5) { G.hearts++; G.max = Math.max(G.max, G.hearts); toast(_('٣٠ نجمة! قلب إضافي')); sfx.friend(); } } drawHud();
   } else if (k === 'rocket') { G.boost = 1.7; sfx.rocket(); toast(_('انطلق!')); }
   else if (k === 'shield') { G.shield = true; sfx.pop(); toast(_('معك درع الآن')); }
@@ -87,7 +87,7 @@ function take(k, x, y) {
 const prize = () => { const r = G.rand(); return r < .4 ? 'gift' : r < .7 ? 'shield' : 'rocket'; };
 function progress(v) { if (v <= G.top) return; const old = Math.floor(G.top); G.top = Math.min(v, G.goal); if (Math.floor(G.top) !== old) $('hM').textContent = score(); if (G.top >= G.goal) G.won = true; }
 function step(dt) {
-  G.t += dt; for (const k of ['inv', 'stun', 'boost']) G[k] = Math.max(0, G[k] - dt); PLAY[G.id].step(dt, G.p);
+  G.t += dt; for (const k of ['inv', 'stun', 'boost', 'splat']) G[k] = Math.max(0, G[k] - dt); PLAY[G.id].step(dt, G.p);
   for (const b of G.bits) { b.t -= dt; b.vy += 420 * dt; b.x += b.vx * dt; b.y += b.vy * dt; } if (G.bits.some(b => b.t <= 0)) G.bits = G.bits.filter(b => b.t > 0);
   if (G.dead) return end(); if (G.won) { G.won = false; G.race ? raceWon() : levelEnd(true); }
 }
@@ -167,12 +167,12 @@ const blink = () => G.inv > 0 && Math.sin(clock * 30) > .3;
 const drawBits = () => { for (const b of G.bits) { g.globalAlpha = clamp(b.t * 3, 0, 1); disc(b.x, b.y, b.r, b.c); } g.globalAlpha = 1; };
 // المتسابقون: f ترسم كلًا منهم في لعبته
 const rivals = f => { if (G.race) for (const o of G.race.others.values()) f({ x: 0, d: 0, ...o }, byId[o.a].name); };
-function draw() { g.lineCap = g.lineJoin = 'round'; if (G) { g.save(); PLAY[G.id].draw(G.p, G.T); g.restore(); } else { g.fillStyle = '#4fc4ee'; g.fillRect(0, 0, VW, VH); } }
+function draw() { g.lineCap = g.lineJoin = 'round'; if (G) { g.save(); PLAY[G.id].draw(G.p, G.T); g.restore(); drawSplat(); } else { g.fillStyle = '#4fc4ee'; g.fillRect(0, 0, VW, VH); } }
 
 // ===== الواجهة =====
 function playMode(m) {
-  mode = m; $('play').hidden = m === 'off'; $('play').classList.toggle('race', !!G?.race && m !== 'off'); $('jPause').hidden = m !== 'pause'; $('over').hidden = m !== 'over'; $('bPause').hidden = m !== 'play';
-  if (G) $('play').dataset.g = G.id; if (m !== 'play') $('toast').className = ''; if (m === 'pause') $('jHow').textContent = G.lv.game.how; if (m === 'off') G = null; if (m === 'play') { resize(); lag = 0; } else { keys = {}; fingers.clear(); }
+  mode = m; $('play').hidden = m === 'off'; $('play').classList.toggle('free', !!G?.lv.free); $('play').classList.toggle('race', !!G?.race && m !== 'off'); $('jPause').hidden = m !== 'pause'; $('over').hidden = m !== 'over'; $('bPause').hidden = m !== 'play';
+  if (G) $('play').dataset.g = G.id; hitDraw(); if (m !== 'play') $('toast').className = ''; if (m === 'pause') $('jHow').textContent = G.lv.game.how; if (m === 'off') G = null; if (m === 'play') { resize(); lag = 0; } else { keys = {}; fingers.clear(); }
 }
 function drawHud() { $('hM').textContent = score(); $('hS').textContent = num(G.stars); $('hH').innerHTML = Array.from({ length: G.max }, (_, i) => `<svg class="${i < G.hearts ? '' : 'gone'}" viewBox="0 0 24 24"><use href="#heart"/></svg>`).join(''); }
 $('bPause').onclick = () => G?.race ? quitRace() : playMode('pause');

@@ -12,7 +12,7 @@ const scenes = [
   ['4-tooth', S('panda', { hp: 40, food: 50, mud: z, cure: [.5, 0, 0], cuts: ok.cuts }), async () => { await openClinic(-1); clT = 1e12; ghost('brush', innerWidth / 2 + 14, $('clZoom').getBoundingClientRect().height * .47); }],
   ['5-food', S('chick', { ...ok, hp: 60, food: 45 }), () => { setTool('food'); drawHome(); use('apple', false); setTimeout(() => { const [x, y] = mouthAt(); feed.t = 1e12; ghost('apple', x + 30, y + 48); $('say').textContent = 'ممم… لذيذ.'; }, 500); }],
   ['6-sleep', S('cow', { ...ok, hp: 60, food: 90, done: { syrup: 1, cuddle: 1 } }), () => { sleep(true); }],
-  ['7-run', S('panda', { ...ok, hp: 100, food: 90 }), GAME(0, 0, 40, 'panda', 9.05)], ['8-car', S('fox', { ...ok, hp: 100, food: 90 }), GAME(1, 1, 30, 'fox', 6)],
+  ['7-race', S('panda', { ...ok, hp: 100, food: 90 }), GAME(5, 0, 20, 'panda', 4.2)], ['8-car', S('fox', { ...ok, hp: 100, food: 90 }), GAME(1, 1, 30, 'fox', 6)],
 ];
 await Promise.all(Object.entries(sizes).map(async ([dir, [w, h, k]]) => {
   mkdirSync(`${root}store/${dir}`, { recursive: true });

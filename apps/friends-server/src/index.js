@@ -9,7 +9,7 @@ import remove from '../../friends-home/store/delete.html'; // صفحة حذف ا
 import contact from '../../friends-home/store/contact.html'; // صفحة التواصل: <العنوان>/contact
 import inbox from './inbox.html'; // صندوق البلاغات والرسائل لصاحب اللعبة، يفتحه المفتاح INBOX_KEY
 import privacy from '../../friends-home/store/privacy.html'; // صفحة الخصوصية المطلوبة في المتجرين: <العنوان>/privacy
-export const RULES = { version: 2, games: 5, maps: 16, perMap: 60, span: 6000, count: 3.5, fillWait: 15, silent: 20, pals: 30, keepDays: 180, maxMsg: 256, maxRate: 40, emotes: 8, acts: 6, reports: 3, muteDays: 7 }; // ثوانٍ
+export const RULES = { version: 3, games: 8, maps: 16, perMap: 60, span: 6000, count: 3.5, fillWait: 15, silent: 20, pals: 30, keepDays: 180, maxMsg: 256, maxRate: 40, emotes: 8, acts: 6, reports: 3, muteDays: 7 }; // ثوانٍ
 // مدة السباق، المعادلة نفسها في levels.js، وcheck.mjs يقارنهما
 export const raceTime = n => 60 + (n - 1) % RULES.span % RULES.perMap;
 export const okLevel = n => Number.isInteger(n) && n > 0 && n <= RULES.games * RULES.span && (n - 1) % RULES.span < RULES.maps * RULES.perMap; // رقم المرحلة: اللعبة ثم الخريطة ثم المرحلة
