@@ -5,12 +5,16 @@ const THEMES = {
   day:   {top:0x3b86a8,hor:0xf3e2bd,low:0xe6cfa0,sun:0xfff0cf,sunI:2.7,amb:0xc4dde6,gnd:0x9c8058,ambI:.95,fog:0xecd9b2,fd:[40,200],dir:[.5,.75,.38],sea:0x2f8a92},
   ash:   {top:0x54737c,hor:0xdcd6c4,low:0xb9b5a4,sun:0xfff1d8,sunI:2.1,amb:0xbdd0d2,gnd:0x6c6a55,ambI:1.0,fog:0xc4c6b8,fd:[50,240],dir:[-.45,.62,.5],sea:0x3a6d73},
   dawn:  {top:0x4c86a3,hor:0xffdcb4,low:0xf3b893,sun:0xffe2b8,sunI:2.5,amb:0xc3d6e4,gnd:0x96705a,ambI:.95,fog:0xf0c9a6,fd:[50,260],dir:[.62,.5,.52],sea:0x2f8a92},
+  dust:  {top:0xa88a62,hor:0xdcb888,low:0xcaa070,sun:0xffdfae,sunI:1.7,amb:0xd8c2a0,gnd:0x8a6a48,ambI:1.05,fog:0xcfa87a,fd:[8,62],dir:[.5,.75,.38],sea:0x2f8a92,dust:1},
+  dusk:  {top:0x2a3358,hor:0xf07a4a,low:0xb8483a,sun:0xffa868,sunI:2.3,amb:0x9a92b8,gnd:0x6a4438,ambI:.95,fog:0xb8685a,fd:[45,240],dir:[-.8,.27,.35],sea:0x2f5a72},
+  mist:  {top:0x8fa6ac,hor:0xd8dcd6,low:0xc2c8c2,sun:0xfff0dc,sunI:1.5,amb:0xc8d4d4,gnd:0x70705c,ambI:1.1,fog:0xc4ccc8,fd:[14,120],dir:[-.45,.5,.5],sea:0x4a7478},
+  storm: {top:0x0c1418,hor:0x30474e,low:0x1c2c32,sun:0xb8d2dc,sunI:1.05,amb:0x6c98a4,gnd:0x26343a,ambI:.95,fog:0x22363c,fd:[14,85],dir:[.4,.7,-.5],sea:0x0b2026,night:1,rain:1},
   night: {top:0x08161c,hor:0x2c5a5e,low:0x173338,sun:0xa9d6dc,sunI:1.15,amb:0x5f98a3,gnd:0x23343a,ambI:.85,fog:0x173a40,fd:[18,95],dir:[.4,.7,-.5],sea:0x0c2a30,night:1}};
 const CC=[0x9c4030,0x2d5f6b,0xb58a42,0x4d6350,0x8b8f8c,0x965235,0x37506a];
 class World{
   constructor(id){
     this.id=id; this.boxes=[]; this.m=new Mesher(); this.group=new THREE.Group(); this.points=[]; this.loot=[]; this.seed=7;
-    const base=id.replace('N',''), th=this.theme=THEMES[id.endsWith('N')?'night':{harbor:'sunset',souk:'day',station:'dawn',island:'ash'}[base]];
+    const[nm,sk]=id.split('@'),base=nm.replace('N',''), th=this.theme=THEMES[sk||(nm.endsWith('N')?'night':{harbor:'sunset',souk:'day',station:'dawn',island:'ash'}[base])];
     this[base](); this.sky(th); this.makeGrid(); this.dress(); const g=this.m.build(true); this.group.add(g); this.m=null; this.makeMap();
   }
   r(){this.seed=(this.seed*16807)%2147483647;return this.seed/2147483647}

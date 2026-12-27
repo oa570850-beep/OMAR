@@ -46,7 +46,7 @@ const Gfx={
     const q=S.set.q,r=G.r;if(this.post){for(const k in this.post.t)this.post.t[k].dispose();this.post=null}
     const on=q>0&&r.capabilities.isWebGL2&&(r.extensions.get('EXT_color_buffer_float')||r.extensions.get('EXT_color_buffer_half_float'));const tm=on?THREE.NoToneMapping:THREE.ACESFilmicToneMapping;
     if(r.toneMapping!==tm){r.toneMapping=tm;const f=o=>{for(const m of[].concat(o.material||[]))m.needsUpdate=true};G.scene.traverse(f);G.vs.traverse(f)}
-    if(!on)return;const w=Math.max(2,Math.floor(innerWidth*G.pr)),h=Math.max(2,Math.floor(innerHeight*G.pr)),L={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,depthBuffer:false,stencilBuffer:false},HF=Object.assign({},L,{type:THREE.HalfFloatType});
+    if(!on)return;const w=Math.max(2,Math.floor(G.w*G.pr)),h=Math.max(2,Math.floor(G.h*G.pr)),L={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,depthBuffer:false,stencilBuffer:false},HF=Object.assign({},L,{type:THREE.HalfFloatType});
     const t={main:new THREE.WebGLRenderTarget(w,h,Object.assign({},HF,{depthBuffer:true})),b1:new THREE.WebGLRenderTarget(w>>2,h>>2,HF),b2:new THREE.WebGLRenderTarget(w>>2,h>>2,HF),b3:new THREE.WebGLRenderTarget(w>>4,h>>4,HF),b4:new THREE.WebGLRenderTarget(w>>4,h>>4,HF),out:new THREE.WebGLRenderTarget(w,h,L)};
     t.main.depthTexture=new THREE.DepthTexture(w,h,THREE.UnsignedIntType);if(q>1)t.ao=new THREE.WebGLRenderTarget(w>>1,h>>1,L);this.post={t,w,h};
     if(!this.quad){this.qs=new THREE.Scene();this.qc=new THREE.OrthographicCamera(-1,1,1,-1,0,1);this.quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2));this.quad.frustumCulled=false;this.qs.add(this.quad);

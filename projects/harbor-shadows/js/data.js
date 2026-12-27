@@ -50,6 +50,7 @@ const SKILLS = {
 const STREAKS = [
   {id:'radar', n:'رادار', k:3},{id:'strike', n:'غارة', k:5},{id:'drone', n:'مسيّرة', k:8}];
 const MODES = {
+  camp:{n:'الحملة', d:'', time:9999, maps:['harbor']},
   tdm:{n:'اشتباك الفرق', d:'5 ضد 5، أول فريق يبلغ 50 إقصاءً يفوز', goal:50, time:480, maps:['harbor','souk','station']},
   dom:{n:'السيطرة', d:'احتلوا النقاط الثلاث واجمعوا 120 نقطة', goal:120, time:480, maps:['harbor','souk','station']},
   ffa:{n:'كل لنفسه', d:'8 مقاتلين، أول من يبلغ 20 إقصاءً', goal:20, time:480, maps:['souk','harbor','station']},
@@ -64,10 +65,11 @@ const MISSIONS = [
 const NAMES = ['ذئب','شاهين','نورس','عقرب','برق','طوفان','غسق','فهد','رماد','صدى','وشق','نيزك','سيف','قرش','ضباب','زوبعة','حجر','شهاب','ليل','نمر','موج','رمح','صاعق','غراب','ملح','نسر'];
 
 const SAVE_KEY = 'harbor-shadows-v1';
-const S = Object.assign({name:'القائد', xp:0, op:'rami', skill:'pulse', gun:'saqr', sec:'shazya', mode:'tdm', map:{}, diff:1,
+const S = Object.assign({name:'القائد', xp:0, op:'rami', skill:'pulse', gun:'saqr', sec:'shazya', mode:'tdm', map:{}, diff:1, camp:{done:{}}, v:0,
   att:{}, camo:{}, gk:{}, st:{k:0,d:0,w:0,m:0}, day:'', prog:{}, done:{},
   set:{sens:1, adsSens:.7, vol:.7, q:1, auto:1, music:1, padInv:0}},
   (()=>{try{return JSON.parse(localStorage.getItem(SAVE_KEY))||{}}catch(e){return {}}})());
+if(S.v<2){S.v=2;S.set.auto=0} // الإطلاق التلقائي متوقف افتراضيًا
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S))}catch(e){}}
 const levelOf = xp => 1+Math.floor(Math.sqrt(xp/150));
 const xpAt = lv => 150*(lv-1)**2;

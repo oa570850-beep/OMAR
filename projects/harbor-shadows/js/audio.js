@@ -54,6 +54,8 @@ const Snd = {
   hurt(){this.burst({f:380,len:.14,v:.4})},
   ui(){this.tone({f:660,fe:880,len:.07,v:.07,w:'triangle'})},
   capture(good){(good?[440,587,880]:[440,349,262]).forEach((f,i)=>this.tone({f,len:.3,v:.12,at:i*.11,w:'triangle'}))},
+  radio(){this.burst({type:'bandpass',f:2100,q:1.5,len:.09,v:.12});this.tone({f:980,len:.05,v:.03,w:'square',at:.07})},
+  thunder(){this.burst({f:260,fe:.25,len:2.6,v:.8});this.tone({f:58,fe:30,len:1.8,v:.35})},
   whoosh(pos){this.burst({type:'bandpass',f:300,fe:9,len:1.6,v:.7,q:1},pos)},
   end(win){(win?[294,370,440,587,740]:[440,392,311,294]).forEach((f,i)=>{this.tone({f,len:.9,v:.14,at:i*.16,w:'triangle'});this.tone({f:f/2,len:1,v:.1,at:i*.16})})},
   // إيقاع الردهة: مقسوم مع لحن على مقام الحجاز

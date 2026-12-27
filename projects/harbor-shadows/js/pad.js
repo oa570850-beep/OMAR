@@ -14,8 +14,8 @@ const Pad={
     if(hit(9)){UI.pause(true);return}
     const[x,y]=this.stick(p.axes[2]||0,p.axes[3]||0),l=Math.hypot(x,y),v=l*dt*3.4;I.lx-=x*v;I.ly-=y*v*.75*(S.set.padInv?-1:1);
     if(hit(7))I.fire=true;if(off(7))I.fire=false;if(hit(6))I.ads=true;if(off(6))I.ads=false;
-    const f={0:'jump',1:'crouch',3:'swap',4:'nade',5:'skill',12:'st0',13:'st2',15:'st1',14:'take'};for(const i in f)if(hit(+i))press[f[i]]();if(off(1))I.cb=false;
-    if(hit(2)){if(G.mode==='br')press.take();press.reload()}if(hit(8)||off(8))press.score();if(hit(10))this.run=!this.run;if(this.my<.4)this.run=false;
+    const f={0:'jump',1:'crouch',3:'swap',4:'nade',5:'skill',12:'st0',13:'st2',15:'st1',14:'take'};for(const i in f)if(hit(+i))press[f[i]]();if(off(1))I.cb=false;if(hit(11))melee();
+    if(hit(2)){if(G.mode==='br'||G.mode==='camp'&&(C.near||G.near))press.take();else press.reload()}if(hit(8)||off(8))press.score();if(hit(10))this.run=!this.run;if(this.my<.4)this.run=false;
     // اهتزاز عند الإصابة والإطلاق
     const m=G.me,a=m.gun?m.gun.ammo:0;if(m.hp<this.hp-1)this.shake(p,.7,.5,160);else if(a===this.am-1)this.shake(p,.12,.3,45);this.hp=m.hp;this.am=a;
   },
@@ -23,13 +23,17 @@ const Pad={
   shake(p,s,w,d){const v=p.vibrationActuator;if(v&&v.playEffect)try{const r=v.playEffect('dual-rumble',{duration:d,strongMagnitude:s,weakMagnitude:w});if(r&&r.catch)r.catch(()=>{})}catch(e){}},
   // يُستدعى بعد لوحة المفاتيح: العصا تغلبها حين تتحرك
   move(){if(!this.on||!(this.mx||this.my))return;I.mx=this.mx;I.my=this.my;I.sprint=this.run},
+  box:()=>['ups','pause','end','lobby'].map($).find(e=>e&&!e.hidden),
+  // تنقّل بالتركيز في القوائم، تستعمله ذراع التحكم وأسهم لوحة المفاتيح
+  nav(x,y){const box=this.box();if(!box)return;const L=[...box.querySelectorAll('button,input[type=range]')].filter(e=>!e.disabled&&e.offsetParent);let c=document.activeElement;if(!L.includes(c))c=null;
+    let n=null;if(!c)n=box.querySelector('.go')||L[0];else{const r=c.getBoundingClientRect(),cx=r.x+r.width/2,cy=r.y+r.height/2;let bd=1e9;for(const e of L){if(e===c)continue;const q=e.getBoundingClientRect(),dx=q.x+q.width/2-cx,dy=q.y+q.height/2-cy,a=dx*x+dy*y,s=Math.abs(dx*y)+Math.abs(dy*x);if(a<4)continue;const d=a+s*2.2;if(d<bd){bd=d;n=e}}}if(n){n.focus({focusVisible:true});n.scrollIntoView({block:'nearest'});Snd.ui()}},
   menu(hit,dt){
-    if(!$('load').hidden)return;const box=['ups','pause','end','lobby'].map($).find(e=>e&&!e.hidden);if(!box)return;
+    if(!$('load').hidden)return;const box=this.box();if(!box)return;
     if(box.id==='pause'&&(hit(9)||hit(1))){UI.pause(false);return}
     this.t-=dt;let x=(hit(15)?1:0)-(hit(14)?1:0),y=(hit(13)?1:0)-(hit(12)?1:0);if(!x&&!y&&Math.hypot(this.mx,this.my)>.6){if(this.t<=0){this.t=.22;if(Math.abs(this.mx)>Math.abs(this.my))x=Math.sign(this.mx);else y=-Math.sign(this.my)}}else if(Math.hypot(this.mx,this.my)<.3)this.t=0;
     const L=[...box.querySelectorAll('button,input[type=range]')].filter(e=>!e.disabled&&e.offsetParent);let c=document.activeElement;if(!L.includes(c))c=null;
     if(c&&c.type==='range'&&x){c[x>0===(getComputedStyle(c).direction!=='rtl')?'stepUp':'stepDown']();c.dispatchEvent(new Event('input',{bubbles:true}));return}
-    if(x||y){let n=null;if(!c)n=box.querySelector('.go')||L[0];else{const r=c.getBoundingClientRect(),cx=r.x+r.width/2,cy=r.y+r.height/2;let bd=1e9;for(const e of L){if(e===c)continue;const q=e.getBoundingClientRect(),dx=q.x+q.width/2-cx,dy=q.y+q.height/2-cy,a=dx*x+dy*y,s=Math.abs(dx*y)+Math.abs(dy*x);if(a<4)continue;const d=a+s*2.2;if(d<bd){bd=d;n=e}}}if(n){n.focus({focusVisible:true});n.scrollIntoView({block:'nearest'});Snd.ui()}}
+    if(x||y)this.nav(x,y);
     if(hit(0)){const e=c||box.querySelector('.go')||L[0],t=e.dataset.t||e.dataset.a&&[e.dataset.a,e.dataset.k,e.dataset.v,e.dataset.id].map(v=>v===undefined?'':v).join();e.click();
       // اللوحة تُعاد كتابتها بعد النقر: أعد التركيز إلى الزر نفسه
       if(t&&!document.contains(e)){const n=[...box.querySelectorAll('[data-a]')].find(b=>[b.dataset.a,b.dataset.k,b.dataset.v,b.dataset.id].map(v=>v===undefined?'':v).join()===t);if(n)n.focus({focusVisible:true})}}

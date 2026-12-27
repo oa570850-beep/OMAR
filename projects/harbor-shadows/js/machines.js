@@ -210,14 +210,17 @@ Object.assign(Mach,{
     const r=new Mesher();r.cb(0,0,0,.3,.34,2.6,W,'paint').cb(0,-.3,0,.3,.3,.3,D,'paint');const g=r.build(false);g.position.set(33,23.3,-46);w.group.add(g);this.live(w).push(t=>{g.rotation.y=t*1.6})},
   // ——— طلقة طاقة بطيئة يمكن تفاديها ———
   bolts:[],
-  bolt(a,m,at){const y=a.yaw,s=a.scale||1,p=at?at.p:V3(a.pos.x+(Math.cos(y)*.28-Math.sin(y)*.7)*s,a.pos.y+1.28*s,a.pos.z+(-Math.sin(y)*.28-Math.cos(y)*.7)*s),d=V3(m.pos.x,m.pos.y+(m.crouch?.75:1.15),m.pos.z).sub(p).normalize();if(at&&at.a)d.applyAxisAngle(V3(0,1,0),at.a);
+  wipe(){for(const b of this.bolts)G.scene.remove(b.o);this.bolts=[];for(const g of this.rings)G.scene.remove(g.o);this.rings=[]},
+  bolt(a,m,at){const y=a.yaw,s=a.scale||1,p=at?at.p:V3(a.pos.x+(Math.cos(y)*.28-Math.sin(y)*.7)*s,a.pos.y+1.28*s,a.pos.z+(-Math.sin(y)*.28-Math.cos(y)*.7)*s),d=V3(m.pos.x,m.pos.y+(m.prone?.3:m.crouch?.75:1.15),m.pos.z).sub(p).normalize();if(at&&at.a)d.applyAxisAngle(V3(0,1,0),at.a);
     if(!this.bg){this.bg=new THREE.SphereGeometry(.11,10,8);this.bg.scale(1,1,2.6);this.bm=new THREE.MeshBasicMaterial({color:lin(0x7fe9ff)})}const o=new THREE.Mesh(this.bg,this.bm);o.position.copy(p);o.lookAt(p.x+d.x,p.y+d.y,p.z+d.z);G.scene.add(o);this.bolts.push({o,d,a,l:2.2,n:0});FX.puff(p,.15,.7,.14,0x8feaff,true);Snd.tone({f:1300,fe:240,len:.24,v:.7,w:'sawtooth'},a.pos);Snd.burst({type:'bandpass',f:1800,q:1.2,len:.16,v:1.4},a.pos)},
   step(dt){for(let i=this.bolts.length-1;i>=0;i--){const b=this.bolts[i],p=b.o.position,q=p.clone().addScaledVector(b.d,dt*15),m=G.me;let end=G.state!=='play'||(b.l-=dt)<=0;
       if(!end&&!G.map.clear(p,q)){end=true;FX.part(p,8,0x8feaff,2.4,1);FX.puff(p,.2,.9,.18,0x8feaff,true)}
-      if(!end&&m&&m.alive){const h=m.crouch?1.15:1.75;if(Math.hypot(q.x-m.pos.x,q.z-m.pos.z)<.42&&q.y>m.pos.y&&q.y<m.pos.y+h){end=true;damage(m,b.a.mdmg*(b.a.boss?.5:.9),b.a,{w:'طلقة طاقة'})}}
+      if(!end&&m&&m.alive){const h=m.prone?.55:m.crouch?1.15:1.75;if(Math.hypot(q.x-m.pos.x,q.z-m.pos.z)<.42&&q.y>m.pos.y&&q.y<m.pos.y+h){end=true;damage(m,b.a.mdmg*(b.a.boss?.5:.9),b.a,{w:'طلقة طاقة'})}}
       if(end){G.scene.remove(b.o);this.bolts.splice(i,1);continue}p.copy(q);if(G.time>b.n){b.n=G.time+.05;FX.puff(p,.22,.05,.2,0x4fc4ff,true)}}},
   // اختيار نوع الآلة بحسب الموجة
-  spec(w,k){if(w%5===0&&k===0)return this.bossSpec(w);const el=w%3===0&&k<Math.ceil(w/3),r=Math.random(),t=el?1:w>=2&&r<.28?2:w>=3&&r>.8?3:1,D=S.diff*.2+.7,hp=55+w*13,v=rnd(2.9,3.7)+w*.11;
+  spec(w,k){if(w%5===0&&k===0)return this.bossSpec(w);const el=w%3===0&&k<Math.ceil(w/3),r=Math.random();return this.kindSpec(el?1:w>=2&&r<.28?2:w>=3&&r>.8?3:1,el,w)},
+  // t النوع، وel ثقيل، وw القوة
+  kindSpec(t,el,w){const D=S.diff*.2+.7,hp=55+w*13,v=rnd(2.9,3.7)+w*.11;
     return Object.assign({team:1,gunId:'shazya',look:{bot:t,heavy:el?1:0,cloth:el?0x8b918a:t===2?0xa88a3c:t===3?0x5f7f8a:pick([0x8a9684,0x9c9478,0x7d8b95]),vest:0,gear:el?0xa8402a:t===2?0x3a3f40:t===3?0xd2cdbd:0xb9b293,scarf:0}},
       el?{name:'هيكل ثقيل',max:hp*3.2,scale:1.35,speed:v*.8,mdmg:(13+w*1.2)*1.6*D}:t===2?{name:'عدّاء',max:hp*.55,scale:.88,speed:Math.min(6,v+1.9),mdmg:(13+w*1.2)*.65*D}:t===3?{name:'قاذف',max:hp*.9,scale:0,speed:v*.9,mdmg:(13+w*1.2)*D}:{name:'هيكل',max:hp,scale:0,speed:v,mdmg:(13+w*1.2)*D})},
   // دخان وشرر من الآلة المتضررة
