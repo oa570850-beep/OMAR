@@ -188,7 +188,7 @@ function pbr(name,params,h={}){
         vW=(modelMatrix*wp).xyz;${h.vm||''}`);
     let f=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vW;'+LIB+(h.fp||''))
       .replace('#include <envmap_physical_pars_fragment>',THREE.ShaderChunk.envmap_physical_pars_fragment.replace(/textureCubeUV\( envMap, (\w+),/g,'textureCubeUV( envMap, envRot * $1,'))
-      .replace('#include <dithering_fragment>',`gl_FragColor.a=${h.sharp?'0.':'1.'};`); // قناة ألفا قناع: السيارات صفر فلا تطالها ضبابية السرعة
+      .replace('#include <dithering_fragment>',`gl_FragColor.a=${h.sharp?'0.':'1.'};`); // قناة ألفا قناع: السيارات ولوحات المحلات صفر فلا تطالها ضبابية السرعة
     for(const k in h.at||{})f=f.replace(`#include <${k}>`,`#include <${k}>\n${h.at[k]}`);
     s.fragmentShader=f};
   return m}
@@ -220,7 +220,7 @@ const envTex=night=>{const s=new THREE.Scene(),u={...U,uS:{value:night?5:1}};
   return pmrem.fromScene(s,.01).texture};
 const pmrem=new THREE.PMREMGenerator(renderer),ENV=[envTex(false),envTex(true)];
 const sky=new THREE.Mesh(new THREE.SphereGeometry(2500,32,24),shader('varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}','varying vec3 vD;'+SKY+'void main(){gl_FragColor=vec4(skyColor(envRot*normalize(vD),0.),1.);}',{side:THREE.BackSide,depthWrite:false}));
-scene.add(sky);
+sky.renderOrder=-2;scene.add(sky);
 
 /* ---------- الحلبة ---------- */
 const HALF=7.5, WALL=11.5, N=1100;
@@ -300,7 +300,7 @@ const roadMat=pbr('road',{roughness:.55,metalness:0},{
     float ug=length(max(abs(cl)-vec2(.7,1.9),0.));totalEmissiveRadiance+=uGlow*on(10.)*(.16+diffuseColor.rgb*3.)*exp(-ug*ug*1.5);`}});
 const road=ribbon([[-19,0],[-12.5,0],[-8.5,0],[0,0],[8.5,0],[12.5,0],[19,0]],roadMat);
 const plainMat=pbr('plain',{color:'#1b1a1f',roughness:.9});
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(5000,5000).rotateX(-Math.PI/2),plainMat);floor.position.y=-.12;scene.add(floor);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(5000,5000).rotateX(-Math.PI/2),plainMat);floor.position.y=-.12;plainMat.depthWrite=false;floor.renderOrder=-1;scene.add(floor); // خلفية بلا عمق حتى لا تغطي الطريق
 const wallMat=pbr('barrier',{roughness:.7,side:THREE.DoubleSide},{vp:'attribute vec2 aR;varying vec2 vR;',vm:'vR=aR;',fp:'varying vec2 vR;',at:{map_fragment:'float bs=step(.5,fract(vR.y/9.));vec4 bn=texture2D(tN,vec2(vR.y,vW.y)*.3);diffuseColor.rgb=mix(vec3(.02,.17,.2),vec3(.5,.47,.42),bs)*(.7+.5*bn.b*on(2.))*mix(.6,1.,smoothstep(0.,.35,vW.y));'}});
 for(const s of[-1,1])ribbon([[s*(WALL+1),0],[s*(WALL+1),.8],[s*(WALL+1.25),.8],[s*(WALL+1.25),0]],wallMat);
 
@@ -422,7 +422,7 @@ const signItems=signs.map(q=>({m:q.m,a:{aC:q.c.toArray(),aI:[q.name]}}));
 scatter(new THREE.PlaneGeometry(1,1),shader(SV,SF+`uniform sampler2D tA;void main(){
   vec2 c=vec2(mod(vI,2.),floor(vI/2.));vec4 a=texture2D(tA,vec2((c.x+vU.x)*.5,1.-(c.y+1.-vU.y)*204./2048.));float d=length(vQ-cameraPosition),e=on(6.);
   vec3 p=mix(vec3(.05)+vC*.12,vC*.05,on(5.)),t=mix(vec3(.75)*mix(1.,.05,on(5.)),mix(vC,vec3(1.),.45)*1.9,e),b=mix(vC*.6*mix(1.,.06,on(5.)),vC*2.4,e);
-  gl_FragColor=vec4(fogged(p+t*a.r+b*a.g,d),1.);}`,{},{tA:{value:atlas}}),signItems);
+  gl_FragColor=vec4(fogged(p+t*a.r+b*a.g,d),0.);}`,{},{tA:{value:atlas}}),signItems);
 // هالة حول اللوحة لا فوقها، وتخفت عن قرب حتى يبقى الاسم مقروءًا
 const halo=scatter(new THREE.PlaneGeometry(1,1),shader(SV.replace('uv;','uv;').replace('vec4(position,1.)','vec4(position.xy*vec2(1.7,4.),.02,1.)'),SF+`void main(){
   vec2 p=(vU-.5)*vec2(1.7,4.)*vec2(5.,1.),q=abs(p)-vec2(2.5,.5);float o=length(max(q,0.)),d=length(vQ-cameraPosition),g=exp(-o*o*1.9)*smoothstep(0.,.3,max(max(q.x,q.y),0.)+.05);
@@ -698,7 +698,7 @@ const fsMesh=new THREE.Mesh(fsGeo),fsScene=new THREE.Scene();fsMesh.frustumCulle
 const fx=(fs,u)=>new THREE.ShaderMaterial({uniforms:Object.fromEntries(Object.entries(u).map(([k,v])=>[k,{value:v}])),depthTest:false,depthWrite:false,vertexShader:'varying vec2 vU;void main(){vU=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'varying vec2 vU;'+fs});
 const pass=(m,out,set)=>{for(const k in set)m.uniforms[k].value=set[k];fsMesh.material=m;renderer.setRenderTarget(out);renderer.render(fsScene,fsCam)};
 const fxBlur=fx(`uniform sampler2D t,z;uniform highp mat4 inv,prev;uniform float k;void main(){
-  vec4 c=texture2D(t,vU);if(c.a<.5){gl_FragColor=c;return;} // السيارات تبقى حادّة
+  vec4 c=texture2D(t,vU);if(c.a<.5){gl_FragColor=c;return;} // السيارات ولوحات المحلات تبقى حادّة
   highp vec4 w=inv*vec4(vec3(vU,texture2D(z,vU).r)*2.-1.,1.);highp vec4 p=prev*vec4(w.xyz/w.w,1.);
   vec2 v=(vU-(p.xy/p.w*.5+.5))*k;if(p.w<=0.)v=vec2(0.);float l=length(v);v*=min(l,.045)/max(l,1e-6);
   float j=fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))))-.5;vec3 s=c.rgb;float n=1.;
