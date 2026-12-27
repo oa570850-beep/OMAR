@@ -8,6 +8,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 let pace = .28, night = .55; // night للنوم وحده
 const slow = ms => wait(ms * pace);
 const BATH = { wash: ['mud', 'sponge', .15], rinse: ['foam', 'shower', .26], dry: ['wet', 'towel', .28] }; // [الطبقة، الأداة، السرعة القصوى في الثانية]
+const BATH_TIP = { wash: 'ضع إصبعك على الطين وافركه بنفسك.', rinse: 'مرّر الماء بإصبعك على الرغوة.', dry: 'مرّر المنشفة بإصبعك على القطرات.' };
 const isBath = () => !!BATH[tool];
 let view = 'street', tool = null, busy = false, streetId = null, tab = 'house';
 
@@ -99,7 +100,7 @@ function drawHome() {
   const need = p.hp < 100 ? (cleanOf(p) < 60 ? 'wash' : p.wound || !p.done.syrup ? 'med' : p.food < 60 ? 'food' : ph === 2 ? 'sleep' : '') : p.food < 60 ? 'food' : cleanOf(p) < 60 ? 'wash' : p.joy < 60 && !p.done.jump ? 'jump' : ph === 2 ? 'sleep' : '';
   for (const b of $('tools').children) { b.setAttribute('aria-pressed', b.dataset.t === (isBath() ? 'wash' : tool)); b.classList.toggle('need', !tool && b.dataset.t === need); }
   const Q = $('quick').children; Q[1].classList.toggle('hot', cleanOf(p) < 60); Q[0].classList.toggle('hot', p.wound); Q[0].querySelector('span').textContent = p.wound ? 'قرّب الجرح' : $('home').classList.contains('zoomed') ? 'أبعد' : 'قرّب';
-  drawTray();
+  drawTray(); if (isBath()) bathDemo();
 }
 function drawTray() {
   const p = pet(); let h = '';
@@ -133,7 +134,20 @@ function rub(i, amt, x, y) {
   else { setTool(null); p.joy = Math.min(100, p.joy + 12); reward('bath', 10); sfx.friend(); for (let q = 0; q < 4; q++) setTimeout(() => fx(q % 2 ? 'heart' : 'star', ...petMid(), 7), q * 350); toast('حمّام دافئ! صار نظيفًا وجافًا.', 2600); }
   store(); drawHome();
 }
-// زر «نظّف» أو نقر الأداة: يكمل الحمّام وحده: فرك ثم شطف ثم تنشيف
+// مثال فقط: الأداة تتحرك فوق بقعة ولا تنظف شيئًا حتى يبدأ اللاعب بيده
+let bathT = 0, showing = false;
+async function bathDemo() {
+  if (showing) return; showing = true; let n = 0;
+  while (isBath() && view === 'home') {
+    if (!busy && !lastP && !drag && $('nameDlg').hidden && performance.now() - bathT > 1300) {
+      const [key, icon] = BATH[tool], i = pet()[key].findIndex(v => v > 0);
+      if (i >= 0) { const [x, y] = toScreen(mudAt(byId[save.cur])[i]); n++; ghost(icon, x + Math.sin(n / 9) * 26, y + Math.cos(n / 9) * 12); $('ghost').classList.add('demo'); }
+    }
+    await wait(40);
+  }
+  showing = false; $('ghost').classList.remove('demo'); if (!busy) $('ghost').hidden = true;
+}
+// لوحة المفاتيح وحدها (بلا إصبع أو فأرة): Enter على الأداة يكمل الحمّام
 async function autoRub() {
   if (busy) return; busy = true; let n = 0;
   while (isBath() && view === 'home') {
@@ -149,7 +163,7 @@ $('quick').onclick = e => {
   if (q === 'zoom') { if (p.wound) { if (isBath()) setTool(null); return openClinic(); } const on = $('home').classList.toggle('zoomed'); b.setAttribute('aria-pressed', on); drawHome(); return; }
   if (q === 'clean') {
     if (!isBath()) { const k = Object.keys(BATH).find(t => p[BATH[t][0]].some(v => v > 0)); if (!k) return toast('نظيف ولامع! لا حاجة إلى حمّام الآن.'); setTool(k); drawHome(); }
-    return autoRub();
+    return toast(BATH_TIP[tool], 2400);
   }
 };
 function toScreen([x, y]) { const q = new DOMPoint(x, y).matrixTransform($('petBox').firstElementChild.getScreenCTM()); return [q.x, q.y]; }
@@ -160,8 +174,8 @@ function overPet(x, y) {
   const q = new DOMPoint(x, y).matrixTransform(m.inverse()); return q.x > -30 && q.y > -30 && q.x < byId[save.cur].w + 30 && q.y < 470 ? q : null;
 }
 const scene = $('scene');
-scene.addEventListener('pointerdown', e => { audio(); lastP = [e.clientX, e.clientY]; try { scene.setPointerCapture(e.pointerId); } catch { } move(e, 26); });
-scene.addEventListener('pointermove', e => { if (isBath() && !busy) ghost(BATH[tool][1], e.clientX, e.clientY); if (lastP && (e.buttons || e.pointerType !== 'mouse')) move(e, 0); });
+scene.addEventListener('pointerdown', e => { audio(); bathT = performance.now(); $('ghost').classList.remove('demo'); if (isBath() && !busy) ghost(BATH[tool][1], e.clientX, e.clientY); lastP = [e.clientX, e.clientY]; try { scene.setPointerCapture(e.pointerId); } catch { } move(e, 26); });
+scene.addEventListener('pointermove', e => { if (isBath() && !busy) { bathT = performance.now(); $('ghost').classList.remove('demo'); ghost(BATH[tool][1], e.clientX, e.clientY); } if (lastP && (e.buttons || e.pointerType !== 'mouse')) move(e, 0); });
 for (const t of ['pointerup', 'pointercancel', 'pointerleave']) scene.addEventListener(t, () => { lastP = null; if (t === 'pointerleave' && !drag && !busy) $('ghost').hidden = true; });
 function move(e, base) {
   const d = Math.hypot(e.clientX - lastP[0], e.clientY - lastP[1]) + base; lastP = [e.clientX, e.clientY];
@@ -186,7 +200,7 @@ $('tray').addEventListener('pointerdown', e => {
   audio(); drag = { id: b.dataset.item, x: e.clientX, y: e.clientY, far: false };
 });
 addEventListener('pointermove', e => {
-  if (!drag) return; if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 12) drag.far = true; if (!drag.far) return;
+  if (!drag) return; if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 12) drag.far = true; if (!drag.far) return; bathT = performance.now(); $('ghost').classList.remove('demo');
   ghost(drag.id, e.clientX, e.clientY);
   if (isBath()) { lastP ||= [e.clientX, e.clientY]; move(e, 0); }
 });
@@ -197,7 +211,7 @@ $('tray').onclick = e => {
   const b = e.target.closest('button'); if (!b || b.disabled || busy || dropped) return;
   if (b.dataset.buy) { tab = 'food'; return go('shop'); }
   const id = b.dataset.item;
-  if (isBath()) return autoRub();
+  if (isBath()) return e.detail === 0 ? autoRub() : toast(BATH_TIP[tool], 2400);
   if (id === 'band') return openClinic();
   use(id, false);
 };
