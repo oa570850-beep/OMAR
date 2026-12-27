@@ -5,7 +5,7 @@ const healedN = () => Object.values(save.pets).filter(p => p.healed).length;
 const cleanOf = p => Math.round(100 - p.mud.reduce((a, v) => a + v, 0) * 20);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 // إيقاع اللعبة: كل المدد بالميلي ثانية، وpace يضربها كلها (أكبر = أبطأ)
-let pace = 1;
+let pace = .5, night = 1; // night للنوم وحده
 const slow = ms => wait(ms * pace);
 const BATH = { wash: ['mud', 'sponge', .15], rinse: ['foam', 'shower', .26], dry: ['wet', 'towel', .28] }; // [الطبقة، الأداة، السرعة القصوى في الثانية]
 const isBath = () => !!BATH[tool];
@@ -309,7 +309,7 @@ async function sleep() {
   const p = pet(), rest = left(p); if (busy) return;
   if (rest.length) return toast(`لم يحن وقت النوم بعد. بقي: ${rest.join('، ')}.`, 3200);
   busy = true; setTool(null); drawHome(); $('petBox').innerHTML = petSvg(save.cur, p, { sleep: 1 }); $('say').textContent = 'تصبح على خير…';
-  const L = 14000; $('night').hidden = false; await wait(30); $('night').className = 'on'; $('moonN').animate([{ left: '88%', top: '34%' }, { left: '50%', top: '16%' }, { left: '10%', top: '34%' }], { duration: L * pace, fill: 'forwards' });
+  const L = 14000 * night / pace; $('night').hidden = false; await wait(30); $('night').className = 'on'; $('moonN').animate([{ left: '88%', top: '34%' }, { left: '50%', top: '16%' }, { left: '10%', top: '34%' }], { duration: L * pace, fill: 'forwards' });
   act(`${nameOf(save.cur)} ${byId[save.cur].f ? 'نائمة' : 'نائم'} بهدوء…`, L);
   const song = [392, 330, 392, 330, 294, 330, 262]; // تهويدة قصيرة
   const heal0 = p.hp, up = p.hp < 100 ? 15 : 0;
@@ -318,10 +318,10 @@ async function sleep() {
   gain(5); p.day++; p.done = {}; p.food = Math.max(5, p.food - 45); p.joy = Math.max(5, p.joy - 12);
   for (let n = 0; n < 2; n++) { const i = Math.random() * 5 | 0; p.mud[i] = Math.min(1, p.mud[i] + .8); }
   store();
-  await curtain(`صباح الخير! اليوم ${num(p.day)}`, 1800 * pace, () => { act(); $('night').className = ''; $('night').hidden = true; busy = false; drawHome(); });
+  await curtain(`صباح الخير! اليوم ${num(p.day)}`, 1800 * night, () => { act(); $('night').className = ''; $('night').hidden = true; busy = false; drawHome(); });
   if (heal) cheer(); else toast(heal0 < 100 ? 'نوم عميق، والصحة تتحسن قليلًا قليلًا.' : 'نوم هانئ!', 2800);
 }
-function zzz(x, y) { const d = document.createElement('b'); d.className = 'zz'; d.textContent = 'Z'; d.style.left = x + 'px'; d.style.top = y + 'px'; document.body.append(d); d.animate([{ transform: 'scale(.5)', opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'translate(46px,-90px) scale(1.300)', opacity: 0 }], { duration: 2600 * pace }).onfinish = () => d.remove(); }
+function zzz(x, y) { const d = document.createElement('b'); d.className = 'zz'; d.textContent = 'Z'; d.style.left = x + 'px'; d.style.top = y + 'px'; document.body.append(d); d.animate([{ transform: 'scale(.5)', opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'translate(46px,-90px) scale(1.300)', opacity: 0 }], { duration: 2600 * night }).onfinish = () => d.remove(); }
 function cheer() {
   gain(50); sfx.friend(); setTimeout(sfx.friend, 500); const f = byId[save.cur].f, n = nameOf(save.cur);
   $('chImg').innerHTML = petSvg(save.cur, { ...pet(), mud: [0, 0, 0, 0, 0] }); $('chT').textContent = f ? `شُفيت ${n}!` : `شُفي ${n}!`;
