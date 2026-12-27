@@ -1,0 +1,12 @@
+/* هوامش الكاميرا الأمامية وشريط الإيماءات في تطبيق الهاتف */
+:root{--st:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--sb:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}
+#bar,#hud,#bPause{top:calc(10px + var(--st))}
+.sheet,.dim{padding-top:calc(14px + var(--st));padding-bottom:calc(14px + var(--sb))}
+#clinic{padding-top:calc(12px + var(--st));padding-bottom:calc(18px + var(--sb))}
+#clX{top:calc(22px + var(--st))}#clSay{top:calc(24px + var(--st))}
+#dock{bottom:calc(14px + var(--sb))}
+@media(min-height:521px){
+  #info{top:calc(76px + var(--st))}#quick{top:calc(186px + var(--st))}#bath .mirror{top:calc(200px + var(--st))}.d-frame{top:calc(246px + var(--st))}.d-lights{top:calc(174px + var(--st))}
+  #home{--B:calc(12vh + 74px + var(--sb))}#home.open,#home.busy{--B:calc(9vh + 142px + var(--sb))}
+  #street{padding-top:calc(70px + var(--st));padding-bottom:calc(18px + var(--sb))}
+}
