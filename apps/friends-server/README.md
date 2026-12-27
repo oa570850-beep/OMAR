@@ -6,12 +6,10 @@
 
 1. أنشئ حسابًا في Cloudflare.
 2. في هذا المجلد: `npm install` ثم `npx wrangler login` ثم `npm run deploy`.
-3. يظهر عنوان مثل `https://cute-animals.<اسمك>.workers.dev`. ضعه في `SERVER` أول ملف `games/friends-home/online.js`.
+3. يظهر عنوان مثل `https://cute-animals.<اسمك>.workers.dev`. ضعه في `HOST` أول ملف `games/friends-home/online.js`.
 4. أصدر التطبيق من جديد: `npm run release -- <الإصدار>` في `apps/friends-home`.
 
-## قبل نشر تطبيق فيه لعب جماعي
-
-عدّل سياسة الخصوصية وأجوبة «أمان البيانات» في المتجرين (`apps/friends-home/store`): التطبيق صار يتصل بالإنترنت، ويرسل اسم الحيوان المختار وموضعه في السباق فقط، وعنوان الشبكة يمر بالخادم كأي اتصال. واذكر في استبيان التصنيف العمري أن اللاعبين يلعبون معًا دون دردشة.
+صفحة الخصوصية المطلوبة في المتجرين تعمل على العنوان نفسه ثم `/privacy`. نصها في `apps/friends-home/store/privacy.html`، واكتب فيه بريد التواصل قبل التشغيل.
 
 ## التجربة
 

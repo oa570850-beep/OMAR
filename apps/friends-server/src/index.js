@@ -1,12 +1,14 @@
 // خادم اللعب الجماعي لـ«الحيوانات اللطيفة» على Cloudflare Workers
 // لا أسماء ولا دردشة ولا حسابات، ولا يُحفظ شيء عن اللاعبين: الغرفة تعيش في الذاكرة وتختفي بخروجهم
 import { DurableObject } from 'cloudflare:workers';
+import privacy from '../../friends-home/store/privacy.html'; // صفحة الخصوصية المطلوبة في المتجرين: <العنوان>/privacy
 export const RULES = { version: 1, levels: 30, count: 3.5, fillWait: 15, silent: 20, maxMsg: 256, maxRate: 40 }; // ثوانٍ
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*' } });
 
 export default {
   async fetch(req, env) {
     const u = new URL(req.url), size = +u.searchParams.get('size'), okSize = [2, 3, 4].includes(size);
+    if (u.pathname === '/privacy') return new Response(privacy, { headers: { 'content-type': 'text/html; charset=utf-8' } });
     if (u.pathname === '/health') return json({ ok: true, version: RULES.version });
     if (+u.searchParams.get('v') !== RULES.version) return json({ error: 'version' }, 409);
     const lobby = env.LOBBY.get(env.LOBBY.idFromName('main'));

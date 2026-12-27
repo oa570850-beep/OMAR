@@ -1,6 +1,8 @@
 // ===== اللعب الجماعي: سباق قفز للاعبين أو ثلاثة أو أربعة =====
-// عنوان الخادم بعد تشغيله (apps/friends-server)، مثل 'https://cute-animals.example.workers.dev'. وهو فارغ: يعمل اللعب الجماعي في صفحة Claude وحدها
-const SERVER = window.GAME_SERVER ?? '';
+// عنوان الخادم بعد تشغيله (apps/friends-server)، مثل 'https://cute-animals.example.workers.dev'. إذا بقي فارغًا يختفي زر «مع الأصدقاء» من التطبيق
+const HOST = '';
+// صفحة Claude لا تصل إلى خوادم خارجية، ففيها تُستعمل قناة room دائمًا
+const SERVER = window.GAME_SERVER ?? (window.claude ? '' : HOST);
 // لا أسماء مكتوبة ولا دردشة: كل لاعب يظهر باسم حيوانه، حفاظًا على الأطفال
 const COLS = ['#ff5d73', '#35b6f0', '#5cc46a', '#9b6bff'], RACE = { wait: 3.5, fill: 15, cut: 0 }; // cut يقصّر السباق في التجارب
 const online = { ok: false, room: null }; // room في صفحة Claude: قناة بين كل من يفتح الصفحة الآن

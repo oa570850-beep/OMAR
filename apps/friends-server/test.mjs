@@ -8,6 +8,7 @@ const quick = async (n, a) => join((await get(`/quick?size=${n}`)).code, a); let
 try {
   for (let i = 0; i < 80 && !await fetch(H + '/health').then(r => r.ok, () => 0); i++) await wait(500);
   is('إصدار قديم يُرفض', (await fetch(H + '/quick?size=2&v=0')).status === 409);
+  is('صفحة الخصوصية', /سياسة الخصوصية/.test(await (await fetch(H + '/privacy')).text()));
   const two = [await quick(2, 'panda'), await quick(2, 'cow')], three = [await quick(3, 'fox'), await quick(3, 'cat'), await quick(3, '<b>')], four = await Promise.all([1, 2, 3, 4].map(() => quick(4, 'lion')));
   for (const [n, g] of [[2, two], [3, three], [4, four]]) is(`مباراة سريعة لـ${n}`, g.every(c => c.last('go')?.ps.length === n && c.last('go').l >= 1 && c.last('go').l === g[0].last('go').l));
   is('اسم حيوان غير صالح يصير باندا', three[0].last('go').ps.some(p => p.a === 'panda'));
