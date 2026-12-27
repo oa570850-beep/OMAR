@@ -409,7 +409,7 @@ def bg_salon(c,p):
     _floor(c,p,(.66,.42,.28)); p.ell(900,1000,640,66,fill=(*CORAL,1)); p.ell(900,1000,560,52,fill=(*CREAM,1),lw=4); p.ell(900,1000,480,42,fill=(*TEAL,1),lw=4)
     p.line([(1700,300),(1700,900)],lw=12,col=(.3,.22,.2,1),out=3); p.poly([(1640,210),(1760,210),(1800,330),(1600,330)],fill=(1,.88,.58,1)); glow(c,1700,330,360,(1,.86,.5),.45); p.ell(1700,902,62,14,fill=(.3,.22,.2,1)); _plant(p,110,900,1.5)
 def bg_hall(c,p):
-    grad(c,0,0,1920,900,(.12,.13,.30),(.24,.22,.44))
+    grad(c,0,0,1920,900,(.15,.16,.46),(.38,.27,.64)); glow(c,1250,560,760,(1,.72,.40),.42)
     for x in range(30,1920,120): c.set_source_rgba(.6,.6,1,.05); c.rectangle(x,0,50,890); c.fill()
     p.rr(-10,740,1940,150,0,fill=(.34,.28,.48,1),shade=True); [p.rr(x,760,160,108,6,lw=4,ink=(.20,.16,.32)) for x in range(10,1920,190)]
     _window(c,p,150,190,250,340,((.08,.12,.32),(.24,.28,.55)),True)
@@ -418,7 +418,7 @@ def bg_hall(c,p):
     _floor(c,p,(.36,.27,.38)); p.poly([(120,960),(1720,960),(1820,1050),(40,1050)],fill=(.55,.20,.30,1)); p.poly([(170,972),(1670,972),(1745,1036),(112,1036)],lw=4,ink=BRASS)
     p.rr(1590,640,250,40,6,fill=(.45,.30,.26,1),shade=True); p.rr(1610,680,24,220,3,fill=(.45,.30,.26,1)); p.rr(1796,680,24,220,3,fill=(.45,.30,.26,1)); _plant(p,1715,630,.8)
 def bg_kitchen(c,p):
-    grad(c,0,0,1920,900,(.86,.76,.54),(.80,.70,.52))
+    grad(c,0,0,1920,900,(1,.82,.50),(.98,.68,.46))
     for x in range(0,1920,80):
         for y in range(400,680,70): p.rr(x+(y//70%2)*40-40,y,76,66,5,fill=(*mix((.50,.70,.66),(.90,.88,.78),random.Random(x*y+3).random()*.4),1),lw=2,ink=(.45,.62,.62))
     _window(c,p,760,90,420,270)
@@ -462,7 +462,7 @@ def bg_street(c,p):
     _sunset(c,p); glow(c,900,560,560,(1,.92,.6),.8); p.ell(900,560,90,90,fill=(1,.93,.66,1),lw=0); rnd=random.Random(8)
     _houses(p,820,rnd,[(.56,.34,.48),(.66,.38,.46)],200,330,.3); _houses(p,880,random.Random(21),[CORAL,(.92,.66,.36),(.35,.55,.58),(.80,.50,.50)],330,560,.5)
     c.set_source_rgba(1,.75,.4,.10); c.rectangle(0,0,1920,900); c.fill()
-    p.rr(-10,872,1940,60,0,fill=(.72,.62,.62,1),shade=True); grad(c,0,932,1920,150,(.42,.36,.46),(.32,.28,.40)); [p.rr(x,1010,150,16,4,fill=(*CREAM,.9),lw=0) for x in range(40,1920,300)]
+    p.rr(-10,872,1940,60,0,fill=(.72,.62,.62,1),shade=True); grad(c,0,932,1920,150,(.46,.36,.60),(.32,.26,.50)); [p.rr(x,1010,150,16,4,fill=(*CREAM,.9),lw=0) for x in range(40,1920,300)]
     for x in(300,1300): p.line([(x,460),(x,900)],lw=13,col=(.16,.18,.28,1),out=3); p.ell(x,440,30,36,fill=(1,.92,.62,1)); glow(c,x,440,170,(1,.88,.5),.5)
 def ball(p,x,y,r,col=(1,1,1),patch=True,rot=0,k=0):
     c=p.c; c.save(); c.translate(x,y); c.rotate(rot); p.ell(0,0,r,r,fill=(*col,1),shade=True)
@@ -536,17 +536,19 @@ def _light(c,loc):
             for j in(0,1): x,y=X+i*190-j*50,250+j*200+i*38; g=16-k*4; c.move_to(x-g,y-g); c.line_to(x+165+g,y+32-g); c.line_to(x+120+g,y+205+g); c.line_to(x-45-g,y+172+g); c.close_path()
         c.set_source_rgba(1,.93,.62,.17); c.fill()
     c.set_operator(cairo.OPERATOR_OVER); glow(c,X+100,430,760,(1,.86,.55),.20)
+DOY=dict(parti=1.22,parti2=1.28,yatak=1.30,roof=1.24,street=1.42,hall=1.40,kitchen=1.30)
 @lru_cache(None)
 def background(loc,blur):
-    os.makedirs(f"{H0}/build_bg",exist_ok=True); pth=f"{H0}/build_bg/{loc}_{blur}.png"
+    os.makedirs(f"{H0}/build_bg",exist_ok=True); pth=f"{H0}/build_bg/{loc}_{blur}_v2.png"
     if os.path.exists(pth): return cairo.ImageSurface.create_from_png(pth)
     s=cairo.ImageSurface(cairo.FORMAT_RGB24,3840,2160); c=cairo.Context(s); c.scale(2,2); LOCS[loc](c,Pen(c,5,soft=True)); _light(c,loc)
-    g=cairo.RadialGradient(960,500,500,960,540,1200); g.add_color_stop_rgba(0,0,0,0,0); g.add_color_stop_rgba(1,.12,.06,.08,.50); c.set_source(g); c.paint(); s.flush()
+    g=cairo.RadialGradient(960,500,500,960,540,1200); g.add_color_stop_rgba(0,0,0,0,0); g.add_color_stop_rgba(1,.16,.05,.30,.30); c.set_source(g); c.paint(); s.flush()
     a=np.ndarray((2160,3840,4),np.uint8,s.get_data())[...,2::-1].astype(np.int16)
     n=np.random.default_rng(1); g=n.normal(0,1,(540,960)); g=np.asarray(Image.fromarray(g.astype(np.float32)).resize((3840,2160),3))*5+n.normal(0,3.0,(2160,3840))
+    L=(a@np.array([.30,.59,.11]))[...,None]; a=L+(a-L)*DOY.get(loc,1.28); a=a+10*np.sin((L/255-.5)*math.pi) # canlılık ve hafif karşıtlık
     im=Image.fromarray(np.clip(a+g[...,None],0,255).astype(np.uint8))
     im=im.filter(ImageFilter.GaussianBlur(blur+1.6))
     o=surf(im); tmp=pth+f".{os.getpid()}"; o.write_to_png(tmp); os.replace(tmp,pth); return o
 @lru_cache(None)
 def vignette(W,H):
-    s=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,H); c=cairo.Context(s); r=math.hypot(W,H)/2; g=cairo.RadialGradient(W/2,H/2,r*.55,W/2,H/2,r); g.add_color_stop_rgba(0,*INK,0); g.add_color_stop_rgba(1,*INK,.45); c.set_source(g); c.paint(); return s
+    s=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,H); c=cairo.Context(s); r=math.hypot(W,H)/2; g=cairo.RadialGradient(W/2,H/2,r*.55,W/2,H/2,r); g.add_color_stop_rgba(0,*INK,0); g.add_color_stop_rgba(1,*INK,.28); c.set_source(g); c.paint(); return s

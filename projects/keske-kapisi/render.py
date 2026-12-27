@@ -69,6 +69,14 @@ def cam_for(s,l,t,it,li):
     if dr: xs=xs+[doorx(s)]
     span=max(xs)-min(xs)+620; z=max(1.0,min(1.4,1920/span)) if LONG else 1.78
     return (min(xs)+max(xs))/2,top+540/z if LONG else 540,z
+def solma(S,it,t):
+    g=S.get("gray",0); b=S.get("bloom")
+    if b is not None and it["l"]>=b: g*=1-ease((t-next(x for x in load_() if x.get("s")==it["s"] and x.get("l")==b)["v0"])/1.2)
+    return g
+_T=[]
+def load_():
+    if not _T: _T.extend(load())
+    return _T
 def world(c,s,l,li,it,t):
     m=l[4]; tk=l[0]=="tk"
     if m=="I:doorfar": cx,cy,z=doorx(s)-60,GY-KN+100,1.15+.5*ease((t-it["t0"])/(it["t1"]-it["t0"]))
@@ -78,7 +86,14 @@ def world(c,s,l,li,it,t):
     if l[3]=="angry" and it["v0"]<t<it["v1"]: a=5*mouth_at(l,it,t); cx+=math.sin(t*61)*a; cy+=math.cos(t*53)*a
     hw,hh=W/2/z,H/2/z; cx=min(max(cx,hw),1920-hw); cy=min(max(cy,hh),1080-hh)
     c.save(); c.translate(W/2,H/2); c.scale(z,z); c.translate(-cx,-cy)
-    c.save(); c.scale(.5,.5); c.set_source_surface(background(s["loc"],0 if z<1.62 or (z<1.9 and not LONG) else 7)); c.get_source().set_filter(cairo.FILTER_BILINEAR); c.paint(); c.restore()
+    c.save(); c.scale(.5,.5); c.set_source_surface(background(s["loc"],0 if z<1.62 or (z<1.9 and not LONG) else 7)); c.get_source().set_filter(cairo.FILTER_BILINEAR); c.paint(); c.restore(); g=solma(s,it,t)
+    if g>.01: solgun(c,g)
+    if s.get("bloom") is not None and li>=s["bloom"]: # renkler kapıdan geri döner
+        a=1-g/s["gray"]; X=doorx(s); n=16; pop=1+.35*math.exp(-1.2*max(0,t-it["t0"])) if li==s["bloom"] else 1
+        c.save();
+        for j in range(n):
+            b=TAU*j/n+t*.10; c.move_to(X,GY-330); c.line_to(X+1700*math.cos(b-.10),GY-330+1700*math.sin(b-.10)); c.line_to(X+1700*math.cos(b+.10),GY-330+1700*math.sin(b+.10)); c.close_path()
+        q=cairo.RadialGradient(X,GY-330,120,X,GY-330,1500); q.add_color_stop_rgba(0,1,.80,.25,.85*a); q.add_color_stop_rgba(1,1,.42,.30,.10*a); c.set_source(q); c.fill(); glow(c,X,GY-330,900*pop,(1,.60,.18),.70*a); c.restore()
     dr=s["loc"]=="hall" or "door" in s or m=="I:tokmak"
     if dr:
         van=ease((t-it["v1"]-.3)/1.0) if it.get("vanish") else 0
@@ -161,8 +176,7 @@ def frame(T,t):
         S=M.SCENES[it["s"]]; l=S["lines"][it["l"]]; cap=l
         if l[4].startswith("I:") and l[4] not in("I:doorfar","I:tokmak"): k=1+.09*math.exp(-9*(t-it["t0"])); c.save(); c.translate(W/2,H/2); c.scale(k,k); c.translate(-W/2,-H/2); insert(c,W,H,l[4][2:],t,p); c.restore()
         else: world(c,S,l,it["l"],it,t)
-        HAT[0]=False; g=S.get("gray",0); b=S.get("bloom")
-        if b is not None and it["l"]>=b: g*=1-ease((t-next(x for x in T if x.get("s")==it["s"] and x.get("l")==b)["v0"])/1.2)
+        HAT[0]=False; g=solma(S,it,t)*(.40 if l[4].startswith("I:") and l[4] not in("I:doorfar","I:tokmak") else 0)
         if g>.01: renksiz(c,W,H,g)
     c.set_source_surface(vignette(W,H)); c.paint()
     if cap and S.get("day"): f0=next(x for x in T if x.get("s")==it["s"])["t0"]; gunkutu(c,W,S["day"],S.get("let",""),t,t-f0)

@@ -318,6 +318,9 @@ def gunkutu(c,W,day,let,t,dt):
     p=Pen(c,6); s=day if isinstance(day,str) else f"GÜN {day}"; w=250 if len(s)<7 else 280; c.save(); c.translate(56+w/2,82); k=1+.25*max(0,1-dt/.35); c.scale(k,k); c.rotate(-.03); p.rr(-w/2,-42,w,84,28,fill=(1,.34,.46,1) if not isinstance(day,str) else (.20,.76,.46,1),shade=True); text(c,0,3,s,60,(1,1,1),stroke=6); c.restore()
     if let:
         for j in range(5): tile(p,W-440+j*88,84,let[j] if j<len(let) else " ",.46,0,None if j<len(let) else (.42,.38,.62))
+def solgun(c,g):
+    """dünya solar, kişiler solmaz: yalnız arka plana gri değil, soğuk leylak bir solma"""
+    c.save(); c.set_operator(cairo.OPERATOR_HSL_COLOR); c.set_source_rgb(.60,.56,.86); c.paint_with_alpha(min(.92,g*1.45)); c.set_operator(cairo.OPERATOR_SOFT_LIGHT); c.set_source_rgb(.72,.70,.95); c.paint_with_alpha(g*.5); c.restore()
 def renksiz(c,W,H,a):
     c.save(); c.set_operator(cairo.OPERATOR_HSL_SATURATION); c.set_source_rgb(.5,.5,.5); c.paint_with_alpha(a); c.restore()
 def babaomuz(c,W,H,t):
@@ -468,6 +471,6 @@ def title(c,W,H,t,p01):
     else: c.save(); c.translate(0,-160); logo_mark(c,.8*a,t); c.restore(); wordmark(c,0,300,.8)
     c.restore()
 def chapter(c,W,H,t,p01,n,name):
-    rays(c,W,H,t,BLUE,lite(BLUE,.07)); c.save(); box(c,W,H); p=Pen(c,8); e=back(p01*4.2); c.translate(0,420*(1-e)); c.rotate(.06*(1-e)); p.rr(-560,-210,1120,420,40,fill=(*CREAM,1),shade=True); p.rr(-535,-185,1070,370,28,lw=5,ink=BRASS); text(c,0,-95,f"{n}. BÖLÜM",78,CORAL); text(c,0,55,name,min(150,int(150*13/max(13,len(name)))),INK); c.save(); c.translate(0,-275); tokmak(c,0,0,.75,t,0,"happy"); c.restore(); c.restore()
+    k=[(.08,.38,.86),(.02,.58,.62),(.96,.48,.12),(.90,.24,.50),(.36,.28,.80),(.58,.26,.76),(.84,.20,.32),(.10,.30,.70),(.10,.62,.42)][(n-1)%9]; rays(c,W,H,t,k,lite(k,.12)); c.save(); box(c,W,H); p=Pen(c,8); e=back(p01*4.2); c.translate(0,420*(1-e)); c.rotate(.06*(1-e)); p.rr(-560,-210,1120,420,40,fill=(*CREAM,1),shade=True); p.rr(-535,-185,1070,370,28,lw=5,ink=BRASS); text(c,0,-95,f"{n}. BÖLÜM",78,CORAL); text(c,0,55,name,min(150,int(150*13/max(13,len(name)))),INK); c.save(); c.translate(0,-275); tokmak(c,0,0,.75,t,0,"happy"); c.restore(); c.restore()
 def subscribe(c,W,H,t):
     c.save(); box(c,W,H); y=-395 if W>H else 560; k=1+.05*math.sin(t*7); c.translate(0 if W<H else -600,y); c.scale(k,k); p=Pen(c,8); p.rr(-260,-60,520,120,60,fill=(.90,.20,.20,1),shade=True); text(c,0,0,"ABONE OL" if W>H else "TAKİP ET",72,(1,1,1)); c.restore()
