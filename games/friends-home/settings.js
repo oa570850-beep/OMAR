@@ -14,7 +14,7 @@ function drawSet() {
     : `<button class="sRow" data-s="acc">${setIc('user')}<b>${_('الحساب')}</b><span>${acc ? ACC_NAME[acc.p] || _('رمز') : _('غير مرتبط')}</span></button><button class="sRow" data-s="lang">${setIc('globe')}<b>${_('اللغة')}</b><span>${LANGS[lang]}</span></button>` + sw('sound', 'sound', _('الصوت'), save.sound)
       + `<label class="sRow ${save.sound ? '' : 'off'}">${setIc('sound')}<b>${_('مستوى الصوت')}</b><input id="sVol" type="range" min="1" max="10" value="${Math.round(s.vol * 10)}" ${save.sound ? '' : 'disabled'}></label>`
       + `<div class="sRow sSpeed">${setIc('speed')}<b>${_('سرعة اللعبة')}</b><div>${[_('هادئة'), _('عادية'), _('سريعة')].map((n, i) => `<button data-speed="${i}" aria-pressed="${i === s.speed}">${n}</button>`).join('')}</div></div>` + sw('calm', 'calm', _('تقليل الحركة'), s.calm)
-      + (HOST ? `<a class="sRow" href="${HOST}/privacy" target="_blank" rel="noopener">${setIc('lock')}<b>${_('سياسة الخصوصية')}</b></a>` : '') + `<button class="sRow warn" data-s="reset">${setIc('again')}<b>${_('ابدأ من جديد')}</b></button><button class="sRow warn" data-s="del">${setIc('bin')}<b>${_('حذف الحساب')}</b></button>`;
+      + (SERVER ? `<a class="sRow" href="${SERVER}/privacy" target="_blank" rel="noopener">${setIc('lock')}<b>${_('سياسة الخصوصية')}</b></a>` : '') + `<button class="sRow warn" data-s="reset">${setIc('again')}<b>${_('ابدأ من جديد')}</b></button><button class="sRow warn" data-s="del">${setIc('bin')}<b>${_('حذف الحساب')}</b></button>`;
 }
 function openSet() { if (busy) return; audio(); sfx.pop(); asking = false; drawSet(); $('sets').hidden = false; }
 $('bSet').onclick = openSet; $('sX').onclick = () => { sfx.pop(); $('sets').hidden = true; if (view === 'home') drawHome(); };

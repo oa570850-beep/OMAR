@@ -1,5 +1,7 @@
 {
   "name": "cute-animals",
+  "workers_dev": true,
+  "preview_urls": false,
   "main": "src/index.js",
   "compatibility_date": "2026-10-01",
   "durable_objects": { "bindings": [{ "name": "LOBBY", "class_name": "Lobby" }, { "name": "ROOM", "class_name": "Room" }, { "name": "HOUSE", "class_name": "House" }, { "name": "PAL", "class_name": "Pal" }, { "name": "LOGIN", "class_name": "Login" }, { "name": "ACCOUNT", "class_name": "Account" }] },

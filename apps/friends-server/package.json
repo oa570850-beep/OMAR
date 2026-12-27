@@ -4,9 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev --port 8787",
-    "test": "node test.mjs",
-    "deploy": "wrangler deploy"
+    "site": "node build-site.mjs",
+    "dev": "node build-site.mjs && wrangler dev --port 8787",
+    "test": "node build-site.mjs && node test.mjs",
+    "deploy": "node build-site.mjs && wrangler deploy"
   },
   "devDependencies": {
     "wrangler": "^4.177.0",

@@ -9,6 +9,8 @@
 3. يظهر عنوان مثل `https://cute-animals.<اسمك>.workers.dev`. ضعه في `HOST` أول ملف `games/friends-home/online.js`.
 4. أصدر التطبيق من جديد: `npm run release -- <الإصدار>` في `apps/friends-home`.
 
+العنوان نفسه يفتح اللعبة كاملة في أي متصفح، بلا حساب. يجهّزها `build-site.mjs` من نسخة التطبيق.
+
 صفحة الخصوصية المطلوبة في المتجرين تعمل على العنوان نفسه ثم `/privacy`. نصها في `apps/friends-home/store/privacy.html`، واكتب فيه بريد التواصل قبل التشغيل.
 
 ## ربط الحسابات

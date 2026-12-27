@@ -3,6 +3,7 @@
 // من يفتح شاشة الأصدقاء يُحفظ له: رمز عشوائي، والحيوان المختار، ورموز أصدقائه، وعدد السباقات مع كل صديق. تُحذف بطلبه أو بعد ستة أشهر بلا دخول
 import { DurableObject } from 'cloudflare:workers';
 import { account } from './account.js';
+import { site } from './site.js';
 export { Login, Account } from './account.js';
 import privacy from '../../friends-home/store/privacy.html'; // صفحة الخصوصية المطلوبة في المتجرين: <العنوان>/privacy
 export const RULES = { version: 1, levels: 600, perMap: 60, count: 3.5, fillWait: 15, silent: 20, pals: 30, keepDays: 180, maxMsg: 256, maxRate: 40 }; // ثوانٍ
@@ -15,6 +16,7 @@ const ids = (u, k) => (u.searchParams.get(k) || '').split(',').filter(x => /^[a-
 export default {
   async fetch(req, env) {
     const u = new URL(req.url), size = +u.searchParams.get('size'), okSize = [2, 3, 4].includes(size);
+    const page = site(req, u.pathname); if (page) return page;
     if (u.pathname === '/privacy') return new Response(privacy, { headers: { 'content-type': 'text/html; charset=utf-8' } });
     if (u.pathname.startsWith('/acc/')) return account(req, env, u);
     if (u.pathname === '/health') return json({ ok: true, version: RULES.version });

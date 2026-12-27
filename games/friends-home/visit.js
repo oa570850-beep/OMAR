@@ -74,7 +74,7 @@ function emote(i, k) {
   if (!calm) e.firstElementChild.animate(k === 'dance' ? [{ transform: 'none' }, { transform: 'rotate(-12deg) translateY(-4%)' }, { transform: 'rotate(12deg)' }, { transform: 'none' }] : k === 'zzz' ? [{ transform: 'none' }, { transform: 'scale(1.04,.93)' }, { transform: 'none' }] : [{ transform: 'none' }, { transform: 'translateY(-12%)' }, { transform: 'none' }], { duration: k === 'zzz' ? 1400 : 420, iterations: k === 'dance' ? 4 : k === 'zzz' ? 1 : 2 });
 }
 function drawGuests() { // صاحب البيت يدعو من هو متصل من أصدقائه
-  const l = vs?.mine && vs.ps.size < HOUSE_MAX ? (save.pal?.list || []).filter(p => p.on && p.ok) : []; $('vGuests').hidden = !l.length;
+  const l = vs?.mine && vs.code && vs.ps.size < HOUSE_MAX ? (save.pal?.list || []).filter(p => p.on && p.ok) : []; $('vGuests').hidden = !l.length;
   $('vGuests').innerHTML = l.length ? `<b>${_('ادعُ أصدقاءك:')}</b>` + l.map(p => `<button data-c="${p.c}" ${vs.sent.includes(p.c) ? 'disabled' : ''}>${face(animal(p.a))}<span>${safe(palName(p))}</span></button>`).join('') : '';
 }
 $('vEmos').innerHTML = EMOTES.map((k, i) => `<button data-e="${i}">${wrap(EMO[k])}</button>`).join('');
