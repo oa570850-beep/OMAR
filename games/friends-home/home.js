@@ -112,7 +112,7 @@ function drawHome() {
       b.onpointerdown = e => e.stopPropagation(); b.onclick = () => { audio(); sfx.pop(); openClinic(i); }; $('petBox').append(b);
     }
   }
-  const Q = $('quick').children; Q[2].classList.toggle('hot', aching(p) || (p.hp < 100 && !p.done.syrup)); Q[1].classList.toggle('hot', cleanOf(p) < 60); Q[0].classList.toggle('hot', aching(p)); Q[0].querySelector('span').textContent = aching(p) ? _('قرّب الجرح') : $('home').classList.contains('zoomed') ? _('أبعد') : _('قرّب');
+  const Q = $('quick').children; Q[1].classList.toggle('hot', aching(p) || (p.hp < 100 && !p.done.syrup)); Q[0].classList.toggle('hot', cleanOf(p) < 60);
   drawTray(); if (isBath()) bathDemo();
 }
 function drawTray() {
@@ -170,10 +170,9 @@ async function autoRub() {
   }
   busy = false; $('ghost').hidden = true; store(); drawHome();
 }
-// ----- الأزرار السريعة: قرّب الجرح، نظّف -----
+// ----- الأزرار السريعة: نظّف، العلاج، الأسنان -----
 $('quick').onclick = e => {
   const b = e.target.closest('button'); if (!b || busy) return; audio(); sfx.pop(); const p = pet(), q = b.dataset.q;
-  if (q === 'zoom') { if (aching(p)) { if (isBath()) setTool(null); return openClinic(); } const on = $('home').classList.toggle('zoomed'); b.setAttribute('aria-pressed', on); drawHome(); return; }
   if (q === 'menu') return cureMenu();
   if (q === 'teeth') return brushTeeth();
   if (q === 'clean') {
@@ -460,7 +459,7 @@ for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { cons
 async function sleep(auto) {
   const p = pet(), rest = left(p); if (busy) return;
   if (rest.length) return toast(_('لم يحن وقت النوم بعد. بقي: {0}.', rest.join(' · ')), 3200);
-  busy = true; setTool(null); drawHome(); $('home').classList.remove('zoomed'); $('quick').firstElementChild.setAttribute('aria-pressed', false); $('toast').className = '';
+  busy = true; setTool(null); drawHome(); $('toast').className = '';
   const cap = o => { $('petBox').innerHTML = petSvg(save.cur, { ...p, wear: { hat: 'night' } }, o); }; cap({}); $('home').classList.add('inBed', 'tall');
   if (!auto && !await tuckIn()) { act(); $('home').classList.remove('inBed'); busy = false; return drawHome(); }
   cap({ sleep: 1 }); await slow(auto ? 1400 : 700); $('say').textContent = _('تصبح على خير…');

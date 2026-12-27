@@ -71,7 +71,6 @@ const ICON = {
   steam: pa('M16 50 H74 V72 Q74 90 56 90 H34 Q16 90 16 72Z', '#ff8a5c') + pa('M74 56 q18 0 14 14 q-4 10 -16 8') + pa('M30 40 q-8 -10 0 -18 q8 -8 0 -16 M46 40 q-8 -10 0 -18 q8 -8 0 -16 M62 40 q-8 -10 0 -18 q8 -8 0 -16', 'none', 'stroke="#8ec7ea" stroke-width="6"'),
   glass: pa('M22 12 H78 L70 90 H30Z', '#e6f8ff') + pa('M26 38 Q38 30 50 38 T74 38 L70 88 H31Z', '#6cc4ff', 'stroke-width="3"') + el(42, 58, 4, 4, '#fff', NS) + el(56, 70, 5, 5, '#fff', NS),
   spray: pa('M34 44 H70 V84 Q70 92 62 92 H42 Q34 92 34 84Z', '#5cc9b0') + pa('M40 44 V30 H66 V44 M40 30 H22 V20 H66 V30', '#fff') + pa('M12 14 l-6 -4 M10 25 h-7 M12 34 l-6 4', 'none', 'stroke="#2f9be0"') + pa('M52 56 v22 M41 67 h22', 'none', 'stroke="#fff" stroke-width="7"'),
-  zoom: pa('M62 62 L88 88', 'none', 'stroke-width="20"') + pa('M62 62 L88 88', 'none', 'stroke="#ff8a5c" stroke-width="9"') + el(42, 42, 32, 32, '#cdefff') + pa('M42 27 v30 M27 42 h30', 'none', 'stroke-width="7"'),
   kit: rc(10, 28, 80, 58, 12, '#fff') + pa('M34 28 V18 Q34 10 42 10 H58 Q66 10 66 18 V28') + `<path transform="translate(50 58) scale(.62)" d="${HEART}" fill="#ff4d5e"/>`,
   // أدوات
   sponge: rc(12, 32, 76, 46, 14, '#ffd43b') + el(32, 48, 5, 4, '#e0a400', NS) + el(56, 60, 6, 5, '#e0a400', NS) + el(70, 45, 4, 4, '#e0a400', NS) + el(28, 28, 12, 12, '#fff', 'stroke-width="4"') + el(50, 22, 15, 15, '#fff', 'stroke-width="4"') + el(72, 28, 10, 10, '#fff', 'stroke-width="4"'),
