@@ -4,21 +4,21 @@ const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>
 const IC={fire:'M12 3v5M12 16v5M3 12h5M16 12h5M12 11v2',ads:'M12 5a7 7 0 1 0 0 14a7 7 0 1 0 0-14M12 2v6M12 16v6M2 12h6M16 12h6',jump:'M12 20V6M6 11l6-6l6 6M6 21h12',crouch:'M12 4v13M6 12l6 6l6-6M6 21h12',reload:'M19 8a8 8 0 1 0 1 6M20 3v6h-6',nade:'M12 8a6 6 0 1 0 0 12a6 6 0 1 0 0-12M10 8V4h5l3 3',swap:'M4 8h14l-4-4M20 16H6l4 4',pause:'M8 5v14M16 5v14',radar:'M12 12L18 6M4 12a8 8 0 0 1 8-8M12 20a8 8 0 0 0 8-8M8 12a4 4 0 0 1 4-4',strike:'M12 2v9M8 8l4 4l4-4M4 20l4-4M20 20l-4-4M12 21v-5',drone:'M9 10h6v4H9zM9 10L5 6M15 10l4-4M9 14l-4 4M15 14l4 4M2 6h6M16 6h6',pulse:'M2 12h5l3-7l4 14l3-7h5',shield:'M12 3l8 3v6c0 5-4 8-8 9c-4-1-8-4-8-9V6z',heal:'M12 5v14M5 12h14'};
 const ico=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
 const mmss=t=>{t=Math.max(0,Math.ceil(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
-const UI={tab:'play',
+const UI={tab:'play',sel:S.gun,
   show(...ids){for(const i of['lobby','hud','end','pause','ups'])$(i).hidden=!ids.includes(i)},
   frame(){document.body.classList.toggle('port',innerWidth<innerHeight)},
   // ——— الردهة ———
   lobby(){this.show('lobby');this.head();this.go(this.tab);Snd.music(true)},
   head(){const lv=levelOf(S.xp),a=xpAt(lv),b=xpAt(lv+1);$('lv').textContent=lv;$('rk').textContent=rankOf(S.xp);$('nm').value=S.name;$('xpb').style.width=(S.xp-a)/(b-a)*100+'%';$('xpt').textContent=`${S.xp-a} / ${b-a} خبرة`},
-  go(t){this.tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));$('panel').innerHTML=this['p_'+t]();$('panel').scrollTop=0;$('start').hidden=t!=='play';if(t==='gun')G.showGun(S.gun)},
+  go(t){this.tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));$('panel').innerHTML=this['p_'+t]();$('panel').scrollTop=0;$('start').hidden=t!=='play';if(t==='gun')G.showGun(this.sel)},
   p_play(){const M=MODES[S.mode],mp=S.map[S.mode]||M.maps[0];
     return `<div class="modes">${Object.entries(MODES).map(([k,m])=>`<button class="mode" data-a="mode" data-v="${k}" aria-pressed="${k===S.mode}"><b>${m.n}</b><span>${m.d}</span></button>`).join('')}</div>
     <div class="row"><h3>الخريطة</h3><div class="seg">${M.maps.map(m=>`<button data-a="map" data-v="${m}" aria-pressed="${m===mp}">${MAPS[m]}</button>`).join('')}</div></div>
     <div class="row"><h3>صعوبة الخصوم</h3><div class="seg">${DIFF.map((d,i)=>`<button data-a="diff" data-v="${i}" aria-pressed="${i===S.diff}">${d.n}</button>`).join('')}</div></div>`},
-  p_gun(){const id=S.gun,s=gunStats(id,attOf(id)),b=WEAPONS[id],at=attOf(id),k=S.gk[id]||0;
+  p_gun(){const id=this.sel,s=gunStats(id,attOf(id)),b=WEAPONS[id],at=attOf(id),k=S.gk[id]||0;
     const bar=(n,v,o)=>`<div class="stat"><span>${n}</span><i><u style="width:${clamp(v,4,100)}%"></u></i><em class="${v>o+.6?'up':v<o-.6?'dn':''}">${Math.round(clamp(v,4,100))}</em></div>`;
     const F={'الضرر':q=>Math.min(100,q.dmg*(q.pel||1)*.8),'سرعة الإطلاق':q=>q.rpm/9.2,'المدى':q=>Math.min(100,q.rng*1.15+15),'الثبات':q=>100-q.rec*1700,'الحركة':q=>(q.mv-.7)*230,'سرعة التصويب':q=>100-q.adsT*170};
-    return `<div class="scroll guns">${PRIMARY.map(g=>`<button data-a="gun" data-v="${g}" aria-pressed="${g===id}"><b>${WEAPONS[g].n}</b><span>${WEAPONS[g].t}</span></button>`).join('')}</div>
+    return `${[['السلاح الأساسي',PRIMARY],['السلاح الثانوي',SECONDARY]].map(([n,l])=>`<div class="row"><h3>${n}</h3></div><div class="scroll guns">${l.map(g=>`<button data-a="gun" data-v="${g}" aria-pressed="${g===id}"><b>${WEAPONS[g].n}</b><span>${g===S.gun||g===S.sec?'مجهّز':WEAPONS[g].t}</span></button>`).join('')}</div>`).join('')}
     <div class="stats">${Object.entries(F).map(([n,f])=>bar(n,f(s),f(b))).join('')}</div>
     ${Object.entries(ATTACH).filter(([k])=>!(id==='mada'&&k==='sight')).map(([k,a])=>`<div class="row"><h3>${a.n}<small>${a.o[at[k]].d}</small></h3><div class="seg">${Object.entries(a.o).map(([o,v])=>`<button data-a="att" data-k="${k}" data-v="${o}" aria-pressed="${at[k]===o}">${v.n}</button>`).join('')}</div></div>`).join('')}
     <div class="row"><h3>الطلاء<small>إقصاءات هذا السلاح: ${k}</small></h3><div class="camos">${CAMOS.map((c,i)=>`<button data-a="camo" data-v="${i}" aria-pressed="${(S.camo[id]||0)===i}" ${k<c.k?'disabled':''}><i style="background:#${c.c.toString(16).padStart(6,'0')}"></i>${c.n}${k<c.k?`<small>${c.k} إقصاء</small>`:''}</button>`).join('')}</div></div>`},
@@ -30,8 +30,8 @@ const UI={tab:'play',
     return `${r('sens','حساسية النظر',.3,2.5,.05)}${r('adsSens','حساسية التصويب',.3,1.5,.05)}${r('vol','مستوى الصوت',0,1,.05)}${g('auto','إطلاق تلقائي (للّمس)',['متوقف','مفعّل'])}${g('q','جودة الرسوم',['خفيفة','متوازنة','عالية'])}${g('music','موسيقى الردهة',['متوقفة','مفعّلة'])}
     <h2>مفاتيح الحاسوب</h2><dl class="keys">${[['W A S D','الحركة'],['Shift','ركض'],['Space','قفز'],['C','انحناء، وانزلاق أثناء الركض'],['زر الفأرة الأيسر','إطلاق'],['زر الفأرة الأيمن','تصويب'],['R','تلقيم'],['Q','تبديل السلاح'],['G','قنبلة'],['E','المهارة'],['3 4 5','رادار، غارة، مسيّرة'],['F','التقاط سلاح'],['Tab','النتائج'],['P أو Esc','إيقاف مؤقت']].map(k=>`<div><dt>${k[0]}</dt><dd>${k[1]}</dd></div>`).join('')}</dl>`},
   act(b){const {a,v,k}=b.dataset;Snd.init();Snd.ui();
-    if(a==='mode')S.mode=v;if(a==='map')S.map[S.mode]=v;if(a==='diff')S.diff=+v;if(a==='gun')S.gun=v;if(a==='att'){S.att[S.gun]=attOf(S.gun);S.att[S.gun][k]=v}if(a==='camo')S.camo[S.gun]=+v;if(a==='op')S.op=v;if(a==='skill')S.skill=v;
-    if(a==='set'){S.set[k]=+v;if(k==='q')G.resize();if(k==='music')Snd.music(+v)} save(); const y=$('panel').scrollTop,gx=document.querySelector('.guns'),x=gx?gx.scrollLeft:0;this.go(this.tab);$('panel').scrollTop=y;const g2=document.querySelector('.guns');if(g2)g2.scrollLeft=x;if(['op','gun','att','camo'].includes(a))G.showOp();
+    if(a==='mode')S.mode=v;if(a==='map')S.map[S.mode]=v;if(a==='diff')S.diff=+v;if(a==='gun'){this.sel=v;SECONDARY.includes(v)?S.sec=v:S.gun=v}if(a==='att'){S.att[this.sel]=attOf(this.sel);S.att[this.sel][k]=v}if(a==='camo')S.camo[this.sel]=+v;if(a==='op')S.op=v;if(a==='skill')S.skill=v;
+    if(a==='set'){S.set[k]=+v;if(k==='q')G.resize();if(k==='music')Snd.music(+v)} save(); const y=$('panel').scrollTop,gx=[...document.querySelectorAll('.guns')].map(g=>g.scrollLeft);this.go(this.tab);$('panel').scrollTop=y;document.querySelectorAll('.guns').forEach((g,i)=>g.scrollLeft=gx[i]||0);if(['op','gun','att','camo'].includes(a))G.showOp();
     const f=[...$('panel').querySelectorAll('button')].find(q=>q.dataset.a===a&&q.dataset.v===v&&q.dataset.k===k);if(f)f.focus({preventScroll:true})},
   // ——— اللعب ———
   play(){this.show('hud');$('hud').className='m-'+G.mode+(I.touch?' touch':'');for(const i of['feed','medals'])$(i).innerHTML='';$('dead').hidden=true;$('scope').hidden=true;$('board').hidden=true;this.prompt(null);$('arcs').innerHTML='';

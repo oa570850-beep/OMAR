@@ -38,8 +38,9 @@ const Snd = {
     s.connect(g); g.connect(this.out); s.start(t); s.stop(t+o.len+.02);
   },
   shot(id,sil,pos){
+    if(id==='qaws'){this.tone({f:190,fe:70,len:.16,v:.35,w:'triangle'},pos);this.burst({type:'bandpass',f:1500,q:2,len:.09,v:.3},pos);return}
     if(sil){this.burst({f:1500,len:.09,v:.28},pos);this.tone({f:320,fe:90,len:.06,v:.1},pos);return}
-    const k={saqr:[3200,.2,.55,150],wamid:[4200,.13,.42,200],sayl:[2600,.24,.6,120],nab:[3000,.32,.65,120],mada:[2400,.7,.95,85],raad:[1900,.42,.9,90],shazya:[4600,.15,.45,220]}[id]||[2600,.14,.4,160];
+    const k={saqr:[3200,.2,.55,150],wamid:[4200,.13,.42,200],sayl:[2600,.24,.6,120],nab:[3000,.32,.65,120],mada:[2400,.7,.95,85],raad:[1900,.42,.9,90],shazya:[4600,.15,.45,220],zair:[2500,.26,.65,105],hubub:[3400,.18,.52,160],nahl:[4800,.1,.36,240],isar:[4700,.11,.38,235],mitraqa:[2300,.36,.8,95]}[id]||[2600,.14,.4,160];
     this.burst({f:k[0],len:k[1],v:k[2]},pos); this.tone({f:k[3],fe:42,len:k[1]*.7,v:k[2]*.8},pos);
     this.burst({f:700,len:k[1]*2.4,v:k[2]*.16,at:.05},pos);
   },

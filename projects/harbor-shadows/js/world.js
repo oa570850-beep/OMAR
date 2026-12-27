@@ -4,12 +4,13 @@ const THEMES = {
   sunset:{top:0x2b5a6b,hor:0xf4a26b,low:0xe8794f,sun:0xffd9a0,sunI:2.5,amb:0x9fc0cc,gnd:0x7a5a48,ambI:1.0,fog:0xe0a07c,fd:[45,230],dir:[-.72,.42,-.42],sea:0x1f5d66},
   day:   {top:0x3b86a8,hor:0xf3e2bd,low:0xe6cfa0,sun:0xfff0cf,sunI:2.7,amb:0xc4dde6,gnd:0x9c8058,ambI:.95,fog:0xecd9b2,fd:[40,200],dir:[.5,.75,.38],sea:0x2f8a92},
   ash:   {top:0x54737c,hor:0xdcd6c4,low:0xb9b5a4,sun:0xfff1d8,sunI:2.1,amb:0xbdd0d2,gnd:0x6c6a55,ambI:1.0,fog:0xc4c6b8,fd:[50,240],dir:[-.45,.62,.5],sea:0x3a6d73},
+  dawn:  {top:0x4c86a3,hor:0xffdcb4,low:0xf3b893,sun:0xffe2b8,sunI:2.5,amb:0xc3d6e4,gnd:0x96705a,ambI:.95,fog:0xf0c9a6,fd:[50,260],dir:[.62,.5,.52],sea:0x2f8a92},
   night: {top:0x08161c,hor:0x2c5a5e,low:0x173338,sun:0xa9d6dc,sunI:1.15,amb:0x5f98a3,gnd:0x23343a,ambI:.85,fog:0x173a40,fd:[18,95],dir:[.4,.7,-.5],sea:0x0c2a30,night:1}};
 const CC=[0xc4472b,0x1f6f78,0xd9a441,0x4a6b4d,0x8a8f8c,0xb35a2a,0x2f4f66];
 class World{
   constructor(id){
     this.id=id; this.boxes=[]; this.m=new Mesher(); this.group=new THREE.Group(); this.points=[]; this.loot=[]; this.seed=7;
-    const base=id.replace('N',''), th=this.theme=THEMES[id.endsWith('N')?'night':{harbor:'sunset',souk:'day',island:'ash'}[base]];
+    const base=id.replace('N',''), th=this.theme=THEMES[id.endsWith('N')?'night':{harbor:'sunset',souk:'day',station:'dawn',island:'ash'}[base]];
     this[base](); this.sky(th); const g=this.m.build(true); this.group.add(g); this.m=null; this.makeGrid(); this.makeMap();
   }
   r(){this.seed=(this.seed*16807)%2147483647;return this.seed/2147483647}
@@ -115,6 +116,47 @@ class World{
     for(let i=0;i<26;i++){const a=i/26*6.283,R=46+this.r()*16,h=5+this.r()*9;this.B(Math.cos(a)*R,0,Math.sin(a)*R,8+this.r()*7,h,8+this.r()*7,'plaster',[A,B2,C][i%3],{no:1})}
     this.points=[[-24,-3.6],[0,5],[24,3.6]]; 
   }
+  // ——— الخريطة 4: محطة القطار ———
+  car(x,z,type,hex){
+    const o={no:1},f=this.f,L=9,W=2.8,lim=(a,b,r,c,m='plain')=>this.m.limb([a[0]*f,a[1],a[2]*f],[b[0]*f,b[1],b[2]*f],r,r,c,m,16);
+    for(const a of[-3.2,-2.1,2.1,3.2])for(const s of[-1,1])lim([x+a,.36,z+s*1.12],[x+a,.36,z+s*1.26],.34,0x2a2a2a);
+    if(type==='box'){ // عربة شحن مفتوحة من الجانبين يمكن عبورها
+      this.P(x,0,z,L,.4,W-.5,'wood',0x7a6048);this.P(x,.32,z,L,.08,W,'wood',0x8a6c4e);this.P(x,3,z,L+.1,.14,W+.1,'metal',hex);
+      for(const s of[-1,1]){this.P(x+s*(L/2-.06),.4,z,.12,2.6,W,'metal',hex);for(const q of[-1,1])this.P(x+s*3.05,.4,z+q*(W/2-.06),2.9,2.6,.12,'metal',hex);this.P(x,2.7,z+s*(W/2-.06),3.2,.3,.12,'metal',hex,o)}
+      this.crate(x-3.4,z-.5,1,.4);
+    }else if(type==='flat'){this.P(x,.5,z,L,.55,W,'wood',0x8a6c4e);this.P(x,0,z,L-1,.5,1.4,'plain',0x2f3335);this.crate(x-2.6,z,1.3,1.05);this.crate(x+2.7,z+.2,1.1,1.05);lim([x-.9,1.35,z-1.1],[x-.9,1.35,z+1.1],.3,0x8a8f8c);lim([x-.2,1.35,z-1.1],[x-.2,1.35,z+1.1],.3,0x8a8f8c);lim([x-.55,1.87,z-1.1],[x-.55,1.87,z+1.1],.3,0x9aa09c)
+    }else if(type==='tank'){this.P(x,.45,z,L,.3,W-.4,'plain',0x2f3335,o);lim([x-4.1,1.95,z],[x+4.1,1.95,z],1.22,hex,'plain');for(const a of[-4.1,4.1])this.m.ball((x+a)*f,1.95,z*f,.35,1.22,1.22,hex,'plain',16);for(const a of[-2.4,0,2.4])lim([x+a-.07,1.95,z],[x+a+.07,1.95,z],1.25,0x3b3f3d);lim([x,3.1,z],[x,3.45,z],.4,0x3b3f3d);this.P(x,0,z,L,3.1,2.4,'plain',0,{ghost:1})
+    }else{ // قاطرة
+      this.P(x,0,z,L,3.1,2.5,'plain',0,{ghost:1});this.P(x,.45,z,L,.35,W,'plain',0x2f3335,o);this.P(x+1.2,.8,z,6.2,2,2.1,'plain',hex,o);this.P(x+1.2,1.5,z,6.25,.35,2.16,'plain',0xf0e3c8,o);this.P(x-2.9,.8,z,2.6,2.7,2.7,'plain',hex,o);this.P(x-2.9,3.5,z,2.9,.14,2.9,'plain',0x2f3335,o);
+      this.P(x-2.9,2.2,z,1.8,.8,2.76,'plain',0x1c3338,o);this.P(x-4.22,2.2,z,.06,.8,2.1,'plain',0x1c3338,o);for(let i=0;i<7;i++)this.P(x-.9+i*.62,1.95,z,.3,.6,2.14,'plain',0x2f3335,o);for(const s of[-1,1])this.P(x-4.24,1.3,z+s*.8,.08,.26,.26,'glow',0xffe9b8,{no:1,ao:0});lim([x+2,2.8,z],[x+2,3.4,z],.22,0x2f3335)}
+  }
+  station(){
+    const X=36,Z=22,o={no:1},M=this.m,A=0xdcae84,B2=0xc98e68;this.border(X,Z,4.2,'brick',0xd0a486);M.box(-210,-1,-210,210,0,210,'sand',0xcfa37e,0);
+    M.box(-X,0,-5.2,X,.012,5.2,'asphalt',0x9a8470,0);
+    this.sym(()=>{
+      // السكة والقطار
+      for(const q of[-.72,.72])this.P(0,0,3+q,2*X,.1,.09,'plain',0x6d6a66,{no:1,ao:0});for(let i=0;i<48;i++)this.P(-X+.8+i*1.5,0,3,.3,.05,2.3,'plain',0x5b4232,{no:1,ao:0});
+      this.car(-20,3,'loco',0xc4472b);this.car(-8.4,3,'box',0x1f6f78);this.car(8.2,3,'flat');this.car(20.2,3,'tank',0xe2d6bc);
+      // الرصيف والمظلة
+      this.P(0,0,8,42,.4,4,'concrete',0xd8c8b2);this.P(0,.4,6.15,42,.012,.22,'plain',0xe0a83c,{no:1,ao:0});
+      for(let i=-2;i<=2;i++){this.P(i*8,.4,8.6,.3,3.5,.3,'plain',0x2c5a5e);this.P(i*8,3.6,8,.16,.18,4.6,'plain',0x2c5a5e,o)}
+      for(let i=0;i<19;i++)this.P(-18+i*2,3.88,8,2,.1,4.8,'plain',i%2?0xf0e3c8:0x2f7d84,o);
+      for(const x of[-12,4]){this.P(x,.4,9.3,2.4,.5,.6,'wood',0xb58a5a);this.P(x,.9,9.55,2.4,.5,.1,'wood',0xb58a5a)}
+      this.P(12,.4,7.2,1.5,1,.8,'wood',0x8a5a3a);this.P(12,1.4,7.2,1.1,.4,.6,'plain',0xc4472b);this.P(-4,.4,7.4,1.2,.8,.9,'crate',0xcaa06c);
+      // مبنى المحطة وبرج الساعة
+      this.house(-3,15.6,15,6.6,3.8,'nsew','plaster',A,0xb0604a);this.crate(-7,17.2);this.P(.6,0,15.6,3.4,1.05,.7,'wood',0x8a5a3a);
+      this.P(9,0,16.4,3.4,9,3.4,'brick',B2);this.P(9,9,16.4,4,.4,4,'concrete',0xf0e3c8,o);M.geo(new THREE.ConeGeometry(2.7,2.6,4),new THREE.Matrix4().makeRotationY(Math.PI/4).setPosition(9*this.f,10.7,16.4*this.f),'plain',0x2f7d84);
+      for(const s of[-1,1]){M.limb([9*this.f,7.4,(16.4+s*1.7)*this.f],[9*this.f,7.4,(16.4+s*1.8)*this.f],1.15,1.15,0xf6eedb,'plain',24);this.P(9,7.4,16.4+s*1.84,.09,.85,.05,'plain',0x1c2a2c,o);this.P(9.28,7.36,16.4+s*1.84,.6,.09,.05,'plain',0x1c2a2c,o)}
+      // الأطراف: خزان ماء ومخازن وعتاد
+      this.block(20.5,17.5,8,6,5,B2,0x2f7d84);this.cont(28.5,11,1,0,CC[2],1);this.cont(-17,17.6,0,0,CC[4]);this.cont(-28.6,9.4,0,0,CC[1]);
+      const w=[-29,17.4];for(const a of[-1.5,1.5])for(const b of[-1.5,1.5])this.P(w[0]+a,0,w[1]+b,.3,5,.3,'plain',0x4a3a33);const f=this.f;M.geo(new THREE.CylinderGeometry(2.6,2.6,3,18),new THREE.Matrix4().makeTranslation(w[0]*f,6.5,w[1]*f),'wood',0xb07a52);M.geo(new THREE.ConeGeometry(2.9,1.4,18),new THREE.Matrix4().makeTranslation(w[0]*f,8.7,w[1]*f),'plain',0x7a3a2a);
+      this.crate(-23.4,13.2,1.3);this.crate(-24.8,13.4,1);this.crate(25,7.4);this.crate(14.6,12.6,1.2);this.barrel(13.4,12.4,0x1f6f78);this.barrel(-12.4,12.2);this.barrel(-13.1,12.3,0xd9a441);this.barrel(31.8,3.8);this.P(-30.5,0,3.4,.6,1.1,4,'concrete',0xd8c8b2);this.P(29.6,0,17.5,3,1.1,.6,'concrete',0xd8c8b2);
+      this.lamp(-21.8,11);this.lamp(16,11.4);this.lamp(-33,6);this.palm(33.5,19.5,6.5);this.palm(-33.8,12,5.6);
+    });
+    // تلال صخرية في الأفق
+    for(let i=0;i<18;i++){const a=i/18*6.283+this.r()*.2,R=88+this.r()*60,h=14+this.r()*24,w=10+this.r()*16;for(let k=0;k<3;k++)M.geo(new THREE.CylinderGeometry(w*(.92-k*.12),w*(1.05-k*.12),h/3,9),new THREE.Matrix4().makeTranslation(Math.cos(a)*R,h/6+k*h/3,Math.sin(a)*R),'plain',[0xb5694a,0xc98260,0xa85c42][(k+i)%3])}
+    this.points=[[-16,7.4],[0,0],[16,-7.4]];
+  }
   // ——— الخريطة 3: الجزيرة ———
   island(){
     this.X=this.Z=92; const X=92,M=this.m; M.box(-X-3,-3,-X-3,X+3,0,X+3,'grass',0x8b9272,0);
@@ -155,7 +197,7 @@ class World{
     c.left=c.bottom=-R; c.right=c.top=R; c.near=1; c.far=R*2+90; sun.shadow.mapSize.set(4096,4096); sun.shadow.bias=-.0006; sun.shadow.normalBias=this.X>50?.12:.05; g.add(sun,sun.target);
     g.add(new THREE.HemisphereLight(lin(t.amb),lin(t.gnd),t.ambI));
     if(this.lamps&&t.night) for(const l of this.lamps.slice(0,6)){const p=new THREE.PointLight(lin(0xffc27a),1.6,15,1.6);p.position.set(...l);g.add(p)}
-    if(this.id.indexOf('souk')<0){
+    if(!/souk|station/.test(this.id)){
       const s=this.sea=new THREE.Mesh(new THREE.PlaneGeometry(900,900),new THREE.ShaderMaterial({fog:false,uniforms:{t:{value:0},w:u(t.sea),h:u(t.hor),f:u(t.fog),s:u(t.sun),d:{value:d}},
         vertexShader:'varying vec3 p;void main(){vec4 q=modelMatrix*vec4(position,1.);p=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}',
         fragmentShader:`varying vec3 p;uniform float t;uniform vec3 w,h,f,s,d;void main(){vec3 v=normalize(cameraPosition-p);float D=length(cameraPosition-p);float a=1./(1.+D*.03+D*D*.0006);

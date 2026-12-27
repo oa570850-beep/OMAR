@@ -7,9 +7,16 @@ const WEAPONS = {
   nab:   {n:'ناب-4',  t:'بندقية قنص خفيفة',dmg:52,rpm:290, mag:14, res:70,  rel:2.2, hip:.045, ads:.0015, rec:.022,  rng:70, adsT:.26, mv:.93, auto:0, zoom:1.6},
   mada:  {n:'مدى-50', t:'قناصة',          dmg:120,rpm:48,  mag:6,  res:30,  rel:3.0, hip:.09,  ads:.0002, rec:.05,   rng:200,adsT:.36, mv:.88, auto:0, zoom:4.5, scope:1},
   raad:  {n:'رعد-12', t:'بندقية خرطوش',   dmg:17, rpm:78,  mag:7,  res:35,  rel:2.8, hip:.06,  ads:.045,  rec:.045,  rng:9,  adsT:.2,  mv:1.0, auto:0, zoom:1.15, pel:8},
+  zair:  {n:'زئير-39',t:'بندقية ثقيلة',   dmg:37, rpm:520, mag:25, res:100, rel:2.5, hip:.042, ads:.005,  rec:.016,  rng:48, adsT:.28, mv:.91, auto:1, zoom:1.35},
+  hubub: {n:'هبوب-3', t:'بندقية رشقات',   dmg:33, rpm:880, mag:30, res:120, rel:2.2, hip:.036, ads:.0025, rec:.008,  rng:55, adsT:.23, mv:.95, auto:0, burst:3, zoom:1.4},
+  nahl:  {n:'نحل-20', t:'رشاش خاطف',      dmg:17, rpm:1080,mag:44, res:176, rel:1.9, hip:.024, ads:.009,  rec:.0065, rng:15, adsT:.14, mv:1.08,auto:1, zoom:1.2},
+  qaws:  {n:'قوس-1',  t:'قوس صامت',       dmg:105,rpm:70,  mag:1,  res:24,  rel:1.25,hip:.03,  ads:.0008, rec:.012,  rng:60, adsT:.24, mv:1.02,auto:0, zoom:1.7, sil:1},
+  isar:  {n:'إعصار',  t:'مسدس رشاش',      dmg:18, rpm:950, mag:20, res:100, rel:1.5, hip:.04,  ads:.011,  rec:.014,  rng:12, adsT:.12, mv:1.08,auto:1, zoom:1.15},
+  mitraqa:{n:'مطرقة', t:'مسدس دوّار',      dmg:62, rpm:150, mag:6,  res:36,  rel:2.3, hip:.035, ads:.003,  rec:.042,  rng:26, adsT:.17, mv:1.06,auto:0, zoom:1.25},
   shazya:{n:'شظية',   t:'مسدس',           dmg:32, rpm:360, mag:12, res:60,  rel:1.4, hip:.03,  ads:.006,  rec:.018,  rng:18, adsT:.12, mv:1.1, auto:0, zoom:1.15}
 };
-const PRIMARY = ['saqr','wamid','sayl','nab','mada','raad'];
+const PRIMARY = ['saqr','zair','hubub','wamid','nahl','sayl','nab','mada','qaws','raad'];
+const SECONDARY = ['shazya','isar','mitraqa'];
 const ATTACH = {
   sight: {n:'المنظار', o:{
     none:{n:'منظار حديدي', d:'بلا تغيير'},
@@ -43,12 +50,12 @@ const SKILLS = {
 const STREAKS = [
   {id:'radar', n:'رادار', k:3},{id:'strike', n:'غارة', k:5},{id:'drone', n:'مسيّرة', k:8}];
 const MODES = {
-  tdm:{n:'اشتباك الفرق', d:'5 ضد 5، أول فريق يبلغ 50 إقصاءً يفوز', goal:50, time:480, maps:['harbor','souk']},
-  dom:{n:'السيطرة', d:'احتلوا النقاط الثلاث واجمعوا 120 نقطة', goal:120, time:480, maps:['harbor','souk']},
-  ffa:{n:'كل لنفسه', d:'8 مقاتلين، أول من يبلغ 20 إقصاءً', goal:20, time:480, maps:['souk','harbor']},
+  tdm:{n:'اشتباك الفرق', d:'5 ضد 5، أول فريق يبلغ 50 إقصاءً يفوز', goal:50, time:480, maps:['harbor','souk','station']},
+  dom:{n:'السيطرة', d:'احتلوا النقاط الثلاث واجمعوا 120 نقطة', goal:120, time:480, maps:['harbor','souk','station']},
+  ffa:{n:'كل لنفسه', d:'8 مقاتلين، أول من يبلغ 20 إقصاءً', goal:20, time:480, maps:['souk','harbor','station']},
   br: {n:'الناجي الأخير', d:'اهبط على الجزيرة، اجمع العتاد، وانجُ من 24 خصمًا', time:9999, maps:['island']},
-  siege:{n:'الحصار', d:'موجات لا تنتهي من الآلات ليلًا، وترقية بعد كل موجة', time:9999, maps:['harborN','soukN']}};
-const MAPS = {harbor:'المرفأ',souk:'السوق القديم',island:'جزيرة الرماد',harborN:'المرفأ ليلًا',soukN:'السوق ليلًا'};
+  siege:{n:'الحصار', d:'موجات لا تنتهي من الآلات ليلًا، وترقية بعد كل موجة', time:9999, maps:['harborN','soukN','stationN']}};
+const MAPS = {harbor:'المرفأ',souk:'السوق القديم',island:'جزيرة الرماد',harborN:'المرفأ ليلًا',soukN:'السوق ليلًا',station:'محطة القطار',stationN:'المحطة ليلًا'};
 const RANKS = [[0,'مجنّد'],[1500,'كشّاف'],[4000,'مقاتل'],[8000,'محترف'],[15000,'نخبة'],[26000,'سيّد المرفأ']];
 const DIFF = [{n:'سهل',react:.8,err:.08,dmg:.38},{n:'متوسط',react:.5,err:.055,dmg:.55},{n:'صعب',react:.25,err:.034,dmg:.8}];
 const MISSIONS = [
@@ -57,7 +64,7 @@ const MISSIONS = [
 const NAMES = ['ذئب','شاهين','نورس','عقرب','برق','طوفان','غسق','فهد','رماد','صدى','وشق','نيزك','سيف','قرش','ضباب','زوبعة','حجر','شهاب','ليل','نمر','موج','رمح','صاعق','غراب','ملح','نسر'];
 
 const SAVE_KEY = 'harbor-shadows-v1';
-const S = Object.assign({name:'القائد', xp:0, op:'rami', skill:'pulse', gun:'saqr', mode:'tdm', map:{}, diff:1,
+const S = Object.assign({name:'القائد', xp:0, op:'rami', skill:'pulse', gun:'saqr', sec:'shazya', mode:'tdm', map:{}, diff:1,
   att:{}, camo:{}, gk:{}, st:{k:0,d:0,w:0,m:0}, day:'', prog:{}, done:{},
   set:{sens:1, adsSens:.7, vol:.7, q:1, auto:1, music:1}},
   (()=>{try{return JSON.parse(localStorage.getItem(SAVE_KEY))||{}}catch(e){return {}}})());

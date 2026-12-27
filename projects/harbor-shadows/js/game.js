@@ -17,7 +17,7 @@ G.boot=function(){
 };
 G.resize=function(){
   const w=innerWidth,h=innerHeight,q=[.75,1.25,2][S.set.q]; G.pr=Math.min(devicePixelRatio||1,q); G.r.setPixelRatio(G.pr); G.r.setSize(w,h,false);
-  G.cam.aspect=G.vc.aspect=w/h; G.port=w<h; G.vc.fov=G.port?86:52; G.vc.updateProjectionMatrix(); G.cam.updateProjectionMatrix(); if(window.UI&&UI.frame) UI.frame();
+  G.cam.aspect=G.vc.aspect=w/h; G.port=w<h; G.vc.fov=G.port?86:52; G.vc.updateProjectionMatrix(); G.cam.updateProjectionMatrix(); if(typeof UI!=="undefined"&&UI.frame) UI.frame();
 };
 G.loadMap=function(id){
   if(G.map&&G.map.id===id) return; if(G.map) G.map.dispose(G.scene);
@@ -86,7 +86,7 @@ function spawnPos(a){
   return best;
 }
 function spawn(a,p){
-  p=p||spawnPos(a); a.pos.set(p.x,0,p.z); a.vel.set(0,0,0); a.hp=a.max; a.alive=true; a.streak=0; a.safe=G.time+1.6; a.dead=0; a.shield=0; a.crouch=false;
+  p=p||spawnPos(a); a.pos.set(p.x,G.map.floor(p.x,p.z,0),p.z); a.vel.set(0,0,0); a.hp=a.max; a.alive=true; a.streak=0; a.safe=G.time+1.6; a.dead=0; a.shield=0; a.crouch=false;
   a.yaw=Math.atan2(p.x,p.z); // نحو المركز
   if(a.me){G.look.yaw=a.yaw;G.look.pitch=0;a.slots.forEach(g=>{if(g){g.ammo=g.st.mag;g.res=g.st.res}});a.nades=2;a.rel=0;a.eye=EYE;setSlot(a.slots[0]?0:1,true);UI.respawn(null)}
   else{a.ammo=a.gun.st.mag;a.root.visible=a.sh.visible=true;a.root.rotation.set(0,a.yaw,0);a.ai.path=[];a.ai.tgt=null;a.ai.re=0;a.ai.see=0}
@@ -140,13 +140,14 @@ function fireRay(by,o,d,st,mul,from){
   else if(w.n) FX.impact(p,V3(...w.n)); return hit;
 }
 function spreadDir(yaw,pitch,s){const a=rnd(Math.PI*2),r=Math.sqrt(Math.random())*s;return fwd(yaw+Math.cos(a)*r,pitch+Math.sin(a)*r)}
-function setSlot(i,now){const m=G.me;if(!m.slots[i])return;m.slot=i;m.gun=m.slots[i];m.rel=0;m.swap=now?.25:.45;m.zoomed=false;const g=m.gun,op=OPERATORS.find(o=>o.id===S.op);
+function setSlot(i,now){const m=G.me;if(!m.slots[i])return;m.slot=i;m.gun=m.slots[i];m.rel=0;m.bq=0;m.swap=now?.25:.45;m.zoomed=false;const g=m.gun,op=OPERATORS.find(o=>o.id===S.op);
   if(G.view)G.hold.remove(G.view.obj);G.view=buildView(g.id,g.att,g.camo,op);G.hold.add(G.view.obj);G.view.obj.add(FX.vf);FX.vf.position.set(0,.056,G.view.muzzle-.03);FX.vf.visible=false;Snd.click(0,1600);UI.gun()}
-function reload(){const m=G.me,g=m.gun;if(m.rel>0||g.ammo>=g.st.mag||g.res<=0||!m.alive||G.glide)return;m.rel=m.relT=g.st.rel*(m.relK||1);Snd.reload(m.rel)}
-function playerFire(){
+function reload(){const m=G.me,g=m.gun;if(m.rel>0||g.ammo>=g.st.mag||g.res<=0||!m.alive||G.glide)return;m.bq=0;m.rel=m.relT=g.st.rel*(m.relK||1);Snd.reload(m.rel)}
+function playerFire(cont){
   const m=G.me,g=m.gun,s=g.st; if(m.rel>0&&s.pel&&g.ammo>0) m.rel=0; if(m.rel>0||m.swap>0||G.time<(m.next||0)||G.glide) return;
-  if(g.ammo<=0){if(!I.dry){Snd.click(0,1200);I.dry=true}reload();return}
-  if(!s.auto&&I.semi&&!G.autoHit) return; I.semi=true; m.safe=Math.min(m.safe,G.time); m.next=G.time+60/s.rpm; g.ammo--; m.shotAt=G.time; if(!s.sil)m.seen=G.time;
+  if(g.ammo<=0){m.bq=0;if(!I.dry){Snd.click(0,1200);I.dry=true}reload();return}
+  if(!cont&&!s.auto&&I.semi&&!G.autoHit) return; I.semi=true; m.safe=Math.min(m.safe,G.time); m.next=G.time+60/s.rpm; g.ammo--; if(s.burst){m.bq=cont?m.bq-1:s.burst-1;if(m.bq<=0)m.next=G.time+.2} // رشقة ثلاثية
+  m.shotAt=G.time; if(!s.sil)m.seen=G.time;
   const cam=G.cam.position,k=m.adsP||0,mv=Math.min(1,m.spd/6),sp=lerp(s.hip*(1+mv*.7+(m.air?1.2:0)-(m.crouch?.25:0))*(1+(m.bloom||0)),s.ads*(1+mv*.6),k); m.bloom=Math.min(1.2,(m.bloom||0)+.16);
   const f=fwd(G.look.yaw,G.look.pitch),r=tmp2.set(Math.cos(G.look.yaw),0,-Math.sin(G.look.yaw)),from=cam.clone().addScaledVector(f,.7).addScaledVector(r,.14*(1-k)).add(V3(0,-.1,0));
   for(let i=0;i<(s.pel||1);i++) fireRay(m,cam,spreadDir(G.look.yaw,G.look.pitch,sp),s,(m.dmgK||1)*(g.mul||1),i<3?from:null);
@@ -208,7 +209,7 @@ function updPlayer(dt){
   m.ads=I.ads&&m.rel<=0&&m.swap<=0&&!m.sprint; m.adsP=clamp((m.adsP||0)+(m.ads?1:-1)*dt/(s.adsT*1.1),0,1); m.swap=Math.max(0,(m.swap||0)-dt); m.bloom=Math.max(0,(m.bloom||0)-dt*2.6);
   if(m.rel>0){m.rel-=dt;if(m.rel<=0){const n=Math.min(s.mag-g.ammo,g.res);g.ammo+=n;g.res-=n;UI.gun()}}
   G.autoHit=false; if(I.touch&&S.set.auto&&G.aim&&G.aim.d<s.rng*1.8){const e=G.cam.position,d=fwd(L.yaw,L.pitch),w=W.ray(e.x,e.y,e.z,d.x,d.y,d.z,120).t;if(rayActor(e,d,G.aim.a,w)||(s.pel&&Math.hypot(G.aim.yy,G.aim.pp)<.05)){G.autoHit=(G.ah=(G.ah||0)+dt)>.07}else G.ah=0}
-  if(I.fire||G.autoHit) playerFire(); else{I.semi=false;I.dry=false}
+  if(m.bq>0) playerFire(true); else if(I.fire||G.autoHit) playerFire(); else{I.semi=false;I.dry=false}
   if(G.time-m.hurtAt>4.5&&m.hp<m.max&&G.mode!=='br') m.hp=Math.min(m.max,m.hp+dt*34);
   // الكاميرا والسلاح الظاهر
   G.shake=Math.max(0,(G.shake||0)-dt*1.8); const sk=G.shake*G.shake*.06,b=m.bob||0,bk=Math.min(1,m.spd/6)*(1-m.adsP*.85);
@@ -216,7 +217,7 @@ function updPlayer(dt){
   setFov((G.port?84:72)/lerp(1,s.zoom,m.adsP)+(m.sprint?5:0),dt,1);
   const v=G.hold,k=m.adsP,e=k*k*(3-2*k),rl=m.rel>0?Math.sin(Math.min(1,(1-m.rel/m.relT)*1.02)*Math.PI):0,rs=Math.min(1,rl*1.8),sw=m.swap/.45; m.kick=lerp(m.kick||0,0,Math.min(1,dt*12)); m.spr=lerp(m.spr||0,m.sprint?1:0,Math.min(1,dt*9)); m.lagX=lerp(m.lagX||0,clamp(-ax*2.4,-.05,.05),Math.min(1,dt*10)); m.lagY=lerp(m.lagY||0,clamp(-ay*2.4,-.05,.05),Math.min(1,dt*10));
   const scoped=s.scope&&k>.82; v.visible=!scoped; if(scoped!==m.zoomed){m.zoomed=scoped;UI.scope(scoped)}
-  const hx=G.port?.095:.155,big=g.id==='shazya'?-.02:0;
+  const hx=G.port?.095:.155,big=SECONDARY.includes(g.id)?-.02:0;
   v.position.set(lerp(hx,0,e)+Math.sin(b)*.011*bk+m.lagX*(1-e*.7)-m.spr*.03, lerp(-.175,-G.view.sightY,e)-Math.abs(Math.cos(b))*.011*bk-rs*.09-sw*.3+m.lagY*(1-e*.7)-m.spr*.035+Math.sin(G.time*1.6)*.0015*(1-e), lerp(-.47+big,-.3+big,e)+m.kick*.035);
   v.rotation.set(m.kick*.045*(1-e*.75)+rs*.5-sw*.7-m.spr*.2,(1-e)*.03+m.spr*.75+m.lagX*.8,rs*-.55+m.spr*.15);
   if(m.flT>0){m.flT-=dt;if(m.flT<=0)FX.vf.visible=false}
@@ -272,7 +273,7 @@ function updBot(a,dt){
   }else a.spd=lerp(a.spd,0,Math.min(1,dt*10));
   if(G.mode!=='br'&&!mel&&G.time-a.hurtAt>5)a.hp=Math.min(a.max,a.hp+dt*30);
   if(a.flT>0){a.flT-=dt;if(a.flT<=0)a.fl.visible=false}
-  a.root.position.copy(a.pos);a.root.rotation.set(0,a.yaw,0);a.sh.position.set(a.pos.x,.035,a.pos.z);poseSoldier(a.m,a.spd,a.pitch+(q.lunge?-.5:0),a.crouch,dt);
+  a.pos.y=lerp(a.pos.y,W.floor(a.pos.x,a.pos.z,a.pos.y,.1),Math.min(1,dt*14));a.root.position.copy(a.pos);a.root.rotation.set(0,a.yaw,0);a.sh.position.set(a.pos.x,a.pos.y+.035,a.pos.z);poseSoldier(a.m,a.spd,a.pitch+(q.lunge?-.5:0),a.crouch,dt);
   const show=enemyOf(a,G.me)?(G.time<(G.pulse||0)||G.time<(G.radar||0)&&G.time-a.seen<1.5):true;a.mk.visible=show;if(show)a.mk.position.set(a.pos.x,a.pos.y+(a.crouch?1.6:2.15)*(a.scale||1),a.pos.z);
 }
 function updDrone(dt){const d=G.drone;if(!d)return;const m=G.me,t=G.time;if(t>d.end||!m.alive){G.scene.remove(d.o);G.drone=null;return}
@@ -285,11 +286,11 @@ function startMatch(){
   const mode=S.mode,M=MODES[mode],map=S.map[mode]||M.maps[0]; clearMatch(); G.loadMap(map);
   Object.assign(G,{mode,state:'play',t:0,time:G.time+10,limit:M.time,sc:[0,0],radar:0,pulse:0,killer:null,glide:false,paused:false,shake:0,wave:0,zone:null,pts:[],ended:false});
   const cam=id=>CAMOS[S.camo[id]||0].c, slot=(id,att)=>({id,att,st:gunStats(id,att),camo:cam(id),ammo:0,res:0}), br=mode==='br';
-  const me=G.me=newActor({me:true,team:0,name:S.name||'القائد',slots:[br?null:slot(S.gun,attOf(S.gun)),slot('shazya',attOf('shazya'))],have:[],slot:0,slide:0,swap:0,rel:0});
+  const me=G.me=newActor({me:true,team:0,name:S.name||'القائد',slots:[br?null:slot(S.gun,attOf(S.gun)),slot(S.sec,attOf(S.sec))],have:[],slot:0,slide:0,swap:0,rel:0});
   const names=NAMES.slice().sort(()=>Math.random()-.5),op=()=>pick(OPERATORS),E=t=>{const o=Object.assign({},op());o.scarf=t===0?0x4fb3bf:0xd8402a;if(t)o.vest=pick([0x3a2a28,0x4a2a22,0x2e2624]);return o};
-  const bot=t=>newActor({team:t,name:names.pop()||'مقاتل',look:E(t),gunId:pick(['saqr','saqr','wamid','wamid','sayl','nab','raad','mada']),att:{sight:pick(['none','dot'])},camo:pick(CAMOS).c});
+  const bot=t=>newActor({team:t,name:names.pop()||'مقاتل',look:E(t),gunId:pick(['saqr','saqr','zair','hubub','wamid','wamid','nahl','sayl','nab','raad','mada']),att:{sight:pick(['none','dot'])},camo:pick(CAMOS).c});
   if(mode==='tdm'||mode==='dom'){for(let i=0;i<4;i++)bot(0);for(let i=0;i<5;i++)bot(1)} if(mode==='ffa')for(let i=1;i<8;i++)bot(i); if(br)for(let i=1;i<=24;i++)bot(i);
-  if(mode==='dom') G.pts=G.map.points.map((p,i)=>{const n='أبج'[i],g=new THREE.Mesh(new THREE.RingGeometry(3.3,3.6,40).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xf0e3c8,transparent:true,opacity:.85,depthWrite:false}));g.position.set(p.x,.05,p.z);const o={x:p.x,z:p.z,n,own:-1,pr:0,ring:g,mk:{}};for(const[k,c]of[[-1,'#f0e3c8'],[0,'#6fd0d8'],[1,'#ff6a4a']]){const s=marker(n,c,.055);s.position.set(p.x,2.7,p.z);G.scene.add(s);o.mk[k]=s}G.scene.add(g);return o});
+  if(mode==='dom') G.pts=G.map.points.map((p,i)=>{const n='أبج'[i],g=new THREE.Mesh(new THREE.RingGeometry(3.3,3.6,40).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xf0e3c8,transparent:true,opacity:.85,depthWrite:false}));g.position.set(p.x,G.map.floor(p.x,p.z,0)+.05,p.z);const o={x:p.x,z:p.z,n,own:-1,pr:0,ring:g,mk:{}};for(const[k,c]of[[-1,'#f0e3c8'],[0,'#6fd0d8'],[1,'#ff6a4a']]){const s=marker(n,c,.055);s.position.set(p.x,2.7,p.z);G.scene.add(s);o.mk[k]=s}G.scene.add(g);return o});
   if(br) setupBR(); else for(const a of G.actors)spawn(a);
   if(mode==='siege') nextWave(); Snd.music(false); UI.play(); UI.toast(M.d);
 }
@@ -357,7 +358,7 @@ G.showOp=function(){
   if(G.op3)G.scene.remove(G.op3.root);const o=OPERATORS.find(o=>o.id===S.op),m=G.op3=buildSoldier(o,S.gun,attOf(S.gun),CAMOS[S.camo[S.gun]||0].c),L=G.map.lobby;m.root.position.set(L[0],0,L[2]);m.root.rotation.y=Math.PI+.42;m.root.traverse(q=>{if(q.isMesh){q.castShadow=q.receiveShadow=true}});G.scene.add(m.root);G.r.shadowMap.needsUpdate=true;
   if(!G.fill){G.fill=new THREE.DirectionalLight(lin(0xffd9b8),1.1);G.fill.position.set(-20,8,30);G.scene.add(G.fill,G.fill.target);G.fill.target.position.set(-29,1,17)}
 };
-G.showGun=function(id){if(G.view)G.hold.remove(G.view.obj);G.view=buildGun(id,attOf(id),CAMOS[S.camo[id]||0].c);const g=G.view.obj;g.position.set(0,-.03,id==='shazya'?.03:.09);G.hold.add(g)};
+G.showGun=function(id){if(G.view)G.hold.remove(G.view.obj);G.view=buildGun(id,attOf(id),CAMOS[S.camo[id]||0].c);const g=G.view.obj;g.position.set(0,-.03,SECONDARY.includes(id)?.03:.09);G.hold.add(g)};
 function lobbyFrame(dt){
   const L=G.map.lobby,t=G.time,gun=UI.tab==='gun',c=G.cam,P=G.port; G.op3.root.visible=!gun; poseSoldier(G.op3,0,-.12,false,dt); G.op3.head.rotation.y=Math.sin(t*.35)*.22;
   c.position.set(L[0]+.55+Math.sin(t*.2)*.1,1.42,L[2]+(P?4.3:3.5)); c.rotation.set(-.075,.12+Math.sin(t*.2)*.02,0); setFov(P?46:42,dt,1);
