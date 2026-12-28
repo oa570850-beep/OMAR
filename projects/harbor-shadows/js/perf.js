@@ -4,6 +4,8 @@ const Perf={
   // 1: الظل والانعكاس بالتناوب، 2: بلا ضبابية، 3: دقة 85٪، 4: بلا انعكاس، 5: دقة 72٪، 6: دقة 60٪
   SC:[1,1,1,.85,.85,.72,.6],lv:0,t:0,n:0,bad:0,ok:0,need:8,prob:0,fut:0,from:0,fb:0,rest:0,
   min:()=>I.touch?1:0,
+  // ترشيح الخامات المائلة: يكلّف الهاتف نحو ربع زمن التلوين
+  af:()=>S.set.q>1?8:I.touch?S.set.q?2:1:4,
   scale(){return S.set.dyn?this.SC[this.lv]:1},
   half(){return Math.max(S.set.dyn?this.lv:0,this.min())>=1},
   blur(){return !!S.set.mb&&!(S.set.dyn&&this.lv>=2)},

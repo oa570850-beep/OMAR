@@ -15,7 +15,7 @@ const Pad={
     const B=a=>Ctl.btn(a),H=a=>hit(B(a)),O=a=>off(B(a));if(H('pause')){UI.pause(true);return}
     const[x,y]=this.stick(p.axes[2]||0,p.axes[3]||0),l=Math.hypot(x,y),v=l*dt*3.4;I.lx-=x*v;I.ly-=y*v*.75*(S.set.padInv?-1:1);
     if(H('fire'))I.fire=true;if(O('fire'))I.fire=false;if(H('ads'))I.ads=S.set.adsTog?!I.ads:true;if(O('ads')&&!S.set.adsTog)I.ads=false;
-    for(const a of['jump','crouch','prone','swap','nade','skill','st0','st1','st2','take','melee'])if(H(a))press[a]();if(O('crouch'))I.cb=false;
+    for(const a of['jump','crouch','prone','swap','nade','skill','st0','st1','st2','take','melee','leanL','leanR'])if(H(a))press[a]();if(O('crouch'))I.cb=false;
     if(H('reload')){if(G.mode==='br'||G.mode==='camp'&&(C.near||G.near))press.take();else press.reload()}if(H('score')||O('score'))press.score();if(H('run'))this.run=!this.run;if(this.my<.4)this.run=false;
     // اهتزاز عند الإصابة والإطلاق
     const m=G.me,a=m.gun?m.gun.ammo:0;if(m.hp<this.hp-1)this.shake(p,.7,.5,160);else if(a===this.am-1)this.shake(p,.12,.3,45);this.hp=m.hp;this.am=a;

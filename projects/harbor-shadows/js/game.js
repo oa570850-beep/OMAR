@@ -226,6 +226,9 @@ function updPlayer(dt){
   if(m.vel.y>0) for(const b of W.boxes) if(m.pos.x>b.x0-.25&&m.pos.x<b.x1+.25&&m.pos.z>b.z0-.25&&m.pos.z<b.z1+.25&&b.y0>m.pos.y+1&&b.y0<m.pos.y+h+.05){m.vel.y=0;break}
   if(!m.air&&m.spd>1&&m.slide<=0||0){m.bob=(m.bob||0)+dt*m.spd*1.55;const k=Math.floor(m.bob/Math.PI);if(k!==m.bk){m.bk=k;if(m.sprint)Neon.splash(m.pos);Snd.step(null,m.prone?.012:m.crouch?.025:.07)}}
   m.stepOff=lerp(m.stepOff||0,0,Math.min(1,dt*12));m.dip=lerp(m.dip||0,0,Math.min(1,dt*9));
+  // الميل: تنزاح الكاميرا وحدها، وتقف عند الجدار
+  if(m.sprint||m.prone||m.slide>0||m.air){if(I.lean)press[I.lean<0?'leanL':'leanR']()}
+  {let q=I.lean||0;const e=eyeOf(m);while(Math.abs(q)>.05&&!W.clear(e,{x:e.x+rx*q*.8,y:e.y,z:e.z+rz*q*.8}))q*=.5;if(Math.abs(q)<=.05)q=0;m.lean=lerp(m.lean||0,q,Math.min(1,dt*10));if(Math.abs(m.lean)<.002)m.lean=0}
   m.eye=lerp(m.eye,m.prone?.42:m.slide>0?.8:m.crouch?1.05:EYE,Math.min(1,dt*11));
   // السلاح
   m.ads=I.ads&&m.rel<=0&&m.swap<=0&&!m.sprint; m.adsP=clamp((m.adsP||0)+(m.ads?1:-1)*dt/(s.adsT*1.1),0,1); m.swap=Math.max(0,(m.swap||0)-dt); m.bloom=Math.max(0,(m.bloom||0)-dt*2.6);
@@ -235,7 +238,7 @@ function updPlayer(dt){
   if(G.time-m.hurtAt>4.5&&m.hp<m.max&&G.mode!=='br') m.hp=Math.min(m.max,m.hp+dt*34);
   // الكاميرا والسلاح الظاهر
   G.shake=Math.max(0,(G.shake||0)-dt*1.8); const sk=G.shake*G.shake*.06,b=m.bob||0,bk=Math.min(1,m.spd/6)*(1-m.adsP*.85);
-  G.cam.position.set(m.pos.x,m.pos.y+m.eye+m.stepOff-m.dip+Math.abs(Math.sin(b))*.035*bk,m.pos.z); G.cam.rotation.set(L.pitch+rnd(-sk,sk),L.yaw+rnd(-sk,sk),(m.slide>0?.06:0)-I.mx*.008+rnd(-sk,sk));
+  G.cam.position.set(m.pos.x+rx*m.lean*.55,m.pos.y-Math.abs(m.lean)*.07+m.eye+m.stepOff-m.dip+Math.abs(Math.sin(b))*.035*bk,m.pos.z+rz*m.lean*.55); G.cam.rotation.set(L.pitch+rnd(-sk,sk),L.yaw+rnd(-sk,sk),(m.slide>0?.06:0)-m.lean*.2-I.mx*.008+rnd(-sk,sk));
   setFov((G.port?S.set.fov+12:S.set.fov)/lerp(1,s.zoom,m.adsP)+(m.spr||0)*8,dt,1);
   const v=G.hold,k=m.adsP,e=k*k*(3-2*k),rl=m.rel>0?Math.sin(Math.min(1,(1-m.rel/m.relT)*1.02)*Math.PI):0,rs=Math.min(1,rl*1.8),sw=m.swap/.45; m.kick=lerp(m.kick||0,0,Math.min(1,dt*12)); m.spr=lerp(m.spr||0,m.sprint?1:0,Math.min(1,dt*9)); m.lagX=lerp(m.lagX||0,clamp(-ax*2.4,-.05,.05),Math.min(1,dt*10)); m.lagY=lerp(m.lagY||0,clamp(-ay*2.4,-.05,.05),Math.min(1,dt*10));
   const scoped=s.scope&&k>.82; v.visible=!scoped; if(scoped!==m.zoomed){m.zoomed=scoped;UI.scope(scoped)}

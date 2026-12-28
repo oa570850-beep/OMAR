@@ -2,6 +2,7 @@
 // الأزرار القابلة للتغيير: لوحة المفاتيح والفأرة، وذراع التحكم، وأزرار اللمس
 const ACT=[['fwd','للأمام','KeyW'],['back','للخلف','KeyS'],['left','لليسار','KeyA'],['right','لليمين','KeyD'],['run','ركض','ShiftLeft',10],['jump','قفز','Space',0],['crouch','نصف جلسة وانزلاق','KeyC',1],['prone','انبطاح وارتماء','KeyZ',-1],
   ['fire','إطلاق','Mouse0',7],['ads','تصويب','Mouse2',6],['reload','تلقيم','KeyR',2],['swap','تبديل السلاح','KeyQ',3],['w1','السلاح الأساسي','Digit1'],['w2','السلاح الثانوي','Digit2'],['nade','قنبلة','KeyG',4],['melee','سكين','KeyV',11],['take','تنفيذ الهدف والالتقاط','KeyF',14],
+  ['leanL','ميل إلى اليسار','KeyT',-1],['leanR','ميل إلى اليمين','KeyY',-1],
   ['skill','المهارة','KeyE',5],['st0','رادار','Digit3',12],['st1','غارة','Digit4',15],['st2','مسيّرة','Digit5',13],['score','النتائج','Tab',8],['pause','إيقاف مؤقت','KeyP',9]];
 const Ctl={
   cap:null,runT:false,
@@ -30,14 +31,14 @@ const Ctl={
     I.keys[c]=false;const r=ACT.find(r=>this.key(r[0])===c);if(!r)return;const a=r[0],s=S.set;if(a==='fire')I.fire=false;if(a==='ads'&&!s.adsTog)I.ads=false;if(a==='score')$('board').hidden=true;
     if(a==='crouch'){I.cb=false;if(!s.crTog&&G.state==='play'&&G.me&&G.me.crouch&&!G.me.prone)stance(0)}},
   // ——— محرر أزرار اللمس ———
-  TB:[['bFire','إطلاق'],['bFire2','إطلاق أيسر'],['bAds','تصويب'],['bJump','قفز'],['bCr','نصف جلسة'],['bPr','انبطاح'],['bRel','تلقيم'],['bNade','قنبلة'],['bMel','سكين'],['gun','السلاح'],['streaks','المكافآت'],['stick','الحركة'],['life','الصحة'],['bPause','إيقاف مؤقت']],
+  TB:[['bFire','إطلاق'],['bFire2','إطلاق أيسر'],['bAds','تصويب'],['bJump','قفز'],['bCr','نصف جلسة'],['bPr','انبطاح'],['bRel','تلقيم'],['bNade','قنبلة'],['bMel','سكين'],['bLnL','ميل يسارًا'],['bLnR','ميل يمينًا'],['gun','السلاح'],['streaks','المكافآت'],['stick','الحركة والركض'],['life','الصحة'],['bPause','إيقاف مؤقت']],
   layout(){
-    document.documentElement.style.setProperty('--op',S.set.btnOp);
+    document.documentElement.style.setProperty('--op',S.set.btnOp);document.body.classList.toggle('lefty',this.right());
     for(const[id]of this.TB){const e=$(id),o=S.touch[id],s=e.style;for(const k of['left','top','right','bottom','transform','margin','visibility'])s[k]='';if(!o)continue;
       if(o.x!==undefined){s.left=`calc(var(--W)*${o.x})`;s.top=`calc(var(--H)*${o.y})`;s.right=s.bottom='auto';s.margin='0'}
       s.transform=(o.x!==undefined?'translate(-50%,-50%) ':id==='gun'?'translateX(-50%) ':'')+`scale(${o.s||1})`;if(o.h&&!this.ed)s.visibility='hidden'}},
   // مركز المقبض في إطار اللعبة
-  home(){const o=S.touch.stick;if(o&&o.x!==undefined)return{x:o.x*G.w,y:o.y*G.h};const e=$('stick');return{x:e.offsetLeft+56,y:e.offsetTop+56}},
+  home(){const o=S.touch.stick;if(o&&o.x!==undefined)return{x:o.x*G.w,y:o.y*G.h};const e=$('stick');return{x:e.offsetLeft+e.offsetWidth/2,y:e.offsetTop+e.offsetHeight/2}},
   right(){const o=S.touch.stick;return !!o&&o.x>.5},
   rect(e){const r=e.getBoundingClientRect();return G.rot?{x:r.top,y:innerWidth-r.right,w:r.height,h:r.width}:{x:r.left,y:r.top,w:r.width,h:r.height}},
   edit(from){

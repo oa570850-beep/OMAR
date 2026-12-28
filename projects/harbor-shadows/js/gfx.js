@@ -10,7 +10,7 @@ const Gfx={
     for(let j=0;j<n;j++)for(let i=0;i<n;i++){const X=(H(i-1,j)-H(i+1,j))*k,Y=(H(i,j+1)-H(i,j-1))*k,l=1/Math.hypot(X,Y,1),q=(j*n+i)*4;d.data[q]=(X*l*.5+.5)*255;d.data[q+1]=(-Y*l*.5+.5)*255;d.data[q+2]=(l*.5+.5)*255;d.data[q+3]=255}
     x.putImageData(d,0,0);return this.tex(o);
   },
-  tex(img,srgb){const t=new THREE.CanvasTexture(img);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=S.set.q>1?8:4;if(srgb)t.encoding=THREE.sRGBEncoding;return t},
+  tex(img,srgb){const t=new THREE.CanvasTexture(img);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=Perf.af();if(srgb)t.encoding=THREE.sRGBEncoding;return t},
   // ضجيج متعدد الطبقات قابل للتكرار، للتربة والعشب والرمل
   ground(a,b,grit,sc=1){const n=512,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),d=x.createImageData(n,n),L=[4,9,19,41,90,180].map(s=>({s,v:new Float32Array(s*s).map(()=>Math.random())}));
     for(let j=0;j<n;j++)for(let i=0;i<n;i++){let h=0,w=0,m=1;for(const{s,v}of L){const u=i/n*s,t=j/n*s,I=u|0,J=t|0,f=u-I,g=t-J,F=f*f*(3-2*f),Q=g*g*(3-2*g),A=(p,q)=>v[(q%s)*s+p%s];h+=m*lerp(lerp(A(I,J),A(I+1,J),F),lerp(A(I,J+1),A(I+1,J+1),F),Q);w+=m;m*=.72}h=clamp((h/w-.5)*2.1*sc+.5,0,1);const r=(Math.random()-.5)*grit,q=(j*n+i)*4;for(let k=0;k<3;k++)d.data[q+k]=lerp(a[k],b[k],h)+r;d.data[q+3]=255}

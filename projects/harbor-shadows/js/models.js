@@ -7,7 +7,7 @@ const Tex = {
   canvas(fn){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.scale(2,2);fn(x,256);return c},
   make(fn,size=256){
     const c=document.createElement('canvas'); c.width=c.height=size; fn(c.getContext('2d'),size);
-    const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.encoding=THREE.sRGBEncoding; t.anisotropy=4; return t;
+    const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.encoding=THREE.sRGBEncoding; t.anisotropy=Math.min(4,Perf.af()); return t;
   },
   grain(x,s,n,a){for(let i=0;i<n;i++){x.fillStyle=Math.random()<.5?`rgba(0,0,0,${a*Math.random()})`:`rgba(255,255,255,${a*Math.random()})`;const r=1+Math.random()*3;x.fillRect(Math.random()*s,Math.random()*s,r,r)}},
   blot(x,s,n,a){for(let i=0;i<n;i++){const X=Math.random()*s,Y=Math.random()*s,r=s*(.06+Math.random()*.2);for(const ox of[-s,0,s])for(const oy of[-s,0,s]){const g=x.createRadialGradient(X+ox,Y+oy,0,X+ox,Y+oy,r);g.addColorStop(0,`rgba(0,0,0,${a})`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(X+ox-r,Y+oy-r,r*2,r*2)}}}

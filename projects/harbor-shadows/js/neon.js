@@ -9,7 +9,7 @@ const Neon={
     const n=256,h=new Float32Array(n*n),b=new Float32Array(n*n),lay=(o,ss)=>{let m=1,w=0;for(const s of ss){const v=new Float32Array(s*s).map(()=>Math.random());for(let j=0;j<n;j++)for(let i=0;i<n;i++){const u=i/n*s,t=j/n*s,I=u|0,J=t|0,f=u-I,g=t-J,F=f*f*(3-2*f),Q=g*g*(3-2*g),A=(p,q)=>v[(q%s)*s+p%s];o[j*n+i]+=m*lerp(lerp(A(I,J),A(I+1,J),F),lerp(A(I,J+1),A(I+1,J+1),F),Q)}w+=m;m*=.62}for(let i=0;i<n*n;i++)o[i]/=w};
     lay(h,[128,64,32]);lay(b,[4,8,16,32]);const d=new Uint8Array(n*n*4),H=(i,j)=>h[((j+n)%n)*n+(i+n)%n],c=v=>clamp(v*255,0,255);
     for(let j=0;j<n;j++)for(let i=0;i<n;i++){const q=(j*n+i)*4;d[q]=c((h[j*n+i]-.5)*1.5+.5);d[q+1]=c((b[j*n+i]-.5)*1.9+.5);d[q+2]=c((H(i-1,j)-H(i+1,j))*1.3+.5);d[q+3]=c((H(i,j-1)-H(i,j+1))*1.3+.5)}
-    const t=new THREE.DataTexture(d,n,n,THREE.RGBAFormat);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=8;t.needsUpdate=true;return t},
+    const t=new THREE.DataTexture(d,n,n,THREE.RGBAFormat);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=I.touch?1:8;t.needsUpdate=true;return t},
   black(){const t=new THREE.DataTexture(new Uint8Array([0,0,0,255]),1,1,THREE.RGBAFormat);t.needsUpdate=true;return t},
   HEAD:`uniform sampler2D nz,rf,rt;uniform mat4 rm;uniform vec2 rb;uniform float rk,wet,tm,nt;uniform vec3 du;varying vec3 vP,vG;varying vec2 vU;
     vec2 nH(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.xx+q.yz)*q.zy);}
