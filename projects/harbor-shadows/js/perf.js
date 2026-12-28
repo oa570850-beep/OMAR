@@ -14,7 +14,7 @@ const Perf={
   skip(now){const c=this.cap();if(!c)return false;const d=1000/c;if(now<this.nx-1.5&&this.nx-now<=d)return true;this.nx=Math.max(this.nx+d,now-d*.5);if(this.nx>now+d)this.nx=now+d;return false},
   reset(){this.lv=this.min();this.t=this.n=this.bad=this.ok=this.fut=this.prob=this.fb=this.rest=0;this.need=8},
   // يبدأ من الدرجة التي ناسبت هذا الجهاز في آخر مباراة، والهاتف الضعيف يبدأ أخف
-  start(){this.reset();if(!S.set.dyn)return;const weak=I.touch&&((navigator.deviceMemory||8)<=3||(navigator.hardwareConcurrency||8)<=4);this.lv=clamp(S.lv===undefined?(weak?3:0):S.lv,this.min(),6)},
+  start(){this.reset();if(!S.set.dyn)return;const weak=I.touch&&((navigator.deviceMemory||8)<=3||(navigator.hardwareConcurrency||8)<=2);this.lv=clamp(S.lv===undefined?(weak?3:0):S.lv,this.min(),6)},
   set(l){const a=this.scale();this.lv=clamp(l,this.min(),6);S.lv=this.lv;if(this.scale()!==a)G.sizePx()},
   // نافذة كل 1.5 ثانية: نافذتان بطيئتان تنزلان درجة، و12 ثانية سلسة ترفعان درجة
   tick(raw){
