@@ -11,6 +11,7 @@ const SONGS = {
   fly: { bpm: 104, key: 67, prog: [4, 5, 3, 6, 4, 5, 1, 1], beat: 1, mel: 'a--fa-C- b--gb-.. g--eg-b- a---e-.. f--af-C- d--gb-.. C-g-e-g- c---....'.replace(/ /g, '') },
   catch: { bpm: 132, key: 60, prog: [1, 4, 5, 1, 6, 2, 5, 1], beat: 1, mel: 'e.g.c.e. f.a.f-.. d.g.b.g. e.c.e-.. a.C.a.e. f.d.a-.. g.f.d.b. c.c.c-..'.replace(/ /g, '') },
   pop: { bpm: 108, key: 63, prog: [1, 6, 2, 5, 3, 6, 4, 5], beat: 1, mel: 'g.e.c.e. a-e-C-.. f.d.a.f. g-d-b-.. b.g.e.g. C-a-e-.. a.f.c.f. g-f-d-..'.replace(/ /g, '') },
+  snow: { bpm: 138, key: 67, prog: [1, 4, 5, 1, 6, 4, 5, 1], beat: 2, mel: 'e.e.e-.. f.a.f-a. g.b.d-.. e.g.c-.. a.C.E-C. f.a.C-.. b.b.g.d. c.e.c-..'.replace(/ /g, '') },
   gp: { bpm: 156, key: 57, prog: [6, 6, 4, 4, 1, 1, 5, 5], beat: 2, mel: 'a.aaC.aa e.a.C.E. f.ffa.ff C.a.f.a. c.cce.cc g.e.c.e. d.ddg.dd b.g.d.b.'.replace(/ /g, '') },
   stack: { bpm: 112, key: 65, prog: [1, 3, 4, 5, 1, 6, 4, 5], beat: 1, mel: 'c.e.g-e. g.b.g-.. a.f.C-a. g-f-d-.. e.g.C-g. a.C.a-e. f.a.f.d. b-d-g-..'.replace(/ /g, '') },
   tap: { bpm: 140, key: 60, prog: [1, 1, 5, 5, 6, 4, 5, 1], beat: 2, mel: 'c.c.eg.. e.e.gC.. d.d.gb.. b.g.d-.. a.a.Ce.. f.f.ac.. g.b.d.g. C.g.c-..'.replace(/ /g, '') },

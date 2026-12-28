@@ -10,7 +10,7 @@ for (const f of files) {
 try { new vm.Script(files.map(f => read(f)).join('\n;')); } catch (e) { bad.push('الملفات معًا: ' + e.message); } // يلتقط كل اسم مكرر، ومنها ما بعد الفاصلة
 for (const m of html.slice(html.indexOf('<body')).matchAll(/>([^<>]*)<|(?:aria-label|placeholder)="([^"]*)"/g)) add((m[1] || m[2] || '').trim());
 const code = f => read(f).replace(/(^|\s)\/\/.*$/gm, '');
-for (const f of ['home.js', 'play.js', 'g-run.js', 'g-car.js', 'g-fly.js', 'g-catch.js', 'g-pop.js', 'g-scene.js', 'g-tools.js', 'g-gp.js', 'g-stack.js', 'g-tap.js', 'online.js', 'levels.js', 'maps.js', 'settings.js', 'music.js', 'pals.js', 'visit.js', 'account.js', 'duo.js', 'chat.js']) {
+for (const f of ['home.js', 'play.js', 'g-run.js', 'g-car.js', 'g-fly.js', 'g-catch.js', 'g-pop.js', 'g-scene.js', 'g-tools.js', 'g-gp.js', 'g-stack.js', 'g-tap.js', 'g-snow.js', 'g-snow-draw.js', 'online.js', 'levels.js', 'maps.js', 'settings.js', 'music.js', 'pals.js', 'visit.js', 'account.js', 'duo.js', 'chat.js']) {
   let s = code(f); const fem = new Set([...s.matchAll(/_g\((?:[^()']|\([^()]*\))*?'[^']*', '([^']*)'/g)].map(m => m[1]));
   for (const [, q] of s.matchAll(/'([^'\n]*)'/g)) if (!fem.has(q)) add(q);
   s = s.replace(/_g\((?:[^()']|\([^()]*\))*?'[^']*', '[^']*'/g, '').replace(/_\('[^']*'/g, '');
@@ -28,6 +28,6 @@ for (const l of listed) {
 }
 for (const f of readdirSync(at('lang/'))) if (!listed.includes(f.replace('.js', ''))) bad.push(`lang/${f} غير مذكور في i18n.js`);
 { // الخادم واللعبة يتفقان على عدد المراحل ومدة السباق
-  const v = code('../../apps/friends-server/src/index.js'), b = { }; vm.createContext(b); vm.runInContext(code('maps.js') + code('levels.js').split('const lvDone')[0] + v.match(/export (const RULES.*)/)[1] + v.match(/export (const raceTime.*)/)[1] + v.match(/export (const okLevel.*)/)[1] + ';this.r = GAMES.length === RULES.games && MAPS.length === RULES.maps && PER === RULES.perMap && SPAN === RULES.span && [1, 30, 60, 6001, 42960].every(n => isLv(n) && okLevel(n) && lvOf(n).time === raceTime(n)) && ![0, 961, 6000, 48001].some(n => isLv(n) || okLevel(n))', b); if (!b.r) bad.push('عدد الألعاب أو الخرائط أو مدة السباق في الخادم لا يطابق levels.js');
+  const v = code('../../apps/friends-server/src/index.js'), b = { }; vm.createContext(b); vm.runInContext(code('maps.js') + code('levels.js').split('const lvDone')[0] + v.match(/export (const RULES.*)/)[1] + v.match(/export (const raceTime.*)/)[1] + v.match(/export (const okLevel.*)/)[1] + ';this.r = GAMES.length === RULES.games && MAPS.length === RULES.maps && PER === RULES.perMap && SPAN === RULES.span && [1, 30, 60, 6001, 42960, 48960].every(n => isLv(n) && okLevel(n) && lvOf(n).time === raceTime(n)) && ![0, 961, 6000, 54001].some(n => isLv(n) || okLevel(n))', b); if (!b.r) bad.push('عدد الألعاب أو الخرائط أو مدة السباق في الخادم لا يطابق levels.js');
 }
 console.log(bad.length ? bad.join('\n') : `سليم: ${files.length} ملفات، ${need.size} نصًا، ${listed.length + 1} لغة`); process.exit(bad.length ? 1 : 0);

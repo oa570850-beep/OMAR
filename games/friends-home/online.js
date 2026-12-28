@@ -11,8 +11,8 @@ const int = (v, a, b) => clamp(Number.isFinite(v) ? Math.round(v) : 0, a, b), an
 
 // ----- الاتصال بالخادم. الطريقتان ترسلان إلى hear الرسائل نفسها: room, go, p, left, end, no -----
 async function wsNet({ size, code, quick, a }, hear) {
-  if (!code) { const r = await (await fetch(`${SERVER}/${quick ? 'quick' : 'create'}?size=${size}&v=3`)).json(); if (!r.code) return hear({ t: 'no', why: r.error }); code = r.code; }
-  const w = new WebSocket(`${SERVER.replace(/^http/, 'ws')}/room/${code}?v=3&a=${a}${save.pal?.reg ? '&p=' + save.pal.id : ''}`), say = o => { if (w.readyState === 1) w.send(JSON.stringify(o)); }; let over = false;
+  if (!code) { const r = await (await fetch(`${SERVER}/${quick ? 'quick' : 'create'}?size=${size}&v=4`)).json(); if (!r.code) return hear({ t: 'no', why: r.error }); code = r.code; }
+  const w = new WebSocket(`${SERVER.replace(/^http/, 'ws')}/room/${code}?v=4&a=${a}${save.pal?.reg ? '&p=' + save.pal.id : ''}`), say = o => { if (w.readyState === 1) w.send(JSON.stringify(o)); }; let over = false;
   const beat = setInterval(() => say({ t: 'hi' }), 5000), stop = why => { clearInterval(beat); if (!over) { over = true; hear({ t: 'no', why }); } };
   w.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch { return; } if (over) return; if (m.t === 'no') return stop(m.why); hear(m); };
   w.onclose = () => stop('lost'); w.onerror = () => stop('lost');
@@ -55,7 +55,7 @@ async function roomNet({ size, code, quick, a }, hear, tries = 0) {
     }
   }
   const off = chan.onPeers(c => {
-    for (const p of c.updated) if (!p.sameTab && phase === 'race' && ids.includes(p.peer) && Array.isArray(p.presence.s) && p.presence.s[5] === heatId) { const [x, y, v, f, done] = p.presence.s; if (done > 0) times.set(p.peer, int(done, 1, 600000)); const h = Math.max(heights.get(p.peer) || 0, int(-y / 10, 0, 20000)); heights.set(p.peer, h); hear({ t: 'p', i: p.peer, x: int(x, -1000, 1000), y: int(y, -200000, 500), v: int(v, 0, 1e6), f: int(f, 0, 3), h }); }
+    for (const p of c.updated) if (!p.sameTab && phase === 'race' && ids.includes(p.peer) && Array.isArray(p.presence.s) && p.presence.s[5] === heatId) { const [x, y, v, f, done] = p.presence.s; if (done > 0) times.set(p.peer, int(done, 1, 600000)); const h = Math.max(heights.get(p.peer) || 0, int(-y / 10, 0, 20000)); heights.set(p.peer, h); hear({ t: 'p', i: p.peer, x: int(x, -1000, 1000), y: int(y, -200000, 500), v: int(v, 0, 1e6), f: int(f, 0, 2000), h }); }
     for (const p of c.left) hear({ t: 'left', i: p.peer }); look();
   }, () => { if (!dead) { shut(); hear({ t: 'no', why: 'lost' }); } });
   // فُتحت غرفتان عامتان في اللحظة نفسها: ينتقل كل لاعب من الغرفة الأصغر إلى الأكبر
@@ -84,7 +84,7 @@ function drawNet() {
   }
   if (ns.view === 'end') {
     const me = ns.rank.find(p => p.i === ns.room?.me), again = ns.room && ns.room.ps.length > 1, waits = ns.again;
-    h = `<h2>${me?.r === 1 ? _('فزت! أنت الأول') : _('سباق رائع!')}</h2><ol id="nRank">${ns.rank.map(p => `<li class="${p === me ? 'me' : ''}"><i>${num(p.r)}</i>${face(animal(p.a))}<b>${who(p)}</b><span>${p.f ? _('{0} ثانية', (p.f / 1000).toLocaleString(LOC, { maximumFractionDigits: 1 })) : `${num(Math.min(99, Math.floor(p.h / (ns.goal || 1) * 100)))}%`}</span></li>`).join('')}</ol>` + cupView() + palFlames()
+    h = `<h2>${me?.r === 1 ? ns.teams && ns.rank.length === 4 ? _('فاز فريقك!') : _('فزت! أنت الأول') : ns.teams ? _('معركة رائعة!') : _('سباق رائع!')}</h2><ol id="nRank">${ns.rank.map(p => `<li class="${p === me ? 'me' : ''}"><i>${num(p.r)}</i>${face(animal(p.a))}<b>${who(p)}</b><span>${ns.teams ? `${ns.rank.length > 2 ? `<em style="background:${ns.rank.length === 3 ? COLS[ns.teams[p.i]] : COLS[+(ns.teams[p.i] === ns.teams[ns.room?.me])]}"></em> ` : ''}${num(p.h)}` : p.f ? _('{0} ثانية', (p.f / 1000).toLocaleString(LOC, { maximumFractionDigits: 1 })) : `${num(Math.min(99, Math.floor(p.h / (ns.goal || 1) * 100)))}%`}</span></li>`).join('')}</ol>` + cupView() + palFlames()
       + (again ? pickLevel(ns.room, ns.room.host === ns.room.me) + cupPick(ns.room) : '') + (waits ? `<p>${_('ننتظر اللاعبين… {0} من {1}', num(ns.room?.ps.filter(p => p.r).length || 0), num(ns.room?.size || 0))}</p>` : '') + (again && !waits ? `<button class="big" data-n="again">${_('سباق آخر معًا')}</button>` : again ? '' : `<p>${_('خرج بقية اللاعبين.')}</p>`) + (waits && !ns.room?.pub && ns.room?.host === ns.room?.me && ns.room.ps.filter(p => p.r).length > 1 ? `<button class="big" data-n="start">${_('ابدأ السباق')}</button>` : '') + `<button class="btn" data-n="leave">${_('خروج من الغرفة')}</button>`;
   }
   B.innerHTML = h; if ($('nCodeIn')) $('nCodeIn').value = typed; if ($('palIn')) $('palIn').value = typedPal; if (ns.drawn === ns.view) B.scrollTop = top; ns.drawn = ns.view;
@@ -107,7 +107,8 @@ function heard(m) {
   if (m.t === 'p') { const o = G?.race?.others.get(m.i); if (o) { o.tx = m.x; o.td = -m.y / 10; o.f = m.f; o.h = m.h; hitHear(o, m.v); if (o.x === undefined) { o.x = o.tx; o.d = o.td; } } }
   if (m.t === 'left' && G?.race?.others.has(m.i)) { toast(_('خرج لاعب: {0}', byId[G.race.others.get(m.i).a].name)); G.race.others.delete(m.i); }
   if (m.t === 'end') {
-    const me = m.rank.find(p => p.i === ns.room?.me), lv = G?.lv; if (me?.f && lv) winLevel(lv.n, me.r === 1 ? 3 : 2); const got = (G?.stars || 0) + (me && m.rank.length > 1 ? [0, 30, 20, 12, 8][me.r] : 0);
+    if (ns.teams) m.rank = snowRank(m.rank, ns.teams); // النقاط للفريق كله
+    const me = m.rank.find(p => p.i === ns.room?.me), lv = G?.lv; if ((me?.f || ns.teams && me?.r === 1 && m.rank.length > 1) && lv) winLevel(lv.n, me.r === 1 ? 3 : 2); const got = (G?.stars || 0) + (me && m.rank.length > 1 ? [0, 30, 20, 12, 8][me.r] : 0);
     ns.rank = m.rank; ns.view = 'end'; cupAdd(m.rank); if (me?.r === 1 && m.rank.length > 1) for (let i = 0; i < 5; i++) setTimeout(() => fx(i % 2 ? 'heart' : 'star', innerWidth * rnd(.2, .8), innerHeight * rnd(.2, .5), 8), i * 220); if (ns.mix && ns.room?.host === ns.room?.me) { const to = net; setTimeout(() => { if (net === to) net?.say({ t: 'level', l: anyLv() }); }, 250); } ns.again = false; playMode('off'); $('net').hidden = false; $('toast').className = ''; drawNet(); sfx.friend(); if (got) gain(got);
   }
 }
@@ -115,7 +116,7 @@ async function race(m) {
   const run = netRun, t0 = performance.now() + m.wait * 1000, others = new Map(m.ps.flatMap((p, i) => p.i === ns.room.me ? [] : [[p.i, { a: animal(p.a), col: COLS[i], h: 0 }]]));
   audio(); const me = byId[ns.a], sprites = await Promise.all([spriteOf(me, {}), ...[...others.values()].map(o => spriteOf(byId[o.a], {}))]).catch(() => null);
   if (run !== netRun) return; if (!sprites) return heard({ t: 'no' }); sprite = sprites[0]; [...others.values()].forEach((o, i) => { o.sp = sprites[i + 1]; });
-  $('net').hidden = true; const lv = lvOf(okLv(m.l)); ns.goal = lv.goal; startPlay(me, lv, { t0, end: t0 + m.race * 1000, others, seats: m.ps.map(p => p.i), mine: m.ps.findIndex(p => p.i === ns.room.me), hits: 0, shot: 0, charge: 0, hold: true, col: COLS[m.ps.findIndex(p => p.i === ns.room.me)], sent: 0, left: -1, hud: 0 }); toast(lv.game.how, 3400);
+  $('net').hidden = true; const lv = lvOf(okLv(m.l)); ns.goal = lv.goal; ns.teams = lv.game.id === 'snow' ? Object.fromEntries(m.ps.map((p, i) => [p.i, m.ps.length === 3 ? i : i % 2])) : null; startPlay(me, lv, { t0, end: t0 + m.race * 1000, others, seats: m.ps.map(p => p.i), mine: m.ps.findIndex(p => p.i === ns.room.me), hits: 0, shot: 0, charge: 0, hold: true, col: COLS[m.ps.findIndex(p => p.i === ns.room.me)], sent: 0, left: -1, hud: 0 }); toast(lv.game.how, 3400);
 }
 // كل إطار: العد التنازلي، وإرسال موضعي ١٢ مرة في الثانية، وتقريب مواضع الآخرين
 function raceTick(dt) {
@@ -125,21 +126,21 @@ function raceTick(dt) {
   if (R.won && !R.done && t - R.sent > 1000) send(); // يعيد إرسال الوصول إذا ضاع
   if (t > R.end && !R.done) { R.done = R.hold = true; $('hC').textContent = _('انتهى!'); sfx.end(); send(); }
   if (!R.hold && t - R.sent > 80) send();
-  function send() { R.sent = t; net?.say({ t: 's', x: Math.round(clamp(G.aux, -1000, 1000)), y: -Math.round(G.top * 10), v: R.shot, f: 0, d: R.won || 0 }); }
+  function send() { R.sent = t; net?.say({ t: 's', x: Math.round(clamp(G.aux, -1000, 1000)), y: -Math.round(G.top * 10), v: R.shot, f: G.auy || 0, d: R.won || 0 }); }
   R.send = send;
   for (const o of R.others.values()) if (o.x !== undefined) { const k = 1 - Math.exp(-dt * 14); o.x += (o.tx - o.x) * k; o.d += (o.td - o.d) * k; }
   if (t - R.hud > 250) {
-    R.hud = t; const L = [{ me: 1, h: Math.floor(G.top), col: R.col, n: _('أنت') }, ...[...R.others.values()].map(o => ({ h: o.h, col: o.col, n: byId[o.a].name }))].sort((a, b) => b.h - a.h), s = Math.max(0, Math.ceil((R.end - Math.max(t, R.t0)) / 1000));
+    R.hud = t; const tint = o => G.id === 'snow' ? PLAY.snow.col(G.ppl.find(f => o ? f.net === o : f === G.p) || G.p) : o?.col || R.col, L = [{ me: 1, h: Math.floor(G.top), col: tint(), n: _('أنت') }, ...[...R.others.values()].map(o => ({ h: o.h, col: tint(o), n: byId[o.a].name }))].sort((a, b) => b.h - a.h), s = Math.max(0, Math.ceil((R.end - Math.max(t, R.t0)) / 1000));
     $('hR').innerHTML = `<li><b>${_('الوقت: {0}', num(s))}</b></li>` + L.map(o => `<li><span><i style="background:${o.col}"></i>${o.me ? `<b>${o.n}</b>` : o.n}</span><span>${num(o.h)}</span></li>`).join('');
   }
 }
 // ----- التحدي: كل خمس نجوم كرة كريمة نرميها على المتقدم. رقم الرمية: عددها × ١٠٠٠ + نوعها × ١٠ + مقعد من أصابته (9 للجميع)، ويُرسل مع الموضع. النوع 0 كريمة، والباقي من g-tools.js -----
 function hitSend(kind, i) { const R = G.race; R.hits++; R.shot = R.hits * 1000 + kind * 10 + (i ? R.seats.indexOf(i) : 9); R.send?.(); }
-function hitCharge() { const R = G.race; if (R.charge < 5 && ++R.charge === 5) { sfx.friend(); toast(_('معك كرة كريمة! ارمها على من يسبقك.')); } hitDraw(); }
+function hitCharge() { const R = G.race; if (G.id === 'snow') return; if (R.charge < 5 && ++R.charge === 5) { sfx.friend(); toast(_('معك كرة كريمة! ارمها على من يسبقك.')); } hitDraw(); }
 function hitDraw() { const R = G?.race, b = $('bHit'); b.hidden = !R; if (R) { b.disabled = R.charge < 5; b.style.setProperty('--c', R.charge / 5); } }
 $('bHit').onclick = () => { const R = G?.race; if (!R || R.charge < 5 || R.hold) return; const l = [...R.others].sort((a, b) => b[1].h - a[1].h)[0]; if (!l) return; R.charge = 0; hitSend(0, l[0]); sfx.spring(); toast(_('رميت الكريمة على: {0}', byId[l[1].a].name)); hitDraw(); };
 function hitHear(o, v) {
-  const R = G?.race; if (!v || v === o.shot) return; o.shot = v; const kind = Math.floor(v % 1000 / 10); if (R.hold) return;
+  const R = G?.race; if (!v || v === o.shot) return; o.shot = v; const kind = Math.floor(v % 1000 / 10); if (R.hold) return; if (G.id === 'snow') return PLAY.snow.hear(o, kind, v % 10);
   if (G.id === 'gp' && kind === 3) return void (o.td * GP.M > G.p.d - 200 && gpDrop(o.tx, o.td * GP.M - 90)); if (G.id === 'gp' && kind === 2) { G.flash = .5; toast(_('أصابك برق من: {0}', byId[o.a].name)); return gpHit(); }
   if (v % 10 !== R.mine) return; if (kind === 1) { if (G.id === 'gp') { G.inc = 1.1; tone(900, 900, .12, 'square', .05); tone(900, 900, .12, 'square', .05, .25); toast(_('صاروخ قادم من: {0}', byId[o.a].name)); } return; }
   if (G.shield) { G.shield = false; sfx.pop(); return toast(_('حماك الدرع!')); } G.splat = 3; G.stun = Math.max(G.stun, .7); G.blobs = Array.from({ length: 7 }, (x, i) => [rnd(.08, .92), rnd(.2, .72), rnd(34, 74), i]); sfx.crack(); sfx.hit(); toast(_('رمى عليك الكريمة: {0}', byId[o.a].name));

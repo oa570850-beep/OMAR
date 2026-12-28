@@ -63,7 +63,7 @@ function seeded(a) { return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a 
 const rr = (a, b) => a + G.rand() * (b - a); // عشوائية ثابتة لكل مرحلة، حتى يرى المتسابقون الطريق نفسه
 const hardNow = () => clamp(G.lv.hard + (G.lv.free ? G.t / 150 : 0), 0, 1);
 function startPlay(c, lv, race = null) { // lv من levels.js. race: {t0, end, others} من online.js، والقدرات الخاصة ملغاة فيه ليتساوى الجميع
-  const pow = race ? {} : c.pow, hearts = pow.hearts || 3, field = lv.game.id === 'catch' || ['pop', 'stack', 'tap', 'gp'].includes(lv.game.id);
+  const pow = race ? {} : c.pow, hearts = pow.hearts || 3, field = lv.game.id === 'catch' || ['pop', 'stack', 'tap', 'gp', 'snow'].includes(lv.game.id);
   G = { id: lv.game.id, c, pow, race, lv, T: lv.map, rand: seeded(lv.seed), hearts, max: hearts, stars: 0, nextHeart: 30, top: 0, goal: lv.free ? Infinity : lv.goal, t: 0, inv: 0, stun: 0, boost: pow.boost && !field ? 1.6 : 0, shield: !!pow.shield || !!pow.boost && field, bits: [], aux: 0, p: {} };
   resize(); fingers.clear(); keys = {}; PLAY[G.id].start(G.p); if (G.boost) sfx.rocket(); playMode('play'); drawHud(); sfx.jump();
 }
@@ -95,7 +95,7 @@ function step(dt) {
   for (const b of G.bits) { b.t -= dt; b.vy += 420 * dt; b.x += b.vx * dt; b.y += b.vy * dt; } if (G.bits.some(b => b.t <= 0)) G.bits = G.bits.filter(b => b.t > 0);
   if (G.dead) return end(); if (G.won) { G.won = false; G.race ? raceWon() : levelEnd(true); }
 }
-const score = () => num(Math.floor(G.top)) + (G.lv.free ? '' : '/' + num(G.goal));
+const score = () => num(Math.floor(G.top)) + (G.goal === Infinity ? '' : '/' + num(G.goal));
 function end() {
   sfx.end(); if (!G.lv.free) return levelEnd(false);
   save.hi ||= {}; const m = Math.floor(G.top), old = save.hi[G.id] || 0, got = G.stars; save.hi[G.id] = Math.max(m, old);
@@ -174,7 +174,7 @@ const live = () => mode === 'play' && G && !G.race?.hold, tell = (k, ...a) => { 
 cv.addEventListener('pointerdown', e => { audio(); const [x, y] = spot(e); fingers.set(e.pointerId, { x, y, x0: x, y0: y }); tell('down', x, y, fingers.get(e.pointerId)); try { cv.setPointerCapture(e.pointerId); } catch { } });
 cv.addEventListener('pointermove', e => { const [x, y] = spot(e), f = fingers.get(e.pointerId); if (f) { f.x = x; f.y = y; } if (f || e.pointerType === 'mouse') tell('move', x, y, f); });
 for (const t of ['pointerup', 'pointercancel']) cv.addEventListener(t, e => { const f = fingers.get(e.pointerId); if (!f) return; fingers.delete(e.pointerId); if (t === 'pointerup') tell('up', f.x, f.y, f); });
-const KEYS = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', ArrowUp: 'u', KeyW: 'u', Space: 'u', ArrowDown: 'd', KeyS: 'd', KeyE: 'e' };
+const KEYS = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', ArrowUp: 'u', KeyW: 'u', Space: 'u', ArrowDown: 'd', KeyS: 'd', KeyE: 'e', KeyF: 'f', KeyQ: 'q', KeyR: 'x' };
 addEventListener('keydown', e => {
   const k = KEYS[e.code]; if (k && mode === 'play') { keys[k] = 1; if (!e.repeat) tell('key', k); e.preventDefault(); }
   if ((e.code === 'Escape' || e.code === 'KeyP') && !e.repeat) { if (mode === 'play') $('bPause').click(); else if (mode === 'pause') playMode('play'); }
