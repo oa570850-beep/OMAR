@@ -127,4 +127,17 @@ def thumb8():
     for x,y,l,q,k,r in((128,74,"GÜN 1",98,(1,1,1),-.05),(1000,92,"GÜN 47",176,(1,.90,.14),.03)): c.save(); c.translate(x,y); c.rotate(r); [text(c,0,0,l,q,k,stroke=w_) for w_ in(19,8)]; c.restore()
     c.save(); c.translate(650,285); c.rotate(-.05); p.rr(-150,-52,300,104,26,fill=(.94,.10,.22,1),shade=True,lw=9); text(c,0,4,"AÇMA!",104,(1,1,1),stroke=6); c.restore(); p.poly([(628,339),(676,337),(652,385)],fill=(.94,.10,.22,1),lw=8)
     s.flush(); Image.fromarray(np.ndarray((H*2,W*2,4),np.uint8,s.get_data())[...,2::-1].copy()).resize((W,H),Image.LANCZOS).save(K+"kapak_uzun3.png")
-dict(h=thumb8,g=thumb7,f=thumb6,e=thumb5,d=thumb4,p=profil,a=lambda:(logo(),sheet_()),b=lambda:(banner(),thumb()),c=thumb3)[sys.argv[1]]()
+def _dik(ad,renk,parla,zemin,ciz,yazi):
+    """dikey kapak: ışınlar, zemin, çıkartmalar, iki-üç satır yazı"""
+    W,H=1080,1920; s=cairo.ImageSurface(cairo.FORMAT_RGB24,W*2,H*2); c=cairo.Context(s); c.scale(2,2); rays(c,W,H,.2,*renk,18); glow(c,540,1050,880,parla,.8); c.rectangle(0,1600,W,400); c.set_source_rgb(*zemin); c.fill()
+    for f,w in ciz: sticker(c,W,H,f,w=w)
+    c.translate(540,250); c.rotate(-.03)
+    for y,l,q,k in yazi: [text(c,0,y,l,q,k,stroke=w_) for w_ in(20,8)]
+    s.flush(); Image.fromarray(np.ndarray((H*2,W*2,4),np.uint8,s.get_data())[...,2::-1].copy()).resize((W,H),Image.LANCZOS).save(K+ad)
+def thumb9():
+    _dik("kapak_kisa7.png",((.06,.62,.72),(.12,.76,.82)),(.85,1,.95),(.22,.10,.44),[(lambda k:character(k,"cm",800,y=1960,d=-1,emo="sad",mouth=.3,t=1,s=1.75),10),(lambda k:character(k,"rz",285,y=1960,d=1,emo="sad",mouth=.3,t=1,s=1.75),10),(lambda k:ball(Pen(k,8),545,1700,150,(1,1,1),True,.3,0),9)],((-90,"30 YIL",250,(1,.92,.16)),(130,"KÜS KALDILAR",150,(1,1,1)),(300,"BİR TOP YÜZÜNDEN!",116,(1,.42,.36))))
+def thumb10():
+    from inserts import INK as I_
+    def kg(k): k.save(); k.translate(850,1650); k.rotate(.10); q=Pen(k,9); q.rr(-190,-170,380,330,14,fill=(.97,.88,.64,1),shade=True); text(k,0,-90,"KURAL 1",66,(.86,.12,.18)); text(k,0,0,"AĞLAMAK",74,I_); text(k,0,84,"YASAK",80,I_); k.restore()
+    _dik("kapak_kisa8.png",((.96,.34,.26),(1,.50,.28)),(1,.92,.5),(.20,.08,.40),[(lambda k:character(k,"dd",575,y=2030,d=-1,emo="sad",mouth=.5,t=1,s=2.0),11),(lambda k:character(k,"mt",215,y=1990,d=1,emo="shock",mouth=.4,t=1,s=1.55),9),(kg,9)],((-105,"DEDENİN",150,(1,1,1)),(80,"60 YILLIK",195,(1,.92,.16)),(280,"SIRRI!",235,(1,1,1))))
+dict(i=thumb9,j=thumb10,h=thumb8,g=thumb7,f=thumb6,e=thumb5,d=thumb4,p=profil,a=lambda:(logo(),sheet_()),b=lambda:(banner(),thumb()),c=thumb3)[sys.argv[1]]()

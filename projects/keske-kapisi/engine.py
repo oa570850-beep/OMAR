@@ -6,8 +6,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 H0=os.path.dirname(os.path.abspath(__file__)); TAU=math.tau
 INK=(.11,.02,.34); CREAM=(.99,.95,.86); BLUE=(.10,.33,.72); BRASS=(.93,.68,.22); CORAL=(.94,.40,.32); TEAL=(.09,.55,.55)
 GY=960  # zemin
-SOUL=dict(dz=(1,.60,.16),bb=(.22,.72,.95),el=(.98,.45,.62),an=(.45,.82,.52),tk=(.98,.80,.30),pt=(.80,.80,.85),og=(.78,.62,.95),cn=(.62,.85,.35),ps=(.78,.74,1),rz=(.96,.72,.46),nr=(1,1,1),hk=(.98,.52,.40),zy=(.45,.85,.78),mt=(.72,.88,.40),df=(1,.86,.40))
-NAME=dict(df="DEFNE",hk="BABA",zy="ZEYNEP",mt="MERT",rz="RIZA AMCA",nr="",ps="PAŞA",dz="DENİZ",bb="BABA",el="ELİF",an="ANNE",tk="TOKMAK",pt="PATRON",og="ÖĞRETMEN",cn="CAN")
+SOUL=dict(cm=(.45,.78,1),dd=(.80,.66,.98),dz=(1,.60,.16),bb=(.22,.72,.95),el=(.98,.45,.62),an=(.45,.82,.52),tk=(.98,.80,.30),pt=(.80,.80,.85),og=(.78,.62,.95),cn=(.62,.85,.35),ps=(.78,.74,1),rz=(.96,.72,.46),nr=(1,1,1),hk=(.98,.52,.40),zy=(.45,.85,.78),mt=(.72,.88,.40),df=(1,.86,.40))
+NAME=dict(cm='CEMAL',dd='DEDE',df="DEFNE",hk="BABA",zy="ZEYNEP",mt="MERT",rz="RIZA AMCA",nr="",ps="PAŞA",dz="DENİZ",bb="BABA",el="ELİF",an="ANNE",tk="TOKMAK",pt="PATRON",og="ÖĞRETMEN",cn="CAN")
 def mix(a,b,t): return tuple(x+(y-x)*t for x,y in zip(a,b))
 def dark(c,k=.25): return mix(c,INK,k)
 def lite(c,k=.25): return mix(c,(1,1,1),k)
@@ -98,13 +98,14 @@ def glow(c,x,y,r,col,a=.6):
 
 # ---------- karakterler: yuvarlak beyaz kafa, kalın çivit kontur, iri koyu yarı kapalı gözler ----------
 WHITE=(.985,.98,1); LAV=(.74,.72,.90); EYE=(.13,.01,.37)
-SK={k:WHITE for k in("df","hk","zy","mt","rz","ps","dz","el","an","bb","pt","og","cn")}
+SK={k:WHITE for k in("cm","dd","df","hk","zy","mt","rz","ps","dz","el","an","bb","pt","og","cn")}
 CH=dict( # bacak, gövde yük., gövde gen., kafa yarı gen./yük.
+ cm=(142,214,198,128,122),dd=(156,244,216,132,126),
  dz=(82,142,132,130,124),el=(118,168,136,128,124),an=(165,205,158,122,120),bb=(185,238,192,124,120),pt=(150,255,272,142,130),og=(168,215,160,122,120),cn=(80,138,132,128,120),ps=(188,112,150,116,100),rz=(140,222,212,130,124),hk=(150,236,238,134,126),zy=(112,164,136,126,122),mt=(62,116,120,118,112),df=(88,140,126,122,116)) # ps: 188 = puf yüksekliği
-TOP=dict(df=(1,.80,.26),hk=(.58,.14,.22),zy=(.10,.60,.56),mt=(.60,.82,.36),rz=(.62,.36,.22),dz=(1,.72,.12),el=(.95,.30,.28),an=(.16,.62,.44),bb=(.90,.92,.98),pt=(.36,.36,.52),og=(.52,.32,.74),cn=(.22,.60,.92))
-LEG=dict(df=(1,.80,.26),hk=(.26,.24,.34),zy=(.95,.90,.80),mt=(.60,.82,.36),rz=(.30,.30,.34),dz=(.04,.47,.56),el=(.20,.26,.56),an=(.50,.28,.34),bb=(.20,.22,.38),pt=(.24,.24,.40),og=(.28,.20,.42),cn=(.62,.40,.24))
-SHOE=dict(df=(.80,.22,.30),hk=(.24,.16,.18),zy=(.96,.62,.22),mt=(.98,.98,1),rz=(.42,.26,.18),dz=(.90,.24,.24),cn=(.90,.24,.24),el=(.98,.98,1),an=(.34,.16,.24),bb=(.30,.18,.18),pt=(.16,.14,.22),og=(.34,.16,.24))
-HAIR=dict(df=(.40,.24,.16),hk=(.19,.13,.16),zy=(.15,.11,.20),mt=(.86,.62,.26),rz=(.90,.90,.95),ps=(.45,.46,.60),dz=(.24,.15,.16),el=(.58,.20,.12),an=(.17,.13,.24),bb=(.33,.25,.25),og=(.17,.11,.12),cn=(.86,.46,.14),pt=(.60,.58,.64))
+TOP=dict(cm=(.12,.50,.74),dd=(.36,.22,.50),df=(1,.80,.26),hk=(.58,.14,.22),zy=(.10,.60,.56),mt=(.60,.82,.36),rz=(.62,.36,.22),dz=(1,.72,.12),el=(.95,.30,.28),an=(.16,.62,.44),bb=(.90,.92,.98),pt=(.36,.36,.52),og=(.52,.32,.74),cn=(.22,.60,.92))
+LEG=dict(cm=(.44,.34,.26),dd=(.22,.16,.32),df=(1,.80,.26),hk=(.26,.24,.34),zy=(.95,.90,.80),mt=(.60,.82,.36),rz=(.30,.30,.34),dz=(.04,.47,.56),el=(.20,.26,.56),an=(.50,.28,.34),bb=(.20,.22,.38),pt=(.24,.24,.40),og=(.28,.20,.42),cn=(.62,.40,.24))
+SHOE=dict(cm=(.36,.22,.16),dd=(.16,.10,.20),df=(.80,.22,.30),hk=(.24,.16,.18),zy=(.96,.62,.22),mt=(.98,.98,1),rz=(.42,.26,.18),dz=(.90,.24,.24),cn=(.90,.24,.24),el=(.98,.98,1),an=(.34,.16,.24),bb=(.30,.18,.18),pt=(.16,.14,.22),og=(.34,.16,.24))
+HAIR=dict(cm=(.70,.69,.78),dd=(.90,.90,.95),df=(.40,.24,.16),hk=(.19,.13,.16),zy=(.15,.11,.20),mt=(.86,.62,.26),rz=(.90,.90,.95),ps=(.45,.46,.60),dz=(.24,.15,.16),el=(.58,.20,.12),an=(.17,.13,.24),bb=(.33,.25,.25),og=(.17,.11,.12),cn=(.86,.46,.14),pt=(.60,.58,.64))
 def head_y(w): l,th,tw,hw,hh=CH[w]; return GY-(l+th+hh-14)
 # el hedefleri: (arka kol, ön kol) gövde genişliği oranında, omuzdan; el biçimi
 POSE=dict(neutral=((-.10,.92,"open"),(.10,.80,"fist")),happy=((-.42,-.40,"open"),(.55,-.46,"open")),angry=((-.12,.72,"fist"),(.62,.10,"point")),worry=((.30,.46,"fist"),(.16,.40,"fist")),shock=((-.52,-.28,"open"),(.58,-.24,"open")),sad=((-.02,1.0,"open"),(.12,.62,"open")),sly=((-.10,.70,"fist"),(.36,-.02,"point")))
@@ -179,7 +180,7 @@ def character(c,w,x,y=GY,d=1,t=0,mouth=0,emo="neutral",soul=None,talk=False,walk
             p.poly([(-tw*.12,hyp+b),(tw*.17,hyp+b),(tw*.13,-l+6),(-tw*.08,-l+6)],fill=(1,.95,.86,1),lw=4); p.ell(tw*.03,hyp+78+b,11,11,fill=(*TEAL,1),lw=4); [p.line([(tw*a,hyp+6+b),(tw*a,hyp+60+b)],lw=5,col=(1,.86,.40,1),out=2) for a in(-.17,.23)]
         elif w=="an":
             p.poly([(-tw*.15,hyp+b),(tw*.21,hyp+b),(tw*.03,hyp+76+b)],fill=(1,.95,.86,1),lw=4); p.line([(tw*.03,hyp+76+b),(tw*.03,-l+8)],lw=4); [p.ell(tw*.10,hyp+100+i*34+b,6,6,fill=(*BRASS,1),lw=3) for i in range(3)]
-        elif w=="bb":
+        elif w in("bb","dd"):
             p.poly([(-6,hyp+20+b),(24,hyp+20+b),(32,hyp+140+b),(10,hyp+172+b),(-14,hyp+140+b)],fill=(.74,.14,.26,1),lw=5); p.poly([(-tw*.22,hyp-4+b),(6,hyp+34+b),(-tw*.10,hyp+50+b)],fill=(*WHITE,1),lw=4); p.poly([(tw*.27,hyp-4+b),(12,hyp+34+b),(tw*.18,hyp+50+b)],fill=(*WHITE,1),lw=4)
             p.line([(-tw*.43,-l-4),(tw*.43,-l-4)],lw=18,col=(.40,.22,.16,1),out=4); p.rr(-6,-l-16,32,24,4,fill=(*BRASS,1),lw=4)
         elif w=="hk": # örgü kazak, yaka
@@ -191,7 +192,7 @@ def character(c,w,x,y=GY,d=1,t=0,mouth=0,emo="neutral",soul=None,talk=False,walk
             p.smooth([(-tw*.27,hyp+2+b),(tw*.02,hyp+14+b),(tw*.31,hyp+2+b),(tw*.24,hyp+40+b),(tw*.03,hyp+24+b),(-tw*.20,hyp+40+b)],fill=(1,.95,.86,1),lw=5); [p.ell(tw*.03,hyp+62+i*30+b,7,7,fill=(*BRASS,1),lw=3) for i in range(3)]
         elif w=="mt": # puantiyeli pijama
             [p.ell(tw*x_,hyp+y_+b,8,8,fill=(1,1,1,.95),lw=0) for x_,y_ in((-.24,40),(.02,34),(.28,44),(-.12,72),(.16,74),(-.30,100),(.02,104),(.32,98))]
-        elif w=="rz": # hırka, kareli gömlek
+        elif w in("rz","cm"): # hırka, kareli gömlek
             p.poly([(-tw*.20,hyp+b),(tw*.25,hyp+b),(tw*.05,hyp+128+b)],fill=(.86,.90,.80,1),lw=5); [p.line([(tw*.03+a-26,hyp+8+b),(tw*.03+a*.4,hyp+100+b)],lw=4,col=(.35,.55,.48,.8)) for a in(0,26,52)]; p.line([(tw*.05,hyp+128+b),(tw*.05,-l+8)],lw=5); [p.ell(tw*.11,hyp+146+i*34+b,7,7,fill=(*BRASS,1),lw=3) for i in range(3)]
             p.rr(-tw*.38,-l-74,tw*.27,44,8,fill=(*dark(top,.15),1),lw=5); p.rr(tw*.18,-l-74,tw*.25,44,8,fill=(*dark(top,.15),1),lw=5)
         elif w=="pt": p.poly([(-tw*.16,hyp+b),(tw*.2,hyp+b),(tw*.03,hyp+130+b)],fill=(*WHITE,1),lw=5); p.poly([(-4,hyp+18+b),(22,hyp+18+b),(26,hyp+100+b),(9,hyp+120+b),(-8,hyp+100+b)],fill=(.10,.50,.38,1),lw=4)
@@ -261,9 +262,12 @@ def _head(p,w,hw,hh,q,mouth,emo,soul,swapped,look,seed):
     if w=="mt": # kıvırcık
         for a in range(196,352,17): r=hw*(.27+.03*(a%2)); p.ell(math.cos(math.radians(a))*hw*.98,math.sin(math.radians(a))*hh*.94,r,r,fill=(*H,1),lw=6,shade=True)
         for a in range(206,345,20): r=hw*.25; p.ell(math.cos(math.radians(a))*hw*.74,math.sin(math.radians(a))*hh*.72,r,r,fill=(*H,1),lw=0); p.ell(math.cos(math.radians(a))*hw*.80,math.sin(math.radians(a))*hh*.78,r*.5,r*.5,lw=4,ink=dark(H,.35),a0=.4,a1=4.2)
-    if w=="rz": # kır saç, kasket
+    if w in("rz","cm","dd"): # kır saç, kasket
         _hairp(p,P((-1.06,.30),(-1.10,-.22),(-.92,-.44),(-.70,-.36),(-.78,.20)),H,root=root,n=6)
-        kasket(p,hw,hh)
+        if w=="rz": kasket(p,hw,hh)
+        if w=="cm": _hairp(p,P((-1.04,-.20),(-.96,-.62),(-.56,-1.02),(.02,-1.16),(.60,-1.0),(.94,-.56),(.70,-.62),(.36,-.80),(-.10,-.74),(-.56,-.62),(-.84,-.30)),H,root=root,seed=17,n=9)
+        if w=="dd": # fötr şapka
+            F=(.26,.15,.38); p.smooth(P((-.80,-.60),(-.76,-1.26),(-.34,-1.50),(.04,-1.34),(.42,-1.50),(.80,-1.22),(.84,-.60)),fill=(*F,1),shade=True,k=.12); p.poly(P((-.80,-.84),(.83,-.84),(.84,-.62),(-.80,-.62)),fill=(.86,.20,.30,1),lw=5); p.smooth(P((-1.36,-.62),(-.70,-.74),(.02,-.70),(.76,-.74),(1.42,-.60),(.80,-.46),(.02,-.42),(-.76,-.46)),fill=(*dark(F,.12),1),shade=True,k=.14)
     if HAT[0] and w in HATC: partyhat(p,w,hw,hh)
     if w=="ps": # tüy maskesi, bıyık, burun
         _hairp(p,_arc(hw,hh,172,368,12,1.0)+P((.80,-.06),(.62,-.44),(.34,-.60),(.20,-.20),(.04,-.60),(-.34,-.52),(-.68,-.24),(-.84,.10)),H,root=(hw*.18,-hh*1.2),seed=11,n=9); [p.line([(hw*(.18+a),-hh*.92),(hw*(.18+a*.8),-hh*.66)],lw=8,col=(*dark(H,.5),1)) for a in(-.20,0,.20)]
@@ -295,14 +299,14 @@ def _head(p,w,hw,hh,q,mouth,emo,soul,swapped,look,seed):
                 if lashed: p.line([(X+sg*er*1.12,cut+sl*sg*1.1),(X+sg*er*1.55,cut+sl*sg-er*.42)],lw=7,col=(*EYE,1))
             elif lashed: p.line([(X+sg*er*.8,Y-eh*.72),(X+sg*er*1.4,Y-eh*1.05)],lw=7,col=(*EYE,1))
         top_=Y+eh-2*eh*op; by=min(top_,Y-eh*.30)-hh*(.17 if w!='bb' else .30); tl,li=dict(angry=(13,10),sad=(-13,-2),worry=(-14,-5),shock=(-4,-14),happy=(-3,-8),sly=(9 if sg>0 else -7,4 if sg>0 else -10)).get(emo,(1,0))
-        p.line([(X-sg*er*1.0,by+li+tl),(X,by+li-5),(X+sg*er*1.0,by+li-tl)],lw=dict(pt=17,bb=14,dz=13,cn=12,rz=21,hk=19).get(w,10),col=(*(EYE if w!='rz' else (.88,.88,.94)),1),out=0 if w!='rz' else 5)
+        p.line([(X-sg*er*1.0,by+li+tl),(X,by+li-5),(X+sg*er*1.0,by+li-tl)],lw=dict(pt=17,bb=14,dz=13,cn=12,rz=21,hk=19,cm=17,dd=22).get(w,10),col=(*(EYE if w not in('rz','cm','dd') else (.88,.88,.94)),1),out=0 if w not in('rz','cm','dd') else 5)
         if w=="bb": p.rr(X-er*1.42,Y-eh*1.05,er*2.84,eh*2.2,18,lw=8,ink=(.08,.44,.60)); 
     if w=="bb": p.line([(fx-dx+er*1.42,ey-4),(fx+dx*.92-er*1.42,ey-4)],lw=8,col=(.08,.44,.60,1)); p.line([(fx-dx-er*1.42,ey-6),(-hw*.92,ey-2)],lw=8,col=(.08,.44,.60,1))
     if w=="pt": p.ell(fx+hw*.10,hh*.38,20,15,fill=(1,.72,.76,1),lw=5)
     if w=="cn": [p.ell(fx+a*hw,hh*.50+b_,3.6,3.6,fill=(.86,.50,.30,1),lw=0) for a,b_ in((-.62,0),(-.50,9),(-.54,-9),(.50,0),(.62,8),(.58,-9))]
     if w=="dz": p.smooth([(fx-hw*.80,hh*.50),(fx-hw*.62,hh*.44),(fx-hw*.52,hh*.55),(fx-hw*.68,hh*.63)],fill=(.10,.44,.95,1),lw=4)
     mx=fx+hw*.06; my=hh*.60; m=mouth
-    if w=="hk": # sakal
+    if w in("hk","dd"): # sakal
         o=m*9; B=P((-.99,.02),(-.95,.46),(-.66,.86))+[(0,hh*1.10+o)]+P((.68,.84),(.95,.44),(.99,.0),(.86,.24),(.70,.44),(.46,.42),(.26,.36),(.02,.42),(-.30,.46),(-.62,.44),(-.82,.26)); _hairp(p,B,HAIR[w],k=.12,root=(mx,hh*.2),seed=14,n=15); p.ell(mx,my+o*.3,hw*(.25+.06*m),hh*(.125+.12*m),fill=(*WHITE,1),lw=5)
     if m>.10:
         rw=hw*(.13+.11*m)*(1.25 if emo in("happy","angry") else 1); rh=hh*(.05+.17*m); up=emo=="happy"
@@ -315,7 +319,7 @@ def _head(p,w,hw,hh,q,mouth,emo,soul,swapped,look,seed):
         if emo=="shock": p.ell(mx,my,hw*.07,hh*.075,fill=(*EYE,1),lw=0)
         elif emo=="sly": p.line([(mx-r,my+2),(mx+r*.4,my+6),(mx+r*1.5,my-10)],lw=8,col=(*EYE,1))
         else: p.line([(mx-r,my-k*.4),(mx,my+k),(mx+r,my-k*.4)],lw=8,col=(*EYE,1))
-    if w=="rz": # pala bıyık, kırışıklık
+    if w in("rz","cm"): # pala bıyık, kırışıklık
         lift=-6 if emo=="happy" else 0; mu=my-hh*.17-mouth*5; p.smooth([(mx,mu-11),(mx+hw*.20,mu-15),(mx+hw*.40,mu+2+lift),(mx+hw*.52,mu-10+lift*2),(mx+hw*.42,mu+22+lift),(mx+hw*.16,mu+20),(mx,mu+11),(mx-hw*.16,mu+20),(mx-hw*.42,mu+22+lift),(mx-hw*.52,mu-10+lift*2),(mx-hw*.40,mu+2+lift),(mx-hw*.20,mu-15)],fill=(.93,.93,.97,1),shade=True,lw=6); p.ell(mx+2,mu-17,15,11,fill=(1,.80,.80,1),lw=5)
         [p.line([(fx+sg*hw*.70,hh*(.20+k*.09)),(fx+sg*hw*.80,hh*(.17+k*.13))],lw=4,col=(*EYE,.55)) for sg in(-1,1) for k in(0,1)]
     if emo=="sad": p.ell(fx-dx-er*.5,ey+eh+10+((q*30+seed*9)%30),6,10,fill=(.55,.85,1,.95),lw=3)

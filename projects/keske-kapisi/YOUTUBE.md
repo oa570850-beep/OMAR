@@ -69,6 +69,8 @@ Ya Yer Değiştirseydin? | Kısa Videolar
 | 14 | ريلز: الجار الغاضب (أسلوب «أنت») | `final_short5.mp4` | `kapak_kisa5.png` |
 | 16 | ريلز: الأب الصارم ودفتر القواعد | `final_short6.mp4` | `kapak_kisa6.png` |
 | 19 | طويلة: عيد الميلاد الذي لا ينتهي (نحو 10 دقائق) | `final_long3.mp4` | `kapak_uzun3.png` |
+| 21 | ريلز: الجار الغاضب، الجزء الثاني | `final_short7.mp4` | `kapak_kisa7.png` |
+| 23 | ريلز: الجدّ يعود، الجزء الثاني من الأب الصارم | `final_short8.mp4` | `kapak_kisa8.png` |
 
 الريلز `final_short2.mp4` يلخّص قصة الحلقة الطويلة نفسها، فاستعمله إعلانًا لها واربطه بها من خانة **الفيديو ذو الصلة**.
 
@@ -246,4 +248,36 @@ keşke kapısı, herkes beni unuttu, çizgi film, animasyon, anne kız, türkçe
 **تعليق مثبّت:**
 ```
 Sence fotoğraftaki kız kimdi? 👀
+```
+
+### ريلز الجار الغاضب 2: `final_short7.mp4`
+**العنوان:**
+```
+Bir Top Yüzünden 30 Yıl Küs Kaldılar! 😢 #shorts
+```
+**الوصف:**
+```
+Rıza Amca'nın masasında hep iki çay bardağı vardı. Biri 30 yıldır boştu. (2. Bölüm)
+
+#KeşkeKapısı #animasyon #kardeş #shorts
+```
+**تعليق مثبّت:**
+```
+Sen bugün kimi arardın? ☎️
+```
+
+### ريلز الجدّ: `final_short8.mp4`
+**العنوان:**
+```
+Dedenin 60 Yıl Sakladığı Sır! 😭 #shorts
+```
+**الوصف:**
+```
+Bu evin kırk kuralını o yazmıştı. Ama cebindeki eski kâğıt her şeyi değiştirdi. (2. Bölüm)
+
+#KeşkeKapısı #animasyon #dede #shorts
+```
+**تعليق مثبّت:**
+```
+Sen evindeki hangi kuralı silerdin? ✏️
 ```
