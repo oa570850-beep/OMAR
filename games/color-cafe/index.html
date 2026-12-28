@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مقهى الألوان</title>
+<meta name="claude:search" content="لعبة تلوين هادئة بالعربية: رفّ خشبي عليه ستة عشر كتابًا فيها 136 رسمة لحيوانات لطيفة ومشاهد دافئة وزخارف. يختار اللاعب كتابًا وصفحة ويلوّنها بقلم أو فرشاة أو شمع أو تعبئة أو دمج أو بريق، ويصنع لوحات ألوانه. A cozy Arabic digital coloring book game with animal scenes and mandalas, similar to coloring apps for tablets.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700&family=Lemonada:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home">
+  <header>
+    <div id="mascot" aria-hidden="true"></div>
+    <div><h1>مقهى الألوان</h1><p>اختر كتابًا، وخذ وقتك.</p></div>
+    <nav><button id="tabShelf" aria-pressed="true">الكتب</button><button id="tabMine" aria-pressed="false">رسوماتي</button><button id="hMusic" class="ic" aria-label="الموسيقى" aria-pressed="false"></button><claude-share></claude-share></nav>
+  </header>
+  <section id="shelf"></section>
+  <section id="mine" hidden></section>
+</main>
+
+<main id="book" hidden>
+  <header><button id="bBack" class="ic" aria-label="العودة إلى الكتب"></button><h2 id="bTitle"></h2><span id="bCount"></span></header>
+  <section id="pages"></section>
+</main>
+
+<main id="edit" hidden>
+  <div id="top">
+    <button id="eBack" class="ic" aria-label="العودة إلى الكتاب"></button><h2 id="eTitle"></h2>
+    <button id="undo" class="ic" aria-label="تراجع"></button><button id="redo" class="ic" aria-label="إعادة"></button>
+    <button id="peek" class="ic" aria-label="مثال ملوّن" aria-pressed="false"></button><button id="opts" class="ic" aria-label="الإعدادات" aria-expanded="false"></button>
+    <button id="done" class="go">تمّ</button>
+  </div>
+  <div id="stage"><canvas id="cv" aria-label="لوحة التلوين"></canvas><img id="sample" alt="مثال ملوّن للرسمة" hidden>
+    <div id="zoom" dir="ltr"><button id="zOut" class="ic" aria-label="تصغير"></button><button id="zFit" class="ic" aria-label="ملء الشاشة بالصفحة"></button><button id="zIn" class="ic" aria-label="تكبير"></button></div>
+    <p id="load" hidden>لحظة، نجهّز الصفحة</p></div>
+  <div id="dock">
+    <div id="tools" class="scroll" role="group" aria-label="الأدوات"></div>
+    <div id="pats" class="scroll" hidden role="group" aria-label="النقشات"></div>
+    <div id="sl"><label><span>الحجم</span><input id="size" type="range" min="4" max="160" value="44"></label><label><span id="opL">الشفافية</span><input id="opac" type="range" min="10" max="100" value="100"></label></div>
+    <div id="cols"><button id="cur" aria-label="تعديل اللون واللوحات"></button><div id="sw" class="scroll" role="group" aria-label="الألوان"></div></div>
+  </div>
+</main>
+
+<div id="setP" class="pop" hidden>
+  <label class="sw"><span>ابقَ داخل الخطوط</span><input id="oLines" type="checkbox" checked></label>
+  <label class="sw"><span>الأصابع للتحريك فقط (مع قلم)</span><input id="oPen" type="checkbox"></label>
+  <label class="sw"><span>الوضع الليلي</span><input id="oDark" type="checkbox"></label>
+  <label class="sw"><span>موسيقى هادئة</span><input id="oMusic" type="checkbox"></label>
+  <label><span>تثبيت الخط</span><input id="oStab" type="range" min="0" max="90" value="30"></label>
+  <div class="seg" id="nib" role="group" aria-label="سنّ القلم"><button data-n="round">سنّ دائري</button><button data-n="chisel">سنّ مائل</button></div>
+  <button id="clear">مسح ألوان الصفحة</button>
+</div>
+
+<div id="palP" class="ov" hidden><div role="dialog" aria-label="الألوان واللوحات">
+  <header><h2>ألوانك</h2><button id="palX" class="ic" aria-label="إغلاق"></button></header>
+  <div id="mix"><div id="big"></div><div id="hsv">
+    <label><span>اللون</span><input id="cH" type="range" min="0" max="360"></label><label><span>الإشباع</span><input id="cS" type="range" min="0" max="100"></label><label><span>الإضاءة</span><input id="cV" type="range" min="0" max="100"></label>
+    <div class="row"><input id="hex" type="text" dir="ltr" maxlength="7" aria-label="رمز اللون" autocomplete="off"><button id="addC" class="go">أضفه إلى لوحتي</button></div></div></div>
+  <div id="pals"></div>
+</div></div>
+
+<div id="fin" class="ov" hidden><div role="dialog" aria-label="انتهت الرسمة"><h2>رائع، لوحة جديدة لك</h2><img id="finI" alt="رسمتك"><p id="finN"></p>
+  <div class="row"><button id="fSave" class="go" hidden>حفظ الصورة</button><button id="fNext" class="go">الرسمة التالية</button><button id="fMore">متابعة التلوين</button></div></div><canvas id="conf"></canvas></div>
+<div id="toast" role="status"></div>
+
+<script src="art.js"></script>
+<script src="books.js"></script>
+<script src="paint.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
