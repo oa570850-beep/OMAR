@@ -1,15 +1,15 @@
 // محرّك التلوين بالأرقام: لوحات بكسل (مربعات) ورسومات (مساحات)
 const Play = (() => {
 const cv = document.getElementById('cv'), cx = cv.getContext('2d'), mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
-let G = null, view = { s: 1, x: 0, y: 0 }, fitS = 1, dpr = 1, dirty = false, anim = [], pulse = null, sheet = '#fff', fly = null;
-const on = { fill() {}, wrong() {}, done() {}, view() {}, pick() {}, first() {} };
+let G = null, view = { s: 1, x: 0, y: 0 }, fitS = 1, dpr = 1, dirty = false, anim = [], pulse = null, flash = null, fly = null;
+const on = { fill() {}, done() {}, view() {}, pick() {}, first() {} };
 const img = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
 const rgb = h => [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16));
 function pixels(k) { const [w, p, s] = PIX[k], n = s.length, num = new Uint8Array(n); for (let i = 0; i < n; i++) { const c = s.charCodeAt(i); num[i] = c > 92 ? c - 36 : c - 35; } return { w, h: n / w, num, pal: p.match(/.{6}/g) }; }
 const cb = (() => { const c = mk(4, 4), x = c.getContext('2d'); x.fillStyle = '#cfcfd6'; x.fillRect(0, 0, 4, 4); x.fillStyle = '#e4e4e9'; x.fillRect(0, 0, 2, 2); x.fillRect(2, 2, 2, 2); return c; })();
 
 async function open(pic, order) {
-  G = null; anim = []; pulse = null; fly = null; const g = pic.type === 'px' ? openPx(pic) : await openLn(pic);
+  G = null; anim = []; pulse = null; flash = null; fly = null; const g = pic.type === 'px' ? openPx(pic) : await openLn(pic);
   g.type = pic.type; g.left = g.pal.map(() => 0); g.done = new Uint8Array(g.n); g.order = []; g.sel = -1; g.fillN = 0; g.total = 0;
   for (let i = 0; i < g.n; i++) if (g.num[i] < 255) { g.left[g.num[i]]++; g.total++; } g.sum = [...g.left];
   G = g; for (const k of order || []) { const i = g.type === 'px' ? k : g.L[k]; if (i < g.n && g.num[i] < 255 && !g.done[i]) { mark(i); stamp(i); } }
@@ -48,7 +48,7 @@ function fill(i, wx, wy) {
 const world = ([x, y]) => [(x - view.x) / view.s, (y - view.y) / view.s];
 function hit([x, y]) { const X = Math.floor(x), Y = Math.floor(y); return X < 0 || Y < 0 || X >= G.W || Y >= G.H ? -1 : G.type === 'px' ? Y * G.W + X : G.L[Y * G.W + X]; }
 // في الرسومات: لو أخطأ الإصبع المساحة بقليل نأخذ أقرب مساحة تحمل الرقم المختار
-function near(l) { const p = world(l); let i = hit(p); if (G.type === 'px') return i; const ok = k => k > 0 && G.num[k] === G.sel && !G.done[k]; if (ok(i)) return i; for (let r = 4; r <= 18; r += 3.5) for (let a = 0; a < 12; a++) { const k = hit(world([l[0] + Math.cos(a * .5236) * r, l[1] + Math.sin(a * .5236) * r])); if (ok(k)) return k; } return i; }
+function near(l) { const p = world(l); let i = hit(p); const ok = k => k > 0 && G.num[k] === G.sel && !G.done[k]; if (ok(i)) return i; const m = G.type === 'px' ? Math.min(14, view.s * .55) : 18; for (let r = 4; r <= m; r += 3.5) for (let a = 0; a < 12; a++) { const k = hit(world([l[0] + Math.cos(a * .5236) * r, l[1] + Math.sin(a * .5236) * r])); if (ok(k)) return k; } return i; }
 
 /* ---- الرسم ---- */
 const glyph = new Map(); let gs = 0;
@@ -68,6 +68,7 @@ function render(now) {
     if (c >= 11.5 && !G.replay) { const f = Math.round(c * .56 * dpr); for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const i = y * W + x; if (G.done[i]) continue; const n = num(G.num[i] + 1, f, G.num[i] === G.sel); cx.drawImage(n, Math.round(X(x + .5) - n.width / 2), Math.round(oy + (y + .5) * s - n.height / 2)); } }
   } else if (!G.replay) { cx.textAlign = 'center'; cx.textBaseline = 'middle'; for (let i = 1; i < G.n; i++) { if (G.num[i] > 254 || G.done[i]) continue; const r = G.R[i], q = r.r * c; if (q < 5) continue; const x = X(r.x), y = oy + r.y * s; if (x < -20 || y < -20 || x > w + 20 || y > h + 20) continue; const b = G.num[i] === G.sel, l = G.num[i] > 8 ? .95 : 1.25; cx.font = `${b ? 700 : 500} ${Math.max(7, Math.min(21, q * l)) * dpr}px "Baloo Bhaijaan 2",Arial,sans-serif`; cx.fillStyle = b ? '#17121a' : '#5a535e'; cx.fillText(G.num[i] + 1, x, y + 1.5 * dpr); } }
   if (pulse) { const k = (t - pulse.t) / 700, [x, y, r] = mid(pulse.i), e = Math.max(r * s, 15 * dpr) * (1.5 + .35 * Math.sin(k * 6.28)); cx.strokeStyle = '#cf2f63'; cx.lineWidth = 4 * dpr; cx.beginPath(); cx.arc(X(x), oy + y * s, e, 0, 7); cx.stroke(); if (k > 6) pulse = null; draw(); }
+  if (flash) { const k = (t - flash.t) / 220; if (k >= 1 || G.done[flash.i]) flash = null; else { const [x, y, r] = mid(flash.i); cx.fillStyle = `rgba(207,47,99,${.35 * (1 - k)})`; if (px) cx.fillRect(ox + (x - .5) * s, oy + (y - .5) * s, s, s); else { cx.beginPath(); cx.arc(X(x), oy + y * s, Math.max(r * s, 10 * dpr), 0, 7); cx.fill(); } draw(); } }
   if (anim.length) { anim = anim.filter(a => !a.end); draw(); }
 }
 const mid = i => G.type === 'px' ? [i % G.W + .5, (i / G.W | 0) + .5, .6] : [G.R[i].x, G.R[i].y, G.R[i].r];
@@ -87,15 +88,21 @@ function hint() { if (!G || G.sel < 0) return false; const c = ctr(view); let b 
 const pts = new Map(); let mode = null, st = null, lp = 0;
 const loc = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }, two = () => { const [a, b] = [...pts.values()]; return [Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]]; };
 const small = () => G.type === 'px' && view.s < 11.5;
-cv.addEventListener('pointerdown', e => { if (!G || G.replay) return; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (_) {} const l = loc(e); pts.set(e.pointerId, l); fly = null; clearTimeout(lp);
-  if (pts.size === 2) { const [d, c] = two(); mode = 'pinch'; st = { d, c, v: { ...view } }; return; } if (pts.size > 2) return; st = { l, v: { ...view }, last: l }; const i = hit(world(l));
-  mode = !small() && G.type === 'px' && i >= 0 && G.num[i] === G.sel && !G.done[i] && e.button !== 1 ? 'paint' : 'pan'; if (mode === 'paint') st.first = i; else lp = setTimeout(() => { const k = hit(world(l)); if (mode === 'pan' && !st.mv && k >= 0 && G.num[k] < 255 && !G.done[k] && !small()) { mode = 'held'; on.pick(G.num[k]); } }, 420); });
+cv.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+const match = i => i >= 0 && G.num[i] === G.sel && !G.done[i];
+// ضغطة: تلوّن فورًا إن كان الرقم صحيحًا، وإلا ومضة خفيفة بلا أي انتظار
+function tap(l) { const p = world(l); if (small()) { if (hit(p) >= 0) { flyTo(center(p[0], p[1], 27), 260); on.first(); } return; } const k = near(l); if (k >= 0 && G.num[k] < 255 && !G.done[k] && !fill(k, ...p)) { flash = { i: k, t: performance.now() }; draw(); } }
+cv.addEventListener('pointerdown', e => { if (!G || G.replay) return; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (_) {} const l = loc(e); if (fly && pts.size === 0) { view = fly.b; fly = null; } clearTimeout(lp);
+  if (e.isPrimary) pts.clear(); pts.set(e.pointerId, l); const i = hit(world(l)), now = G.type === 'px' && !small() && match(i) && e.button !== 1; if (now) fill(i, ...world(l));
+  if (pts.size === 2) { const [d, c] = two(), one = mode === 'pan' && !st.mv ? st.l : null; mode = 'pinch'; st = { d, c, v: { ...view }, taps: [one, now ? null : l] }; return; } if (pts.size > 2) { if (!now && mode === 'pinch' && st.taps) st.taps.push(l); return; }
+  st = { l, v: { ...view }, last: l }; mode = now ? 'paint' : 'pan'; if (!now) lp = setTimeout(() => { const k = hit(world(l)); if (mode === 'pan' && !st.mv && k >= 0 && G.num[k] < 255 && !G.done[k] && !small()) { mode = 'held'; on.pick(G.num[k]); } }, 500); });
 cv.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; const l = loc(e); pts.set(e.pointerId, l);
-  if (mode === 'pinch') { if (pts.size < 2) return; const [d, c] = two(), s = Math.max(fitS * .8, Math.min(maxS(), st.v.s * d / st.d)), k = s / st.v.s; view = { s, x: c[0] - (st.c[0] - st.v.x) * k, y: c[1] - (st.c[1] - st.v.y) * k }; hold(); on.view(zoomed()); draw(); return; }
-  if (mode === 'pan') { if (!st.mv && Math.hypot(l[0] - st.l[0], l[1] - st.l[1]) < 7) return; st.mv = true; clearTimeout(lp); view.x = st.v.x + l[0] - st.l[0]; view.y = st.v.y + l[1] - st.l[1]; hold(); draw(); return; }
-  if (mode === 'paint') { if (st.first != null) { if (Math.hypot(l[0] - st.l[0], l[1] - st.l[1]) < 5) return; fill(st.first); st.first = null; } const ev = e.getCoalescedEvents ? e.getCoalescedEvents() : []; for (const c of ev.length ? ev : [e]) { const q = loc(c), n = Math.max(1, Math.ceil(Math.hypot(q[0] - st.last[0], q[1] - st.last[1]) / (view.s * .4))); for (let i = 1; i <= n; i++) { const k = hit(world([st.last[0] + (q[0] - st.last[0]) * i / n, st.last[1] + (q[1] - st.last[1]) * i / n])); if (k >= 0) fill(k); } st.last = q; } } });
-const up = e => { if (!pts.delete(e.pointerId)) return; clearTimeout(lp); if (mode === 'pinch') { if (!pts.size) mode = null; return; } const ok = e.type === 'pointerup';
-  if (mode === 'paint' && st.first != null && ok) fill(st.first); if (mode === 'pan' && !st.mv && ok) { const l = st.l, p = world(l), inside = hit(p) >= 0; if (small()) { if (inside) { flyTo(center(p[0], p[1], 27)); on.first(); } } else { const k = near(l); if (k >= 0 && G.num[k] < 255 && !G.done[k] && !fill(k, ...p)) on.wrong(G.num[k]); } } mode = null; };
+  if (mode === 'pinch') { if (pts.size < 2) return; const [d, c] = two(); if (st.taps) { if (Math.abs(d - st.d) < 10 && Math.hypot(c[0] - st.c[0], c[1] - st.c[1]) < 10) return; st.taps = null; } const s = Math.max(fitS * .8, Math.min(maxS(), st.v.s * d / st.d)), k = s / st.v.s; view = { s, x: c[0] - (st.c[0] - st.v.x) * k, y: c[1] - (st.c[1] - st.v.y) * k }; hold(); on.view(zoomed()); draw(); return; }
+  if (mode === 'pan') { if (!st.mv && Math.hypot(l[0] - st.l[0], l[1] - st.l[1]) < 11) return; st.mv = true; clearTimeout(lp); view.x = st.v.x + l[0] - st.l[0]; view.y = st.v.y + l[1] - st.l[1]; hold(); draw(); return; }
+  if (mode === 'paint') { const ev = e.getCoalescedEvents ? e.getCoalescedEvents() : []; for (const c of ev.length ? ev : [e]) { const q = loc(c), n = Math.max(1, Math.ceil(Math.hypot(q[0] - st.last[0], q[1] - st.last[1]) / (view.s * .4))); for (let i = 1; i <= n; i++) { const k = hit(world([st.last[0] + (q[0] - st.last[0]) * i / n, st.last[1] + (q[1] - st.last[1]) * i / n])); if (k >= 0) fill(k); } st.last = q; } } });
+const up = e => { if (!pts.delete(e.pointerId)) return; clearTimeout(lp); const ok = e.type === 'pointerup';
+  if (mode === 'pinch') { if (st.taps && ok) { const t = st.taps; st.taps = []; for (const l of t) if (l) tap(l); } if (!pts.size) mode = null; return; }
+  if (mode === 'pan' && !st.mv && ok) tap(st.l); mode = null; };
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 cv.addEventListener('wheel', e => { if (!G || G.replay) return; e.preventDefault(); fly = null; zoomAt(view.s * Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0016)), ...loc(e)); }, { passive: false });
 const ro = new ResizeObserver(resize); ro.observe(cv);

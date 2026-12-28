@@ -56,7 +56,7 @@ let run = 0, last = 0;
 Play.on.fill = (i, n) => { const g = Play.g, t = performance.now(); run = t - last < 500 ? run + 1 : 0; last = t; snd(run % 8, .1); try { navigator.vibrate && S.snd && navigator.vibrate(6); } catch (e) {} prog(n); const ty = g.type; if (!S.seen[ty]) { S.seen[ty] = 1; keep(); }
   if (!g.left[n]) { const b = btn(n); if (b) { let nx = b.nextElementSibling; while (nx && nx.classList.contains('bye')) nx = nx.nextElementSibling; if (!nx) nx = $('pal').querySelector('button:not(.bye):not([data-i="' + n + '"])'); b.classList.add('bye'); setTimeout(() => b.remove(), 480); chord(); if (S.hints < 9) { S.hints++; keep(); $('hn').textContent = S.hints; } if (nx) pick(+nx.dataset.i); } }
   clearTimeout(saveT); saveT = setTimeout(save, 500); };
-Play.on.wrong = n => { tip(`هذا الرقم ${n + 1}. اضغط مطولًا لاختيار لونه`); }; Play.on.pick = n => { pick(n); snd(5, .06); tip(`اخترت الرقم ${n + 1}`, 1200); }; Play.on.view = z => { $('fit').hidden = !z || !!(Play.g && Play.g.replay); }; Play.on.done = () => { if (!Play.g.replay) finish(true); };
+Play.on.pick = n => { pick(n); snd(5, .06); }; Play.on.view = z => { $('fit').hidden = !z || !!(Play.g && Play.g.replay); }; Play.on.done = () => { if (!Play.g.replay) finish(true); };
 async function save() { clearTimeout(saveT); saveT = null; const g = Play.g; if (!g || !g.fillN || g.replay) return; await put({ k: at.k, o: [...g.order], pr: g.fillN / g.total, done: g.fillN === g.total, t: Date.now(), th: g.type === 'px' ? Play.shot(g.W).toDataURL() : Play.shot(360).toDataURL('image/jpeg', .85) }); }
 async function leave() { seq++; if (saveT) await save(); Play.close(); lib(); }
 $('back').onclick = leave; $('hm').onclick = leave; $('fit').onclick = Play.fit;
