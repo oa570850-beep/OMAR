@@ -35,7 +35,7 @@ const petMid = () => { const r = $('petBox').getBoundingClientRect(); return [r.
 // ----- التنقل -----
 function go(v) {
   if (busy) return;
-  view = v; setTool(null);
+  view = v; $('start').hidden = true; setTool(null);
   for (const s of ['street', 'home', 'shop', 'album']) $(s).hidden = s !== v && !(s === 'home' && (v === 'shop' || v === 'album'));
   $('nav').hidden = !save.cur;
   for (const b of $('nav').children) b.setAttribute('aria-current', b.dataset.go === v);
@@ -119,7 +119,7 @@ function drawTray() {
   const p = pet(); let h = '';
   const it = (id, name, n, off) => `<button data-item="${id}" ${off ? 'disabled' : ''}>${wrap(ICON[id])}<span>${name}</span>${n === undefined ? '' : `<em>${n}</em>`}</button>`;
   if (tool === 'food') h = it('soup', _('حساء')) + GOODS.filter(o => o.t === 'food' && save.food[o.id] > 0).map(o => it(o.id, o.name, num(save.food[o.id]))).join('') + `<button data-buy="food">${wrap(ICON.shop)}<span>${_('اشترِ')}</span></button>`;
-  if (tool === 'med') h = it('therm', _('الحرارة')) + it('band', p.wound ? ill().part : _('الجروح'), undefined, !aching(p)) + it('syrup', _('الدواء'), undefined, p.done.syrup || p.hp >= 100);
+  if (tool === 'med') h = it('therm', _('الحرارة')) + it('band', p.wound ? ill().part : _('الجروح'), undefined, !aching(p)) + it('syrup', _('الدواء'), undefined, p.done.syrup || p.hp >= 100) + GOODS.filter(o => o.t === 'med' && save.food[o.id] > 0).map(o => it(o.id, o.name, num(save.food[o.id]), p.hp >= 99)).join('') + `<button data-buy="med">${wrap(ICON.shop)}<span>${_('اشترِ')}</span></button>`;
   if (tool === 'wash') h = it('sponge', _('إسفنجة')) + it('brush', _('الأسنان')); if (tool === 'rinse') h = it('shower', _('ماء')); if (tool === 'dry') h = it('towel', _('منشفة'));
   $('tray').innerHTML = h; $('tray').hidden = !h; $('home').classList.toggle('open', !!h); $('tray').classList.toggle('fits', $('tray').scrollWidth <= $('tray').clientWidth + 1);
 }
@@ -223,7 +223,7 @@ addEventListener('pointerup', e => { if (!drag) return; const d = drag; drag = n
 addEventListener('pointercancel', () => { drag = null; $('ghost').hidden = true; });
 $('tray').onclick = e => {
   const b = e.target.closest('button'); if (!b || b.disabled || busy || dropped) return;
-  if (b.dataset.buy) { tab = 'food'; return go('shop'); }
+  if (b.dataset.buy) { tab = b.dataset.buy; return go('shop'); }
   const id = b.dataset.item; if (id === 'brush') return brushTeeth();
   if (isBath()) return e.detail === 0 ? autoRub() : toast(bathTip(), 2400);
   if (id === 'band') return openClinic();
@@ -241,17 +241,19 @@ const setMeter = (i, v) => { $('meters').children[i].querySelector('b').style.wi
 // حافة مقضومة تنزل مع كل لقمة
 function bitten(k) { let s = ''; for (let x = 0; x <= 100; x += 5) s += `${x}% ${k <= 0 ? 0 : k * 100 - Math.abs(Math.sin(x / 32 * Math.PI)) * 9}%,`; return `polygon(${s}100% 100%,0% 100%)`; }
 
-// الطعام والدواء والحرارة بيد اللاعب: يمسك الشيء ويقرّبه من الفم، وإذا أبعده أو رفع إصبعه يتوقف كل شيء
+// الطعام: ينقر عليه اللاعب فيأكل الحيوان وحده. والدواء والحرارة بيد اللاعب: يمسك الشيء ويقرّبه من الفم، وإذا أبعده أو رفع إصبعه يتوقف كل شيء
 let feed = null;
-async function use(id, auto, at) { // auto للوحة المفاتيح وحدها، و at موضع الإصبع إذا بدأ بالسحب من الصينية
-  const p = pet(), o = good[id], n = nameOf(save.cur), f = byId[save.cur].f; if (busy) return;
-  if ((id === 'soup' || o) && p.food >= 96) return toast(_('الشبع كامل الآن!'));
+async function use(id, auto, at) { // auto بلا سحب، للطعام وللوحة المفاتيح، و at موضع الإصبع إذا بدأ بالسحب من الصينية
+  const p = pet(), o = good[id], n = nameOf(save.cur), f = byId[save.cur].f, med = id === 'syrup' || o?.t === 'med', eat = id === 'soup' || o?.t === 'food'; if (busy) return;
+  if (eat && p.food >= 96) return toast(_('الشبع كامل الآن!'));
   if (o && !(save.food[id] > 0)) return;
-  if (id === 'syrup' && aching(p)) return toast(p.wound ? _('عالج أولًا: {0}.', ill().part) : _('عالج كل الجروح أولًا.'));
+  if (o?.t === 'med' && p.hp >= 99) return toast(_('الصحة ممتازة، لا حاجة إلى دواء.'));
+  if (med && aching(p)) return toast(p.wound ? _('عالج أولًا: {0}.', ill().part) : _('عالج كل الجروح أولًا.'));
+  if (eat) { auto = true; at = null; }
   busy = true; $('toast').className = ''; const b = $('tray').querySelector(`[data-item="${id}"]`).getBoundingClientRect();
   feed = { id, auto, on: !!at, x: at?.[0], y: at?.[1], t: 0, bite: false }; ghost(id, ...(at || [b.left + b.width / 2, b.top + b.height / 2]));
-  act(id === 'therm' ? _g(f, 'أمسك الميزان وضعه عند فمه.', 'أمسك الميزان وضعه عند فمها.') : id === 'syrup' ? _g(f, 'أمسك الدواء وقرّبه من فمه.', 'أمسك الدواء وقرّبه من فمها.') : _g(f, 'أمسك الطعام وقرّبه من فمه.', 'أمسك الطعام وقرّبه من فمها.'), 1); $('actB').getAnimations().forEach(a => a.cancel()); $('actB').style.width = 0; $('actX').hidden = false;
-  if (id === 'therm') await measure(p); else if (id === 'syrup') await dose(p); else await meal(p, id, o);
+  act(id === 'therm' ? _g(f, 'أمسك الميزان وضعه عند فمه.', 'أمسك الميزان وضعه عند فمها.') : med ? _g(f, 'أمسك الدواء وقرّبه من فمه.', 'أمسك الدواء وقرّبه من فمها.') : _g(f, '{0} يأكل الآن.', '{0} تأكل الآن.', n), 1); $('actB').getAnimations().forEach(a => a.cancel()); $('actB').style.width = 0; $('actX').hidden = false;
+  if (id === 'therm') await measure(p); else if (med) await dose(p, o); else await meal(p, id, o);
   feed = null; $('ghost').hidden = true; $('ghost').classList.remove('demo'); $('ghost').firstElementChild.style.cssText = ''; $('ghost').dataset.id = ''; $('actX').hidden = true; act();
   store(); busy = false; if (id === 'syrup' && p.done.syrup) setTool(null); drawHome();
 }
@@ -290,14 +292,15 @@ async function meal(p, id, o) {
   p.joy = Math.min(100, p.joy + (fav ? 14 : o ? 6 : 2)); if (fav) fx('heart', mx, my - 40, 5);
   toast(p.food >= 96 ? _('شبعت تمامًا! شكرًا لك.') : _('كان لذيذًا!'));
 }
-async function dose(p) {
-  const N = 4; let mx = 0, my = 0;
+async function dose(p, o) { // o دواء من المتجر، وبدونه دواء اليوم المجاني
+  const N = 4, was = p.hp; let mx = 0, my = 0;
   const sips = await feeding(N, async (i, x, y) => {
-    mx = x; my = y; if (i === 1) $('say').textContent = _('طعمه مرّ قليلًا، لكنني سأشربه.');
+    mx = x; my = y; if (i === 1 && o) save.food[o.id]--; if (i === 1) $('say').textContent = _('طعمه مرّ قليلًا، لكنني سأشربه.');
     await glide(mx + 26, my + 16, 500); tone(420, 260, .22, 'sine', .07); $('ghost').firstElementChild.style.transform = 'rotate(-35deg)'; await slow(700);
-    $('ghost').firstElementChild.style.transform = ''; await glide(mx + 46, my + 44, 400); squish(1); setMeter(0, Math.min(99, p.hp + i * 2)); await slow(700);
+    $('ghost').firstElementChild.style.transform = ''; await glide(mx + 46, my + 44, 400); squish(1); if (o) { p.hp = Math.min(99, was + o.hp * i / N); store(); } setMeter(0, o ? p.hp : Math.min(99, p.hp + i * 2)); await slow(700);
   });
   if (sips < N) return;
+  if (o) { p.hp = Math.round(p.hp); sfx.star(); fx('heart', mx, my, 5); return toast(_('أحسنت! تحسّنت الصحة كثيرًا.')); }
   p.hp = Math.min(99, p.hp + N * 2); reward('syrup', 12); sfx.star(); fx('star', mx, my, 6); toast(_('بطل! اكتمل دواء اليوم.'));
 }
 async function measure(p) {
@@ -493,13 +496,14 @@ $('ren').onclick = () => { if (busy) return; $('nmIn').value = save.names[save.c
 $('nmForm').onsubmit = e => { e.preventDefault(); save.names[save.cur] = $('nmIn').value.trim(); store(); $('nameDlg').hidden = true; drawHome(); sfx.star(); };
 
 // ----- المتجر -----
-const TABS = [['house', () => _('بيوت')], ['food', () => _('طعام')], ['wear', () => _('ملابس')], ['decor', () => _('زينة')]];
+const TABS = [['house', () => _('بيوت')], ['food', () => _('طعام')], ['med', () => _('دواء')], ['wear', () => _('ملابس')], ['decor', () => _('زينة')]];
 function wearIcon(id) {
   const [slot, , , d] = WEAR[id];
   if (slot === 'eyes') return `<svg viewBox="0 0 200 100" aria-hidden="true">${wearSvg({ head: [0, 0, 0], neck: [0, 0, 0], eyes: [[55, 48], [145, 48], 24] }, { eyes: id }, false)}</svg>`;
   if (slot === 'back') return wrap(pa('M34 14 C22 40 14 70 10 88 Q50 100 90 88 C86 70 78 40 66 14 Q50 24 34 14Z', '#e2364a'));
   return wrap(d, id === 'flower' ? '-66 -38 72 72' : slot === 'hat' ? '-62 -100 124 124' : '-66 -44 132 116');
 }
+const one = o => o.t === 'food' || o.t === 'med'; // يُشترى بالعدد
 function drawShop() {
   const p = pet(), H = healedN(); $('shT').textContent = _('متجر {0}', nameOf(save.cur));
   $('tabs').innerHTML = TABS.map(([k, n]) => `<button role="tab" data-tab="${k}" aria-selected="${k === tab}">${n()}</button>`).join('');
@@ -507,15 +511,15 @@ function drawShop() {
   $('goods').innerHTML = list.map(o => {
     const own = o.id === 'box' || save.own[o.id], lock = !own && (o.need || 0) > H, on = o.t === 'house' ? p.house === o.id : o.t === 'wear' ? p.wear[WEAR[o.id][0]] === o.id : o.t === 'decor' ? save.decor[o.id] : false;
     const pic = o.t === 'house' ? wrap(HOUSE[o.id], '0 0 300 260') : o.t === 'wear' ? wearIcon(o.id) : wrap(ICON[o.id]);
-    const act = lock ? (o.need === 1 ? _('بعد شفاء صديق') : _('بعد شفاء صديقين')) : o.t === 'food' || !own ? `<svg viewBox="0 0 24 24"><use href="#star"/></svg>${num(o.cost)}` : on ? (o.id === 'box' || o.t === 'house' ? _g(byId[save.cur].f, 'بيته الآن', 'بيتها الآن') : _('انزع')) : o.t === 'wear' ? _('البس') : _('ضع');
-    return `<button data-g="${o.id}" class="${on ? 'on' : ''}" ${lock ? 'disabled' : ''}>${pic}<span>${o.name}${o.t === 'food' && save.food[o.id] ? ` (${num(save.food[o.id])})` : ''}</span><em class="${!lock && (o.t === 'food' || !own) ? 'price' : ''}">${act}</em></button>`;
+    const act = lock ? (o.need === 1 ? _('بعد شفاء صديق') : _('بعد شفاء صديقين')) : one(o) || !own ? `<svg viewBox="0 0 24 24"><use href="#star"/></svg>${num(o.cost)}` : on ? (o.id === 'box' || o.t === 'house' ? _g(byId[save.cur].f, 'بيته الآن', 'بيتها الآن') : _('انزع')) : o.t === 'wear' ? _('البس') : _('ضع');
+    return `<button data-g="${o.id}" class="${on ? 'on' : ''}" ${lock ? 'disabled' : ''}>${pic}<span>${o.name}${one(o) && save.food[o.id] ? ` (${num(save.food[o.id])})` : ''}</span><em class="${!lock && (one(o) || !own) ? 'price' : ''}">${act}</em></button>`;
   }).join('');
 }
 $('tabs').onclick = e => { const b = e.target.closest('button'); if (b) { tab = b.dataset.tab; sfx.pop(); drawShop(); } };
 $('goods').onclick = e => {
   const b = e.target.closest('button'); if (!b) return; audio(); const id = b.dataset.g, o = good[id] || { t: 'house', cost: 0 }, p = pet(), own = id === 'box' || save.own[id];
-  if (o.t === 'food' || !own) { if (save.pts < o.cost) { sfx.crack(); return toast(_('ينقصك {0} نقطة.', num(o.cost - save.pts))); } gain(-o.cost); sfx.friend(); }
-  if (o.t === 'food') save.food[id] = (save.food[id] || 0) + 1;
+  if (one(o) || !own) { if (save.pts < o.cost) { sfx.crack(); return toast(_('ينقصك {0} نقطة.', num(o.cost - save.pts))); } gain(-o.cost); sfx.friend(); }
+  if (one(o)) save.food[id] = (save.food[id] || 0) + 1;
   else {
     save.own[id] = 1; sfx.pop();
     if (o.t === 'house') p.house = id; if (o.t === 'decor') { if (save.decor[id]) delete save.decor[id]; else save.decor[id] = 1; }
@@ -551,7 +555,7 @@ $('bHome').onclick = () => { playMode('off'); go('home'); };
 
 // ----- الإقلاع -----
 for (const b of document.querySelectorAll('[data-ic]')) b.insertAdjacentHTML('afterbegin', wrap(ICON[b.dataset.ic]));
-function boot(d) { if (d?.pets) adopt(d); applySet(); $('pts').textContent = num(save.pts); if (save.guest) streetId = save.guest; go(save.cur ? 'home' : 'street'); }
+function boot(d) { if (d?.pets) adopt(d); applySet(); $('pts').textContent = num(save.pts); if (save.guest) streetId = save.guest; go(save.cur ? 'home' : 'street'); if (location.hash !== '#play') openStart(); } // #play يتخطى الواجهة، وتستعمله التجارب
 window.claude?.hot?.snapshot?.(() => save);
 // اختيار اللغة
 const openLangs = () => { audio(); sfx.pop(); $('lgList').innerHTML = Object.entries(LANGS).map(([k, n]) => `<button lang="${k}" data-l="${k}" aria-pressed="${k === lang}">${n}</button>`).join(''); $('langs').hidden = false; };
@@ -559,7 +563,7 @@ $('lgX').onclick = () => { sfx.pop(); $('langs').hidden = true; };
 $('lgList').onclick = async e => {
   const l = e.target.closest('button')?.dataset.l; if (!l) return; sfx.pop();
   if (!await loadLang(l)) return toast(_('تعذر تحميل اللغة، حاول مرة أخرى.')); try { localStorage.setItem(LKEY, l); } catch { }
-  setLang(l); $('langs').hidden = true; if (pet()) drawHome(); go(view); if (!$('sets').hidden) drawSet();
+  const up = startUp(); setLang(l); $('langs').hidden = true; if (pet()) drawHome(); go(view); if (up) openStart(); if (!$('sets').hidden) drawSet();
 };
 const start = d => loadLang(pickLang()).then(ok => { setLang(ok ? pickLang() : 'ar'); boot(d); });
 if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start();

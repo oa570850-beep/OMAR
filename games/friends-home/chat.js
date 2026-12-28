@@ -8,8 +8,8 @@ try { const s = JSON.parse(localStorage.getItem(CHAT_KEY)); if (s) { chat.on = s
 const chatKeep = () => { try { localStorage.setItem(CHAT_KEY, JSON.stringify({ on: chat.on, age: chat.age, un: chat.un, log: Object.fromEntries(Object.entries(chat.log).map(([c, l]) => [c, l.filter(o => o.k !== 'v')])) })); } catch { } };
 const chatNew = () => Object.values(chat.un).reduce((a, b) => a + b, 0), chatLog = c => chat.log[c] ||= [];
 function chatForget(c) { if (c) { delete chat.log[c]; delete chat.un[c]; if (chat.c === c) closeChat(); } else { chat.log = {}; chat.un = {}; chat.on = true; closeChat(); } chatKeep(); }
-const chatOk = () => chat.on && (!window.STORE || chat.age === 't');
-const chatSet = on => { chat.on = on; chatKeep(); palNet?.say({ t: 'me', a: palA(), chat: chatOk() }); drawBar(); };
+const chatOk = () => chat.on && (chat.age === 't' || (!window.STORE && chat.age !== 'k'));
+const chatSet = on => { chat.on = on; chatKeep(); palNet?.say(palMe()); drawBar(); };
 
 // ----- الإرسال والاستقبال -----
 function chatAdd(c, o) { const l = chatLog(c); l.push(o); if (l.length > CHAT_MAX) l.splice(0, l.length - CHAT_MAX); chatKeep(); if (chat.c === c) drawLog(); }

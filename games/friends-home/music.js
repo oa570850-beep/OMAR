@@ -20,7 +20,7 @@ const music = { id: '', bus: null, at: 0, i: 0, hum: null };
 function songNow() { // أي لحن يناسب ما يراه اللاعب الآن. ويسكت في الاستراحة، وعند تسجيل رسالة صوتية أو سماعها
   if (!save.sound || save.set.music === false || document.hidden || chat.rec || (chat.au && !chat.au.paused)) return '';
   if (mode === 'play') return G?.race?.hold && !G.race.won ? '' : G?.id || ''; if (mode !== 'off') return '';
-  if (!$('net').hidden) return 'park'; if ($('home').classList.contains('inBed') && view === 'home') return 'sleep'; return view === 'street' ? 'street' : 'home';
+  if (!$('net').hidden || startUp()) return 'park'; if ($('home').classList.contains('inBed') && view === 'home') return 'sleep'; return view === 'street' ? 'street' : 'home';
 }
 function note(m, t, len, type, vol, to) { const o = ac.createOscillator(), v = ac.createGain(); o.type = type; o.frequency.value = 440 * 2 ** ((m - 69) / 12); v.gain.setValueAtTime(.0001, t); v.gain.linearRampToValueAtTime(vol, t + .015); v.gain.exponentialRampToValueAtTime(.0008, t + len); o.connect(v).connect(to); o.start(t); o.stop(t + len + .02); }
 function drum(t, hz, len, vol, to) { const o = ac.createOscillator(), v = ac.createGain(); o.type = hz > 999 ? 'square' : 'sine'; o.frequency.setValueAtTime(hz, t); o.frequency.exponentialRampToValueAtTime(hz > 999 ? hz : 45, t + len); v.gain.setValueAtTime(vol, t); v.gain.exponentialRampToValueAtTime(.0008, t + len); o.connect(v).connect(to); o.start(t); o.stop(t + len); }

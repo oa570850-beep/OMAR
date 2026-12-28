@@ -81,7 +81,7 @@ PLAY.snow = {
     for (const o of G.ppl) if (o.t !== b.f.t && o.sl <= 0 && o.iv <= 0 && Math.hypot(b.x - o.x, b.y - o.y) < R) { if (!b.f.net) { this.struck(o, b.f, b.big); if (b.f === G.p) this.tell(4, o.seat); this.score(b.f, b.big ? 3 : 1); } return out(); }
   },
   // ----- الأزرار: عصا الحركة في أي مكان من اليسار، والأفعال في اليمين -----
-  btns() { const k = PLAY.gp.big(); return [['toss', VW - 60 * k, VH - 70 * k, 44 * k], ['scoop', VW - 150 * k, VH - 54 * k, 35 * k], ['build', VW - 132 * k, VH - 134 * k, 33 * k], ['roll', VW - 46 * k, VH - 160 * k, 31 * k]]; },
+  btns() { const k = PLAY.gp.big(); return [['toss', VW - 60 * k, VH - 70 * k, 44 * k], ['scoop', VW - 150 * k, VH - 54 * k, 35 * k], ['build', VW - 132 * k, VH - 134 * k, 33 * k], ['roll', VW - 46 * k, VH - 160 * k, 31 * k]].map(([n, x, y, r]) => [n, ...padAt('snow', n, x, y, r)]); }, stick() { const k = PLAY.gp.big(); return padAt('snow', 'stick', 78 * k, VH - 84 * k, 46 * k); }, pads0() { return [...this.btns(), ['stick', ...this.stick()]]; },
   down(x, y, f) { const b = this.btns().find(([, a, c, r]) => Math.hypot(x - a, y - c) < r + 7); if (!b) return; f.b = b[0]; if (f.b === 'roll') this.roll(G.p); },
   key(k) { if (k === 'x') this.roll(G.p); },
   held() {

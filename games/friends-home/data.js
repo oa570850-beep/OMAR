@@ -47,6 +47,9 @@ const ICON = {
   cake: pa('M14 50 H86 V84 Q50 94 14 84Z', '#ffe0b0') + pa('M14 50 C14 28 86 28 86 50 C82 62 74 60 70 54 C64 66 54 64 50 54 C44 66 34 62 30 54 C26 60 16 62 14 50Z', '#ff9db5') + el(50, 26, 9, 9, '#ff4d5e') + pa('M50 17 q2 -9 10 -10'),
   // دواء
   therm: pa('M42 14 q8 -10 16 0 V58 A18 18 0 1 1 42 58Z', '#fff') + el(50, 73, 10, 10, '#ff4d5e', NS) + pa('M50 72 V34', 'none', 'stroke="#ff4d5e" stroke-width="8"') + pa('M66 24 h10 M66 36 h7 M66 48 h10', 'none', 'stroke-width="4"'),
+  vita: rc(26, 10, 48, 18, 5, '#fff') + rc(22, 26, 56, 66, 12, '#ffb52e') + rc(22, 44, 56, 30, 0, '#fff', 'stroke-width="4"') + '<circle cx="39" cy="59" r="8" fill="#ff5d73"/><circle cx="61" cy="59" r="8" fill="#5cc46a"/>',
+  herb: rc(39, 8, 22, 16, 4, '#fff') + pa('M37 24 H63 V36 C76 42 78 50 78 58 V84 Q78 92 70 92 H30 Q22 92 22 84 V58 C22 50 24 42 37 36Z', '#5cc46a') + pa('M34 76 C32 56 46 48 68 50 C68 70 56 82 34 76Z', '#c9f2a8') + pa('M34 78 Q46 66 58 59', 'none'),
+  power: rc(38, 8, 24, 14, 4, '#ffc928') + pa('M38 22 H62 V36 L82 78 Q86 92 72 92 H28 Q14 92 18 78 L38 36Z', '#9b6bff') + pa('M50 46 L55 58 68 59 58 67 61 80 50 73 39 80 42 67 32 59 45 58Z', '#ffc928', 'stroke-width="4"'),
   syrup: rc(38, 8, 24, 16, 4, '#fff') + pa('M36 24 H64 V34 C76 38 78 46 78 54 V86 Q78 92 72 92 H28 Q22 92 22 86 V54 C22 46 24 38 36 34Z', '#ff7fa0') + rc(24, 52, 52, 26, 0, '#fff', 'stroke-width="4"') + `<path transform="translate(50 65) scale(.32)" d="${HEART}" fill="#ff4d5e"/>`,
   band: `<g transform="rotate(-35 50 50)">` + rc(8, 34, 84, 32, 16, '#ffd2a6') + rc(34, 34, 32, 32, 0, '#fff0de', 'stroke-width="4"') + el(43, 44, 2.5, 2.5, K, NS) + el(57, 44, 2.5, 2.5, K, NS) + el(43, 56, 2.5, 2.5, K, NS) + el(57, 56, 2.5, 2.5, K, NS) + '</g>',
   cotton: pa('M88 12 L48 56 M94 24 L56 64', 'none', 'stroke-width="9"') + pa('M88 12 L48 56 M94 24 L56 64', 'none', 'stroke="#c9d6df" stroke-width="3"') + pa('M20 62 q-6 -18 14 -20 q12 -10 22 4 q16 6 8 22 q2 18 -16 18 q-16 10 -24 -6 q-12 -6 -4 -18Z', '#fff'),
@@ -115,6 +118,7 @@ const WEAR = {
 const GOODS = [
   { id: 'apple', t: 'food', name: 'تفاحة', cost: 4, fill: 25 }, { id: 'carrot', t: 'food', name: 'جزرة', cost: 4, fill: 25 }, { id: 'corn', t: 'food', name: 'ذرة', cost: 5, fill: 30 },
   { id: 'fish', t: 'food', name: 'سمكة', cost: 7, fill: 40 }, { id: 'honey', t: 'food', name: 'عسل', cost: 8, fill: 40 }, { id: 'cake', t: 'food', name: 'كعكة', cost: 12, fill: 55 },
+  { id: 'vita', t: 'med', name: 'فيتامينات', cost: 10, hp: 10 }, { id: 'herb', t: 'med', name: 'شراب الأعشاب', cost: 18, hp: 20 }, { id: 'power', t: 'med', name: 'دواء القوة', cost: 35, hp: 40 }, // hp ما يزيده من الصحة
   { id: 'wood', t: 'house', name: 'بيت خشبي', cost: 60 }, { id: 'color', t: 'house', name: 'بيت ملوّن', cost: 160, need: 1 }, { id: 'castle', t: 'house', name: 'قلعة', cost: 350, need: 2 },
   ...Object.entries(WEAR).filter(([, w]) => w[2]).map(([id, w]) => ({ id, t: 'wear', name: w[1], cost: w[2], need: w[2] >= 120 ? 2 : 0 })),
   { id: 'plant', t: 'decor', name: 'نبتة', cost: 25 }, { id: 'ball', t: 'decor', name: 'كرة', cost: 30 }, { id: 'frame', t: 'decor', name: 'لوحة', cost: 40 }, { id: 'lights', t: 'decor', name: 'أعلام الزينة', cost: 70 },

@@ -17,12 +17,12 @@ PLAY.gp = {
     }
   },
   spin(x) { G.stun = 1; sfx.hit(); burst(x, VH * .8, ['#7a6a9a', '#fff'], 10); if (G.shield) { G.shield = false; G.stun = 0; toast(_('حماك الدرع!')); } else if (G.lv.free) { G.hearts--; drawHud(); if (G.hearts <= 0) G.dead = true; } },
-  // الأزرار: اليسار واليمين في جهة الشاشة اليسرى، والأمام والخلف في اليمنى. كل نصف يستجيب كله، فلا يحتاج الإصبع إلى دقة
+  // الأزرار: اليسار واليمين في جهة الشاشة اليسرى، والأمام والخلف في اليمنى. الإصبع يعمل على أقرب زر إليه، فلا يحتاج إلى دقة، ويصح ذلك مهما غيّر اللاعب مواضعها (pads.js)
   big: () => VW > VH ? 1.6 : 1, // بالعرض تصغر الوحدة، فنكبّر الأزرار والسيارات
-  btns() { const k = this.big(); return [['l', 54 * k, VH - 74 * k], ['r', 146 * k, VH - 74 * k], ['u', VW - 60 * k, VH - 166 * k], ['d', VW - 60 * k, VH - 70 * k]]; },
-  toolAt() { const k = this.big(); return [VW - 152 * k, VH - 70 * k, k]; },
+  btns() { const k = this.big(); return [['l', 54 * k, VH - 74 * k], ['r', 146 * k, VH - 74 * k], ['u', VW - 60 * k, VH - 166 * k], ['d', VW - 60 * k, VH - 70 * k]].map(([n, x, y]) => [n, ...padAt('gp', n, x, y, k)]); }, pads0() { return [...this.btns(), ['tool', ...this.toolAt()]].map(([n, x, y, k]) => [n, x, y, 42 * k]); },
+  toolAt() { const k = this.big(); return padAt('gp', 'tool', VW - 152 * k, VH - 70 * k, k); },
   down(x, y, f) { const [a, b, k] = this.toolAt(); if (Math.hypot(x - a, y - b) < 50 * k) { f.tool = true; gpUse(); } }, key(k) { if (k === 'e') gpUse(); },
-  held() { const q = this.big(), h = { l: !!keys.l, r: !!keys.r, u: !!keys.u, d: !!keys.d }; for (const f of fingers.values()) if (!f.tool) h[f.x < VW / 2 ? f.x < 100 * q ? 'l' : 'r' : f.y < VH - 118 * q ? 'u' : 'd'] = true; return h; },
+  held() { const B = this.btns(), h = { l: !!keys.l, r: !!keys.r, u: !!keys.u, d: !!keys.d }; for (const f of fingers.values()) if (!f.tool) { let n = '', d = 1e9; for (const [k, x, y] of B) { const e = Math.hypot(f.x - x, f.y - y); if (e < d) { d = e; n = k; } } h[n] = true; } return h; },
   step(dt, p) {
     const Z = VW > VH ? 1.35 : 1, B = G.btn = this.held(), dir = B.r - B.l; G.gas = B.u && !B.d; const max = this.top() * (G.stun > 0 ? .42 : 1) * (Math.abs(p.x) > GP.W - 26 ? .6 : 1) * (G.boost > 0 ? 1.55 : 1);
     if (G.boost > 0 || G.gas || p.v > max) p.v += (max - p.v) * Math.min(1, dt * (max > p.v ? 1.35 + (G.boost > 0 ? 3 : 0) : 3.2)); else if (B.d) p.v = Math.max(-190, p.v - (p.v > 0 ? 950 : 320) * dt); else p.v -= Math.sign(p.v) * Math.min(Math.abs(p.v), 230 * dt); if (p.d <= 0 && p.v < 0) p.v = 0; const bend = (G.bend(p.d + 60) - 2 * G.bend(p.d) + G.bend(p.d - 60)) / 3600; p.vx += (dir * 430 * Math.min(1, Math.abs(p.v) / 260) - p.vx) * Math.min(1, dt * (G.T.slip ? 5 : 11)); p.x = clamp(p.x + (p.vx - bend * p.v * p.v * .62) * dt, -GP.W - 40, GP.W + 40); p.d += p.v * dt; G.aux = p.x; p.dir = dir;
@@ -56,7 +56,7 @@ PLAY.gp = {
     for (const o of L.sort((a, b) => b.z - a.z)) { const a = at(o.z); g.save(); g.translate(a.x(o.X), a.y); g.scale(a.s * Z, a.s * Z); o.f(); g.restore(); } drawBits(); streaks();
     if (G.bots.length && !G.lv.free) { const s = `${num(G.pos || 4)}/${num(4)}`; g.font = '800 54px "Baloo Bhaijaan 2",sans-serif'; g.textAlign = 'center'; g.lineWidth = 10; g.strokeStyle = INK; g.strokeText(s, VW - 62, VH * .27); g.fillStyle = G.pos === 1 ? '#ffc928' : '#fff'; g.fillText(s, VW - 62, VH * .27); }
     gpToolDraw();
-    for (const [k, x, y] of this.btns()) { const on = G.btn?.[k], a = { l: Math.PI, r: 0, u: -Math.PI / 2, d: Math.PI / 2 }[k]; g.save(); g.translate(x, y + (on ? 4 : 0)); g.scale(this.big(), this.big()); g.globalAlpha = on ? 1 : .82; shape(() => g.arc(0, 0, 41, 0, 6.3), k === 'u' ? '#5cc46a' : k === 'd' ? '#ff8a76' : on ? '#ffc928' : '#fffaf0', 5); g.rotate(a); g.beginPath(); g.moveTo(-8, -15); g.lineTo(10, 0); g.lineTo(-8, 15); g.lineWidth = 9; g.strokeStyle = k === 'u' || k === 'd' ? '#fff' : INK; g.stroke(); g.restore(); }
+    for (const [k, x, y, q] of this.btns()) { const on = G.btn?.[k], a = { l: Math.PI, r: 0, u: -Math.PI / 2, d: Math.PI / 2 }[k]; g.save(); g.translate(x, y + (on ? 4 : 0)); g.scale(q, q); g.globalAlpha = (on ? 1 : .82) * padO('gp'); shape(() => g.arc(0, 0, 41, 0, 6.3), k === 'u' ? '#5cc46a' : k === 'd' ? '#ff8a76' : on ? '#ffc928' : '#fffaf0', 5); g.rotate(a); g.beginPath(); g.moveTo(-8, -15); g.lineTo(10, 0); g.lineTo(-8, 15); g.lineWidth = 9; g.strokeStyle = k === 'u' || k === 'd' ? '#fff' : INK; g.stroke(); g.restore(); }
   },
   thing(o) {
     if (o.k === 'box') { const y = -44 + Math.sin(clock * 5 + o.x) * 5; shape(() => g.roundRect(-31, y - 31, 62, 62, 14), '#a06bff', 5); g.beginPath(); g.roundRect(-22, y - 22, 44, 44, 9); g.lineWidth = 3; g.strokeStyle = '#d9c4ff'; g.stroke(); g.font = '800 42px "Baloo Bhaijaan 2",sans-serif'; g.textAlign = 'center'; g.fillStyle = '#fff'; g.fillText('?', 0, y + 15); return; }

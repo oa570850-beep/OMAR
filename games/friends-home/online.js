@@ -161,7 +161,7 @@ $('nBody').onclick = e => {
   if (n === 'with') { ns.size = 4; ns.want = lvNext(ns.gi || 0, ns.view === 'levels' ? ns.map ?? 0 : 0); ns.view = 'pick'; drawNet(); $('nBody').scrollTop = 0; return; } if (n === 'menu' || n === 'maps' || n === 'levels' || n === 'quick') ns.want = 0; if (n === 'levels' || n === 'menu' || n === 'maps') { ns.view = n; drawNet(); return n === 'levels' && lvShow(); } if (n === 'friends') return showPals(); if (n === 'pick') { ns.view = n; return drawNet(); } if (d.p) return palClick(b);
   if (d.who) { ns.a = d.who; palNet?.say({ t: 'me', a: d.who }); return drawNet(); } if (d.size) { ns.size = +d.size; return drawNet(); }
   if (n === 'solo') { const p = pet(); if (!p) return toast(_('خذ حيوانًا إلى البيت أولًا.')); const f = byId[save.cur].f; if (p.hp < 100) return toast(_g(f, '{0} ما زال يحتاج إلى الراحة. تبدأ النزهة بعد الشفاء.', '{0} ما زالت تحتاج إلى الراحة. تبدأ النزهة بعد الشفاء.', nameOf(save.cur)), 2600); return outing(); }
-  if (n === 'mix') { ns.mix = !ns.mix; return drawNet(); } if (n === 'quick') return connect({ quick: true }); if (n === 'make') return connect({});
+  if (n === 'pads') return void openPads(GAMES[ns.gi || 0].id, 'net'); if (n === 'mix') { ns.mix = !ns.mix; return drawNet(); } if (n === 'quick') return connect({ quick: true }); if (n === 'make') return connect({});
   if (n === 'join') { const c = digits($('nCodeIn').value); return c.length === 5 ? connect({ code: c }) : toast(_('اكتب رمز الغرفة: خمسة أرقام.')); }
   if (n === 'start') net?.say({ t: 'start' }); if (n === 'again') { ns.again = true; net?.say({ t: 'again' }); drawNet(); }
   if (n === 'leave') { closeNet(); ns.view = 'pick'; drawNet(); }

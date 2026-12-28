@@ -32,7 +32,7 @@ const D = { // [الأيقونة ١٠٢٤×١٠٢٤، الغلاف ١٠٢٤×٥�
     bg('radial-gradient(circle at 72% 50%,#a48bff,#7a5cff)') + IDS.map((id, i) => { const t = (i / 12) * 6.2832 - 1.5708; return face(id, 740 + Math.cos(t) * 196, 250 + Math.sin(t) * 188, 104, COL[i % 6]); }).join('') + glow(740, 254, 220) + heart(740, 254, 236, '#ff4d67', 4) + band(740, 247, 160, -18) + title(24, 112, 430, 118)],
 };
 export async function draw(file, w, h, html, b, only = '') { // only: bg للخلفية وحدها، وfg للرسم بلا خلفية
-  const p = await b.newPage({ viewport: { width: w, height: h } }); await p.goto('file://' + root + 'www/index.html'); await p.waitForTimeout(300);
+  const p = await b.newPage({ viewport: { width: w, height: h } }); await p.goto('file://' + root + 'www/index.html#play'); await p.waitForTimeout(300);
   await p.evaluate(async ([html, w, h, only]) => {
     const st = document.createElement('style'); st.textContent = '.p{position:absolute;filter:drop-shadow(0 3px 0 #0003)}.p svg{height:100%;width:auto;display:block;overflow:visible;animation:none!important}.blink{display:none}'; document.head.append(st);
     document.body.style.cssText = `margin:0;width:${w}px;height:${h}px;overflow:hidden;direction:ltr`; document.documentElement.style.cssText = 'overflow:hidden;direction:ltr;margin:0'; document.documentElement.dir = 'ltr'; document.body.style.position = 'fixed'; document.body.style.inset = '0 auto auto 0'; document.body.innerHTML = html.replace(/\{(\w+)\}/g, (m, id) => petSvg(id, { ...FRESH(), hp: 100, wound: false, cuts: [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]], cure: [1, 1, 1], mud: [0, 0, 0, 0, 0], wear: {} }));

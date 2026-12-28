@@ -187,17 +187,17 @@ export class Pal extends DurableObject {
     this.ctx.acceptWebSocket(ws); ws.serializeAttachment({ at: Date.now() }); const list = await this.tell(true); try { ws.send(JSON.stringify({ t: 'pals', list, asks: this.d.asks })); } catch { } return res();
   }
   // يخبر الأصدقاء بحالي ويعيد حالهم
-  tell(on) { const { c, a, list } = this.d; return Promise.all(list.map(async x => ({ c: x, a: 'panda', on: false, ok: false, s: this.d.s[x] || 0, ...await this.pal(x).news(c, a, on).catch(() => null) }))); }
+  tell(on) { const { c, a, list, n = '' } = this.d; return Promise.all(list.map(async x => ({ c: x, a: 'panda', on: false, ok: false, s: this.d.s[x] || 0, ...await this.pal(x).news(c, a, on, n).catch(() => null) }))); }
   pack(c, o) { return { t: 'pal', c, s: this.d.s[c] || 0, ...o }; }
   // انتهى سباق جمعني بهؤلاء: تزيد الشعلة مع الأصدقاء منهم فقط
   async played(cs) { for (const c of cs) if (this.d?.list.includes(c) && await this.pal(c).has(this.d.c) && this.d) { this.d.s[c] = (this.d.s[c] || 0) + 1; await this.save(); this.send({ t: 's', c, s: this.d.s[c] }); } }
   has(c) { return !!this.d?.list.includes(c); }
-  me() { return { a: this.d.a, on: this.live().length > 0 }; }
-  async news(c, a, on) { if (!this.d) return null; const ok = this.d.list.includes(c); if (ok) this.send(this.pack(c, { a, on, ok: true })); return { ...this.me(), ok }; }
-  async asked(c, a) {
+  me(ok) { return { a: this.d.a, on: this.live().length > 0, ...(ok ? { n: this.d.n || '' } : {}) }; } // اللقب للأصدقاء المقبولين وحدهم
+  async news(c, a, on, n) { if (!this.d) return null; const ok = this.d.list.includes(c); if (ok) this.send(this.pack(c, { a, on, n, ok: true })); return { ...this.me(ok), ok }; }
+  async asked(c, a, n) {
     if (!this.d) return null; const ok = this.d.list.includes(c);
-    if (ok) this.send(this.pack(c, { a, on: true, ok: true })); else { this.d.asks = [...this.d.asks.filter(x => x.c !== c), { c, a }].slice(-20); await this.save(); this.send({ t: 'asks', asks: this.d.asks }); }
-    return { ...this.me(), ok };
+    if (ok) this.send(this.pack(c, { a, n, on: true, ok: true })); else { this.d.asks = [...this.d.asks.filter(x => x.c !== c), { c, a }].slice(-20); await this.save(); this.send({ t: 'asks', asks: this.d.asks }); }
+    return { ...this.me(ok), ok };
   }
   async muted() { if (this.d) { this.d.mute = Date.now() + RULES.muteDays * 864e5; await this.save(); } }
   async dropped(c) { if (!this.d) return; this.d.list = this.d.list.filter(x => x !== c); this.d.asks = this.d.asks.filter(x => x.c !== c); delete this.d.s[c]; await this.save(); this.send({ t: 'bye', c }); }
@@ -208,12 +208,13 @@ export class Pal extends DurableObject {
     const d = this.d, now = Date.now(); if (!d || typeof data !== 'string' || data.length > (data.startsWith('{"t":"vox"') ? VOX + 200 : data.startsWith('{"t":"rep"') ? 4000 : 700)) return;
     if (now - this.rate[0] > 10000) this.rate = [now, 0]; if (++this.rate[1] > 30) return; let m; try { m = JSON.parse(data); } catch { return; } const say = o => { try { ws.send(JSON.stringify(o)); } catch { } }, c = m?.c;
     if (m?.t === 'me' && typeof m.chat === 'boolean' && !!d.chat !== m.chat) { d.chat = m.chat; await this.save(); }
-    if (m?.t === 'me' && ANIMAL(m.a) !== d.a) { d.a = ANIMAL(m.a); await this.save(); await this.tell(true); }
+    const nick = typeof m?.n === 'string' ? mask(m.n).replace(/[<>]/g, '').slice(0, 14).trim() : d.n || '';
+    if (m?.t === 'me' && (ANIMAL(m.a) !== d.a || nick !== (d.n || ''))) { d.a = ANIMAL(m.a); d.n = nick; await this.save(); await this.tell(true); }
     if (m?.t === 'wipe') return this.wipe();
     if (!CODE(c)) return;
     if (m.t === 'add' && !d.list.includes(c)) {
       if (c === d.c) return say({ t: 'err', why: 'self' }); if (d.list.length >= RULES.pals) return say({ t: 'err', why: 'many' });
-      const r = await this.pal(c).asked(d.c, d.a); if (!r) return say({ t: 'err', why: 'none' });
+      const r = await this.pal(c).asked(d.c, d.a, d.n || ''); if (!r) return say({ t: 'err', why: 'none' });
       if (!d.list.includes(c)) d.list.push(c); d.asks = d.asks.filter(x => x.c !== c); await this.save(); this.send(this.pack(c, r)); if (!r.ok) say({ t: 'sent' });
     }
     if ((m.t === 'say' || m.t === 'vox') && Number.isInteger(m.n)) {

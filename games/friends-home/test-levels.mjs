@@ -1,7 +1,7 @@
 // لاعب آلي يلعب كل الألعاب على كل الخرائط ويتأكد أن المراحل يمكن ختمها، ثم يفحص فتح المراحل والخرائط
 // NODE_PATH=$(npm root -g) node test-levels.mjs [run|car|fly|catch|pop] [--all]   بلا --all يجرّب سبع مراحل من كل خريطة
 import { createRequire } from 'node:module'; import BOT from './bot.mjs'; const { chromium } = createRequire(import.meta.url)('playwright');
-const b = await chromium.launch(), url = new URL('index.html', import.meta.url).href, one = process.argv.slice(2).find(a => !a.startsWith('--')), every = process.argv.includes('--all'); let bad = 0;
+const b = await chromium.launch(), url = new URL('index.html#play', import.meta.url).href, one = process.argv.slice(2).find(a => !a.startsWith('--')), every = process.argv.includes('--all'); let bad = 0;
 const open = async () => { const p = await b.newPage({ viewport: { width: 360, height: 700 }, locale: 'ar' }); p.on('pageerror', e => { bad = 1; console.log(e.message); }); await p.goto(url); await p.waitForTimeout(400); await p.evaluate(BOT); return p; };
 async function map(p, [gi, w]) {
   const r = await p.evaluate(([gi, w, every]) => {

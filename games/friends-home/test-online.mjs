@@ -3,7 +3,7 @@
 import BOT from './bot.mjs'; import { createRequire } from 'node:module'; import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import { spawn } from 'node:child_process'; import { mkdirSync } from 'node:fs';
 const { chromium } = createRequire(import.meta.url)('playwright'), HERE = new URL('./', import.meta.url).pathname, shots = process.argv.includes('--shots'), O = HERE + 'shots/'; if (shots) mkdirSync(O, { recursive: true });
 const TY = { html: 'text/html', js: 'text/javascript', css: 'text/css', png: 'image/png', webp: 'image/webp', svg: 'image/svg+xml' };
-const web = createServer(async (q, r) => { try { const p = new URL(q.url, 'http://x').pathname, d = await readFile(HERE + (p === '/' ? 'index.html' : p.slice(1))); r.writeHead(200, { 'content-type': TY[p.split('.').pop()] || 'text/html' }); r.end(d); } catch { r.writeHead(404); r.end(); } }).listen(0); const URL0 = `http://127.0.0.1:${web.address().port}/`;
+const web = createServer(async (q, r) => { try { const p = new URL(q.url, 'http://x').pathname, d = await readFile(HERE + (p === '/' ? 'index.html' : p.slice(1))); r.writeHead(200, { 'content-type': TY[p.split('.').pop()] || 'text/html' }); r.end(d); } catch { r.writeHead(404); r.end(); } }).listen(0); const URL0 = `http://127.0.0.1:${web.address().port}/#play`;
 const srv = spawn('npx', ['wrangler', 'dev', '--port', '8788', '--inspector-port', '0', '--var', 'RACE_SECONDS:12'], { cwd: HERE + '../../apps/friends-server', detached: true, stdio: 'ignore', env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } });
 // room وهمية بالعقد نفسه: presence وpeers وonPeers وjoin
 const mock = () => {

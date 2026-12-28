@@ -1,6 +1,7 @@
 // محرك مدينة الألعاب: الأصوات والرسم والأزرار وما تشترك فيه الألعاب. كل لعبة في ملفها: g-run.js وg-car.js وg-fly.js وg-catch.js وg-pop.js
 const rnd = (a, b) => a + Math.random() * (b - a);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const PADS = ['gp', 'snow']; // ألعاب بالعرض فيها أزرار يرتبها اللاعب (pads.js)
 
 // ===== الصوت =====
 let ac, woke = 0; // woke آخر محاولة تشغيل: أول صوت بعد أول لمسة لا يضيع
@@ -47,11 +48,11 @@ async function spriteOf(c, wear) {
 // ===== الشاشة =====
 const cv = $('cv'), g = cv.getContext('2d'), FW = 400, INK = '#120c10';
 let S = 1, VW = 400, VH = 720, ox = 0; // كل القياسات بوحدة واحدة: عرض الهاتف ٤٠٠. FW ساحة السلة والفقاعات، وox إزاحتها عن الحافة
-// سباق السيارات بالعرض دائمًا: إن كان الهاتف قائمًا أدرنا اللعبة كلها ربع دورة، فلا حاجة إلى إذن من النظام ولا إلى فتح قفل الدوران
+// سباق السيارات ومعركة الثلج بالعرض دائمًا: إن كان الهاتف قائمًا أدرنا اللعبة كلها ربع دورة، فلا حاجة إلى إذن من النظام ولا إلى فتح قفل الدوران
 let turned = false;
 const spot = e => turned ? [e.clientY / S, (innerWidth - e.clientX) / S] : [e.clientX / S, e.clientY / S];
 function resize() {
-  let w = innerWidth || 400, h = innerHeight || 720; turned = G?.id === 'gp' && h > w && matchMedia('(any-pointer:coarse)').matches; const P = $('play'); P.classList.toggle('turn', turned); if (turned) [w, h] = [h, w]; P.style.width = turned ? w + 'px' : ''; P.style.height = turned ? h + 'px' : '';
+  let w = innerWidth || 400, h = innerHeight || 720; turned = PADS.includes(G?.id) && h > w && matchMedia('(any-pointer:coarse)').matches; const P = $('play'); P.classList.toggle('turn', turned); if (turned) [w, h] = [h, w]; P.style.width = turned ? w + 'px' : ''; P.style.height = turned ? h + 'px' : '';
   const d = Math.min(devicePixelRatio || 1, 2);
   S = Math.min(h / 720, w / FW); VW = w / S; VH = h / S; ox = (VW - FW) / 2; cv.width = w * d; cv.height = h * d; g.setTransform(S * d, 0, 0, S * d, 0, 0);
 }
@@ -159,11 +160,11 @@ const blink = () => G.inv > 0 && Math.sin(clock * 30) > .3;
 const drawBits = () => { for (const b of G.bits) { g.globalAlpha = clamp(b.t * 3, 0, 1); disc(b.x, b.y, b.r, b.c); } g.globalAlpha = 1; };
 // المتسابقون: f ترسم كلًا منهم في لعبته
 const rivals = f => { if (G.race) for (const o of G.race.others.values()) f({ x: 0, d: 0, ...o }, byId[o.a].name); };
-function draw() { g.lineCap = g.lineJoin = 'round'; if (G) { g.save(); PLAY[G.id].draw(G.p, G.T); g.restore(); drawSplat(); } else { g.fillStyle = '#4fc4ee'; g.fillRect(0, 0, VW, VH); } }
+function draw() { g.lineCap = g.lineJoin = 'round'; if (G) { g.save(); PLAY[G.id].draw(G.p, G.T); g.restore(); drawSplat(); if (mode === 'pads') padMark(); } else { g.fillStyle = '#4fc4ee'; g.fillRect(0, 0, VW, VH); } }
 
 // ===== الواجهة =====
 function playMode(m) {
-  mode = m; $('play').hidden = m === 'off'; $('play').classList.toggle('free', !!G?.lv.free); $('play').classList.toggle('race', !!G?.race && m !== 'off'); $('jPause').hidden = m !== 'pause'; $('over').hidden = m !== 'over'; $('bPause').hidden = m !== 'play';
+  mode = m; $('play').hidden = m === 'off'; $('play').classList.toggle('edit', m === 'pads'); $('play').classList.toggle('free', !!G?.lv.free); $('play').classList.toggle('race', !!G?.race && m !== 'off'); $('jPause').hidden = m !== 'pause'; $('over').hidden = m !== 'over'; $('bPause').hidden = m !== 'play';
   if (G) $('play').dataset.g = G.id; hitDraw(); if (m !== 'play') $('toast').className = ''; if (m === 'pause') $('jHow').textContent = G.lv.game.how; if (m === 'off') { G = null; resize(); } if (m === 'play') { resize(); lag = 0; } else { keys = {}; fingers.clear(); }
 }
 function drawHud() { $('hM').textContent = score(); $('hS').textContent = num(G.stars); $('hH').innerHTML = Array.from({ length: G.max }, (_, i) => `<svg class="${i < G.hearts ? '' : 'gone'}" viewBox="0 0 24 24"><use href="#heart"/></svg>`).join(''); }
