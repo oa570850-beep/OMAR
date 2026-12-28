@@ -7,4 +7,7 @@ const CATS = [['all','الكل'],['easy','سهلة'],['px','بكسل'],['ln','ر
 const PICS = [];
 EASY.forEach(([t,d],i)=>PICS.push({k:'e'+i,type:'px',cat:'easy',t,d}));
 BOOKS.forEach(b=>b.p.forEach(([t,d,l],i)=>{ if(b.id!=='patterns' && !l) PICS.push({k:`p-${b.id}-${i}`,type:'px',cat:'px',b:b.id,t,d}); PICS.push({k:`l-${b.id}-${i}`,type:'ln',cat:'ln',b:b.id,t,d}); }));
+// اللوحات المرسومة (صور في مجلد paint)، والأقسام القديمة للأميرات تختفي من المكتبة ويبقى ما لُوّن منها في «لوحاتي»
+const OLD = ['ladies','gents','waltz','friends','princess','prince','royals']; PICS.forEach(p=>{ if(PAINT.length && OLD.includes(p.b)) p.old=1; });
+PAINT.forEach(b=>b.p.forEach(([f,t])=>{ const src='paint/'+f; PICS.push({k:'p-'+f,type:'px',cat:'px',b:b.id,t,src},{k:'l-'+f,type:'ln',cat:'ln',b:b.id,t,src}); }));
 if (typeof module !== 'undefined') module.exports = PICS;

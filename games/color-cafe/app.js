@@ -11,19 +11,19 @@ const put = async v => { mem.set(v.k, v); try { await tx('readwrite', s => s.put
 
 /* ---- المكتبة ---- */
 const at = { v: 'lib', cat: 'all', k: null };
-const bt = BOOKS.map(b => [b.id, b.t]), tabs = [CATS[0], ...bt.slice(0, 4), ...CATS.slice(1), ...bt.slice(7), ...bt.slice(4, 7)]; $('tabs').innerHTML = tabs.map(([k, n]) => `<button data-c="${k}">${n}</button>`).join('');
+const LIVE = PICS.filter(p => !p.old), bt = l => l.map(b => [b.id, b.t]), tabs = [CATS[0], ...bt(PAINT), ...CATS.slice(1), ...bt(BOOKS.filter(b => !OLD.includes(b.id)))]; $('tabs').innerHTML = tabs.map(([k, n]) => `<button data-c="${k}">${n}</button>`).join('');
 for (const [k, i] of [['daily', 'cal'], ['lib', 'lib'], ['mine', 'heart']]) document.querySelector(`[data-n=${k}] span`).innerHTML = ic(i);
 // ترتيب «الكل»: خليط ثابت من الأنواع الثلاثة
-const mixAll = (() => { const royal = p => ['ladies', 'gents', 'waltz', 'friends'].includes(p.b), mix = l => { const q = ['easy', 'px', 'ln'].map(c => l.filter(p => p.cat === c)), gcd = (a, b) => b ? gcd(b, a % b) : a, r = q.map(a => { let s = 25; while (a.length && gcd(s, a.length) > 1) s++; return a.map((_, i) => a[i * s % a.length]); }), o = []; for (let i = 0; i < Math.max(...r.map(a => a.length)); i++) for (const a of r) if (a[i]) o.push(a[i]); return o; }, R = mix(PICS.filter(royal)); return [...R.slice(0, 24), ...mix([...PICS.filter(p => !royal(p)), ...R.slice(24)])]; })();
+const mixAll = (() => { const royal = p => !!p.src, mix = l => { const q = ['easy', 'px', 'ln'].map(c => l.filter(p => p.cat === c)), gcd = (a, b) => b ? gcd(b, a % b) : a, r = q.map(a => { let s = 25; while (a.length && gcd(s, a.length) > 1) s++; return a.map((_, i) => a[i * s % a.length]); }), o = []; for (let i = 0; i < Math.max(...r.map(a => a.length)); i++) for (const a of r) if (a[i]) o.push(a[i]); return o; }, R = PICS.filter(p => royal(p) && p.type === 'ln'), X = PICS.filter(p => royal(p) && p.type === 'px'); return [...R, ...mix([...LIVE.filter(p => !royal(p)), ...X])]; })();
 const day = (n = 0) => { const d = new Date(); d.setDate(d.getDate() - n); return { d, i: Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) }; }, dailyPic = i => mixAll[(i * 37) % mixAll.length];
-const thumb = p => { const m = mem.get(p.k); return m ? m.th : p.type === 'px' ? Play.thumbPx(p.k) : Art.url(p.d, false, 360, 420); };
+const thumb = p => { const m = mem.get(p.k); return m ? m.th : p.type === 'px' ? Play.thumbPx(p.k) : p.src ? p.src + '-t.webp' : Art.url(p.d, false, 360, 420); };
 const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); const i = e.target.querySelector('img'); i.onload = () => i.classList.add('on'); i.src = thumb(by[e.target.dataset.k]); }), { root: $('scr'), rootMargin: '300px' });
 const card = (p, tag) => { const m = mem.get(p.k); return `<button class="c" data-k="${p.k}" aria-label="${p.t}"><img alt="" ${p.type === 'px' ? 'class="px"' : ''}>${m ? m.done ? `<i>${ic('check')}</i>` : `<u style="--p:${Math.max(4, m.pr * 100)}%"></u>` : ''}${tag ? `<em>${tag}</em>` : ''}</button>`; };
 let list = [], shown = 0; const more = () => { const h = document.createElement('div'); h.innerHTML = list.slice(shown, shown + 36).map(([p, t]) => card(p, t)).join(''); shown += 36; for (const c of [...h.children]) { $('grid').append(c); io.observe(c); } };
 const mo = new IntersectionObserver(e => e[0].isIntersecting && shown < list.length && more(), { root: $('scr'), rootMargin: '600px' }); mo.observe($('more'));
 function lib(v = at.v, cat = at.cat) {
   at.v = v; at.cat = cat; $('lib').hidden = false; $('play').hidden = true; for (const b of document.querySelectorAll('[data-n]')) b.setAttribute('aria-pressed', b.dataset.n === v); for (const b of $('tabs').children) b.setAttribute('aria-pressed', b.dataset.c === cat); $('tabs').hidden = $('ban').hidden = v !== 'lib';
-  if (v === 'lib') { list = (cat === 'all' ? mixAll : PICS.filter(p => p.cat === cat || p.b === cat)).map(p => [p]); banner(); }
+  if (v === 'lib') { list = (cat === 'all' ? mixAll : LIVE.filter(p => p.cat === cat || p.b === cat)).map(p => [p]); banner(); }
   if (v === 'daily') list = Array.from({ length: 30 }, (_, n) => { const { d, i } = day(n); return [dailyPic(i), n ? d.toLocaleDateString('ar', { day: 'numeric', month: 'long', numberingSystem: 'latn' }) : 'اليوم']; });
   if (v === 'mine') list = [...mem.values()].sort((a, b) => b.t - a.t).filter(m => by[m.k]).map(m => [by[m.k]]);
   $('none').hidden = list.length > 0; $('none').textContent = 'لم تبدأ أي لوحة بعد. اختر واحدة من المكتبة وستجدها هنا.'; $('grid').textContent = ''; shown = 0; more();
@@ -64,7 +64,7 @@ $('hint').onclick = () => { if (!S.hints) return tip('أكمل لونًا كام
 async function finish(now) { if (now) { await save(); chord(true); } $('hint').hidden = $('fit').hidden = true; $('tip').classList.remove('on'); $('et').textContent = by[at.k].t; show(); }
 function show() { $('end').hidden = false; $('ed').hidden = true; $('skip').hidden = false; skipper = Play.replay(150, () => { $('skip').hidden = true; $('ed').hidden = false; Play.draw(); }); }
 $('skip').innerHTML = ic('skip'); $('skip').setAttribute('aria-label', 'تخطّي العرض'); $('skip').onclick = () => skipper && skipper(); $('rp').onclick = show;
-$('nx').onclick = () => { const c = by[at.k], l = (at.v === 'lib' && at.cat !== 'all' ? PICS.filter(p => p.cat === at.cat || p.b === at.cat) : mixAll), i = l.indexOf(c); for (let n = 1; n <= l.length; n++) { const p = l[(i + n) % l.length]; if (!mem.has(p.k)) return start(p.k); } leave(); };
+$('nx').onclick = () => { const c = by[at.k], l = (at.v === 'lib' && at.cat !== 'all' ? LIVE.filter(p => p.cat === at.cat || p.b === at.cat) : mixAll), i = l.indexOf(c); for (let n = 1; n <= l.length; n++) { const p = l[(i + n) % l.length]; if (!mem.has(p.k)) return start(p.k); } leave(); };
 let dl = null; if (window.claude && claude.use) claude.use('downloads').then(d => { dl = d; $('sv').hidden = !d; }).catch(() => {});
 $('sv').onclick = () => Play.shot(Play.g.type === 'px' ? Play.g.W * 20 : 2400).toBlob(async b => { try { await dl.save({ filename: `coloring-${at.k}.png`, data: b }); } catch (e) { tip('لم تُحفظ الصورة'); } }, 'image/png');
 addEventListener('visibilitychange', () => { if (document.hidden && saveT) save(); });

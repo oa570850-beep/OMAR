@@ -11,16 +11,16 @@ function quant(cells, K) {
   return { pal: ord.map(i => M[i].slice(0, 3).map(v => Math.round(v / M[i][3]).toString(16).padStart(2, '0')).join('')), idx: A.map(a => at[a]) };
 }
 (async () => {
-  const b = await chromium.launch(), out = {}, src = rd('art.js') + rd('royals.js') + rd('film.js') + rd('books.js') + rd('pics.js') + rd('regions.js') + ';window.go=go;window.PICS=PICS;' + go.toString();
-  const only = process.argv[2]; const N = 4, pages = await Promise.all(Array.from({ length: N }, async () => { const p = await b.newPage(); await p.addScriptTag({ content: src }); return p; }));
+  const b = await chromium.launch(), out = {}, src = rd('art.js') + rd('royals.js') + rd('film.js') + rd('books.js') + rd('paint.js') + rd('pics.js') + rd('regions.js') + ';window.go=go;window.PICS=PICS;' + go.toString();
+  const only = process.argv[2]; const N = 4, pages = await Promise.all(Array.from({ length: N }, async () => { const p = await b.newPage(); await p.addScriptTag({ content: src }); await p.exposeFunction('file', f => 'data:image/webp;base64,' + fs.readFileSync(path.join(dir, f)).toString('base64')); return p; }));
   const list = (await pages[0].evaluate(() => PICS.filter(p => p.type === 'px').map(p => [p.k, p.cat]))).filter(([k], i) => !only || i % +only === 0); let n = 0;
   await Promise.all(pages.map(async p => { while (n < list.length) { const [k, c] = list[n++], easy = c === 'easy', [gw, gh] = easy ? [36, 42] : [78, 91], cells = await p.evaluate(a => go(...a), [k, gw, gh]), q = quant(cells, easy ? 22 : 52); out[k] = [gw, q.pal.join(''), q.idx.map(i => String.fromCharCode(i < 57 ? 35 + i : 36 + i)).join('')]; } }));
   const keys = list.map(l => l[0]); fs.writeFileSync(path.join(dir, 'pixels.js'), '// ملف مولّد من tools/build-pixels.js\nconst PIX = {\n' + keys.map(k => JSON.stringify(k) + ':' + JSON.stringify(out[k])).join(',\n') + '\n};\n'); console.log(keys.length, 'pixel pictures', (fs.statSync(path.join(dir, 'pixels.js')).size / 1e6).toFixed(2), 'MB'); await b.close();
 })();
 async function go(k, gw, gh) {
-  const W = 1200, H = 1400, pic = PICS.find(p => p.k === k), img = async c => { const i = new Image(); i.src = Art.url(pic.d, c); await i.decode(); const v = document.createElement('canvas'); v.width = W; v.height = H; const x = v.getContext('2d'); x.drawImage(i, 0, 0, W, H); return x.getImageData(0, 0, W, H).data; };
+  const W = 1200, H = 1400, pic = PICS.find(p => p.k === k), img = async c => { const i = new Image(); i.src = pic.src ? await file(pic.src + (c ? '-c.webp' : '-l.webp')) : Art.url(pic.d, c); await i.decode(); const v = document.createElement('canvas'); v.width = W; v.height = H; const x = v.getContext('2d'); x.drawImage(i, 0, 0, W, H); return x.getImageData(0, 0, W, H).data; };
   const l = await img(false), c = await img(true), al = new Uint8Array(W * H); for (let i = 0; i < al.length; i++) al[i] = 255 - l[i * 4 + 1];
-  const { L, R } = findRegions(al, W, H), out = []; const flat = new Uint8ClampedArray(c); shade(c, L, R, 1);
+  const { L, R } = findRegions(al, W, H), out = []; const flat = new Uint8ClampedArray(c); if (!pic.src) shade(c, L, R, 1);
   for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) { const x0 = 14 + Math.floor(x * (W - 28) / gw), x1 = 14 + Math.floor((x + 1) * (W - 28) / gw), y0 = 14 + Math.floor(y * (H - 28) / gh), y1 = 14 + Math.floor((y + 1) * (H - 28) / gh); let n = 0, ln = 0; const m = new Map();
     for (let j = y0; j < y1; j++) for (let i = x0; i < x1; i++) { const q = j * W + i, o = q * 4; n++; if (al[q] > 110) { ln++; continue; } const e = m.get(L[q]) || [0, 0, 0, 0]; e[0] += c[o]; e[1] += c[o + 1]; e[2] += c[o + 2]; e[3]++; m.set(L[q], e); }
     let best = null; for (const e of m.values()) if (!best || e[3] > best[3]) best = e; const col = best ? best.slice(0, 3).map(v => v / best[3]) : [52, 34, 48], f = ln / n;
