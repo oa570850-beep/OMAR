@@ -51,6 +51,9 @@ legend{padding:0;margin-bottom:6px;font-weight:800}
 #speed{font-size:72px;font-variant-numeric:tabular-nums}
 #dash small{font-size:14px;display:block;margin-top:-6px}
 #nitro{width:220px;height:12px;border-radius:6px;background:#1c2d3f99;margin-top:6px;overflow:hidden}
+#slot{display:inline-flex;gap:8px;align-items:center;margin-top:8px;padding:5px 12px;border-radius:12px;background:#6a4fb0e0}#slot[hidden]{display:none}#slot kbd{font:800 14px Cairo,sans-serif;border:2px solid currentColor;border-radius:6px;padding:0 7px}
+@media(pointer:coarse){#slot{display:none}}
+#flash{position:absolute;inset:0;background:#dfe8ff;opacity:0;pointer-events:none}#flash.go{animation:flash .45s ease-out}@keyframes flash{0%{opacity:.5}100%{opacity:0}}
 #nitro i{display:block;height:100%;width:100%;background:var(--red);transform-origin:left}
 #msg{top:26%;left:0;right:0;text-align:center;font-size:clamp(44px,12vmin,110px)}
 #touch{--b:clamp(62px,min(20.5cqh,11.2cqw),114px);bottom:0;left:0;right:0;display:none;justify-content:space-between;direction:ltr;pointer-events:none;touch-action:none}
@@ -58,7 +61,7 @@ legend{padding:0;margin-bottom:6px;font-weight:800}
 #touch button{width:var(--b);height:var(--b);border-radius:28%;padding:0;background:#1c2d3fc0;touch-action:none;pointer-events:none}
 #touch button{display:grid;place-items:center;border:2px solid #f5f0e666}
 #touch svg{width:60%;height:60%;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-#touch .pedals{display:grid;grid-template-columns:repeat(2,var(--b))}#touch>div:first-child{align-items:flex-end}#touch button[data-k=gas]{background:#2f7d62d0}#touch button[data-k=gas].on{background:var(--red)}
+#touch .pedals{display:grid;grid-template-columns:repeat(3,var(--b))}#touch button[data-k=brake]{grid-column:2}#touch button[data-k=fire]{opacity:.45}#touch button[data-k=fire].full{opacity:1;background:#6a4fb0e0;border-color:var(--cream)}#touch>div:first-child{align-items:flex-end}#touch button[data-k=gas]{background:#2f7d62d0}#touch button[data-k=gas].on{background:var(--red)}
 #touch .f{fill:currentColor;stroke-width:1.5}#touch .d{stroke:var(--deep)}#touch button[data-k=nitro] .d{fill:var(--deep)}
 #touch button.on{background:var(--red);color:var(--ink);border-color:var(--cream)}
 @media(pointer:fine){@container (min-width:701px){#dash{left:auto;right:28px;transform:none}#msg{top:9%}}}
@@ -157,11 +160,12 @@ body{position:absolute;inset:0;container-type:size;contain:layout size}
     <button id="mute" aria-label="الصوت" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="waves" d="M16 9q3 3 0 6M19 6q5 6 0 12"/></svg></button>
   </div>
   <canvas id="map" width="300" height="300"></canvas>
-  <div id="dash"><div class="big" id="speed">0</div><small>km/h</small><div id="nitro"><i></i></div></div>
+  <div id="dash"><div class="big" id="speed">0</div><small>km/h</small><div id="nitro"><i></i></div><div id="slot" hidden></div></div><div id="flash" aria-hidden="true"></div>
   <div id="msg" class="big" role="status"></div>
   <div id="touch">
     <div><button data-k="left" aria-label="يسار"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M30 8 12 24l18 16V30h8V18h-8z"/></svg></button><button data-k="right" aria-label="يمين"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M18 8l18 16-18 16V30h-8V18h8z"/></svg></button></div>
-    <div class="pedals">    <button data-k="drift" aria-label="انجراف"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(28 30 15)"><rect class="f" x="23" y="4" width="14" height="22" rx="4"/><path class="d" d="M26 11h8M26 21h8"/></g><path d="M17 23c-1 8-5 9-3 18M27 29c-1 6-4 7-3 13"/></svg></button>
+    <div class="pedals"><button data-k="fire" aria-label="إطلاق السلاح"></button>
+        <button data-k="drift" aria-label="انجراف"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(28 30 15)"><rect class="f" x="23" y="4" width="14" height="22" rx="4"/><path class="d" d="M26 11h8M26 21h8"/></g><path d="M17 23c-1 8-5 9-3 18M27 29c-1 6-4 7-3 13"/></svg></button>
     <button data-k="nitro" aria-label="نيترو"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M26 4c2 9 12 13 12 25a14 14 0 0 1-28 0c0-6 3-9 6-13 0 4 2 6 4 7 1-7 1-13 6-19z"/><path class="d" d="M24 27c1 4 5 5 5 9a5 5 0 0 1-10 0c0-4 4-5 5-9z"/></svg></button>
     <button data-k="brake" aria-label="إلى الوراء"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M8 26l16 16 16-16H30V6H18v20z"/></svg></button>
     <button data-k="gas" aria-label="إلى الأمام"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M8 22L24 6l16 16H30v20H18V22z"/></svg></button></div>
@@ -267,10 +271,11 @@ const CHAL=[
  {name:'قيادة نظيفة',text:'كن بين الثلاثة الأوائل، ولا تصدم الحاجز أكثر من ثلاث مرات',ic:'shield',map:1,type:'clean',laps:2,rivals:5,level:1,reward:200},
  {name:'الإقصاء',text:'كل 20 ثانية يخرج صاحب المركز الأخير. ابقَ حتى النهاية',ic:'skull',map:2,type:'out',rivals:5,level:1,reward:240},
  {name:'سباق الجليد',text:'أكمل لفتين على الثلج قبل انتهاء الوقت',ic:'clock',map:3,type:'time',laps:2,rivals:0,limit:142,reward:240},
- {name:'بطل القمة',text:'فز بثلاث لفات في الممر على المستوى الصعب',ic:'trophy',map:3,type:'win',laps:3,rivals:5,level:2,reward:350}];
+ {name:'بطل القمة',text:'فز بثلاث لفات في الممر على المستوى الصعب',ic:'trophy',map:3,type:'win',laps:3,rivals:5,level:2,skill:.96,reward:350}];
 
 /* ---------- الرسوم بدل الكلمات على الأزرار ---------- */
 const IC={
+ rocket:'<path class="f" d="M33 6c5 0 9 0 9 0s1 5-1 10c-2 6-9 13-15 17l-9-9C21 18 27 8 33 6z"/><path d="M18 23l-9 2 5-9 8-1M25 30l-2 9 9-5 1-8M13 34l-6 7"/>',bolt:'<path class="f" d="M28 4 10 27h11l-4 17 20-25H25z"/>',
  star:'<path class="g" d="m24 5 5.800 12.200 13.200 1.700-9.700 9.200 2.500 13.200L24 34.900l-11.800 6.400 2.500-13.200L5 18.900l13.200-1.700z"/>',heart:'<path class="h" d="M24 41C10 31 6 24 6 17a9.500 9.500 0 0 1 18-4 9.500 9.500 0 0 1 18 4c0 7-4 14-18 24z"/>',shieldon:'<path class="f" d="M24 6 9 11v13c0 9 6 15 15 19 9-4 15-10 15-19V11z"/>',magnet:'<path d="M11 8v16a13 13 0 0 0 26 0V8h-8v16a5 5 0 0 1-10 0V8zM11 16h8M29 16h8"/>',
  play:'<path class="f" d="M14 8l26 16-26 16z"/>',again:'<path d="M38 24a14 14 0 1 1-4-10"/><path class="f" d="M37 5v12H25z"/>',home:'<path d="M7 24 24 9l17 15"/><path d="M12 21v18h24V21"/><path class="f" d="M20 39V28h8v11z"/>',
  close:'<path d="M12 12l24 24M36 12 12 36"/>',garage:'<path d="M31 8a10 10 0 0 0-12 13L7 33a4.500 4.500 0 0 0 7 7l12-12A10 10 0 0 0 40 17l-6 6-7-2-2-7z"/>',tasks:'<rect x="10" y="9" width="28" height="33" rx="4"/><path class="f" d="M18 5h12v8H18z"/><path d="M16 22l3 3 5-6M28 23h5M16 33l3 3 5-6M28 34h5"/>',
@@ -347,7 +352,7 @@ const SHEETS={
    v.oninput=()=>{if(set.mute){set.mute=false;game?.muted()}set[k]=v.value/100;save();[...box.querySelectorAll('.vol')].forEach(q=>q.sync());if(k==='sfx')Snd.play('coin',{k:2})};l.classList.add('vol');l.sync=show;box.append(l)};
   vol('music','note','الموسيقى');vol('sfx','horn','المؤثرات والمحرّك');
   box.append(el('label','range',`<b>${ic('gear')} مرحلة الرسوم</b><span id="stagename"></span><input type="range" id="stage" min="1" max="12" step="1">`),el('p','','أنزل مرحلة الرسوم إذا كانت الحركة بطيئة على جهازك.'));$('stage').oninput=e=>{game?.setStage(+e.target.value);save()};game?.setStage(set.stage)}],
- help:['طريقة اللعب',box=>box.append(el('dl','keys','<dt>الأسهم أو WASD</dt><dd>القيادة والفرملة</dd><dt>المسافة</dt><dd>انجراف، ويملأ النيترو</dd><dt>Shift</dt><dd>نيترو</dd><dt>R</dt><dd>العودة إلى وسط الطريق</dd><dt>P أو Esc</dt><dd>إيقاف مؤقت</dd>'),el('p','','في المراحل: اصطدامك بالحواجز يفقدك قلبًا، والنجوم الثلاث المخبأة في كل مرحلة تفتح لك باب الزعيم. اقفز من المنحدر لتعبر فوق الحواجز.'),el('div','legend',[['left','يسار'],['right','يمين'],['gas','إلى الأمام'],['brake','فرامل ثم إلى الوراء'],['drift','انجراف'],['nitro','نيترو']].map(([k,t])=>`<span>${document.querySelector(`#touch [data-k=${k}]`).innerHTML}${t}</span>`).join('')),el('p','','على الهاتف اضغط السهم الأخضر للتقدم، وإذا تركته تتوقف السيارة. سهم الوراء يفرمل ثم يرجع بك. الانجراف والنيترو يبقيان السيارة منطلقة. اجمع العملات من الطريق لفتح الخرائط وتطوير السيارة.')) ]};
+ help:['طريقة اللعب',box=>box.append(el('dl','keys','<dt>الأسهم أو WASD</dt><dd>القيادة والفرملة</dd><dt>المسافة</dt><dd>انجراف</dd><dt>Shift</dt><dd>نيترو</dd><dt>E</dt><dd>إطلاق الصاروخ أو الصاعقة</dd><dt>R</dt><dd>العودة إلى وسط الطريق</dd><dt>P أو Esc</dt><dd>إيقاف مؤقت</dd>'),el('p','','التقط من الطريق: النيترو يملأ جزءًا من الخزان، والسهم الأخضر يعطيك سرعة فورية، والصاروخ يصيب من أمامك أو يكسر الحاجز، والصاعقة تضرب كل من حولك. يلتقطها المنافسون أيضًا. النيترو محدود ولا يمتلئ وحده.'),el('p','','في المراحل: اصطدامك بالحواجز يفقدك قلبًا، والنجوم الثلاث المخبأة في كل مرحلة تفتح لك باب الزعيم. اقفز من المنحدر لتعبر فوق الحواجز.'),el('div','legend',[['left','يسار'],['right','يمين'],['gas','إلى الأمام'],['brake','فرامل ثم إلى الوراء'],['drift','انجراف'],['nitro','نيترو'],['fire','إطلاق ما التقطته']].map(([k,t])=>`<span>${document.querySelector(`#touch [data-k=${k}]`).innerHTML}${t}</span>`).join('')),el('p','','على الهاتف اضغط السهم الأخضر للتقدم، وإذا تركته تتوقف السيارة. سهم الوراء يفرمل ثم يرجع بك. الانجراف والنيترو يبقيان السيارة منطلقة. اجمع العملات من الطريق لفتح الخرائط وتطوير السيارة.')) ]};
 /* ---------- خريطة المراحل ---------- */
 const NX=n=>70+n*104+(n>>3)*56,NY=n=>50+Math.sin(n*1.15)*24;let chosen=0; // المواضع: بكسل من اليمين، ونسبة من الارتفاع
 const starRow=n=>[0,1,2].map(b=>`<i class="${(set.q[n]||0)&1<<b?'on':''}">${ic('star')}</i>`).join('');
@@ -438,7 +443,7 @@ const Snd=(()=>{
     buy:t=>{hiss({t,d:.05,f:5200,q:2,v:.22});[0,4,7,12].forEach((n,i)=>bell(660*2**(n/12),t+.05+i*.07,.15,.5))},
     count:t=>{tone({t,f:440,d:.24,v:.3,type:'triangle'});tone({t,f:880,d:.12,v:.1})},go:t=>{tone({t,f:880,d:.65,v:.3,type:'triangle'});tone({t,f:1320,d:.5,v:.13})},
     lap:t=>[0,7,12].forEach((n,i)=>bell(587*2**(n/12),t+i*.09,.18,.5)),last:t=>[0,0,7,12,7,12].forEach((n,i)=>bell(587*2**(n/12),t+i*.1,.17,.45)),
-    star:t=>[0,4,7,12,16].forEach((n,i)=>bell(784*2**(n/12),t+i*.055,.16,.4)),jump:t=>{tone({t,f:260,f2:780,d:.34,v:.26,type:'triangle'});hiss({t,f:500,f2:1600,d:.4,q:.8,v:.3,a:.05})},slip:t=>{hiss({t,f:900,f2:2100,d:.7,q:5,v:.6,a:.03});tone({t,f:620,f2:300,d:.5,v:.1})},hurt:t=>{[7,3,0].forEach((n,i)=>tone({t:t+i*.09,f:262*2**(n/12),d:.16,v:.26,type:'square'}))},
+    star:t=>[0,4,7,12,16].forEach((n,i)=>bell(784*2**(n/12),t+i*.055,.16,.4)),jump:t=>{tone({t,f:260,f2:780,d:.34,v:.26,type:'triangle'});hiss({t,f:500,f2:1600,d:.4,q:.8,v:.3,a:.05})},launch:t=>{hiss({t,f:500,f2:4200,d:.7,q:.8,v:.6,a:.04});tone({t,f:180,f2:520,d:.35,v:.2,type:'sawtooth'})},boom:t=>{hiss({t,f:900,f2:90,d:.75,q:.5,v:.9,a:.005});tone({t,f:95,f2:30,d:.6,v:.7})},zap:t=>{hiss({t,f:5200,f2:700,d:.28,q:.7,v:.7,a:.002});tone({t,f:1400,f2:90,d:.22,v:.22,type:'square'});hiss({t:t+.12,f:260,f2:60,d:1,q:.4,v:.7,a:.05})},slip:t=>{hiss({t,f:900,f2:2100,d:.7,q:5,v:.6,a:.03});tone({t,f:620,f2:300,d:.5,v:.1})},hurt:t=>{[7,3,0].forEach((n,i)=>tone({t:t+i*.09,f:262*2**(n/12),d:.16,v:.26,type:'square'}))},
     hit:(t,{v=1})=>{tone({t,f:120,f2:42,d:.24,v:.6*v});hiss({t,f:900,f2:280,d:.2,q:.8,v:.5*v});tone({t,f:317,f2:300,d:.16,v:.09*v,type:'square'})},
     bump:(t,{v=1})=>{tone({t,f:170,f2:70,d:.13,v:.42*v});hiss({t,f:1900,f2:700,d:.1,q:1,v:.26*v});tone({t,f:523,d:.1,v:.05*v,type:'square'})},
     nitro:t=>{hiss({t,f:350,f2:3800,d:.55,q:.7,v:.5,a:.05});tone({t,f:62,f2:36,d:.5,v:.55})},
@@ -1068,7 +1073,8 @@ function makeCar(color,id=1){
 
 /* ---------- العملات على الطريق ---------- */
 const COINS=[];for(let g=0;g<15;g++)for(let k=0;k<5;k++){const s=(g+.45)*LEN/15+k*6.5,i=at(Math.round(s/DS)),a=g%3===0?LINE[i]:g%3===1?-3.4+k*1.7:(g%2?4:-4);const p=spot(s,a);COINS.push({s,lat:a,x:p.x,z:p.z,off:0})}
-const coinMesh=new THREE.InstancedMesh(merge([[new THREE.CylinderGeometry(.55,.55,.11,26).rotateX(Math.PI/2),'#ffb400'],[new THREE.CylinderGeometry(.4,.4,.15,26).rotateX(Math.PI/2),'#ffd75a'],[box(.16,.42,.17),'#d98a00']]),pbr('coin',{vertexColors:true,metalness:.55,roughness:.28},{sharp:true,at:{emissivemap_fragment:'totalEmissiveRadiance+=diffuseColor.rgb*mix(.12,.75,on(6.));'}}),COINS.length);
+const DIM='reflectedLight.directDiffuse=min(reflectedLight.directDiffuse,diffuseColor.rgb*1.2);reflectedLight.directSpecular=min(reflectedLight.directSpecular,diffuseColor.rgb*.9+.12);'; // لا تحترق بيضاء أمام المصابيح
+const coinMesh=new THREE.InstancedMesh(merge([[new THREE.CylinderGeometry(.55,.55,.11,26).rotateX(Math.PI/2),'#ffb400'],[new THREE.CylinderGeometry(.4,.4,.15,26).rotateX(Math.PI/2),'#ffd75a'],[box(.16,.42,.17),'#d98a00']]),pbr('coin',{vertexColors:true,metalness:.55,roughness:.28},{sharp:true,at:{emissivemap_fragment:'totalEmissiveRadiance+=diffuseColor.rgb*mix(.12,.75,on(6.));',lights_fragment_end:DIM}}),COINS.length);
 coinMesh.frustumCulled=false;scene.add(coinMesh);const coinM=new THREE.Matrix4(),coinQ=new THREE.Quaternion(),coinS=new V3(),coinP=new V3(),UP=new V3(0,1,0);
 function coins(now){coinQ.setFromAxisAngle(UP,calm?0:now*.003);COINS.forEach((c,i)=>{coinM.compose(coinP.set(c.x,.95,c.z),coinQ,coinS.setScalar(c.off||c.gone?0:1));coinMesh.setMatrixAt(i,coinM)});coinMesh.instanceMatrix.needsUpdate=true}
 function collect(){const pull=run.magnet>0;for(const c of COINS){if(c.gone)continue;const g=(((c.s-me.s)%LEN)+LEN*1.5)%LEN-LEN/2;
@@ -1088,7 +1094,7 @@ const HGEO={
  ramp:()=>merge([[wedge(4.4,1.15,5),'#e9e3d6'],...[-1.5,0,1.5].map(x=>[wedge(.62,1.17,5.02),'#e0663e',M4(x,.012,0)])]),
  gift:()=>merge([[box(1.35,1.35,1.35),'#8b6fd0'],[box(1.39,1.39,.32),'#ffd45c'],[box(.32,1.39,1.39),'#ffd45c'],...[-1,1].map(s=>[new THREE.TorusGeometry(.24,.085,8,18),'#ffd45c',M4(s*.24,.86,0)])]),
  heart:()=>merge([[extr(heartPts,.28),'#ff4d63']]),star:()=>merge([[extr(starPts,.3),'#ffc928']])};
-const hazMat=pbr('hazard',{vertexColors:true,roughness:.42,metalness:.05,side:THREE.DoubleSide},{sharp:true,at:{emissivemap_fragment:'totalEmissiveRadiance+=diffuseColor.rgb*mix(.05,.24,on(6.));'}});
+const hazMat=pbr('hazard',{vertexColors:true,roughness:.42,metalness:.05,side:THREE.DoubleSide},{sharp:true,at:{emissivemap_fragment:'totalEmissiveRadiance+=diffuseColor.rgb*mix(.05,.24,on(6.));',lights_fragment_end:DIM}});
 const hazMesh={};let ITEMS=[],drops=[];
 function hazard(k){return hazMesh[k]??=(()=>{const m=new THREE.InstancedMesh(HGEO[k](),hazMat,48);m.frustumCulled=false;m.count=0;if(map.sun)casts(m);scene.add(m);return m})()}
 const bubble=new THREE.Mesh(new THREE.SphereGeometry(2.75,32,20),shader('varying vec3 vN,vE;void main(){vN=normalize(normalMatrix*normal);vec4 p=modelViewMatrix*vec4(position,1.);vE=normalize(-p.xyz);gl_Position=projectionMatrix*p;}','varying vec3 vN,vE;void main(){float f=pow(1.-abs(dot(normalize(vN),vE)),2.2);gl_FragColor=vec4(vec3(.35,.95,1.)*1.6,f*.75);}',{...blend(true)}));bubble.visible=false;bubble.renderOrder=6;scene.add(bubble);
@@ -1143,12 +1149,80 @@ function touchItems(dt){
     if(!low)continue;
     if(i.k==='cone'){toss(i);speed(me,me.v*.93);Snd.play('bump',{v:.4})}
     else if(i.k==='oil'){i.off=1;if(run.shield>0)continue;run.slip=.7;const t=T[me.i],q=(Math.random()<.5?-1:1)*4;me.vx+=-t.z*q;me.vz+=t.x*q;Snd.play('slip');say('زيت!',.7)}
-    else if(i.k==='pad'){i.off=1;speed(me,clamp(me.v+9,24,56));nitro=Math.min(1,nitro+.25);Snd.play('nitro')}
+    else if(i.k==='pad'){i.off=1;speed(me,clamp(me.v+9,24,56));Snd.play('nitro')}
     else if(i.k==='ramp'){i.off=1;if(me.v>7){me.va=7.4*clamp(me.v/32,.72,1.1);me.air=Math.max(me.air,.05);Snd.play('jump')}}
     else{const safe=run.shield>0;if(i.k==='mover'){if(run.inv>0)continue;i.off=1;i.fly=0}toss(i);Snd.play('hit',{v:.9});puff(me,8);if(!safe){speed(me,Math.max(me.v*.42,Math.min(me.v,6)));hurt('انتبه للحواجز!')}}
     if(mode!=='race'||me.auto)return}
   // الزعيم يرمي العوائق خلفه وهو في المقدمة
   const b=rule.boss&&cars.find(c=>c.boss);if(b){run.drop-=dt;const g=b.s-me.s;if(run.drop<=0&&g>16&&g<130){run.drop=rule.boss.every;const D=rule.boss.drop,k=D[run.dn++%D.length];while(drops.length>5){const o=drops.shift();ITEMS.splice(ITEMS.indexOf(o),1)}const o=item(k,b.s-5,b.lat,{once:true});drops.push(o);ITEMS.push(o);Snd.play('shift')}}}
+
+/* ---------- قوى الطريق: نيترو وسرعة وصواريخ وصواعق، يلتقطها الجميع ---------- */
+const boltPts=[[.25,1.15],[-.62,-.12],[-.08,-.12],[-.3,-1.15],[.62,.22],[.08,.22]];
+const powRing=c=>[new THREE.TorusGeometry(1.02,.09,8,30),c,M4(0,0,0)];
+const POWGEO={
+ nitro:()=>merge([[cyl(.4,.4,.95,22),'#2f9bff',M4(0,-.08,0)],[cyl(.41,.41,.24,22),'#f4f8ff',M4(0,-.06,0)],[new THREE.SphereGeometry(.4,20,10,0,6.3,0,1.6),'#2f9bff',M4(0,.39,0)],[cyl(.12,.15,.26,14),'#cfd8e2',M4(0,.86,0)],[box(.44,.1,.14),'#e2503c',M4(0,1,0)],powRing('#66c4ff')]),
+ speed:()=>merge([...[-.42,.28].map(y=>[extr([[-.62,-.3],[0,.32],[.62,-.3],[.62,.08],[0,.7],[-.62,.08]],.22),'#37d98a',M4(0,y-.18,0)]),powRing('#7bf0b4')]),
+ rocket:()=>merge([[cyl(.23,.25,1.05,20),'#f4f1ea',M4(0,-.05,0)],[new THREE.ConeGeometry(.23,.5,20),'#e2402f',M4(0,.72,0)],...[0,1,2,3].map(i=>[box(.05,.42,.34),'#e2402f',M4(Math.sin(i*1.571)*.33,-.46,Math.cos(i*1.571)*.33,i*1.571)]),[cyl(.16,.2,.16,16),'#2a2e35',M4(0,-.65,0)],powRing('#ff8a70')]),
+ bolt:()=>merge([[extr(boltPts,.24),'#ffd928'],powRing('#fff0a0')])};
+const powMesh={};let POWS=[],powShots=[],powFired=false,powWant=false;
+const powTmp=new THREE.Matrix4(),powE=new THREE.Euler(),powQ=new THREE.Quaternion(),powP=new V3(),powS=new V3();
+for(const k in POWGEO){const m=powMesh[k]=new THREE.InstancedMesh(POWGEO[k](),hazMat,32);m.frustumCulled=false;m.count=0;if(map.sun)casts(m);scene.add(m)}
+const shotMesh=new THREE.InstancedMesh(merge([[cyl(.26,.28,1.5,18).rotateX(Math.PI/2),'#f4f1ea',M4(0,0,0)],[new THREE.ConeGeometry(.26,.6,18).rotateX(Math.PI/2),'#e2402f',M4(0,0,1.05)],...[0,1,2,3].map(i=>[box(.06,.4,.45),'#e2402f',M4(0,0,-.6,0,0,i*1.571).multiply(new THREE.Matrix4().makeTranslation(0,.38,0))])]),hazMat,8);shotMesh.frustumCulled=false;shotMesh.count=0;scene.add(shotMesh);
+const fireMat=new THREE.MeshBasicMaterial({color:new THREE.Color(3,1.3,.35),fog:false,...blend(true)}),zapMat=new THREE.MeshBasicMaterial({color:new THREE.Color(2.2,2.6,4),fog:false,side:THREE.DoubleSide,...blend(true)});
+const shotFire=new THREE.InstancedMesh(new THREE.ConeGeometry(.24,1.7,14).rotateX(-Math.PI/2).translate(0,0,-1.6),fireMat,8);shotFire.frustumCulled=false;shotFire.count=0;scene.add(shotFire);
+const blasts=Array.from({length:4},()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(1,28,18),shader('varying vec3 vN,vE,vP;void main(){vP=position;vN=normalize(normalMatrix*normal);vec4 p=modelViewMatrix*vec4(position,1.);vE=normalize(-p.xyz);gl_Position=projectionMatrix*p;}','varying vec3 vN,vE,vP;uniform float uA;void main(){float d=max(dot(normalize(vN),vE),0.),w=.5+.5*sin(vP.x*4.+sin(vP.y*5.+uA*5.)*1.6+vP.z*3.);float f=smoothstep(.12,.95,d-.22*w);gl_FragColor=vec4(mix(vec3(.85,.13,.02),vec3(1.5,.8,.22),f*f),smoothstep(0.,.5,f)*uA);}',{...blend(false)},{uA:{value:0}}));m.visible=false;m.renderOrder=7;scene.add(m);return m});let blastI=0;
+const zapGeo=(()=>{const v=[];let x=0;for(let i=0;i<9;i++){const y=i*3.4,nx=i===8?0:Math.sin(i*7.3)*1.5,w=.16+i*.03;v.push(x-w,y,0,x+w,y,0,nx+w,y+3.4,0,x-w,y,0,nx+w,y+3.4,0,nx-w,y+3.4,0);x=nx}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));return g})();
+const zaps=Array.from({length:8},()=>{const m=new THREE.Mesh(zapGeo,zapMat);m.visible=false;m.renderOrder=7;m.userData.t=0;scene.add(m);return m});let zapI=0;
+const powGap=(a,b)=>(((a-b)%LEN)+LEN*1.5)%LEN-LEN/2;
+function setPows(c){ // توزيع ثابت: النيترو هو الأكثر، ولا شيء فوق عملة أو حاجز
+  const fight=!c||c.rivals>0||c.boss||(c.hz||[]).some(k=>['block','gate','zig','mover','ramp'].includes(k)),seq=fight?['nitro','rocket','nitro','speed','nitro','bolt']:['nitro','speed'],n=Math.max(8,Math.round(LEN/100));
+  POWS=[];powShots=[];
+  for(let j=0;j<n;j++){let s=70+j*(LEN-90)/n;const lat=[-4,.4,4,-1.8,3,-3.2,1.6][j%7];
+    for(let q=0;q<12&&(ITEMS.some(i=>Math.abs(powGap(i.s,s))<13)||COINS.some(i=>Math.abs(powGap(i.s,s))<4&&Math.abs(i.lat-lat)<2.2));q++)s+=5;
+    const p=spot(s,lat);POWS.push({k:seq[j%seq.length],s:s%LEN,lat,x:p.x,z:p.z,h:Math.atan2(-p.tx,-p.tz),wait:0})}
+  holdPow(null)}
+function holdPow(k){run.held=k;for(const b of[$('slot'),document.querySelector('#touch [data-k=fire]')]){b.innerHTML=(k?ic(k):ic('target'))+(b.id==='slot'?'<kbd>E</kbd>':'');b.classList.toggle('full',!!k)}
+  $('slot').hidden=!k}
+function blast(x,z){const m=blasts[blastI++%4];m.position.set(x,1.1,z);m.userData.t=.42;m.visible=true}
+function zap(x,z){const m=zaps[zapI++%8];m.position.set(x,0,z);m.userData.t=.38;m.visible=true}
+function strike(c,why){ // إصابة سيارة: تدور وتبطئ ثم تكمل
+  if(c.done)return;
+  if(c.me){if(run.shield>0){say('الدرع حماك',1);return}if(run.safe>0)return;run.safe=20;run.spun=2;run.slip=.5;run.fast=0;speed(me,me.v*.5);c.twirl=1;shake=.8;say(why,1.2);native?.Haptics?.impact({style:'HEAVY'}).catch(()=>{})}
+  else{c.stun=1.5;c.fast=0;c.v*=.35;c.twirl=1}
+  puff(c,8)}
+function clearAhead(i){toss(i);blast(i.x,i.z)}
+function usePow(c){const k=c.me?run.held:c.held;if(!k)return;c.me?holdPow(null):c.held=null;
+  const foes=cars.filter(o=>o!==c&&!o.done).map(o=>[o,o.s-c.s]);
+  if(k==='rocket'){const a=foes.filter(([,g])=>g>3&&g<110).sort((p,q)=>p[1]-q[1])[0];let aim=a?.[0]||null;
+    if(!aim&&c.me)aim=ITEMS.filter(i=>!i.off&&SOLID[i.k]).map(i=>[i,powGap(i.s,c.s)]).filter(([,g])=>g>4&&g<110).sort((p,q)=>p[1]+Math.abs(p[0].lat-c.lat)*2-q[1]-Math.abs(q[0].lat-c.lat)*2)[0]?.[0]||null;
+    if(powShots.length<8)powShots.push({from:c,aim,s:c.s+2.5,lat:c.lat,v:Math.max(c.v,18)+32,t:4});Snd.play('launch',{v:c.me?1:.45});if(aim===me)say('صاروخ خلفك!',1.1)}
+  else{const hit=foes.filter(([,g])=>c.me?Math.abs(g)<150:g>0&&g<120);
+    for(const[o]of hit){zap(o.x,o.z);strike(o,'أصابتك صاعقة!')}
+    if(c.me){for(const i of ITEMS)if(!i.off&&(SOLID[i.k]||i.k==='oil')){const g=powGap(i.s,c.s);if(g>3&&g<130){if(g<90)zap(i.x,i.z);if(SOLID[i.k])toss(i);else i.off=1}}}
+    if(c.me||hit.some(([o])=>o===me)){Snd.play('zap');if(!calm){const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}}}}
+function takePow(c,p){p.wait=9;
+  if(c.me){if(p.k==='nitro'){nitro=Math.min(1,nitro+.3);say('نيترو',.7);Snd.play('buy')}
+    else if(p.k==='speed'){run.fast=2.5;speed(me,Math.max(me.v,Math.min(me.v+6,58)));say('سرعة!',.8);Snd.play('nitro')}
+    else{holdPow(p.k);say(p.k==='rocket'?'صاروخ':'صاعقة',.8);Snd.play('star')}}
+  else if(p.k==='nitro'||p.k==='speed')c.fast=p.k==='speed'?2.2:1.2;else if(!c.held){c.held=p.k;c.useT=1.5+Math.random()*2.5}}
+function powers(dt){
+  run.fast-=dt;run.safe-=dt;run.spun-=dt;
+  for(const p of POWS){if(p.wait>0){p.wait-=dt;continue}for(const c of cars)if(!c.done&&Math.abs(powGap(p.s,c.s))<2.4&&Math.abs(p.lat-c.lat)<(c.me?1.9:1.5)&&!(c.air>.9)){takePow(c,p);break}}
+  if((powWant||keys.fire&&!powFired)&&!me.auto)usePow(me);powFired=!!keys.fire;powWant=false;
+  for(const c of cars){if(c.twirl>0)c.twirl=Math.max(0,c.twirl-dt*1.1);
+    if(!c.me&&c.held&&(c.useT-=dt)<=0){const mine=me.s-c.s>3&&me.s-c.s<110&&!cars.some(o=>o!==c&&!o.me&&!o.done&&o.s>c.s+3&&o.s<me.s);if(mine&&(run.safe>0||Math.random()>[.25,.4,.65][level]))c.useT=2;else usePow(c)}}
+  powShots=powShots.filter(r=>{r.t-=dt;r.s+=r.v*dt;const a=r.aim;
+    if(a)r.lat+=clamp(a.lat-r.lat,-7*dt,7*dt);else r.lat=mix(r.lat,LINE[at(Math.round((((r.s%LEN)+LEN)%LEN)/DS))],1-Math.exp(-2*dt));
+    if(a&&powGap(a.s,r.s)<1.6){const p=spot(((r.s%LEN)+LEN)%LEN,r.lat);if(a.off===1)return false;if(Math.abs(a.lat-r.lat)<1.9){blast(p.x,p.z);Snd.play('boom',{v:clamp(1.1-Math.abs(powGap(r.s,me.s))/120,.15,1)});
+        if(a.k){for(const i of ITEMS)if(!i.off&&SOLID[i.k]&&Math.abs(powGap(i.s,a.s))<5&&Math.abs(i.lat-a.lat)<4)clearAhead(i)}else strike(a,'أصابك صاروخ!')}return false}
+    return r.t>0})}
+function drawPows(now,dt){const cnt={},turn=calm?0:now*.0026;
+  for(const p of POWS){if(p.wait>0)continue;const m=powMesh[p.k],n=cnt[p.k]=(cnt[p.k]||0)+1;if(n>32)continue;powE.set(0,p.h+(calm?0:Math.sin(turn+p.s)*.65),p.k==='rocket'?-.45:0);m.setMatrixAt(n-1,powTmp.compose(powP.set(p.x,1.6+(calm?0:Math.sin(now*.003+p.s)*.12),p.z),powQ.setFromEuler(powE),powS.setScalar(1.25)))}
+  for(const k in powMesh){const m=powMesh[k];m.count=Math.min(32,cnt[k]||0);m.visible=m.count>0;m.instanceMatrix.needsUpdate=true}
+  powShots.forEach((r,i)=>{const p=spot(((r.s%LEN)+LEN)%LEN,r.lat);powE.set(0,Math.atan2(p.tx,p.tz),0);powTmp.compose(powP.set(p.x,.95,p.z),powQ.setFromEuler(powE),powS.setScalar(1));shotMesh.setMatrixAt(i,powTmp);shotFire.setMatrixAt(i,powTmp)});
+  for(const m of[shotMesh,shotFire]){m.count=powShots.length;m.visible=m.count>0;m.instanceMatrix.needsUpdate=true}
+  for(const m of blasts)if(m.visible){const u=m.userData;u.t-=dt;m.visible=u.t>0;m.scale.setScalar(1+(.42-u.t)*9);m.material.uniforms.uA.value=clamp(u.t*3.4,0,.95)}
+  for(const m of zaps)if(m.visible){m.userData.t-=dt;m.visible=m.userData.t>0;m.rotation.y=Math.atan2(cam.position.x-m.position.x,cam.position.z-m.position.z);m.scale.x=calm?1:(Math.floor(m.userData.t*24)%2?-1:1)}}
 
 /* ---------- المتسابقون ---------- */
 const NAMES=['سالم','نورة','خالد','ليلى','ماجد'], AIC=['#e2b45c','#3f8f97','#ece8de','#c9764e','#6f8f6a'], SKILL=[1.02,1,.98,.965,.95];
@@ -1156,21 +1230,21 @@ const me={name:'أنت',me:true},fleet=[me];
 NAMES.forEach((name,k)=>fleet.push({name,k,color:AIC[k],id:AICAR[k]}));let cars=[...fleet];
 function paint(){if(me.mesh){scene.remove(me.mesh);me.mesh.traverse(o=>o.geometry?.dispose())}const paintIx=COLORS[set.color]||COLORS[0];me.id=shown;me.st=CARS[shown].st;me.mesh=makeCar(paintIx[0],shown);if(map.sun)casts(me.mesh);scene.add(me.mesh);
   for(const c of fleet)if(!c.me&&!c.mesh){c.mesh=makeCar(c.color,c.id);if(map.sun)casts(c.mesh);scene.add(c.mesh)}me.mesh.userData.shadow.visible=stage>=4;U.uGlow.value.set(paintIx[2]);if(me.x!==undefined)pose(me,0)}
-let mode='menu',clock=0,count=0,laps=3,lapStart=0,bestLap=0,lapsDone=0,nitro=.5,steer=0,shake=0,msgT=0,hist=0;
+let mode='menu',clock=0,count=0,laps=3,lapStart=0,bestLap=0,lapsDone=0,nitro=.3,steer=0,shake=0,msgT=0,hist=0;
 function grid(){
   cars.forEach(c=>{const slot=c.me?cars.length-1:c.k,s=-9-slot*8.5,lat=slot%2?3:-3,p=spot(s,lat);
-    Object.assign(c,{s,lat,x:p.x,z:p.z,y:p.y,h:Math.atan2(p.tx,p.tz),v:0,vx:0,vz:0,i:p.i,spin:0,roll:0,pit:0,yaw:0,turn:0,off:slot%2?2:-2,done:0,auto:!c.me,side:0,air:0,va:0});pose(c,0)});
-  clock=0;lapsDone=0;lapStart=0;bestLap=0;nitro=.5;steer=0;camPos=null}
+    Object.assign(c,{s,lat,x:p.x,z:p.z,y:p.y,h:Math.atan2(p.tx,p.tz),v:0,vx:0,vz:0,i:p.i,spin:0,roll:0,pit:0,yaw:0,turn:0,off:slot%2?2:-2,done:0,auto:!c.me,side:0,air:0,va:0,stun:0,fast:0,twirl:0,held:null,useT:0});pose(c,0)});
+  clock=0;lapsDone=0;lapStart=0;bestLap=0;nitro=.3;steer=0;camPos=null}
 function pose(c,dt){
   const t=T[c.i],m=c.mesh,fx=Math.sin(c.h),fz=Math.cos(c.h),k=1-Math.exp(-8*dt);
   m.position.set(c.x,.02+(c.air||0),c.z);if(c.me)m.userData.shadow.position.y=.01-(c.air||0);m.userData.mat.userData.uP.set(((c.s%LEN)+LEN)%LEN,c.lat,t.x,t.z);m.userData.mat.userData.uO.set(c.x,0,c.z);
-  m.rotation.set(-Math.atan(t.up*(fx*t.x+fz*t.z)),c.h,0);
+  m.rotation.set(-Math.atan(t.up*(fx*t.x+fz*t.z)),c.h+(c.twirl>0?c.twirl**2*12.566:0),0);
   const u=m.userData;c.roll=mix(c.roll,clamp(c.turn*c.v*.0016,-.07,.07),k);c.pit=mix(c.pit,clamp((c.acc||0)*-.0016,-.03,.04),k);
   u.body.rotation.set(c.pit-(c.air>0?clamp(c.va*.022,-.12,.16):0),0,c.roll);
   c.spin+=c.v*dt/u.r;u.wheels.forEach((w,i)=>{w.rotation.y=i<2?-(c.me&&!c.auto?steer:c.turn)*.42:0;w.children[0].rotation.x=c.spin})}
 
 /* ---------- التحكم ---------- */
-const keys={},CODE={ArrowUp:'gas',KeyW:'gas',ArrowDown:'brake',KeyS:'brake',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'drift',ShiftLeft:'nitro',ShiftRight:'nitro'};
+const keys={},CODE={ArrowUp:'gas',KeyW:'gas',ArrowDown:'brake',KeyS:'brake',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'drift',ShiftLeft:'nitro',ShiftRight:'nitro',KeyE:'fire',KeyF:'fire'};
 addEventListener('keydown',e=>{
   if(sheet)return;if((e.code==='KeyP'||e.code==='Escape')&&!e.repeat){if(mode==='race')pause();else if(mode==='pause')resume();return}
   if(e.code==='KeyR'&&!e.repeat&&mode==='race'&&!count&&!me.done)rescue();
@@ -1183,7 +1257,7 @@ addEventListener('contextmenu',e=>e.preventDefault(),{signal});
 // كل إصبع يمسك أقرب زر، ويمكن الانزلاق بين اليسار واليمين دون رفعه
 const padTouches=new Map(),padBtns=[...document.querySelectorAll('#touch button')],padBox=$('touch');
 const nearPad=(e,set)=>{let k,m=1e9;for(const b of set){const q=b.getBoundingClientRect(),d=Math.hypot(e.clientX-q.x-q.width/2,e.clientY-q.y-q.height/2);if(d<m){m=d;k=b.dataset.k}}return k};
-const padPress=()=>{const on=new Set(padTouches.values());for(const b of padBtns){const k=b.dataset.k,v=on.has(k);if(b.classList.contains('on')!==v){keys[k]=v;b.classList.toggle('on',v)}}};
+const padPress=()=>{const on=new Set(padTouches.values());for(const b of padBtns){const k=b.dataset.k,v=on.has(k);if(b.classList.contains('on')!==v){keys[k]=v;if(k==='fire'&&v&&mode==='race'&&!count)powWant=true;b.classList.toggle('on',v)}}};
 padBox.addEventListener('pointerdown',e=>{e.preventDefault();padTouches.set(e.pointerId,nearPad(e,padBtns));try{padBox.setPointerCapture(e.pointerId)}catch{}padPress()},{signal});
 padBox.addEventListener('pointermove',e=>{const k=padTouches.get(e.pointerId);if(k){padTouches.set(e.pointerId,nearPad(e,k==='left'||k==='right'?padBtns.slice(0,2):padBtns.slice(2)));padPress()}},{signal});
 for(const n of['pointerup','pointercancel','lostpointercapture'])padBox.addEventListener(n,e=>{if(padTouches.delete(e.pointerId))padPress()},{signal});
@@ -1197,13 +1271,13 @@ function tune(dt){const fx=Math.sin(me.h),fz=Math.cos(me.h);Snd.frame({mode,me,d
 
 /* ---------- القيادة ---------- */
 const cruise=(s,e)=>clamp(128+155*(s*(1+.025*e)-1),120,160)/3.6; // السرعة القصوى بلا نيترو: بين 120 و160 كم/س بحسب السيارة وتطويرها
-const gasOn=()=>keys.gas||touch&&!keys.brake&&(keys.drift||keys.nitro); // إبهام واحد: الانجراف والنيترو يبقيان الدفع
+const gasOn=()=>keys.gas||touch&&!keys.brake&&(keys.drift||keys.nitro||keys.fire); // إبهام واحد: الانجراف والنيترو يبقيان الدفع
 function drive(dt){
   const go=!count,want=(keys.right?1:0)-(keys.left?1:0);
   const turnIn=dt*(want?want*steer<0?5:2.2:4.5);steer+=clamp(want-steer,-turnIn,turnIn); // المقود يلتف تدريجيًا
   let fx=Math.sin(me.h),fz=Math.cos(me.h),f=me.vx*fx+me.vz*fz,l=me.vx*-fz+me.vz*fx; // l: انزلاق إلى اليمين
   const off=Math.abs(me.lat)>HALF+1,gas=go&&(gasOn()),slide=keys.drift&&f>12;
-  me.boost=go&&keys.nitro&&nitro>0&&f>5;
+  const rush=run.fast>0&&gas;me.boost=go&&f>5&&(rush||keys.nitro&&nitro>0);
   const E=set.up.e,G=set.up.g,[S0,S1,S2,S3]=me.st,hold=mix(map.grip,1,S3*.6),top=(me.boost?1.35:1)*cruise(S0,E)*(off?.55+.3*S3:1),old=f;
   if(gas||me.boost){if(f<top)f+=(me.boost?24:14)*(1+.05*E)*S1*(1-(Math.max(f,0)/top)**2.2)*dt+.4*dt}
   if(go&&keys.brake)f-=f>.5?38*dt:(f>-12?12*dt:0);
@@ -1211,12 +1285,13 @@ function drive(dt){
   if(f>top)f-=(f-top)*(off?2.2:.9)*dt;
   if(slide)f-=5*dt;
   const sp=Math.abs(f),rate=mix(1.75,1.02,clamp(sp/36,0,1))*clamp(sp/7,0,1)*Math.sign(f)*(slide?1.42:1)*(1+.03*G)*(me.air>0?.3:run.slip>0?.4:1);
-  me.h-=steer*(.45+.55*Math.abs(steer))*rate*dt;me.turn=steer*(sp>2?1:0);
+  me.h-=steer*(.45+.55*Math.abs(steer))*rate*dt;if(!want&&f>5&&!slide&&!(run.slip>0)){const ty=T[me.i],a=Math.atan2(ty.x,ty.z)-me.h,da=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(da)<.8)me.h+=da*(1-Math.exp(-1.8*dt))} // بعد ترك الزر تستقيم مع الطريق بنعومة
+  me.turn=steer*(sp>2?1:0);
   // تبقى السرعة في اتجاهها القديم، ثم يشدّها التماسك نحو مقدّمة السيارة
   const vx=fx*f-fz*l,vz=fz*f+fx*l;fx=Math.sin(me.h);fz=Math.cos(me.h);
   f=vx*fx+vz*fz;l=(vx*-fz+vz*fx)*Math.exp(-(slide?2:off?5:8.5)*hold*S2*(1+.12*G)*(me.air>0?.15:run.slip>0?.12:1)*dt);
   me.vx=fx*f-fz*l;me.vz=fz*f+fx*l;me.v=f;me.side=l;me.acc=(f-old)/dt;me.power=gas;
-  if(me.boost){nitro=Math.max(0,nitro-dt/(3.2*(1+.2*set.up.n)));run.nitro+=dt}else nitro=Math.min(1,nitro+dt*(.035+(slide&&Math.abs(l)>3?.24:0)));
+  if(me.boost&&!rush){nitro=Math.max(0,nitro-dt/(4*(1+.2*set.up.n)));run.nitro+=dt} // لا يمتلئ وحده: يُلتقط من الطريق
   if(slide&&Math.abs(l)>3)run.drift+=f*dt;
   me.x+=me.vx*dt;me.z+=me.vz*dt;
   if(me.air>0){me.va-=15*dt;me.air+=me.va*dt;if(me.air<=0){me.air=me.va=0;puff(me,6);shake=Math.max(shake,.25);Snd.play('bump',{v:.6})}}
@@ -1228,8 +1303,8 @@ function drive(dt){
     const vn=(me.vx*nx+me.vz*nz)*s;
     if(vn>0){me.vx-=nx*s*vn*1.25;me.vz-=nz*s*vn*1.25;const loss=1-clamp(vn*.018,.002,.4);me.vx*=loss;me.vz*=loss;
       const along=Math.atan2(t.x,t.z),d=Math.atan2(Math.sin(along-me.h),Math.cos(along-me.h));if(Math.abs(d)<1.5)me.h+=d*Math.min(1,dt*4+vn*.01);
-      if(vn>9)hurt('انتبه للجدار!');
-      if(vn>3&&run.hitT<=0){run.hits++;run.hitT=.8;native?.Haptics?.impact({style:'MEDIUM'}).catch(()=>{})}
+      if(vn>9&&!(run.spun>0))hurt('انتبه للجدار!');
+      if(vn>3&&run.hitT<=0){run.spun>0||run.hits++;run.hitT=.8;native?.Haptics?.impact({style:'MEDIUM'}).catch(()=>{})}
       if(vn>4){shake=Math.min(1,vn/16);puff(me,6);if(vn>3)Snd.play('hit',{v:clamp(vn/14,.3,1)})}}}
   if(me.v>8&&Math.sin(me.h)*T[me.i].x+Math.cos(me.h)*T[me.i].z<-.35)say('اتجاه معاكس',.3);
   if((slide&&Math.abs(l)>4)||(off&&sp>10))if(Math.random()<dt*40)puff(me,1);
@@ -1245,7 +1320,7 @@ function bot(c,dt){
   for(const o of cars){if(o===c)continue;const ds=o.s-c.s,g=((ds%LEN)+LEN*1.5)%LEN-LEN/2;
     if(g>0&&g<18&&Math.abs(o.lat-c.lat)<2.7){lane=o.lat+(o.lat>0?-3.4:3.4);if(g<7)goal=Math.min(goal,o.v*.97)}
     else if(Math.abs(g)<6&&Math.abs(o.lat-lane)<2.6)lane=o.lat+Math.sign(c.lat-o.lat||1)*2.9}
-  goal=Math.min(goal,44.5);
+  goal=Math.min(goal,44.5);if(c.stun>0){c.stun-=dt;goal=Math.min(goal,7)}else if(c.fast>0){c.fast-=dt;goal*=1.2}
   for(const i of ITEMS)if(!i.off&&SOLID[i.k]){const g=(((i.s-c.s)%LEN)+LEN*1.5)%LEN-LEN/2;if(g>-2&&g<34&&Math.abs(i.lat-lane)<3)lane=i.lat+(i.lat>0?-3.5:3.5)}
   lane=clamp(lane,-HALF+1.2,HALF-1.2);
   const old=c.v;c.v+=clamp(goal-c.v,-28*dt,(13*(1-(c.v/50)**2))*dt);c.acc=(c.v-old)/dt;
@@ -1376,7 +1451,7 @@ function table(){$('table').replaceChildren(...order().map((c,i)=>{const li=docu
   for(const[tag,v]of[['span',i+1],['span',c.name],['bdi',c.done?fmt(c.done):'على الحلبة']]){const e=document.createElement(tag);e.textContent=v;li.append(e)}return li}))}
 
 /* ---------- سير السباق ---------- */
-let rule=null,run={},level=1;
+let rule=null,run={},level=1;setPows(null);
 const RANK=['المركز الأول. أحسنت!','المركز الثاني','المركز الثالث','المركز الرابع','المركز الخامس','المركز السادس'];
 function show(id){for(const k of['menu','paused','over','garage'])$(k).hidden=k!==id;$('hud').hidden=id==='menu'||id==='over'}
 let bossC=null;
@@ -1385,11 +1460,11 @@ function start(c=null){
   bank();rule=c;havePrev=false;Snd.wake();const free=rule&&['coins','drift','out'].includes(rule.type);
   laps=free?99:rule?rule.laps:set.laps;level=rule?.level??set.level;
   for(const f of fleet)f.mesh.visible=false;if(me.id!==set.car){shown=set.car;paint()}cars=[me,...fleet.slice(1,1+(rule?rule.rivals:5))];if(rule?.boss)cars.push(bossCar(rule.boss));if(bossC)bossC.mesh.visible=!!rule?.boss;for(const f of cars)f.mesh.visible=true;
-  run={mask:0,hp:rule?.hearts||0,inv:0,slip:0,shield:0,magnet:0,box:0,drop:3,dn:0,pick:0,hits:0,drift:0,nitro:0,top:0,pass:0,place:cars.length-1,hitT:0,out:rule?.every?rule.every+10:20,live:true};COINS.forEach(q=>q.off=0);setItems(rule?.hearts?rule:null);
+  run={mask:0,hp:rule?.hearts||0,inv:0,slip:0,shield:0,magnet:0,box:0,drop:3,dn:0,pick:0,hits:0,drift:0,nitro:0,top:0,pass:0,place:cars.length-1,hitT:0,held:null,fast:0,safe:0,spun:0,out:rule?.every?rule.every+10:20,live:true};COINS.forEach(q=>q.off=0);setItems(rule?.hearts?rule:null);setPows(rule);
   grid();mode='race';count=3.6;hist=4;release();show('');$('posbox').hidden=cars.length<2;$('obj').hidden=!rule;document.activeElement?.blur()}
 function pause(){if(me.done||mode!=='race')return;mode='pause';release();$('goal').textContent=rule?rule.text:'';show('paused');$('resume').focus()}
 function resume(){Snd.wake();mode='race';show('');document.activeElement?.blur()}
-function menu(){const from=rule?.hearts?rule.q:-1;bank();rule=null;setItems(null);bubble.visible=false;me.mesh.visible=true;if(bossC)bossC.mesh.visible=false;mode='menu';for(const f of fleet)f.mesh.visible=true;cars=[...fleet];grid();show('menu');drawMaps();if(from>=0)openWorld(run.next??from);else if(current!==view)pick(view)}
+function menu(){const from=rule?.hearts?rule.q:-1;bank();rule=null;setItems(null);setPows(null);bubble.visible=false;me.mesh.visible=true;if(bossC)bossC.mesh.visible=false;mode='menu';for(const f of fleet)f.mesh.visible=true;cars=[...fleet];grid();show('menu');drawMaps();if(from>=0)openWorld(run.next??from);else if(current!==view)pick(view)}
 // تُحفظ العملات والإحصاءات حتى لو غادر اللاعب قبل خط النهاية
 function bank(){if(!run.live)return;run.live=false;set.coins+=run.pick;stat('pick',run.pick);stat('drift',run.drift);stat('nitro',run.nitro);stat('pass',run.pass);set.stats.top=Math.max(set.stats.top||0,run.top);save()}
 function end(ok){
@@ -1422,7 +1497,7 @@ function step(dt){
   if(count>0){count=Math.max(0,count-dt);const n=Math.ceil(count);if(n<hist){hist=n;if(n>0&&n<4){say(String(n),1);Snd.play('count')}else if(!n){say('انطلق!',1);Snd.play('go')}}}
   else clock+=dt;
   for(const c of cars)c.auto?bot(c,dt):drive(dt);
-  bump();
+  bump();if(!count&&mode==='race')powers(dt);
   if(!me.auto&&!count){if(ITEMS.length)touchItems(dt);if(mode!=='race'||me.auto)return;collect();const n=Math.floor(me.s/LEN);run.hitT-=dt;run.top=Math.max(run.top,me.v*3.6);
     if((run.tick=(run.tick||0)+dt)>.5){run.tick=0;const p=order().indexOf(me);if(clock>2&&p<run.place)run.pass+=run.place-p;run.place=p}
     if(n>lapsDone){const t=clock-lapStart;lapStart=clock;lapsDone=n;if(!bestLap||t<bestLap)bestLap=t;
@@ -1441,7 +1516,7 @@ function frame(now){
     slow+=dt;if(++frames===90){if(slow/90>1/42&&ratio>.6){ratio=Math.max(.6,ratio*.8);renderer.setPixelRatio(ratio);size()}slow=frames=0}}
   if(mode!=='pause'){for(const c of cars)pose(c,mode==='race'?dt:0);
     for(const s of dust)if(s.visible){const u=s.userData;u.t-=dt;s.visible=u.t>0;s.position.y+=dt*1.2;s.scale.setScalar(1.2+(.8-u.t)*4);s.material.opacity=clamp(u.t,0,.7)}
-    coins(now);if(rule?.hearts||me.mesh.visible===false)hazards(now,mode==='race'?dt:0);camera(dt,now)}
+    coins(now);drawPows(now,mode==='race'?dt:0);if(rule?.hearts||me.mesh.visible===false)hazards(now,mode==='race'?dt:0);camera(dt,now)}
   tune(dt);
   U.uT.value=(now*.001)%600;
   // اتجاه الشارع يقود صورة البيئة والسماء
