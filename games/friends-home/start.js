@@ -13,7 +13,7 @@ function meForget() { me0 = null; meKeep(); chat.age = ''; chatKeep(); }
 const startUp = () => !$('start').hidden;
 function openStart() { if (busy) return; closeNet(); $('net').hidden = $('sets').hidden = true; $('start').hidden = false; $('stForm').hidden = !!me0; $('stMenu').hidden = !me0; drawStart(); }
 function drawStart() {
-  if (me0) $('stHi').textContent = _('أهلًا {0}!', me0.n); $('stGo').textContent = _('العب');
+  if (me0) $('stHi').textContent = _('أهلًا {0}!', me0.n); $('stGo').textContent = _('العب'); document.querySelector('.stLob').hidden = !SERVER;
   const own = Object.keys(save.pets), l = [...new Set([save.cur, ...own, 'panda', 'rabbit', 'fox', 'cow', 'chick', 'penguin', 'lion'])].filter(Boolean).slice(0, 7), at = [3, 1, 5, 0, 6, 2, 4]; const row = []; l.forEach((id, i) => { row[at[i]] = id; });
   $('stCast').innerHTML = row.filter(Boolean).map((id, i) => `<div style="--i:${i}">${save.pets[id] ? petSvg(id, { ...save.pets[id], mud: [0, 0, 0, 0, 0] }) : face(id)}</div>`).join(''); startPic();
 }
@@ -26,7 +26,7 @@ $('stForm').onsubmit = e => {
   me0 = { n, y: new Date().getFullYear() - a }; meKeep(); meGate(); palNet?.say(palMe()); document.activeElement?.blur(); sfx.friend(); openStart();
 };
 $('stMenu').onclick = e => {
-  const b = e.target.closest('button'), k = b?.dataset.m; if (!k) return; if (k === 'pals') return openPals(); if (k === 'acc') return openAcc(); if (k === 'sets') return openSet(); audio(); sfx.pop(); if (k === 'name') return openMe();
+  const b = e.target.closest('button'), k = b?.dataset.m; if (!k) return; if (k === 'pals') return openPals(); if (k === 'lobby') return openLobby(); if (k === 'acc') return openAcc(); if (k === 'sets') return openSet(); audio(); sfx.pop(); if (k === 'name') return openMe();
   if (k === 'games') return openNet(); if (k === 'shop' && !save.cur) return toast(_('خذ حيوانًا إلى البيت أولًا.')); go(k === 'play' ? save.cur ? 'home' : 'street' : k);
 };
 $('stLang').onclick = () => openLangs();

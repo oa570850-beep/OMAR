@@ -1,10 +1,11 @@
 // خادم اللعب الجماعي لـ«الحيوانات اللطيفة» على Cloudflare Workers
-// لا أسماء ولا دردشة. الغرفة تعيش في الذاكرة وتختفي بخروج اللاعبين.
+// الغرفة تعيش في الذاكرة وتختفي بخروج اللاعبين.
 // من يفتح شاشة الأصدقاء يُحفظ له: رمز عشوائي، والحيوان المختار، ورموز أصدقائه، وعدد السباقات مع كل صديق. تُحذف بطلبه أو بعد ستة أشهر بلا دخول
 import { DurableObject } from 'cloudflare:workers';
 import { account } from './account.js';
 import { site } from './site.js';
 export { Login, Account } from './account.js';
+export { Talk } from './talk.js';
 import remove from '../../friends-home/store/delete.html'; // صفحة حذف الحساب التي يطلب غوغل بلاي رابطها: <العنوان>/delete
 import contact from '../../friends-home/store/contact.html'; // صفحة التواصل: <العنوان>/contact
 import inbox from './inbox.html'; // صندوق البلاغات والرسائل لصاحب اللعبة، يفتحه المفتاح INBOX_KEY
@@ -41,6 +42,7 @@ export default {
     if (u.pathname === '/house/new') return json(await lobby.house({ h: ids(u, 'h')[0] || 'box', d: ids(u, 'd') }));
     const hs = u.pathname.match(/^\/house\/(\d{5})$/);
     if (hs && req.headers.get('upgrade') === 'websocket') return env.HOUSE.get(env.HOUSE.idFromName(hs[1])).fetch(req);
+    const tk = u.pathname.match(/^\/talk\/([prh]\d{5})$/); if (tk && req.headers.get('upgrade') === 'websocket') return env.TALK.get(env.TALK.idFromName(tk[1])).fetch(req);
     const c = u.pathname.match(/^\/pal\/([1-9]\d{7})$/);
     if (c && req.headers.get('upgrade') === 'websocket') return env.PAL.get(env.PAL.idFromName(c[1])).fetch(req);
     return json({ error: 'not found' }, 404);
@@ -191,6 +193,8 @@ export class Pal extends DurableObject {
   pack(c, o) { return { t: 'pal', c, s: this.d.s[c] || 0, ...o }; }
   // انتهى سباق جمعني بهؤلاء: تزيد الشعلة مع الأصدقاء منهم فقط
   async played(cs) { for (const c of cs) if (this.d?.list.includes(c) && await this.pal(c).has(this.d.c) && this.d) { this.d.s[c] = (this.d.s[c] || 0) + 1; await this.save(); this.send({ t: 's', c, s: this.d.s[c] }); } }
+  // للتحدث المباشر (talk.js): أصدقائي، وهل الصوت مفتوح عندي أو موقوف ببلاغات. المفتاح يُطلب عند الدخول
+  async card(key) { if (!this.d || key !== undefined && this.d.k !== await hash(key)) return null; return { l: this.d.list, ch: this.d.chat ? 1 : 0, mu: this.d.mute || 0, n: this.d.n || '' }; }
   has(c) { return !!this.d?.list.includes(c); }
   me(ok) { return { a: this.d.a, on: this.live().length > 0, ...(ok ? { n: this.d.n || '' } : {}) }; } // اللقب للأصدقاء المقبولين وحدهم
   async news(c, a, on, n) { if (!this.d) return null; const ok = this.d.list.includes(c); if (ok) this.send(this.pack(c, { a, on, n, ok: true })); return { ...this.me(ok), ok }; }
@@ -227,7 +231,7 @@ export class Pal extends DurableObject {
       say({ t: 'repd' }); await this.dropped(c); await this.pal(c).dropped(d.c);
     }
     if (m.t === 'del') { await this.dropped(c); await this.pal(c).dropped(d.c); }
-    if (m.t === 'inv' && d.list.includes(c) && /^\d{5}$/.test(m.r) && !await this.pal(c).invited(d.c, d.a, m.r, ['home', 'ask'].includes(m.k) ? m.k : 'race')) say({ t: 'err', why: 'away' });
+    if (m.t === 'inv' && d.list.includes(c) && /^\d{5}$/.test(m.r) && !await this.pal(c).invited(d.c, d.a, m.r, ['home', 'ask', 'lobby'].includes(m.k) ? m.k : 'race')) say({ t: 'err', why: 'away' });
   }
   async webSocketClose(ws) { if (this.d && !this.live(ws).length) await this.tell(false); }
   webSocketError(ws) { return this.webSocketClose(ws); }

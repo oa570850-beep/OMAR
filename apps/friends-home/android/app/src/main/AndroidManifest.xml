@@ -40,7 +40,7 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- الرسائل الصوتية بين الأصدقاء: يسأل النظام عند أول تسجيل -->
+    <!-- الرسائل الصوتية والتحدث المباشر بين الأصدقاء: يسأل النظام عند أول ضغط على زر الميكروفون -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />

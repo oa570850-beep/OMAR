@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>لتسجيل رسالة صوتية لصديقك عندما تضغط زر التسجيل.</string>
+	<string>لتتحدث مع أصدقائك أو ترسل إليهم رسالة صوتية عندما تضغط زر الميكروفون.</string>
   <key>CAPACITOR_DEBUG</key>
 	<string>$(CAPACITOR_DEBUG)</string>
 	<key>CFBundleDevelopmentRegion</key>

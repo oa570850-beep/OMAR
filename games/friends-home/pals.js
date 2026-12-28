@@ -53,16 +53,21 @@ function palHear(m) {
   if (m.t === 'err' && m.why === 'none' && ns) ns.tab = 'add2';
   if (m.t === 'err') toast({ none: _('لا يوجد لاعب بهذا الرمز.'), self: _('هذا رمزك أنت.'), many: _('وصل عدد الأصدقاء إلى الحد.'), away: _('صديقك غير متصل الآن.') }[m.why] || _('انقطع الاتصال. حاول مرة أخرى.'), 2600);
   if (m.t === 'sent') toast(_('أُرسل الطلب. تصيران صديقين عندما يقبل.'), 2800);
-  if (m.t === 'inv' && palOf(m.c)?.ok && /^\d{5}$/.test(m.r) && mode !== 'play' && ns?.room?.code !== m.r && vs?.code !== m.r) palInvite(palOf(m.c), m.r, ['home', 'ask'].includes(m.k) ? m.k : 'race');
+  if (m.t === 'inv' && palOf(m.c)?.ok && /^\d{5}$/.test(m.r) && ns?.room?.code !== m.r && vs?.code !== m.r && talk.party !== m.r) palLater(palOf(m.c), m.r, ['home', 'ask', 'lobby'].includes(m.k) ? m.k : 'race');
   store(); palDraw(); chatDraw();
 }
+// في وسط اللعب تظهر الدعوة سطرًا قصيرًا، ثم كاملة بعد الخروج من اللعبة
+let palPend = null;
+function palLater(p, r, k) { if (mode === 'off') return palInvite(p, r, k); palPend = { p, r, k, at: Date.now() }; snd('star', .5); toast(palWhat(p, k), 2600); }
+setInterval(() => { if (palPend && mode === 'off' && !busy) { const o = palPend; palPend = null; if (Date.now() - o.at < 60000) palInvite(o.p, o.r, o.k); } }, 700);
+const palWhat = (p, k) => k === 'ask' ? _('يريد زيارة بيتك: {0}', palName(p)) : k === 'home' ? _('دعوة إلى البيت من: {0}', palName(p)) : k === 'lobby' ? _('دعوة إلى اللوبي من: {0}', palName(p)) : _('دعوة إلى اللعب من: {0}', palName(p));
 // الدعوة تظهر أعلى الشاشة دقيقة واحدة
 function palInvite(p, r, k) {
   if (k === 'home' && askedVisit?.c === p.c && Date.now() - askedVisit.at < 60000 && !busy) { askedVisit = null; $('inv').hidden = true; return void enterHouse({ code: r }); } // طلبتُ الزيارة وفتح لي الباب
-  if (k === 'ask' && vs?.mine) return houseInvite(p.c); palInv = { r, k, c: p.c }; $('inv').innerHTML = `${face(animal(p.a))}<b>${k === 'ask' ? _('يريد زيارة بيتك: {0}', safe(palName(p))) : k === 'home' ? _('دعوة إلى البيت من: {0}', safe(palName(p))) : _('دعوة إلى اللعب من: {0}', safe(palName(p)))}</b><button class="big" data-i="go">${k === 'ask' ? _('افتح الباب') : _('ادخل')}</button><button class="btn" data-i="no">${_('لاحقًا')}</button>`;
+  if (k === 'ask' && vs?.mine) return houseInvite(p.c); palInv = { r, k, c: p.c }; $('inv').innerHTML = `${face(animal(p.a))}<b>${safe(palWhat(p, k))}</b><button class="big" data-i="go">${k === 'ask' ? _('افتح الباب') : _('ادخل')}</button><button class="btn" data-i="no">${_('لاحقًا')}</button>`;
   $('inv').hidden = false; sfx.friend(); clearTimeout(palInvite.t); palInvite.t = setTimeout(() => { $('inv').hidden = true; }, 60000);
 }
-$('inv').onclick = e => { const b = e.target.closest('button'); if (!b) return; audio(); sfx.pop(); if (b.dataset.i === 'go') { if (busy) return; if (!$('clinic').hidden) closeClinic(); $('sets').hidden = $('acc').hidden = true; if (palInv.k === 'race') { leaveHouse(); openNet(); connect({ code: palInv.r }); } else enterHouse(palInv.k === 'ask' ? { want: [palInv.c] } : { code: palInv.r }); } $('inv').hidden = true; };
+$('inv').onclick = e => { const b = e.target.closest('button'); if (!b) return; audio(); sfx.pop(); if (b.dataset.i === 'go') { if (busy) return; if (!$('clinic').hidden) closeClinic(); $('sets').hidden = $('acc').hidden = true; if (palInv.k !== 'lobby' && lobbyOn()) lobbyHide(); if (palInv.k === 'lobby') { leaveHouse(); openLobby(palInv.r); } else if (palInv.k === 'race') { leaveHouse(); openNet(); connect({ code: palInv.r }); } else enterHouse(palInv.k === 'ask' ? { want: [palInv.c] } : { code: palInv.r }); } $('inv').hidden = true; };
 // إعادة الرسم لا تقطع الكتابة
 function palDraw() {
   if (vs) drawGuests(); const n = palAsks.length + chatNew(); for (const b of document.querySelectorAll('.palBtn')) { b.classList.toggle('new', n > 0); b.querySelector('i').textContent = n ? num(n) : ''; }
@@ -82,7 +87,7 @@ levelViews.pals = () => {
     : `<li class="${isOn(p) ? 'on' : ''}">${face(animal(p.a))}<div><input data-pn="${p.c}" maxlength="14" value="${safe(p.n || '')}" placeholder="${safe(p.u || byId[animal(p.a)].name)}" aria-label="${_('اسم الصديق عندك')}" autocomplete="off"><small>${!p.ok ? _('ينتظر الموافقة') : isOn(p) ? _('متصل الآن') : _('غير متصل')}${best && p.ok && p.s === best ? ' · ' + _('أقرب صديق') : ''}</small></div>${palUp ? `<button class="round" data-p="ask" data-c="${p.c}" aria-label="${_('احذف الصديق')}"><svg viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg></button>` : ''}${p.ok ? `<span class="pRow">${flame(p.s || 0)}${SERVER ? `<button class="btn chatB" data-p="chat" data-c="${p.c}">${_('تحدث')}${chat.un[p.c] ? `<i>${num(chat.un[p.c])}</i>` : ''}</button>` : ''}${isOn(p) ? `<button class="btn go" data-p="play" data-c="${p.c}">${_('العب')}</button><button class="btn" data-p="visit" data-c="${p.c}">${_('زُر بيته')}</button>` : ''}</span>` : ''}</li>`;
   // القائمة: المتصلون ثم غير المتصلين ثم من ينتظر الموافقة، والأعلى شعلة أولًا
   const sorted = [...P.list].sort((a, b) => (b.s || 0) - (a.s || 0)), group = (name, l) => l.length ? `<h4>${name} <em>${num(l.length)}</em></h4><ul class="frs">${l.map(row).join('')}</ul>` : '', tab = palUp ? ns.tab || 'list' : 'list', T = (k, name) => `<button data-p="${k}" aria-pressed="${tab === k}">${name}</button>`;
-  const list = P.list.length ? group(_('متصل الآن'), sorted.filter(isOn)) + group(_('غير متصل'), sorted.filter(p => p.ok && !isOn(p))) + group(_('ينتظر الموافقة'), sorted.filter(p => !p.ok)) + (palUp && P.list.some(p => p.ok) ? `<button class="big" data-p="home">${_('اجتمعوا في بيتي')}</button>` : '') : `<p>${_('أضف أول صديق لك برمزه، ثم ادعه إلى اللعب.')}</p>`;
+  const list = P.list.length ? (SERVER && palUp && P.list.some(p => p.ok) ? `<button class="big" data-p="lobby">${_('اللوبي')}</button>` : '') + group(_('متصل الآن'), sorted.filter(isOn)) + group(_('غير متصل'), sorted.filter(p => p.ok && !isOn(p))) + group(_('ينتظر الموافقة'), sorted.filter(p => !p.ok)) + (palUp && P.list.some(p => p.ok) ? `<button class="big" data-p="home">${_('اجتمعوا في بيتي')}</button>` : '') : `<p>${_('أضف أول صديق لك برمزه، ثم ادعه إلى اللعب.')}</p>`;
   return `<h3>${_('الأصدقاء')}</h3>` + (palUp ? `<div class="pTabs">${T('list', `${_('أصدقائي')} <em>${num(P.list.filter(p => p.ok).length)}</em>`)}${T('add2', _('أضف صديقًا'))}</div>` : `<p>${online.ok ? _('جارٍ الاتصال…') : _('اللعب مع الأصدقاء لم يُشغَّل بعد في هذه النسخة.')}</p>`)
     + (palUp ? palAsks : []).map(p => `<div class="pAsk"><p>${face(animal(p.a))}<b>${_('طلب صداقة من: {0}', byId[animal(p.a)].name)}</b></p><button class="btn go" data-p="yes" data-c="${p.c}">${_('اقبل')}</button><button class="btn" data-p="no" data-c="${p.c}">${_('لا')}</button></div>`).join('')
     + (tab === 'list' ? list : `<p>${_('رمزك، أعطه لصديقك:')}</p><div class="pMe"><span class="nCode">${P.id.slice(0, 4)} ${P.id.slice(4)}</span><button class="btn" data-p="copy">${_('انسخ')}</button></div>`
@@ -101,7 +106,7 @@ function palClick(b) {
   if (k === 'yes') { ns.tab = 'list'; palNet?.say({ t: 'add', c }); } if (k === 'no') palNet?.say({ t: 'del', c });
   if (k === 'ask') ns.del = c; if (k === 'keep') ns.del = null; if (k === 'del') { palNet?.say({ t: 'del', c: ns.del }); ns.del = null; }
   if (k === 'copy') return void Promise.resolve().then(() => navigator.clipboard.writeText(save.pal.id)).then(() => toast(_('نُسخ الرمز.')), () => toast(save.pal.id, 4000));
-  if (k === 'chat') return openChat(c); if (k === 'home') return enterHouse({}); if (k === 'visit') { askedVisit = { c, at: Date.now() }; palNet?.say({ t: 'inv', c, r: '00000', k: 'ask' }); return toast(_('طرقنا الباب. ندخل عندما يفتح لك صديقك.'), 3000); }
+  if (k === 'chat') return openChat(c); if (k === 'lobby') return openLobby(); if (k === 'home') return enterHouse({}); if (k === 'visit') { askedVisit = { c, at: Date.now() }; palNet?.say({ t: 'inv', c, r: '00000', k: 'ask' }); return toast(_('طرقنا الباب. ندخل عندما يفتح لك صديقك.'), 3000); }
   if (k === 'inv') return palSend(c); if (k === 'play') { ns.first = c; ns.sent = []; return connect({ size: 4 }); }
   drawNet();
 }

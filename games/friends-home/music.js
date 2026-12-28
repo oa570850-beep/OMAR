@@ -26,7 +26,7 @@ function note(m, t, len, type, vol, to) { const o = ac.createOscillator(), v = a
 function drum(t, hz, len, vol, to) { const o = ac.createOscillator(), v = ac.createGain(); o.type = hz > 999 ? 'square' : 'sine'; o.frequency.setValueAtTime(hz, t); o.frequency.exponentialRampToValueAtTime(hz > 999 ? hz : 45, t + len); v.gain.setValueAtTime(vol, t); v.gain.exponentialRampToValueAtTime(.0008, t + len); o.connect(v).connect(to); o.start(t); o.stop(t + len); }
 const DEG = [0, 2, 4, 5, 7, 9, 11], pitch = (key, d) => key + DEG[d % 7] + 12 * Math.floor(d / 7);
 function musicTick() {
-  if (!ac || ac.state !== 'running') return; const id = songNow(), now = ac.currentTime, loud = .55 * (save.set.vol ?? 1);
+  if (!ac || ac.state !== 'running') return; const id = songNow(), now = ac.currentTime, loud = .55 * (save.set.vol ?? 1) * (performance.now() - talk.hot < 900 ? .3 : 1); // تخفت الموسيقى حين يتكلم صديق
   if (id !== music.id) { // اللحن القديم يخفت، والجديد يبدأ
     for (const k in sound.held) sound.held[k].end = 0; // وصوت المكان القديم أيضًا
     const old = music.bus; if (old) { old.gain.cancelScheduledValues(now); old.gain.setTargetAtTime(0, now, .09); setTimeout(() => old.disconnect(), 700); } music.id = id; music.bus = null; music.i = 0; music.at = now + .25;

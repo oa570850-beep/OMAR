@@ -51,7 +51,7 @@ function houseHear(m) {
   const v = vs; if (m.t === 'no') { leaveHouse(); return toast({ none: _('أُغلق هذا البيت.'), closed: _('أُغلق هذا البيت.'), full: _('البيت ممتلئ.') }[m.why] || _('انقطع الاتصال. حاول مرة أخرى.'), 2800); }
   if (m.t === 'house') {
     const first = !v.code; v.code = m.code; v.me = m.me; v.host = m.host; const old = v.ps; v.ps = new Map(m.ps.slice(0, HOUSE_MAX).map(p => [p.i, { a: animal(p.a), g: int(p.g, 0, 3), w: wearMap(p.w), x: okPos(old.get(p.i)?.x ?? p.x, 50), y: okPos(old.get(p.i)?.y ?? p.y, 60) }])); if (Array.isArray(m.ball)) v.ball = m.ball.map(n => okPos(n, 50));
-    if (first) { snd('door', .5); v.look = cleanLook(m.look); $('vHouse').innerHTML = wrap(HOUSE[v.look.h], '0 0 300 260'); $('vDecor').innerHTML = v.look.d.filter(k => k !== 'ball').map(k => wrap(ICON[k], k === 'lights' ? '0 20 100 44' : '0 0 100 100', 'd-' + k)).join(''); }
+    if (first) { talkGo('home', v.code); snd('door', .5); v.look = cleanLook(m.look); $('vHouse').innerHTML = wrap(HOUSE[v.look.h], '0 0 300 260'); $('vDecor').innerHTML = v.look.d.filter(k => k !== 'ball').map(k => wrap(ICON[k], k === 'lights' ? '0 20 100 44' : '0 0 100 100', 'd-' + k)).join(''); }
     if (!first && m.ps.length > old.size) snd('door', .5) || sfx.friend(); drawVisit(); for (const c of v.want.splice(0)) houseInvite(c);
   }
   if (m.t === 'at' && v.ps.has(m.i)) { const p = v.ps.get(m.i); p.x = okPos(m.x, 50); p.y = okPos(m.y, 60); placePet(m.i, true); }
@@ -93,7 +93,7 @@ $('vActs').onclick = e => { // مع الصديق الذي لمسته، أو ال
   const b = e.target.closest('button'), v = vs; if (!b || !v?.net || v.duo || !v.ps.has(v.me)) return; audio(); const m = v.ps.get(v.me), to = v.to !== v.me && v.ps.has(v.to) ? v.to : [...v.ps].filter(([i]) => i !== v.me).sort((a, b) => Math.hypot(a[1].x - m.x, a[1].y - m.y) - Math.hypot(b[1].x - m.x, b[1].y - m.y))[0]?.[0]; if (to !== undefined) { sfx.pop(); v.net.say({ t: 'act', k: +b.dataset.act, to }); }
 };
 $('vGuests').onclick = e => { const b = e.target.closest('button'); if (b) { audio(); sfx.pop(); houseInvite(b.dataset.c); } };
-$('vX').onclick = () => { sfx.pop(); leaveHouse(); };
+$('vX').onclick = () => { sfx.pop(); leaveHouse(); talkBack(); };
 $('vPets').onclick = e => { // اللمس على الأرض يمشي، وعلى الكرة يركلها، وعلى صديق يرسل له قلبًا
   const v = vs; if (!v?.net || !v.ps.has(v.me) || Date.now() - (v.last || 0) < 120) return; v.last = Date.now(); audio(); const r = $('vPets').getBoundingClientRect();
   if (e.target.closest('#vBall')) { v.ball = [Math.round(rnd(4, 96)), Math.round(rnd(20, 100))]; v.net.say({ t: 'b', x: v.ball[0], y: v.ball[1] }); return placeBall(true); }

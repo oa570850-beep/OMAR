@@ -101,8 +101,8 @@ async function connect(o) {
 }
 function heard(m) {
   if (m.t === 'moved') { net = m.net; return; }
-  if (m.t === 'no') { closeNet(); if (G?.race) playMode('off'); ns.view = 'pick'; $('net').hidden = false; drawNet(); return toast(WHY()[m.why] || _('انقطع الاتصال. حاول مرة أخرى.'), 2800); }
-  if (m.t === 'room') { m.l = okLv(m.l); ns.room = m; if (ns.want) { const l = ns.want; ns.want = 0; if (m.host === m.me && !m.pub && m.l !== l) net ? net.say({ t: 'level', l }) : setTimeout(() => net?.say({ t: 'level', l }), 300); } if (ns.view === 'load') ns.view = 'room'; if (ns.first) { const c = ns.first; ns.first = null; palSend(c); } if (!G?.race) drawNet(); }
+  if (m.t === 'no') { talk.go = null; closeNet(); if (G?.race) playMode('off'); ns.view = 'pick'; $('net').hidden = false; drawNet(); return toast(WHY()[m.why] || _('انقطع الاتصال. حاول مرة أخرى.'), 2800); }
+  if (m.t === 'room') { talkGo('race', m.code); m.l = okLv(m.l); ns.room = m; if (ns.want) { const l = ns.want; ns.want = 0; if (m.host === m.me && !m.pub && m.l !== l) net ? net.say({ t: 'level', l }) : setTimeout(() => net?.say({ t: 'level', l }), 300); } if (ns.view === 'load') ns.view = 'room'; if (ns.first) { const c = ns.first; ns.first = null; palSend(c); } if (!G?.race) drawNet(); }
   if (m.t === 'go') { ns.fl = null; return race(m); }
   if (m.t === 'p') { const o = G?.race?.others.get(m.i); if (o) { o.tx = m.x; o.td = -m.y / 10; o.f = m.f; o.h = m.h; hitHear(o, m.v); if (o.x === undefined) { o.x = o.tx; o.d = o.td; } } }
   if (m.t === 'left' && G?.race?.others.has(m.i)) { toast(_('خرج لاعب: {0}', byId[G.race.others.get(m.i).a].name)); G.race.others.delete(m.i); }
@@ -153,7 +153,7 @@ function cupView() { const c = ns.cup; if (!c) return ''; const l = ns.rank.map(
 const cupPick = r => r.host === r.me && !r.pub ? `<button class="sRow" data-n="mix" role="switch" aria-checked="${!!ns.mix}"><b>${_('لعبة مختلفة في كل جولة')}</b><i class="sw"></i></button>` : '';
 function raceWon() { const R = G.race; if (R.won) return; R.won = Math.max(1, Math.round(performance.now() - R.t0)); R.hold = true; $('hC').textContent = _('وصلت!'); sfx.friend(); snd('cheer', .45, 1, .3); burst(VW / 2, VH * .45, ['#ff5d73', '#ffc928', '#4fc3f7', '#fff'], 24, 280); R.send(); }
 function tag(x, y, s, col) { g.font = '800 13px "Baloo Bhaijaan 2",sans-serif'; g.textAlign = 'center'; const w = g.measureText(s).width + 16; g.beginPath(); g.roundRect(x - w / 2, y - 122, w, 20, 10); g.fillStyle = col; g.fill(); g.lineWidth = 2.5; g.strokeStyle = INK; g.stroke(); g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 3; g.strokeText(s, x, y - 107.5); g.fillText(s, x, y - 107.5); }
-function quitRace() { closeNet(); $('hC').textContent = ''; playMode('off'); openNet(); }
+function quitRace() { closeNet(); $('hC').textContent = ''; playMode('off'); if (!talkBack()) openNet(); }
 $('nX').onclick = () => { sfx.pop(); closeNet(); $('net').hidden = true; if (pet()) drawHome(); };
 $('nBody').onclick = e => {
   const b = e.target.closest('button'); if (!b) return; audio(); sfx.pop(); const n = b.dataset.n, d = b.dataset;
@@ -164,5 +164,5 @@ $('nBody').onclick = e => {
   if (n === 'pads') return void openPads(GAMES[ns.gi || 0].id, 'net'); if (n === 'mix') { ns.mix = !ns.mix; return drawNet(); } if (n === 'quick') return connect({ quick: true }); if (n === 'make') return connect({});
   if (n === 'join') { const c = digits($('nCodeIn').value); return c.length === 5 ? connect({ code: c }) : toast(_('اكتب رمز الغرفة: خمسة أرقام.')); }
   if (n === 'start') net?.say({ t: 'start' }); if (n === 'again') { ns.again = true; net?.say({ t: 'again' }); drawNet(); }
-  if (n === 'leave') { closeNet(); ns.view = 'pick'; drawNet(); }
+  if (n === 'leave') { closeNet(); if (talkBack()) return; ns.view = 'pick'; drawNet(); }
 };

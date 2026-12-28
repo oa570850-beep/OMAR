@@ -24,7 +24,7 @@ function setLang(l) {
   for (const f of statics) f(); document.title = _('الحيوانات اللطيفة'); fitLabels();
 }
 // تصغير الكلمة الطويلة حتى تتسع لها كبستها، لأن أطوال الكلمات تختلف بين اللغات
-const FIT = '.stGrid span,.pdB .btn,#padEd .pTabs button,.palBtn span,.accBtn span,.sSpeed div button,#tools span,#nav span,#quick span,#tray span,#clSteps span,#cActs span,.pRow .btn,#tabs button,#meters span,.mCard b,.mTop b,.nMap b', fitted = new WeakMap(); let fitT = 0;
+const FIT = '.stGrid span,.stLob span,#loBody .btn[data-l],.pdB .btn,#padEd .pTabs button,.palBtn span,.accBtn span,.sSpeed div button,#tools span,#nav span,#quick span,#tray span,#clSteps span,#cActs span,.pRow .btn,#tabs button,#meters span,.mCard b,.mTop b,.nMap b', fitted = new WeakMap(); let fitT = 0;
 function fitLabels() {
   fitT = 0; const r = document.createRange();
   for (const e of document.querySelectorAll(FIT)) {
@@ -34,4 +34,4 @@ function fitLabels() {
   }
 }
 new MutationObserver(() => { fitT ||= requestAnimationFrame(fitLabels); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
-addEventListener('resize', () => { fitT ||= requestAnimationFrame(fitLabels); }); document.fonts?.ready.then(() => { for (const e of document.querySelectorAll(FIT)) fitted.delete(e); fitLabels(); });
+addEventListener('resize', () => { fitT ||= requestAnimationFrame(fitLabels); }); const refit = () => { for (const e of document.querySelectorAll(FIT)) fitted.delete(e); fitLabels(); }; document.fonts?.ready.then(refit); document.fonts?.addEventListener?.('loadingdone', refit); // وصل خط متأخر، فتغيّر عرض الكلمات
