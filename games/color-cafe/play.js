@@ -23,10 +23,19 @@ async function openLn(pic) {
   const s = mk(W, H).getContext('2d', { willReadFrequently: true }); s.drawImage(lines, 0, 0, W, H); const sd = s.getImageData(0, 0, W, H).data, al = new Uint8Array(W * H); for (let i = 0; i < al.length; i++) al[i] = sd[i * 4 + 3];
   const { L, R } = findRegions(al, W, H, 40); const shot = i => { s.clearRect(0, 0, W, H); s.drawImage(i, 0, 0, W, H); return s.getImageData(0, 0, W, H); }, flat = shot(f).data, truth = shot(b), t = truth.data;
   const num = new Uint8Array(R.length).fill(255), cols = [], raw = [], pre = [];
-  for (let i = 1; i < R.length; i++) { const r = R[i]; if (r.a < 40) continue; const o = (r.y * W + r.x) * 4, c = [flat[o], flat[o + 1], flat[o + 2]]; if (r.r < 5) { pre.push(i); continue; } let k = cols.findIndex(e => Math.abs(e[0] - c[0]) + Math.abs(e[1] - c[1]) + Math.abs(e[2] - c[2]) < 16); if (k < 0) { k = cols.length; cols.push(c); } raw[i] = k; }
+  for (let i = 1; i < R.length; i++) { const r = R[i]; if (r.a < 40) continue; const o = (r.y * W + r.x) * 4, c = [flat[o], flat[o + 1], flat[o + 2]]; if (r.r < (pic.src ? 7.5 : 5)) { pre.push(i); continue; } let k = cols.findIndex(e => Math.abs(e[0] - c[0]) + Math.abs(e[1] - c[1]) + Math.abs(e[2] - c[2]) < 16); if (k < 0) { k = cols.length; cols.push(c); } raw[i] = k; }
+  if (pic.src) absorb(L, R, pre, W);
   const hue = c => { const M = Math.max(...c), m = Math.min(...c), d = M - m; if (d < 18) return -1 + M / 999; return (M === c[0] ? ((c[1] - c[2]) / d + 6) % 6 : M === c[1] ? (c[2] - c[0]) / d + 2 : (c[0] - c[1]) / d + 4) * 10 + (255 - M) / 99; };
   const ord = cols.map((c, i) => i).sort((x, y) => hue(cols[x]) - hue(cols[y])), at = []; ord.forEach((o, i) => at[o] = i); raw.forEach((k, i) => num[i] = at[k]);
   if (!pic.src) shade(t, L, R, .55); const g = { W, H, n: R.length, num, pal: ord.map(i => cols[i].map(v => v.toString(16).padStart(2, '0')).join('')), L, R, truth, lines, pre, paint: mk(W, H), hl: mk(W, H) }; g.px = g.paint.getContext('2d'); for (const i of pre) stampLn(g, i); return g;
+}
+// المساحات الأصغر من الإصبع تنضم إلى أقرب مساحة مرقّمة وتتلوّن معها
+function absorb(L, R, pre, W) {
+  const n = L.length, tiny = new Uint8Array(R.length), q = new Int32Array(n); let h = 0, t = 0; tiny[0] = 1; for (const i of pre) tiny[i] = 1; for (let i = 1; i < R.length; i++) if (R[i].a < 40) tiny[i] = 1;
+  const nb = (c, f) => { const x = c % W; if (x) f(c - 1); if (x < W - 1) f(c + 1); if (c >= W) f(c - W); if (c < n - W) f(c + W); };
+  for (let i = 0; i < n; i++) if (!tiny[L[i]]) { let e = 0; nb(i, k => { if (tiny[L[k]]) e = 1; }); if (e) q[t++] = i; }
+  while (h < t) { const c = q[h++], v = L[c]; nb(c, k => { if (!tiny[L[k]]) return; L[k] = v; q[t++] = k; const b = R[v].b, x = k % W, y = k / W | 0; if (x < b[0]) b[0] = x; if (y < b[1]) b[1] = y; if (x > b[2]) b[2] = x; if (y > b[3]) b[3] = y; }); }
+  pre.length = 0;
 }
 function mark(i) { G.done[i] = 1; G.left[G.num[i]]--; G.fillN++; G.order.push(G.type === 'px' ? i : G.R[i].y * G.W + G.R[i].x); }
 function cut(g, i) { const [a, b, c, e] = g.R[i].b, w = c - a + 1, h = e - b + 1, v = mk(w, h), x = v.getContext('2d'), m = x.createImageData(w, h), s = g.truth.data, d = m.data; for (let y = 0; y < h; y++) for (let k = 0; k < w; k++) { const p = (y + b) * g.W + k + a; if (g.L[p] === i) { const o = (y * w + k) * 4, q = p * 4; d[o] = s[q]; d[o + 1] = s[q + 1]; d[o + 2] = s[q + 2]; d[o + 3] = 255; } } x.putImageData(m, 0, 0); return [v, a, b]; }
