@@ -80,7 +80,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && tal
 function talkHear(n, b) {
   const p = n.ps.find(p => p.i === b[0]), now = performance.now(); if (!p?.f || p.i === n.me || !palOf(p.c)?.ok || save.set.ear === false || !chatOk() || talk.mute.has(p.c) || b.length < 8 || b.length > 1500) return;
   let s = talk.src[p.c]; if (s && s.ch !== n.ch && now - s.t < 1000) return; if (!s) s = talk.src[p.c] = { next: 0, l: 0 }; s.ch = n.ch; s.t = now; talk.hot = now; if (ac?.state !== 'running' || document.hidden) return;
-  if (!s.g) { s.g = ac.createGain(); s.g.gain.value = 1.35; s.f = ac.createBiquadFilter(); s.f.type = 'lowpass'; s.f.frequency.value = 7200; s.f.connect(s.g).connect(ac.destination); }
+  if (!s.g) { s.g = ac.createGain(); s.g.gain.value = 1; s.f = ac.createBiquadFilter(); s.f.type = 'lowpass'; s.f.frequency.value = 7200; s.f.connect(s.g).connect(ac.destination); }
   const f = adOpen(b.slice(1)), R = ac.sampleRate, r = TALK_HZ / R, len = Math.round(f.length / r), a = ac.createBuffer(1, len, R), d = a.getChannelData(0), t = ac.currentTime; if (s.next < t) { s.next = t + .14; s.l = 0; } if (s.next > t + .6) return; // تأخر كثيرًا: نترك قطعة لنلحق
   for (let k = 0; k < len; k++) { const q = (k + 1) * r - 1, i = Math.floor(q), x = i < 0 ? s.l : f[i], y = f[Math.min(i + 1, f.length - 1)]; d[k] = x + (y - x) * (q - i); } s.l = f.at(-1);
   const o = ac.createBufferSource(); o.buffer = a; o.connect(s.f); o.start(Math.round(s.next * R) / R); s.next += len / R;
