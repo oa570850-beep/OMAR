@@ -10,7 +10,7 @@ COLORS = {"NARRATOR": "FFFFFF"}
 NAMES = {"NARRATOR": "NARRATOR"}
 HOOK_BIG = ("دغدغ نفسك", "لن تضحك!")
 HOOK_VOICE = ("NARRATOR", "جرّب دغدغة نفسك!")
-HOOK_SCENE = ("self", 0.5)
+HOOK_SCENE = ("self", 0.1)
 
 S = [
     (0, [("NARRATOR", "مرّر أصابعك على باطن قدمك… لا شيء يحدث. لكن لو فعلها صديقك، لقفزتَ ضاحكًا.")], "", "self"),

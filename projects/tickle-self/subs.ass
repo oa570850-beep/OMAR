@@ -1,0 +1,54 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Noto Kufi Arabic,58,&H00181414,&H00181414,&H0028C4FF,&H64000000,1,0,0,0,100,100,0,0,3,16,0,8,60,60,230,1
+Style: Chapter,Noto Kufi Arabic,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,1
+Style: Cap,Noto Kufi Arabic,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,1,9,5,2,70,70,520,1
+Style: ChapterBox,Noto Kufi Arabic,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 3,0:00:02.00,0:00:03.44,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}مرر أصابعك على
+Dialogue: 3,0:00:03.46,0:00:04.74,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}باطن قدمك لا
+Dialogue: 3,0:00:04.76,0:00:06.04,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}شيء يحدث لكن
+Dialogue: 3,0:00:06.06,0:00:07.50,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}لو فعلها صديقك
+Dialogue: 3,0:00:07.52,0:00:08.93,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}لقفزت ضاحكا
+Dialogue: 1,0:00:09.28,0:00:13.24,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}دماغك يعرف مسبقًا
+Dialogue: 3,0:00:09.23,0:00:10.58,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}والسر أن دماغك
+Dialogue: 3,0:00:10.60,0:00:11.95,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}يعرف ما ستفعله
+Dialogue: 3,0:00:11.97,0:00:13.39,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}قبل أن تفعله
+Dialogue: 1,0:00:13.74,0:00:20.52,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}المخيخ يتوقّع
+Dialogue: 3,0:00:13.69,0:00:15.19,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}فجزء في مؤخرة
+Dialogue: 3,0:00:15.21,0:00:17.06,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}الرأس اسمه المخيخ
+Dialogue: 3,0:00:17.08,0:00:19.20,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}يتوقع الإحساس القادم
+Dialogue: 3,0:00:19.22,0:00:20.67,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ويخفف أثره
+Dialogue: 1,0:00:21.02,0:00:27.01,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}ذراعٌ آليّة
+Dialogue: 3,0:00:20.97,0:00:22.51,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}وفي تجربة دغدغ
+Dialogue: 3,0:00:22.53,0:00:24.77,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}المشاركون أنفسهم بذراع
+Dialogue: 3,0:00:24.79,0:00:27.16,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}آلية يحركونها بأيديهم
+Dialogue: 1,0:00:27.51,0:00:34.04,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}تأخيرٌ صغير
+Dialogue: 3,0:00:27.46,0:00:29.09,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}وحين أخر الباحثون
+Dialogue: 3,0:00:29.11,0:00:30.51,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}حركتها جزءا من
+Dialogue: 3,0:00:30.53,0:00:32.31,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}الثانية صار الإحساس
+Dialogue: 3,0:00:32.33,0:00:34.19,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}أقرب إلى الدغدغة!
+Dialogue: 1,0:00:34.54,0:00:38.82,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}المفاجأة هي السرّ
+Dialogue: 3,0:00:34.49,0:00:36.27,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}لأن توقع الدماغ
+Dialogue: 3,0:00:36.29,0:00:37.80,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}لم يعد يطابق
+Dialogue: 3,0:00:37.82,0:00:38.97,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ما حدث
+Dialogue: 1,0:00:39.32,0:00:46.03,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}إنذارٌ للخطر
+Dialogue: 3,0:00:39.27,0:00:40.89,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}وهذه ميزة مفيدة:
+Dialogue: 3,0:00:40.91,0:00:42.53,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}تساعدك على تمييز
+Dialogue: 3,0:00:42.55,0:00:43.92,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}لمستك من لمسة
+Dialogue: 3,0:00:43.94,0:00:45.31,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}غريبة قد تكون
+Dialogue: 3,0:00:45.33,0:00:46.18,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}خطرا
+Dialogue: 3,0:00:46.48,0:00:47.95,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}واكتب لي في
+Dialogue: 3,0:00:47.97,0:00:50.32,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}التعليقات: أين تدغدغ
+Dialogue: 3,0:00:50.34,0:00:51.43,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}أكثر؟
+Dialogue: 3,0:00:51.73,0:00:53.39,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ولا تنسوا متابعة
+Dialogue: 3,0:00:53.41,0:00:55.78,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}القناة لتدعمونا ونستمر
