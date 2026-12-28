@@ -51,9 +51,10 @@ let S = 1, VW = 400, VH = 720, ox = 0; // كل القياسات بوحدة وا�
 // سباق السيارات ومعركة الثلج بالعرض دائمًا: إن كان الهاتف قائمًا أدرنا اللعبة كلها ربع دورة، فلا حاجة إلى إذن من النظام ولا إلى فتح قفل الدوران
 let turned = false;
 const spot = e => turned ? [e.clientY / S, (innerWidth - e.clientX) / S] : [e.clientX / S, e.clientY / S];
+let sharp = 2, slowT = 0; // دقة الرسم: تنخفض وحدها إذا كان الهاتف لا يلحق (paceTick). ٣٠ إطارًا مقبولة، لأن وضع توفير الطاقة يحدّها عندها
 function resize() {
   let w = innerWidth || 400, h = innerHeight || 720; turned = PADS.includes(G?.id) && h > w && matchMedia('(any-pointer:coarse)').matches; const P = $('play'); P.classList.toggle('turn', turned); if (turned) [w, h] = [h, w]; P.style.width = turned ? w + 'px' : ''; P.style.height = turned ? h + 'px' : '';
-  const d = Math.min(devicePixelRatio || 1, 2);
+  const d = Math.min(devicePixelRatio || 1, sharp);
   S = Math.min(h / 720, w / FW); VW = w / S; VH = h / S; ox = (VW - FW) / 2; cv.width = w * d; cv.height = h * d; g.setTransform(S * d, 0, 0, S * d, 0, 0);
 }
 
@@ -186,9 +187,10 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && mod
 addEventListener('contextmenu', e => e.preventDefault());
 addEventListener('resize', resize);
 
+function paceTick(s) { if (s > .25 || !live() || document.hidden) return; slowT = clamp(slowT + (s > .036 ? s : -s * 1.5), 0, 9); if (slowT > 1.2 && sharp > 1) { sharp = sharp > 1.5 ? 1.4 : 1; slowT = 0; resize(); } }
 let last = 0, lag = 0;
 function frame(t) {
-  const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
+  const dt = Math.min(.05, (t - last) / 1000 || 0); paceTick((t - last) / 1000 || 0); last = t;
   if (G?.race) raceTick(dt);
   if (live()) { clock += dt; lag += dt; while (lag >= 1 / 120 && live()) { step(1 / 120); lag -= 1 / 120; } }
   if (mode !== 'off') draw();
