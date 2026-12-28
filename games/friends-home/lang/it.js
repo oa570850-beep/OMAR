@@ -677,4 +677,8 @@ LANG.it = {
 "اجتمع بأصدقائك هنا، وتحدثوا والعبوا معًا.": "Incontra qui i tuoi amici, parlate e giocate insieme.",
 "اخرج من اللوبي": "Esci dalla lobby",
 "دعوة إلى اللوبي من: {0}": "Invito alla lobby da: {0}",
+"تقدّمك محفوظ الآن في حسابك. يعود كل شيء إذا حذفت اللعبة أو غيّرت هاتفك.": "I tuoi progressi ora sono salvati nel tuo account. Tutto torna se elimini il gioco o cambi telefono.",
+"حسنًا": "OK",
+"أخرج الأجهزة الأخرى": "Esci dagli altri dispositivi",
+"خرجت كل الأجهزة الأخرى من حسابك.": "Tutti gli altri dispositivi sono stati scollegati.",
 };

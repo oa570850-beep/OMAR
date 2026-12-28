@@ -18,8 +18,14 @@ const json = (o, status = 200) => new Response(JSON.stringify(o), { status, head
 
 const ids = (u, k) => (u.searchParams.get(k) || '').split(',').filter(x => /^[a-z]{2,12}$/.test(x)).slice(0, 8), pct = v => Number.isFinite(v) ? Math.max(0, Math.min(100, Math.round(v))) : 50;
 
+// رؤوس الحماية لكل رد: اتصال مشفّر دائمًا، ولا تُعرض الصفحة داخل موقع آخر
 export default {
   async fetch(req, env) {
+    const r = await route(req, env); if (r.status === 101) return r;
+    const o = new Response(r.body, r); for (const [k, v] of [['strict-transport-security', 'max-age=31536000'], ['x-content-type-options', 'nosniff'], ['x-frame-options', 'DENY'], ['referrer-policy', 'no-referrer']]) o.headers.set(k, v); return o;
+  },
+};
+async function route(req, env) {
     const u = new URL(req.url), size = +u.searchParams.get('size'), okSize = [2, 3, 4].includes(size);
     const page = site(req, u.pathname); if (page) return page;
     if (u.pathname === '/privacy') return new Response(privacy, { headers: { 'content-type': 'text/html; charset=utf-8' } });
@@ -46,8 +52,7 @@ export default {
     const c = u.pathname.match(/^\/pal\/([1-9]\d{7})$/);
     if (c && req.headers.get('upgrade') === 'websocket') return env.PAL.get(env.PAL.idFromName(c[1])).fetch(req);
     return json({ error: 'not found' }, 404);
-  },
-};
+}
 
 // يوزّع اللاعبين على الغرف العامة، وينشئ رموز الغرف
 export class Lobby extends DurableObject {

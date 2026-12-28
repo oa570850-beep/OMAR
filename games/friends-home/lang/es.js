@@ -677,4 +677,8 @@ LANG.es = {
 "اجتمع بأصدقائك هنا، وتحدثوا والعبوا معًا.": "Reúnete aquí con tus amigos, hablen y jueguen juntos.",
 "اخرج من اللوبي": "Salir de la sala",
 "دعوة إلى اللوبي من: {0}": "Invitación a la sala de: {0}",
+"تقدّمك محفوظ الآن في حسابك. يعود كل شيء إذا حذفت اللعبة أو غيّرت هاتفك.": "Tu progreso ya está guardado en tu cuenta. Todo vuelve si borras el juego o cambias de móvil.",
+"حسنًا": "Vale",
+"أخرج الأجهزة الأخرى": "Cerrar en otros dispositivos",
+"خرجت كل الأجهزة الأخرى من حسابك.": "Se cerró la sesión en los demás dispositivos.",
 };

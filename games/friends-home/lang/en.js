@@ -677,4 +677,8 @@ LANG.en = {
 "اجتمع بأصدقائك هنا، وتحدثوا والعبوا معًا.": "Meet your friends here, talk and play together.",
 "اخرج من اللوبي": "Leave the lobby",
 "دعوة إلى اللوبي من: {0}": "Lobby invite from: {0}",
+"تقدّمك محفوظ الآن في حسابك. يعود كل شيء إذا حذفت اللعبة أو غيّرت هاتفك.": "Your progress is now saved to your account. Everything comes back if you delete the game or change phones.",
+"حسنًا": "OK",
+"أخرج الأجهزة الأخرى": "Sign out other devices",
+"خرجت كل الأجهزة الأخرى من حسابك.": "All other devices were signed out.",
 };

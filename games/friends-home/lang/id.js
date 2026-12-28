@@ -677,4 +677,8 @@ LANG.id = {
 "اجتمع بأصدقائك هنا، وتحدثوا والعبوا معًا.": "Temui teman-temanmu di sini, mengobrol dan main bersama.",
 "اخرج من اللوبي": "Keluar dari lobi",
 "دعوة إلى اللوبي من: {0}": "Undangan lobi dari: {0}",
+"تقدّمك محفوظ الآن في حسابك. يعود كل شيء إذا حذفت اللعبة أو غيّرت هاتفك.": "Kemajuanmu kini tersimpan di akunmu. Semuanya kembali jika kamu menghapus game atau ganti ponsel.",
+"حسنًا": "Oke",
+"أخرج الأجهزة الأخرى": "Keluarkan perangkat lain",
+"خرجت كل الأجهزة الأخرى من حسابك.": "Semua perangkat lain sudah dikeluarkan.",
 };

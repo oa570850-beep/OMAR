@@ -677,4 +677,8 @@ LANG.tr = {
 "اجتمع بأصدقائك هنا، وتحدثوا والعبوا معًا.": "Arkadaşlarınla burada buluş, konuşun ve birlikte oynayın.",
 "اخرج من اللوبي": "Lobiden çık",
 "دعوة إلى اللوبي من: {0}": "Lobi daveti: {0}",
+"تقدّمك محفوظ الآن في حسابك. يعود كل شيء إذا حذفت اللعبة أو غيّرت هاتفك.": "İlerlemen artık hesabında kayıtlı. Oyunu silersen veya telefon değiştirirsen her şey geri gelir.",
+"حسنًا": "Tamam",
+"أخرج الأجهزة الأخرى": "Diğer cihazlardan çık",
+"خرجت كل الأجهزة الأخرى من حسابك.": "Diğer tüm cihazlardan çıkış yapıldı.",
 };

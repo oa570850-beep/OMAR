@@ -677,4 +677,8 @@ LANG.fr = {
 "اجتمع بأصدقائك هنا، وتحدثوا والعبوا معًا.": "Retrouve tes amis ici, parlez et jouez ensemble.",
 "اخرج من اللوبي": "Quitter le salon",
 "دعوة إلى اللوبي من: {0}": "Invitation au salon de : {0}",
+"تقدّمك محفوظ الآن في حسابك. يعود كل شيء إذا حذفت اللعبة أو غيّرت هاتفك.": "Ta progression est maintenant enregistrée dans ton compte. Tout revient si tu supprimes le jeu ou changes de téléphone.",
+"حسنًا": "OK",
+"أخرج الأجهزة الأخرى": "Déconnecter les autres appareils",
+"خرجت كل الأجهزة الأخرى من حسابك.": "Tous les autres appareils sont déconnectés.",
 };

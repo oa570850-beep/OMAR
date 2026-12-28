@@ -42,7 +42,7 @@ async function accBack(url) { // com.hayawanatlatifa.game://login?s=…&c=…
   try { const r = await accApi('finish', { method: 'POST', tok: '', body: { s: q.get('s'), c: q.get('c'), ver: go.ver } }); accLinked(go.p, r.tok); } catch { accFail(); }
 }
 function accFail(e) { accView = acc ? 'on' : 'off'; drawAcc(); toast(e?.message === 'none' ? _('لا يوجد تقدّم محفوظ بهذا الرمز.') : _('لم ينجح الربط. تأكد من الإنترنت ثم حاول مرة أخرى.'), 3000); }
-function accLinked(p, tok, code) { acc = { p, tok, rev: 0, at: 0, code }; accKeep(); accView = 'on'; $('acc').hidden = false; drawAcc(); if (!code) toast(_('تم الربط.')); return accDown(true).then(() => { if (accView === 'on') drawAcc(); }); }
+function accLinked(p, tok, code) { acc = { p, tok, rev: 0, at: 0, code }; accKeep(); accView = code ? 'on' : 'done'; $('acc').hidden = false; drawAcc(); return accDown(true).then(() => { if (accView === 'on' || accView === 'done') drawAcc(); }); }
 const newCode = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b & 31]).join(''), fourBy = s => s.match(/.{1,4}/g).join('-');
 
 // ----- الشاشة -----
@@ -59,8 +59,9 @@ function drawAcc() {
     wait: () => `<p>${_('أكمل الدخول في المتصفح، ثم ارجع إلى اللعبة.')}</p>` + accB('back', _('رجوع'), 'btn'),
     have: () => `<p>${_('اكتب رمز الاسترجاع:')}</p><input id="aIn" class="aCode" maxlength="24" autocapitalize="characters" autocomplete="off" placeholder="XXXX-XXXX-XXXX-XXXX" aria-label="${_('عندي رمز استرجاع')}">` + accB('use', _('أعد تقدّمي'), 'big') + accB('back', _('رجوع'), 'btn'),
     pick: () => `<h3>${_('وجدنا تقدّمين. أيهما تريد؟')}</h3><p>${_('الآخر سيُحذف.')}</p><button class="sRow aPick" data-a="cloud"><b>${_('المحفوظ في الحساب')}</b><span>${sizeOf(accCloud.data)}</span></button><button class="sRow aPick" data-a="mine"><b>${_('الذي على هذا الجهاز')}</b><span>${sizeOf(save)}</span></button>`,
-    on: () => `<div class="aOn">${LOGO[acc.p]}<b>${acc.p === 'code' ? _('تقدّمك محفوظ برمز') : _('مرتبط بحساب {0}', ACC_NAME[acc.p])}</b><small>${acc.at ? _('آخر حفظ: {0}', new Date(acc.at).toLocaleString(LOC, { dateStyle: 'medium', timeStyle: 'short' })) : _('جارٍ الاتصال…')}</small></div>`
-      + (acc.code ? `<p>${_('اكتب هذا الرمز على ورقة. تحتاج إليه إذا حذفت اللعبة:')}</p><div class="nCode aCode">${fourBy(acc.code)}</div>` : '') + accB('now', _('احفظ الآن'), 'big') + accB('out', _('تسجيل الخروج'), 'btn') + accB('del', `${setIc('bin')}<b>${_('حذف الحساب')}</b>`, 'sRow warn'),
+    done: () => `<div class="aOn aDone"><span class="aTick">${LOGO[acc.p]}</span><h3>${_('تم الربط.')}</h3><p>${_('تقدّمك محفوظ الآن في حسابك. يعود كل شيء إذا حذفت اللعبة أو غيّرت هاتفك.')}</p></div>` + accB('back', _('حسنًا'), 'big'),
+    on: () => `<div class="aOn"><span class="aTick">${LOGO[acc.p]}</span><b>${acc.p === 'code' ? _('تقدّمك محفوظ برمز') : _('مرتبط بحساب {0}', ACC_NAME[acc.p])}</b><small>${acc.at ? _('آخر حفظ: {0}', new Date(acc.at).toLocaleString(LOC, { dateStyle: 'medium', timeStyle: 'short' })) : _('جارٍ الاتصال…')}</small></div>`
+      + (acc.code ? `<p>${_('اكتب هذا الرمز على ورقة. تحتاج إليه إذا حذفت اللعبة:')}</p><div class="nCode aCode">${fourBy(acc.code)}</div>` : '') + accB('now', _('احفظ الآن'), 'big') + accB('out', _('تسجيل الخروج'), 'btn') + accB('others', _('أخرج الأجهزة الأخرى'), 'btn') + accB('del', `${setIc('bin')}<b>${_('حذف الحساب')}</b>`, 'sRow warn'),
     del: () => `<p>${_('سيُحذف حسابك وما حُفظ فيه، ورمزك وأصدقاؤك. يبقى تقدّمك على هذا الجهاز. هل أنت متأكد؟')}</p>` + accB('back', _('لا، أبقِ كل شيء'), 'big') + accB('delYes', `${setIc('bin')}<b>${_('نعم، احذف الحساب')}</b>`, 'sRow warn'),
     none: () => `<p>${_('لا يوجد حساب لحذفه. لم تربط اللعبة بحساب بعد.')}</p>` + accB('back', _('رجوع'), 'btn'),
   };
@@ -79,9 +80,10 @@ $('aBody').onclick = async e => {
   if (ACC_NAME[k] || k === 'make' || k === 'have') { if (!SERVER) return toast(_('الربط لم يُشغَّل بعد في هذه النسخة.')); if (k === 'have') { accView = 'have'; return drawAcc(); } if (k !== 'make') return accLogin(k); const code = newCode(); try { const r = await accApi('code', { method: 'POST', tok: '', body: { code, make: true } }); return accLinked('code', r.tok, code); } catch (e) { return accFail(e); } }
   if (k === 'use') { const code = $('aIn').value.toUpperCase().replace(/[^A-Z2-9]/g, ''); if (code.length !== 16) return toast(_('الرمز ستة عشر حرفًا ورقمًا.')); try { const r = await accApi('code', { method: 'POST', tok: '', body: { code } }); return accLinked('code', r.tok, code); } catch (e) { return accFail(e); } }
   if (k === 'cloud') { $('acc').hidden = true; accView = 'on'; const c = accCloud; accCloud = null; return accTake(c); }
-  if (k === 'mine') { acc.rev = accCloud.rev; accCloud = null; accView = 'on'; drawAcc(); return accUp(true); }
+  if (k === 'mine') { acc.rev = accCloud.rev; accCloud = null; accView = 'done'; drawAcc(); return accUp(true); }
   if (k === 'now') { toast(await accUp(true) ? _('حُفظ تقدّمك.') : _('انقطع الاتصال. حاول مرة أخرى.')); return; }
   if (k === 'out') { if (acc.dirty && !await accUp()) return toast(_('انقطع الاتصال. حاول مرة أخرى.')); accApi('out', { method: 'POST' }).catch(() => { }); return accOut(); }
+  if (k === 'others') { b.disabled = true; try { await accApi('others', { method: 'POST' }); toast(_('خرجت كل الأجهزة الأخرى من حسابك.'), 2600); } catch (e) { if (e.status === 401) accOut(); toast(_('انقطع الاتصال. حاول مرة أخرى.')); } b.disabled = false; return; } // لمن ضاع هاتفه أو دخل من جهاز غيره
   if (k === 'del') { accView = 'del'; return drawAcc(); }
   if (k === 'delYes') { b.disabled = true; try { if (save.pal?.reg && !palUp) throw 0; if (acc) await accApi('me', { method: 'DELETE' }).catch(e => { if (e.status !== 401) throw e; }); accOut(); if (save.pal) palWipe(); store(); accView = 'off'; drawAcc(); toast(_('حُذف حسابك.')); } catch { b.disabled = false; toast(_('انقطع الاتصال. حاول مرة أخرى.')); } }
 };
