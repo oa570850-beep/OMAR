@@ -17,7 +17,7 @@ PLAY.run = {
       G.next += rr(400, 500) + h * 50;
     }
   },
-  go(d) { const l = clamp(G.p.lane + d, 0, 2); if (l !== G.p.lane) { G.p.lane = l; tone(420, 560, .07, 'sine', .06); } },
+  go(d) { const l = clamp(G.p.lane + d, 0, 2); if (l !== G.p.lane) { G.p.lane = l; snd('throw', .3, 1.2) || tone(420, 560, .07, 'sine', .06); } },
   hop() { if (G.p.y <= 0) { G.p.vy = 790; sfx.jump(); } },
   step(dt, p) {
     const h = hardNow(), v = (430 + h * 290) * (G.stun > 0 ? .4 : 1) * (G.boost > 0 ? 1.8 : 1); p.d += v * dt; p.x += (((p.lane - 1) * RUN.LANE) - p.x) * Math.min(1, dt * (G.T.slip ? 9 : 15)); G.aux = p.x;

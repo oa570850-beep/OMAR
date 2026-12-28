@@ -28,10 +28,11 @@ const DEG = [0, 2, 4, 5, 7, 9, 11], pitch = (key, d) => key + DEG[d % 7] + 12 * 
 function musicTick() {
   if (!ac || ac.state !== 'running') return; const id = songNow(), now = ac.currentTime, loud = .55 * (save.set.vol ?? 1);
   if (id !== music.id) { // اللحن القديم يخفت، والجديد يبدأ
+    for (const k in sound.held) sound.held[k].end = 0; // وصوت المكان القديم أيضًا
     const old = music.bus; if (old) { old.gain.cancelScheduledValues(now); old.gain.setTargetAtTime(0, now, .09); setTimeout(() => old.disconnect(), 700); } music.id = id; music.bus = null; music.i = 0; music.at = now + .25;
     if (id) { music.bus = ac.createGain(); music.bus.gain.value = loud; music.bus.connect(ac.destination); }
   }
-  motor(now); if (!id) return; const B = music.bus, s = SONGS[id], step8 = 30 / s.bpm; B.gain.setTargetAtTime(loud, now, .1); if (music.at < now) music.at = now + .05; // تأخر المؤقّت: نتابع من الآن
+  motor(now); soundTick(); const P = PLACE[id]; if (P) hold(P[0], P[1], 900); if (!id) return; const B = music.bus, s = SONGS[id], step8 = 30 / s.bpm; B.gain.setTargetAtTime(loud, now, .1); if (music.at < now) music.at = now + .05; // تأخر المؤقّت: نتابع من الآن
   while (music.at < now + .45) {
     const i = music.i++ % s.mel.length, c = s.mel[i], t = music.at, root = s.prog[Math.floor(i / 8) % s.prog.length] - 1; music.at += step8;
     if (c !== '-' && c !== '.') { let n = 1; while (s.mel[i + n] === '-') n++; const up = c < 'a', d = c.toLowerCase().charCodeAt(0) - 97 + (up ? 7 : 0); note(pitch(s.key + 12, d), t, step8 * n + .12, 'triangle', .1, B); }

@@ -10,7 +10,7 @@ for (const f of files) {
 try { new vm.Script(files.map(f => read(f)).join('\n;')); } catch (e) { bad.push('الملفات معًا: ' + e.message); } // يلتقط كل اسم مكرر، ومنها ما بعد الفاصلة
 for (const m of html.slice(html.indexOf('<body')).matchAll(/>([^<>]*)<|(?:aria-label|placeholder)="([^"]*)"/g)) add((m[1] || m[2] || '').trim());
 const code = f => read(f).replace(/(^|\s)\/\/.*$/gm, '');
-for (const f of ['home.js', 'play.js', 'g-run.js', 'g-car.js', 'g-fly.js', 'g-catch.js', 'g-pop.js', 'g-scene.js', 'g-tools.js', 'g-gp.js', 'g-stack.js', 'g-tap.js', 'g-snow.js', 'g-snow-draw.js', 'online.js', 'levels.js', 'maps.js', 'settings.js', 'music.js', 'pals.js', 'visit.js', 'account.js', 'duo.js', 'chat.js', 'pads.js', 'start.js']) {
+for (const f of ['home.js', 'play.js', 'sounds.js', 'g-run.js', 'g-car.js', 'g-fly.js', 'g-catch.js', 'g-pop.js', 'g-scene.js', 'g-tools.js', 'g-gp.js', 'g-stack.js', 'g-tap.js', 'g-snow.js', 'g-snow-draw.js', 'online.js', 'levels.js', 'maps.js', 'settings.js', 'music.js', 'pals.js', 'visit.js', 'account.js', 'duo.js', 'chat.js', 'pads.js', 'start.js']) {
   let s = code(f); const fem = new Set([...s.matchAll(/_g\((?:[^()']|\([^()]*\))*?'[^']*', '([^']*)'/g)].map(m => m[1]));
   for (const [, q] of s.matchAll(/'([^'\n]*)'/g)) if (!fem.has(q)) add(q);
   s = s.replace(/_g\((?:[^()']|\([^()]*\))*?'[^']*', '[^']*'/g, '').replace(/_\('[^']*'/g, '');
@@ -18,6 +18,10 @@ for (const f of ['home.js', 'play.js', 'g-run.js', 'g-car.js', 'g-fly.js', 'g-ca
 }
 for (const f of ['data.js', 'ills.js']) for (const [, q] of code(f).matchAll(/'([^'\n]*)'/g)) add(q);
 for (const [, w] of code('data.js').matchAll(/\[\d+, [\d.]+, '[^']+', '([^']+)'\]/g)) need.delete(w); // صيغة المؤنث للعربية وحدها
+{ // كل صوت مستعمل موجود في جدول sounds.js، والملفان موجودان
+  const s = read('sounds.js'), have = new Set([...s.slice(0, s.indexOf('const sound =')).matchAll(/(\w+): \[/g)].map(m => m[1])), used = new Set(); for (const f of files) for (const [, l] of code(f).matchAll(/\b(?:snd|hold)\(([^;]*)/g)) for (const [, k] of (l.match(/^'\w+'/) ? l.slice(0, l.indexOf(',') < 0 ? undefined : l.indexOf(',')) : '').matchAll(/'(\w+)'/g)) used.add(k);
+  for (const k of used) if (!have.has(k)) bad.push('صوت غير موجود في sounds.js: ' + k); for (const c of code('data.js').matchAll(/id: '(\w+)', name: '[^']+', f:/g)) for (const p of ['h_', 's_']) if (!have.has(p + c[1])) bad.push('لا صوت للحيوان ' + p + c[1]); for (const f of ['snd/fx.mp3', 'snd/loop.mp3']) if (!existsSync(at(f))) bad.push('لا يوجد ' + f);
+}
 const box = { LANG: {} }; vm.createContext(box); const holes = s => (s.match(/\{\d\}/g) || []).sort().join();
 const listed = [...read('i18n.js').match(/const LANGS = \{(.*)\}/)[1].matchAll(/(\w+): '/g)].map(m => m[1]).filter(l => l !== 'ar');
 for (const l of listed) {

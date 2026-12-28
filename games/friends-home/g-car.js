@@ -20,11 +20,11 @@ PLAY.car = {
       if (y > fall + .03) { p.air = true; p.vx = vx; p.vy = vy; p.y = fall; p.av = 0; p.t = 0; } else { p.y = y; p.a += (this.slope(p.x) - p.a) * Math.min(1, dt * 22); }
     } else {
       p.t += dt; p.vy += grav * dt; p.x = Math.max(0, p.x + p.vx * dt); p.y += p.vy * dt; const a = this.slope(p.x); if (p.t > .12) p.av += ((gas ? -4.2 : 0) + (slow ? 4.2 : 0)) * dt; if (!gas && !slow) p.av += (a - p.a) * 9 * dt; p.av -= p.av * 1.2 * dt; p.a += p.av * dt;
-      if (p.y >= this.at(p.x)) { p.y = this.at(p.x); p.air = false; const d = Math.abs(Math.atan2(Math.sin(p.a - a), Math.cos(p.a - a))); p.v = p.vx * Math.cos(a) + p.vy * Math.sin(a) * .8; if (p.t > .3) { p.sq = 1; sfx.bump(); } if (d > 1.05) { p.a = a; p.v *= .2; hurt(...this.pos(), _('انقلبت السيارة!')); } }
+      if (p.y >= this.at(p.x)) { p.y = this.at(p.x); p.air = false; const d = Math.abs(Math.atan2(Math.sin(p.a - a), Math.cos(p.a - a))); p.v = p.vx * Math.cos(a) + p.vy * Math.sin(a) * .8; if (p.t > .3) { p.sq = 1; sfx.bump(); } if (d > 1.05) { p.a = a; p.v *= .2; snd('skid', .5); hurt(...this.pos(), _('انقلبت السيارة!')); } }
     }
     p.roll += p.v / CAR.R * dt; p.sq = Math.max(0, (p.sq || 0) - dt * 5);
     G.fuel = Math.max(0, G.fuel - dt / (17 - hardNow() * 4)); if (!G.fuel && Math.abs(p.v) < 60 && !p.air) { G.inv = G.boost = 0; hurt(...this.pos(), _('نفد الوقود!')); G.fuel = 1; }
-    for (const i of G.items) { const dx = i.x - p.x, dy = i.y - (p.y - 34); if (Math.abs(dx) < (i.k === 'star' && G.pow.magnet ? 130 : 52) && Math.abs(dy) < (G.pow.magnet ? 130 : 58)) { i.gone = true; const [x, y] = this.pos(); if (i.k === 'fuel') { G.fuel = 1; sfx.friend(); burst(x, y, '#5cc46a', 14); } else take(i.k, x, y); } }
+    for (const i of G.items) { const dx = i.x - p.x, dy = i.y - (p.y - 34); if (Math.abs(dx) < (i.k === 'star' && G.pow.magnet ? 130 : 52) && Math.abs(dy) < (G.pow.magnet ? 130 : 58)) { i.gone = true; const [x, y] = this.pos(); if (i.k === 'fuel') { G.fuel = 1; snd('coin', .55) || sfx.friend(); burst(x, y, '#5cc46a', 14); } else take(i.k, x, y); } }
     if (G.items.some(i => i.gone || i.x < p.x - 400)) G.items = G.items.filter(i => !i.gone && i.x > p.x - 400);
     G.camY += (p.y - G.camY) * Math.min(1, dt * 4); G.aux = clamp(this.at(p.x) - p.y, 0, 900); this.fill(); progress(p.x / CAR.M);
   },

@@ -30,7 +30,7 @@ function chatHear(m) {
 // تظهر الرسالة على الشخصيات أيضًا: الحركة تُمثَّل، والتعبير يطير فوق صاحبه
 function chatShow(o, who) {
   const d = chat.duo; if (!d) return; if (o.k === 'a') return d.play(ACTS[o.x], who); const x = who ? 112 : -112;
-  if (o.k === 'e') { const k = EMOTES[o.x]; d.play(k === 'kiss' ? 'blow' : k, who); if (k !== 'dance' && k !== 'laugh') d.say(wrap(EMO[k]), x); k === 'zzz' ? tone(260, 180, .5, 'sine', .08) : sfx.star(); } else { d.say(o.k === 'v' ? VOX_IC : '<b>…</b>', x); sfx.pop(); }
+  if (o.k === 'e') { const k = EMOTES[o.x]; d.play(k === 'kiss' ? 'blow' : k, who); if (k !== 'dance' && k !== 'laugh') d.say(wrap(EMO[k]), x); k === 'zzz' ? snd('yawn', .45) || tone(260, 180, .5, 'sine', .08) : sfx.star(); } else { d.say(o.k === 'v' ? VOX_IC : '<b>…</b>', x); sfx.pop(); }
 }
 
 // ----- الشاشة -----

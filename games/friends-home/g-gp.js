@@ -16,7 +16,7 @@ PLAY.gp = {
       G.next += rr(430, 640) - h * 90;
     }
   },
-  spin(x) { G.stun = 1; sfx.hit(); burst(x, VH * .8, ['#7a6a9a', '#fff'], 10); if (G.shield) { G.shield = false; G.stun = 0; toast(_('حماك الدرع!')); } else if (G.lv.free) { G.hearts--; drawHud(); if (G.hearts <= 0) G.dead = true; } },
+  spin(x) { G.stun = 1; snd('skid', .55) || sfx.hit(); burst(x, VH * .8, ['#7a6a9a', '#fff'], 10); if (G.shield) { G.shield = false; G.stun = 0; toast(_('حماك الدرع!')); } else if (G.lv.free) { G.hearts--; drawHud(); if (G.hearts <= 0) G.dead = true; } },
   // الأزرار: اليسار واليمين في جهة الشاشة اليسرى، والأمام والخلف في اليمنى. الإصبع يعمل على أقرب زر إليه، فلا يحتاج إلى دقة، ويصح ذلك مهما غيّر اللاعب مواضعها (pads.js)
   big: () => VW > VH ? 1.6 : 1, // بالعرض تصغر الوحدة، فنكبّر الأزرار والسيارات
   btns() { const k = this.big(); return [['l', 54 * k, VH - 74 * k], ['r', 146 * k, VH - 74 * k], ['u', VW - 60 * k, VH - 166 * k], ['d', VW - 60 * k, VH - 70 * k]].map(([n, x, y]) => [n, ...padAt('gp', n, x, y, k)]); }, pads0() { return [...this.btns(), ['tool', ...this.toolAt()]].map(([n, x, y, k]) => [n, x, y, 42 * k]); },

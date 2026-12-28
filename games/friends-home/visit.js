@@ -51,8 +51,8 @@ function houseHear(m) {
   const v = vs; if (m.t === 'no') { leaveHouse(); return toast({ none: _('أُغلق هذا البيت.'), closed: _('أُغلق هذا البيت.'), full: _('البيت ممتلئ.') }[m.why] || _('انقطع الاتصال. حاول مرة أخرى.'), 2800); }
   if (m.t === 'house') {
     const first = !v.code; v.code = m.code; v.me = m.me; v.host = m.host; const old = v.ps; v.ps = new Map(m.ps.slice(0, HOUSE_MAX).map(p => [p.i, { a: animal(p.a), g: int(p.g, 0, 3), w: wearMap(p.w), x: okPos(old.get(p.i)?.x ?? p.x, 50), y: okPos(old.get(p.i)?.y ?? p.y, 60) }])); if (Array.isArray(m.ball)) v.ball = m.ball.map(n => okPos(n, 50));
-    if (first) { v.look = cleanLook(m.look); $('vHouse').innerHTML = wrap(HOUSE[v.look.h], '0 0 300 260'); $('vDecor').innerHTML = v.look.d.filter(k => k !== 'ball').map(k => wrap(ICON[k], k === 'lights' ? '0 20 100 44' : '0 0 100 100', 'd-' + k)).join(''); }
-    if (!first && m.ps.length > old.size) sfx.friend(); drawVisit(); for (const c of v.want.splice(0)) houseInvite(c);
+    if (first) { snd('door', .5); v.look = cleanLook(m.look); $('vHouse').innerHTML = wrap(HOUSE[v.look.h], '0 0 300 260'); $('vDecor').innerHTML = v.look.d.filter(k => k !== 'ball').map(k => wrap(ICON[k], k === 'lights' ? '0 20 100 44' : '0 0 100 100', 'd-' + k)).join(''); }
+    if (!first && m.ps.length > old.size) snd('door', .5) || sfx.friend(); drawVisit(); for (const c of v.want.splice(0)) houseInvite(c);
   }
   if (m.t === 'at' && v.ps.has(m.i)) { const p = v.ps.get(m.i); p.x = okPos(m.x, 50); p.y = okPos(m.y, 60); placePet(m.i, true); }
   if (m.t === 'e' && v.ps.has(m.i) && EMOTES[m.k]) emote(m.i, EMOTES[m.k]);
@@ -80,7 +80,7 @@ const petEl = i => [...$('vPets').children].find(e => e.dataset.i === String(i))
 function placePet(i, walk) { const e = petEl(i), p = vs.ps.get(i); if (!e) return; const s = spotOf(p.x, p.y); e.style.left = s.left; e.style.bottom = s.bottom; e.style.zIndex = s.zIndex; e.style.setProperty('--k', s.k); if (walk && !calm) e.firstElementChild.animate([{ transform: 'none' }, { transform: 'translateY(-9%) rotate(-3deg)' }, { transform: 'none' }, { transform: 'translateY(-9%) rotate(3deg)' }, { transform: 'none' }], { duration: 560 }); }
 function placeBall(hop) { const e = $('vBall'); if (!e) return; const s = spotOf(...vs.ball); e.style.left = s.left; e.style.bottom = s.bottom; e.style.zIndex = s.zIndex; if (hop) { sfx.spring(); if (!calm) e.firstElementChild.animate([{ transform: 'none' }, { transform: 'translateY(-160%) rotate(220deg)' }, { transform: 'translateY(0) rotate(360deg)' }, { transform: 'translateY(-50%) rotate(420deg)' }, { transform: 'rotate(360deg)' }], { duration: 760 }); } }
 function emote(i, k) {
-  const e = petEl(i); if (!e) return; const b = document.createElement('span'); b.className = 'vEmo'; b.innerHTML = wrap(EMO[k]); e.append(b); setTimeout(() => b.remove(), 1900); k === 'laugh' ? tone(520, 900, .2, 'triangle', .1) : k === 'zzz' ? tone(260, 180, .5, 'sine', .08) : sfx.star();
+  const e = petEl(i); if (!e) return; const b = document.createElement('span'); b.className = 'vEmo'; b.innerHTML = wrap(EMO[k]); e.append(b); setTimeout(() => b.remove(), 1900); k === 'laugh' ? haha() || tone(520, 900, .2, 'triangle', .1) : k === 'zzz' ? snd('yawn', .45) || tone(260, 180, .5, 'sine', .08) : sfx.star();
   if (!calm) e.firstElementChild.animate(k === 'dance' ? [{ transform: 'none' }, { transform: 'rotate(-12deg) translateY(-4%)' }, { transform: 'rotate(12deg)' }, { transform: 'none' }] : k === 'zzz' ? [{ transform: 'none' }, { transform: 'scale(1.04,.93)' }, { transform: 'none' }] : [{ transform: 'none' }, { transform: 'translateY(-12%)' }, { transform: 'none' }], { duration: k === 'zzz' ? 1400 : 420, iterations: k === 'dance' ? 4 : k === 'zzz' ? 1 : 2 });
 }
 function drawGuests() { // صاحب البيت يدعو من هو متصل من أصدقائه

@@ -14,7 +14,7 @@ PLAY.catch = {
     for (const f of G.falls) {
       f.y += f.vy * Math.sqrt(T.grav || 1) * dt; if (f.sway) f.x = clamp(f.x0 + Math.sin(f.y / 90 + f.s) * f.sway, 28, FW - 28); const wide = f.k !== 'bad' && G.pow.magnet ? 78 : f.k === 'bad' ? 40 : 54;
       if (Math.abs(f.x - p.x) < wide && f.y > top - 14 && f.y < top + (f.k === 'bad' ? 80 : 34)) {
-        if (f.k === 'bad') { f.gone = true; hurt(f.x + ox, f.y); G.row = 0; } else if (G.stun <= 0) { f.gone = true; p.sq = 1; if (f.k !== 'food') take(f.k, f.x + ox, f.y); else { const n = f.m === G.c.fav ? 2 : 1; sfx.pop(); burst(f.x + ox, f.y, ['#ffc928', '#fff'], 6, 120); progress(G.top + n); if (++G.row % 6 === 0) take('star', f.x + ox, f.y - 20); } }
+        if (f.k === 'bad') { f.gone = true; hurt(f.x + ox, f.y); G.row = 0; } else if (G.stun <= 0) { f.gone = true; p.sq = 1; if (f.k !== 'food') take(f.k, f.x + ox, f.y); else { const n = f.m === G.c.fav ? 2 : 1; snd('crunch', .5, 1 + Math.random() * .15) || sfx.pop(); burst(f.x + ox, f.y, ['#ffc928', '#fff'], 6, 120); progress(G.top + n); if (++G.row % 6 === 0) take('star', f.x + ox, f.y - 20); } }
       } else if (f.y > this.base() + 14) { f.gone = true; if (f.k === 'food') { G.row = 0; burst(f.x + ox, this.base() + 8, '#ffffffaa', 4, 80); } }
     }
     if (G.falls.some(f => f.gone)) G.falls = G.falls.filter(f => !f.gone); p.sq = Math.max(0, (p.sq || 0) - dt * 6);

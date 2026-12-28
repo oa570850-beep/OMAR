@@ -35,19 +35,19 @@ PLAY.snow = {
     if (f.cd > 0 || f.st > 0 || f.sl > 0) return; if (!f.n && !f.big) { if (f === G.p && !(G.hint > G.t)) { G.hint = G.t + 3; toast(_('لا كرات معك! اجمع الثلج أولًا.')); } return; } f.cd = .38;
     const [o, d] = this.foe(f), m = G.men.find(m => m.t !== f.t && m.full && Math.hypot(m.x - f.x, m.y - f.y) < Math.min(d, 200) - 30), to = m || (d < 340 ? o : null), a = to ? Math.atan2(to.y - f.y, to.x - f.x) + off : Math.atan2(f.hy, f.hx), i = ((Math.round(a / 6.2832 * SNOW.DIRS) % SNOW.DIRS) + SNOW.DIRS) % SNOW.DIRS; if (f === G.p) this.tell(10 + i); this.fly(f, i / SNOW.DIRS * 6.2832);
   },
-  fly(f, a) { const c = Math.cos(a), s = Math.sin(a), big = f.big; f.big = false; if (!big) f.n = Math.max(0, f.n - 1); f.th = .22; f.hx = c; f.hy = s; G.balls.push({ x: f.x + c * 16, y: f.y + s * 16, vx: c * SNOW.V, vy: s * SNOW.V, t: 0, f, big }); if (f === G.p || !f.bot) tone(260, 620, .11, 'sine', .08); },
-  roll(f) { if (f.sr > 0 || f.sl > 0 || f.st > 0) return; f.sl = .42; f.sr = 1.3; const d = Math.hypot(f.vx, f.vy); if (d > 30) { f.hx = f.vx / d; f.hy = f.vy / d; } f.work = 0; if (f === G.p) { this.tell(5); tone(500, 180, .3, 'sine', .08); } },
+  fly(f, a) { const c = Math.cos(a), s = Math.sin(a), big = f.big; f.big = false; if (!big) f.n = Math.max(0, f.n - 1); f.th = .22; f.hx = c; f.hy = s; G.balls.push({ x: f.x + c * 16, y: f.y + s * 16, vx: c * SNOW.V, vy: s * SNOW.V, t: 0, f, big }); if (f === G.p || !f.bot) snd('throw', .55, big ? .7 : 1) || tone(260, 620, .11, 'sine', .08); },
+  roll(f) { if (f.sr > 0 || f.sl > 0 || f.st > 0) return; f.sl = .42; f.sr = 1.3; const d = Math.hypot(f.vx, f.vy); if (d > 30) { f.hx = f.vx / d; f.hy = f.vy / d; } f.work = 0; if (f === G.p) { this.tell(5); snd('throw', .4, .6) || tone(500, 180, .3, 'sine', .08); } },
   pile(f, fresh) { // طبقة جديدة في رجل الثلج. موضعه من موضع صاحبه، فيتفق الجميع عليه
     let m = G.men.find(m => m.f === f && !m.full); if (fresh || !m) { G.men = G.men.filter(x => x !== m); const mine = G.men.filter(x => x.f === f); if (mine.length >= SNOW.MAN) G.men = G.men.filter(x => x !== mine[0]); m = { f, t: f.t, x: Math.round(clamp(f.x, 24, SNOW.W - 24)), y: Math.round(f.y > 60 ? f.y - 34 : f.y + 34), k: 0, hp: 3, pop: 0, full: false }; G.men.push(m); }
-    m.k++; m.pop = 1; if (m.k === 3) { m.full = true; if (!f.net) this.score(f, 3); if (f === G.p) { sfx.friend(); toast(_('بنيت رجل ثلج! ٣ نقاط')); } } else if (f === G.p) sfx.pop();
+    m.k++; m.pop = 1; if (m.k === 3) { m.full = true; if (!f.net) this.score(f, 3); if (f === G.p) { sfx.friend(); toast(_('بنيت رجل ثلج! ٣ نقاط')); } } else if (f === G.p) snd('roll', .6) || sfx.pop();
   },
   build(f, dt) { // ثلاث طبقات، كل طبقة بكرة ثلج
     if (f.st > 0 || f.sl > 0) return; if (!f.n) { if (f === G.p && !(G.hint > G.t)) { G.hint = G.t + 3; toast(_('لا كرات معك! اجمع الثلج أولًا.')); } return; } f.work += dt; f.busy = 'build'; if (f.work < .7) return; f.work = 0; f.n--; const m = G.men.find(m => m.f === f && !m.full), fresh = !m || Math.hypot(m.x - f.x, m.y - f.y) > 62; if (f === G.p) this.tell(fresh ? 7 : 6); this.pile(f, fresh);
   },
-  scoop(f, dt) { if (f.st > 0 || f.sl > 0 || f.n >= SNOW.MAX) return; f.busy = 'scoop'; f.work += dt; if (f.work < .3) return; f.work = 0; f.n++; if (f === G.p) { tone(340 + f.n * 70, 420 + f.n * 70, .07, 'triangle', .1); } this.puff(f.x, f.y, 5); },
+  scoop(f, dt) { if (f.st > 0 || f.sl > 0 || f.n >= SNOW.MAX) return; f.busy = 'scoop'; f.work += dt; if (f.work < .3) return; f.work = 0; f.n++; if (f === G.p) { snd('scoop', .5, 1 + f.n * .04) || tone(340 + f.n * 70, 420 + f.n * 70, .07, 'triangle', .1); } this.puff(f.x, f.y, 5); },
   puff(x, y, n = 8) { const [X, Y] = this.at(x, y); burst(X, Y - 10, ['#ffffff', '#d3ebfb'], n, 130); },
   struck(o, by, big) { // أصيب o
-    o.iv = 1.2; o.st = .6; o.work = 0; const d = Math.hypot(o.x - by.x, o.y - by.y) || 1; if (!o.net) { o.vx = (o.x - by.x) / d * (big ? 420 : 240); o.vy = (o.y - by.y) / d * (big ? 420 : 240); } this.puff(o.x, o.y - 30, 16); if (o === G.p) { sfx.crack(); sfx.hit(); G.shake = .3; } else if (by === G.p) sfx.crack();
+    o.iv = 1.2; o.st = .6; o.work = 0; const d = Math.hypot(o.x - by.x, o.y - by.y) || 1; if (!o.net) { o.vx = (o.x - by.x) / d * (big ? 420 : 240); o.vy = (o.y - by.y) / d * (big ? 420 : 240); } this.puff(o.x, o.y - 30, 16); if (o === G.p) { snd('snowhit', .9) || sfx.crack(); sfx.hit(); G.shake = .3; } else if (by === G.p) snd('snowhit', .8) || sfx.crack();
   },
   // ----- الحركة -----
   move(f, dt) {
@@ -77,7 +77,7 @@ PLAY.snow = {
   ball(b, dt) {
     b.t += dt; b.x += b.vx * dt; b.y += b.vy * dt; const R = SNOW.HIT + (b.big ? 20 : 0), out = () => { b.gone = true; this.puff(b.x, b.y - 18, b.big ? 18 : 7); }; if (b.t > SNOW.LIFE) return out();
     for (const r of G.rocks) if (!b.big && Math.hypot(b.x - r.x, b.y - r.y) < r.r + 4) return out();
-    for (const m of G.men) if (m.t !== b.f.t && m.hp > 0 && Math.hypot(b.x - m.x, b.y - m.y) < 20 + (b.big ? 14 : 0)) { m.hp -= b.big ? 3 : 1; m.pop = 1; if (m.hp <= 0) { this.puff(m.x, m.y - 24, 26); sfx.crack(); if (m.full && !b.f.net) this.score(b.f, 2); } return out(); }
+    for (const m of G.men) if (m.t !== b.f.t && m.hp > 0 && Math.hypot(b.x - m.x, b.y - m.y) < 20 + (b.big ? 14 : 0)) { m.hp -= b.big ? 3 : 1; m.pop = 1; if (m.hp <= 0) { this.puff(m.x, m.y - 24, 26); snd('splat', .5) || sfx.crack(); if (m.full && !b.f.net) this.score(b.f, 2); } return out(); }
     for (const o of G.ppl) if (o.t !== b.f.t && o.sl <= 0 && o.iv <= 0 && Math.hypot(b.x - o.x, b.y - o.y) < R) { if (!b.f.net) { this.struck(o, b.f, b.big); if (b.f === G.p) this.tell(4, o.seat); this.score(b.f, b.big ? 3 : 1); } return out(); }
   },
   // ----- الأزرار: عصا الحركة في أي مكان من اليسار، والأفعال في اليمين -----

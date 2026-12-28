@@ -6,7 +6,7 @@ const PADS = ['gp', 'snow']; // ألعاب بالعرض فيها أزرار ير
 // ===== الصوت =====
 let ac, woke = 0; // woke آخر محاولة تشغيل: أول صوت بعد أول لمسة لا يضيع
 function audio() {
-  try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') { woke = performance.now(); ac.resume().catch(() => { }); } } catch { }
+  try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') { woke = performance.now(); ac.resume().catch(() => { }); } soundLoad(); } catch { }
 }
 function tone(f0, f1, t, type = 'sine', vol = .13, wait = 0) {
   vol *= save.set.vol ?? 1; if (!save.sound || !ac || ac.state !== 'running' && performance.now() - woke > 400) return;
@@ -16,16 +16,16 @@ function tone(f0, f1, t, type = 'sine', vol = .13, wait = 0) {
   o.connect(g).connect(ac.destination); o.start(s); o.stop(s + t);
 }
 const sfx = {
-  jump: () => tone(300, 620, .13, 'sine', .09),
-  spring: () => tone(220, 1100, .3, 'triangle', .16),
-  bump: () => tone(200, 120, .09, 'triangle', .12),
-  star: () => { tone(990, 990, .07, 'triangle', .1); tone(1480, 1480, .14, 'triangle', .1, .06); },
-  crack: () => tone(180, 60, .16, 'square', .06),
-  hit: () => tone(420, 90, .32, 'sawtooth', .1),
-  pop: () => tone(500, 1300, .1, 'sine', .15),
-  rocket: () => tone(120, 900, 1.100, 'sawtooth', .07),
-  friend: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, f, .2, 'triangle', .15, i * .09)),
-  end: () => [523, 440, 349].forEach((f, i) => tone(f, f * .97, .25, 'triangle', .14, i * .16)),
+  jump: () => snd('jump', .28) || tone(300, 620, .13, 'sine', .09),
+  spring: () => snd('boing', .5) || tone(220, 1100, .3, 'triangle', .16),
+  bump: () => snd('bump', .6) || tone(200, 120, .09, 'triangle', .12),
+  star: () => { if (snd('star', .5)) return; tone(990, 990, .07, 'triangle', .1); tone(1480, 1480, .14, 'triangle', .1, .06); },
+  crack: () => snd('no', .5) || tone(180, 60, .16, 'square', .06),
+  hit: () => snd('whack', .7) || tone(420, 90, .32, 'sawtooth', .1),
+  pop: () => snd('pop', .55) || tone(500, 1300, .1, 'sine', .15),
+  rocket: () => snd('nitro', .5) || tone(120, 900, 1.100, 'sawtooth', .07),
+  friend: () => snd('win', .5) || [523, 659, 784, 1047].forEach((f, i) => tone(f, f, .2, 'triangle', .15, i * .09)),
+  end: () => snd('lose', .5) || [523, 440, 349].forEach((f, i) => tone(f, f * .97, .25, 'triangle', .14, i * .16)),
 };
 
 // ===== صورة القافز: تُرسم مرة عند بدء النزهة مع ملابسه وحافة بيضاء كالملصق =====
@@ -85,8 +85,8 @@ function take(k, x, y) {
     G.stars += G.pow.stars || 1; sfx.star(); if (G.race) hitCharge(); burst(x, y, '#ffc928', 5, 120);
     if (!G.race && G.stars >= G.nextHeart) { G.nextHeart += 30; if (G.hearts < 5) { G.hearts++; G.max = Math.max(G.max, G.hearts); toast(_('٣٠ نجمة! قلب إضافي')); sfx.friend(); } } drawHud();
   } else if (k === 'rocket') { G.boost = 1.7; sfx.rocket(); toast(_('انطلق!')); }
-  else if (k === 'shield') { G.shield = true; sfx.pop(); toast(_('معك درع الآن')); }
-  else { G.stars += 10; drawHud(); sfx.friend(); burst(x, y, ['#ff5d73', '#ffc928', '#4fc3f7', '#fff'], 24, 280); toast(_('هدية! ١٠ نقاط')); }
+  else if (k === 'shield') { G.shield = true; snd('magic', .5) || sfx.pop(); toast(_('معك درع الآن')); }
+  else { G.stars += 10; drawHud(); sfx.friend(); snd('coin', .4); burst(x, y, ['#ff5d73', '#ffc928', '#4fc3f7', '#fff'], 24, 280); toast(_('هدية! ١٠ نقاط')); }
 }
 // هدية أو درع أو صاروخ من حين إلى حين
 const prize = () => { const r = G.rand(); return r < .4 ? 'gift' : r < .7 ? 'shield' : 'rocket'; };

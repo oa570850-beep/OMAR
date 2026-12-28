@@ -121,8 +121,8 @@ async function race(m) {
 // كل إطار: العد التنازلي، وإرسال موضعي ١٢ مرة في الثانية، وتقريب مواضع الآخرين
 function raceTick(dt) {
   const R = G.race, t = performance.now(), c = Math.ceil((R.t0 - t) / 1000);
-  if (R.hold && t < R.t0) { if (c !== R.c) { R.c = c; $('hC').textContent = c > 3 ? '' : num(c); tone(520, 520, .12, 'triangle', .1); } }
-  else if (R.hold && !R.won && !R.go && t < R.end) { R.go = true; R.hold = false; lag = 0; $('hC').textContent = _('انطلق!'); sfx.spring(); setTimeout(() => { if (G?.race === R) $('hC').textContent = ''; }, 700); }
+  if (R.hold && t < R.t0) { if (c !== R.c) { R.c = c; $('hC').textContent = c > 3 ? '' : num(c); c < 4 && (snd('beep', .3) || tone(520, 520, .12, 'triangle', .1)); } }
+  else if (R.hold && !R.won && !R.go && t < R.end) { R.go = true; R.hold = false; lag = 0; $('hC').textContent = _('انطلق!'); (G.id === 'gp' || G.id === 'car') && snd('go', .4) || sfx.spring(); setTimeout(() => { if (G?.race === R) $('hC').textContent = ''; }, 700); }
   if (R.won && !R.done && t - R.sent > 1000) send(); // يعيد إرسال الوصول إذا ضاع
   if (t > R.end && !R.done) { R.done = R.hold = true; $('hC').textContent = _('انتهى!'); sfx.end(); send(); }
   if (!R.hold && t - R.sent > 80) send();
@@ -143,7 +143,7 @@ function hitHear(o, v) {
   const R = G?.race; if (!v || v === o.shot) return; o.shot = v; const kind = Math.floor(v % 1000 / 10); if (R.hold) return; if (G.id === 'snow') return PLAY.snow.hear(o, kind, v % 10);
   if (G.id === 'gp' && kind === 3) return void (o.td * GP.M > G.p.d - 200 && gpDrop(o.tx, o.td * GP.M - 90)); if (G.id === 'gp' && kind === 2) { G.flash = .5; toast(_('أصابك برق من: {0}', byId[o.a].name)); return gpHit(); }
   if (v % 10 !== R.mine) return; if (kind === 1) { if (G.id === 'gp') { G.inc = 1.1; tone(900, 900, .12, 'square', .05); tone(900, 900, .12, 'square', .05, .25); toast(_('صاروخ قادم من: {0}', byId[o.a].name)); } return; }
-  if (G.shield) { G.shield = false; sfx.pop(); return toast(_('حماك الدرع!')); } G.splat = 3; G.stun = Math.max(G.stun, .7); G.blobs = Array.from({ length: 7 }, (x, i) => [rnd(.08, .92), rnd(.2, .72), rnd(34, 74), i]); sfx.crack(); sfx.hit(); toast(_('رمى عليك الكريمة: {0}', byId[o.a].name));
+  if (G.shield) { G.shield = false; sfx.pop(); return toast(_('حماك الدرع!')); } G.splat = 3; G.stun = Math.max(G.stun, .7); G.blobs = Array.from({ length: 7 }, (x, i) => [rnd(.08, .92), rnd(.2, .72), rnd(34, 74), i]); snd('splat', .8) || sfx.crack(); sfx.hit(); toast(_('رمى عليك الكريمة: {0}', byId[o.a].name));
 }
 function drawSplat() { if (!(G.splat > 0) || !G.blobs) return; g.globalAlpha = Math.min(1, G.splat); for (const [x, y, r, i] of G.blobs) { const X = x * VW, Y = y * VH + (3 - G.splat) * 22; shape(() => { for (let k = 0; k <= 9; k++) { const a = k * .698, q = r * (.82 + (k % 9 + i) % 3 * .12); if (!k) g.moveTo(X + Math.cos(a) * q, Y + Math.sin(a) * q); else g.quadraticCurveTo(X + Math.cos(a - .349) * r * 1.35, Y + Math.sin(a - .349) * r * 1.35, X + Math.cos(a) * q, Y + Math.sin(a) * q); } g.closePath(); }, i % 2 ? '#fff' : '#ffe3ee', 4); disc(X - r * .25, Y - r * .25, r * .16, '#ffb3c9'); } g.globalAlpha = 1; }
 // ----- كأس التحدي: خمس جولات، والأول ٣ نقاط ثم ٢ ثم ١. وصاحب الغرفة يستطيع أن يجعل اللعبة تتغير في كل جولة -----
@@ -151,7 +151,7 @@ function cupAdd(rank) { const c = ns.cup && ns.cup.n < 5 ? ns.cup : { n: 0, p: {
 const anyLv = () => lvAt(Math.random() * GAMES.length | 0, Math.random() * MAPS.length | 0, 1 + Math.random() * 12 | 0);
 function cupView() { const c = ns.cup; if (!c) return ''; const l = ns.rank.map(p => ({ ...p, s: c.p[p.i] || 0 })).sort((a, b) => b.s - a.s), end = c.n === 5, top = l.filter(p => p.s === l[0].s); return `<div class="cup ${end ? 'end' : ''}"><b>${end ? top.length > 1 ? _('تعادل في الكأس!') : _('بطل الكأس: {0}', who(top[0])) : _('كأس التحدي: الجولة {0} من {1}', num(c.n), num(5))}</b><p>${l.map(p => `<span>${face(animal(p.a))}${num(p.s)}</span>`).join('')}</p></div>`; }
 const cupPick = r => r.host === r.me && !r.pub ? `<button class="sRow" data-n="mix" role="switch" aria-checked="${!!ns.mix}"><b>${_('لعبة مختلفة في كل جولة')}</b><i class="sw"></i></button>` : '';
-function raceWon() { const R = G.race; if (R.won) return; R.won = Math.max(1, Math.round(performance.now() - R.t0)); R.hold = true; $('hC').textContent = _('وصلت!'); sfx.friend(); burst(VW / 2, VH * .45, ['#ff5d73', '#ffc928', '#4fc3f7', '#fff'], 24, 280); R.send(); }
+function raceWon() { const R = G.race; if (R.won) return; R.won = Math.max(1, Math.round(performance.now() - R.t0)); R.hold = true; $('hC').textContent = _('وصلت!'); sfx.friend(); snd('cheer', .45, 1, .3); burst(VW / 2, VH * .45, ['#ff5d73', '#ffc928', '#4fc3f7', '#fff'], 24, 280); R.send(); }
 function tag(x, y, s, col) { g.font = '800 13px "Baloo Bhaijaan 2",sans-serif'; g.textAlign = 'center'; const w = g.measureText(s).width + 16; g.beginPath(); g.roundRect(x - w / 2, y - 122, w, 20, 10); g.fillStyle = col; g.fill(); g.lineWidth = 2.5; g.strokeStyle = INK; g.stroke(); g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 3; g.strokeText(s, x, y - 107.5); g.fillText(s, x, y - 107.5); }
 function quitRace() { closeNet(); $('hC').textContent = ''; playMode('off'); openNet(); }
 $('nX').onclick = () => { sfx.pop(); closeNet(); $('net').hidden = true; if (pet()) drawHome(); };

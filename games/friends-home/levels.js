@@ -30,7 +30,7 @@ function startLevel(n) { if (!lvOpen(n)) return; const lv = lvOf(n), c = byId[ns
 function levelEnd(won) { // نهاية مرحلة فردية
   const lost = G.place ? G.place - 1 : G.max - G.hearts, place = G.place; if (place > 3) won = false; const stars = won ? (lost <= 0 ? 3 : lost === 1 ? 2 : 1) : 0, { n, gi, w } = G.lv, was = lvDone(gi, w), next = w + 1 < MAPS.length, open = next && mapOpen(gi, w + 1);
   if (won) winLevel(n, stars); if (G.stars) gain(G.stars); const now = lvDone(gi, w), all = now > was && now === PER; ns.lv = { n, place, won, stars, all, fresh: next && !open && mapOpen(gi, w + 1) ? w + 1 : 0 };
-  $('toast').className = ''; playMode('off'); ns.view = 'lvEnd'; $('net').hidden = false; drawNet(); if (won) { sfx.friend(); for (let i = 0; i < (all ? 8 : 3); i++) setTimeout(() => fx(i % 2 ? 'heart' : 'star', innerWidth * rnd(.2, .8), innerHeight * rnd(.2, .5), 7), i * 260); }
+  $('toast').className = ''; playMode('off'); ns.view = 'lvEnd'; $('net').hidden = false; drawNet(); if (won) { sfx.friend(); snd('cheer', .4, 1, .3); for (let i = 0; i < (all ? 8 : 3); i++) setTimeout(() => fx(i % 2 ? 'heart' : 'star', innerWidth * rnd(.2, .8), innerHeight * rnd(.2, .5), 7), i * 260); }
 }
 // صورة صغيرة لكل خريطة، مرسومة برسّام اللعبة نفسه
 const pics = {};
