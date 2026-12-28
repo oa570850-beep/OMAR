@@ -6,5 +6,5 @@ const EASY = [
 const CATS = [['all','الكل'],['easy','سهلة'],['px','بكسل'],['ln','رسومات']];
 const PICS = [];
 EASY.forEach(([t,d],i)=>PICS.push({k:'e'+i,type:'px',cat:'easy',t,d}));
-BOOKS.forEach(b=>b.p.forEach(([t,d],i)=>{ if(b.id!=='patterns') PICS.push({k:`p-${b.id}-${i}`,type:'px',cat:'px',b:b.id,t,d}); PICS.push({k:`l-${b.id}-${i}`,type:'ln',cat:'ln',b:b.id,t,d}); }));
+BOOKS.forEach(b=>b.p.forEach(([t,d,l],i)=>{ if(b.id!=='patterns' && !l) PICS.push({k:`p-${b.id}-${i}`,type:'px',cat:'px',b:b.id,t,d}); PICS.push({k:`l-${b.id}-${i}`,type:'ln',cat:'ln',b:b.id,t,d}); }));
 if (typeof module !== 'undefined') module.exports = PICS;

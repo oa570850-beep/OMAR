@@ -1,7 +1,7 @@
 // مكتبة الرسم: كل رسمة تُبنى من أشكال مغلقة بحدّ أسود، فتصلح للتلوين وتصلح غلافًا ملوّنًا
 const Art = (() => {
 const K = '#2b1b24', W = 1200, H = 1400;
-let line = true;
+let line = true, soft = true;
 const f = c => c == null ? 'none' : line && c !== K ? '#fff' : c;
 const P = (d, c, w = 6) => `<path d="${d}" fill="${f(c)}" stroke-width="${w}"/>`;
 const L = (d, w = 5) => `<path d="${d}" fill="none" stroke-width="${w}"/>`;
@@ -366,10 +366,10 @@ function scene(d) {
   }).join('');
 }
 function svg(d, colored, w = W, h = H) {
-  line = !colored; const s = scene(d);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${w}" height="${h}"><rect width="${W}" height="${H}" fill="#fff"/><g stroke="${K}" stroke-linejoin="round" stroke-linecap="round" fill="none">${s}<rect x="5" y="5" width="${W - 10}" height="${H - 10}" stroke-width="10"/></g></svg>`;
+  line = !colored; soft = colored === true; const s = scene(d);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${w}" height="${h}">${soft ? [[2, 2.5], [4, 4], [7, 7]].map(([n, v]) => `<filter id="bl${n}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="${v}"/></filter>`).join("") : ""}<rect width="${W}" height="${H}" fill="#fff"/><g stroke="${K}" stroke-linejoin="round" stroke-linecap="round" fill="none">${s}<rect x="5" y="5" width="${W - 10}" height="${H - 10}" stroke-width="10"/></g></svg>`;
 }
 const url = (d, c, w, h) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg(d, c, w, h));
-return { svg, url, W, H, head: (k, o) => { line = false; return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-240 -310 480 460"><g stroke="${K}" stroke-linejoin="round" stroke-linecap="round">${head(k, o || {})}</g></svg>`; }, KIND, PR };
+return { svg, url, W, H, head: (k, o) => { line = false; return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-240 -310 480 460"><g stroke="${K}" stroke-linejoin="round" stroke-linecap="round">${head(k, o || {})}</g></svg>`; }, KIND, PR, BG, k: { K, P, L, E, C, R, G, T, Q, Dot, star, heart, puff, both, sky, bloom, tufts, at, sx, sy, isLine: () => line, isSoft: () => soft } };
 })();
 if (typeof module !== 'undefined') module.exports = Art;

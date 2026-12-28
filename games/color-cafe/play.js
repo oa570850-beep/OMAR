@@ -17,13 +17,13 @@ async function open(pic, order) {
 }
 function openPx(pic) { const p = pixels(pic.k), g = { ...p, W: p.w, H: p.h, n: p.num.length, paint: mk(p.w, p.h), hl: mk(p.w * 4, p.h * 4) }; g.px = g.paint.getContext('2d'); return g; }
 async function openLn(pic) {
-  const W = Art.W, H = Art.H, [a, b] = await Promise.all([img(Art.url(pic.d, false, W * 2, H * 2)), img(Art.url(pic.d, true, W, H))]);
+  const W = Art.W, H = Art.H, [a, b, f] = await Promise.all([img(Art.url(pic.d, false, W * 2, H * 2)), img(Art.url(pic.d, true, W, H)), img(Art.url(pic.d, 'flat', W, H))]);
   const lines = mk(W * 2, H * 2), lx = lines.getContext('2d', { willReadFrequently: true }); lx.drawImage(a, 0, 0, W * 2, H * 2); const d = lx.getImageData(0, 0, W * 2, H * 2), q = d.data;
   for (let i = 0; i < q.length; i += 4) { q[i + 3] = Math.max(0, Math.min(255, (255 - q[i + 1]) * 1.14)); q[i] = 43; q[i + 1] = 27; q[i + 2] = 36; } lx.putImageData(d, 0, 0);
   const s = mk(W, H).getContext('2d', { willReadFrequently: true }); s.drawImage(lines, 0, 0, W, H); const sd = s.getImageData(0, 0, W, H).data, al = new Uint8Array(W * H); for (let i = 0; i < al.length; i++) al[i] = sd[i * 4 + 3];
-  const { L, R } = findRegions(al, W, H, 40); s.clearRect(0, 0, W, H); s.drawImage(b, 0, 0, W, H); const truth = s.getImageData(0, 0, W, H), t = truth.data;
+  const { L, R } = findRegions(al, W, H, 40); const shot = i => { s.clearRect(0, 0, W, H); s.drawImage(i, 0, 0, W, H); return s.getImageData(0, 0, W, H); }, flat = shot(f).data, truth = shot(b), t = truth.data;
   const num = new Uint8Array(R.length).fill(255), cols = [], raw = [], pre = [];
-  for (let i = 1; i < R.length; i++) { const r = R[i]; if (r.a < 40) continue; const o = (r.y * W + r.x) * 4, c = [t[o], t[o + 1], t[o + 2]]; if (r.r < 5) { pre.push(i); continue; } let k = cols.findIndex(e => Math.abs(e[0] - c[0]) + Math.abs(e[1] - c[1]) + Math.abs(e[2] - c[2]) < 16); if (k < 0) { k = cols.length; cols.push(c); } raw[i] = k; }
+  for (let i = 1; i < R.length; i++) { const r = R[i]; if (r.a < 40) continue; const o = (r.y * W + r.x) * 4, c = [flat[o], flat[o + 1], flat[o + 2]]; if (r.r < 5) { pre.push(i); continue; } let k = cols.findIndex(e => Math.abs(e[0] - c[0]) + Math.abs(e[1] - c[1]) + Math.abs(e[2] - c[2]) < 16); if (k < 0) { k = cols.length; cols.push(c); } raw[i] = k; }
   const hue = c => { const M = Math.max(...c), m = Math.min(...c), d = M - m; if (d < 18) return -1 + M / 999; return (M === c[0] ? ((c[1] - c[2]) / d + 6) % 6 : M === c[1] ? (c[2] - c[0]) / d + 2 : (c[0] - c[1]) / d + 4) * 10 + (255 - M) / 99; };
   const ord = cols.map((c, i) => i).sort((x, y) => hue(cols[x]) - hue(cols[y])), at = []; ord.forEach((o, i) => at[o] = i); raw.forEach((k, i) => num[i] = at[k]);
   shade(t, L, R, .55); const g = { W, H, n: R.length, num, pal: ord.map(i => cols[i].map(v => v.toString(16).padStart(2, '0')).join('')), L, R, truth, lines, pre, paint: mk(W, H), hl: mk(W, H) }; g.px = g.paint.getContext('2d'); for (const i of pre) stampLn(g, i); return g;

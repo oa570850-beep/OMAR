@@ -11,7 +11,7 @@ function quant(cells, K) {
   return { pal: ord.map(i => M[i].slice(0, 3).map(v => Math.round(v / M[i][3]).toString(16).padStart(2, '0')).join('')), idx: A.map(a => at[a]) };
 }
 (async () => {
-  const b = await chromium.launch(), out = {}, src = rd('art.js') + rd('books.js') + rd('pics.js') + rd('regions.js') + ';window.go=go;window.PICS=PICS;' + go.toString();
+  const b = await chromium.launch(), out = {}, src = rd('art.js') + rd('royals.js') + rd('books.js') + rd('pics.js') + rd('regions.js') + ';window.go=go;window.PICS=PICS;' + go.toString();
   const only = process.argv[2]; const N = 4, pages = await Promise.all(Array.from({ length: N }, async () => { const p = await b.newPage(); await p.addScriptTag({ content: src }); return p; }));
   const list = (await pages[0].evaluate(() => PICS.filter(p => p.type === 'px').map(p => [p.k, p.cat]))).filter(([k], i) => !only || i % +only === 0); let n = 0;
   await Promise.all(pages.map(async p => { while (n < list.length) { const [k, c] = list[n++], easy = c === 'easy', [gw, gh] = easy ? [36, 42] : [78, 91], cells = await p.evaluate(a => go(...a), [k, gw, gh]), q = quant(cells, easy ? 22 : 52); out[k] = [gw, q.pal.join(''), q.idx.map(i => String.fromCharCode(i < 57 ? 35 + i : 36 + i)).join('')]; } }));
