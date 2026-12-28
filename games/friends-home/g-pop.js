@@ -33,7 +33,7 @@ PLAY.pop = {
     g.closePath(); g.fill(); g.beginPath(); g.arc(x, y, r * .72, 3.5, 4.5); g.lineWidth = 3; g.strokeStyle = '#ffffff99'; g.stroke();
   },
   draw(p, T) {
-    const [gx, gy] = this.gun(), base = VH - 60; drawBack(T, 90, base - 70, clamp(G.top / (G.lv.free ? 300 : G.goal), 0, 1)); g.fillStyle = T.land[0]; g.fillRect(-9, base, VW + 18, 200); g.lineWidth = 5; g.strokeStyle = INK; g.strokeRect(-9, base, VW + 18, 200);
+    const [gx, gy] = this.gun(), base = VH - 60; drawBack(T, 90, base - 70, clamp(G.top / (G.lv.free ? 300 : G.goal), 0, 1)); turf(T, base, 20);
     g.translate(ox, 0); g.fillStyle = '#ffffff30'; g.fillRect(0, 0, FW, this.line()); for (const x of ox > 3 ? [0, FW] : []) { g.beginPath(); g.moveTo(x, -9); g.lineTo(x, this.line()); g.lineWidth = 7; g.strokeStyle = INK; g.stroke(); }
     g.setLineDash([12, 12]); g.beginPath(); g.moveTo(0, this.line()); g.lineTo(FW, this.line()); g.lineWidth = 4; g.strokeStyle = '#ff5d73'; g.stroke(); g.setLineDash([]);
     if (p.aim && !p.ball) { let x = gx, y = gy, vx = Math.cos(p.a), vy = Math.sin(p.a); for (let i = 0; i < 34; i++) { x += vx * 19; y += vy * 19; if (x < POP.R || x > FW - POP.R) { vx = -vx; x = clamp(x, POP.R, FW - POP.R); } if (y < POP.TOP || G.rows.some((R, r) => Math.abs(POP.TOP + r * POP.H - y) < 30 && R.c.some((c, i) => c >= 0 && Math.hypot(this.xy(r, i)[0] - x, this.xy(r, i)[1] - y) < 34))) break; if (i > 1) { disc(x, y, 5, '#fff'); g.lineWidth = 2; g.strokeStyle = INK; g.stroke(); } } }

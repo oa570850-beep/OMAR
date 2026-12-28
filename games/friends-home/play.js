@@ -117,18 +117,6 @@ function starAt(x, y, r) {
   g.beginPath(); for (let i = 0; i < 10; i++) { const a = i * .6283 - 1.5708, q = i % 2 ? r * .52 : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); }
   g.closePath(); g.fillStyle = '#ffc928'; g.strokeStyle = INK; g.lineWidth = 4; g.stroke(); g.fill();
 }
-function hill(base, amp, len, off, f) {
-  g.beginPath(); g.moveTo(0, VH + 5); for (let x = 0; x <= VW + 12; x += 12) g.lineTo(x, base - Math.sin((x - VW / 2) / len + off) * amp); g.lineTo(VW + 12, VH + 5); g.fillStyle = f; g.fill();
-}
-// الخلفية: سماء وتلال وأشجار تتحرك مع المسافة. base ارتفاع التل القريب، وu من ٠ إلى ١ يغيّر لون السماء
-function drawBack(T, sx, base, u = 0) {
-  const gr = g.createLinearGradient(0, 0, 0, base); gr.addColorStop(0, mix(T.sky[0], T.sky[2], u)); gr.addColorStop(1, mix(T.sky[1], T.sky[3], u)); g.fillStyle = gr; g.fillRect(0, 0, VW, VH);
-  if (T.night) for (const s of FAR) disc(s.x * VW, s.y * base, s.r, '#fff');
-  if (T.sun) { disc(VW * .8, base * .28, 62, T.sun + '55'); disc(VW * .8, base * .28, 42, T.sun); }
-  const W = VW + 240; for (let k = 0; k < 7; k++) { g.save(); FLOAT[T.float]((((k * .37 % 1) * W - sx * .08) % W + W) % W - 120, 30 + k * 173 % (base * .72), k); g.restore(); }
-  hill(base - 52, 26, 95, .6 + sx * .12 / 95, T.hills[0]); const m = sx * .3; hill(base, 20, 70, 2.4 + m / 70, T.hills[1]);
-  for (let i = Math.floor((m - 90) / 105); i * 105 - m < VW + 90; i++) { const x = i * 105 - m; g.save(); g.translate(x, base - Math.sin((x - VW / 2 + m) / 70 + 2.4) * 20 + 8); DECO[T.deco]((i % 9 + 9) % 9); g.restore(); }
-}
 function drawChar(x, y, k = 1, sx = 1, sy = 1, rot = 0, s = sprite) {
   if (!s) return;
   g.save(); g.translate(x, y); g.rotate(rot); g.scale(k * sx, k * sy); g.drawImage(s.im, -s.w / 2, -s.h + s.m, s.w, s.h); g.restore();
