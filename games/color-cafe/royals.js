@@ -166,7 +166,7 @@ const HER = {
   marjan: { ...sk('b'), hair: '#2f8f98', hs: 'bob', eye: '#2f9aa0', lip: '#ee6b6b', cr: 'pearls', g: '#fff7f0', j: '#ffb7a8', c1: '#ff8f8a', c2: '#fff0e2', c3: '#f6c65f', c4: '#ffc3b0', sk: 'tiers', sl: 'puff', m: 'open' },
   tala: { ...sk('a'), hair: '#d99a4e', hs: 'bun', eye: '#4f8f5a', lip: '#d95f66', cr: 'leaves', g: '#8cc56f', j: '#e9d36a', c1: '#2f8060', c2: '#cfe6a8', c3: '#edc55a', sk: 'drape', sl: 'glove' },
   sila: { ...sk('d'), hair: '#4a2a25', hs: 'tail', eye: '#7a4a9a', lip: '#c8506c', cr: 'tiara', c1: '#8a5cc0', c2: '#ecd5ff', c3: '#ffcf57', c4: '#b58be0', sk: 'petals', sl: 'bare', m: 'open' },
-  mira: { ...sk('a'), hair: '#a83a36', hs: 'half', eye: '#7a5a3a', lip: '#d8485f', cr: 'tiara', j: '#e2566e', c1: '#fff1ea', c2: '#f3a4b4', c3: '#d9596f', c4: '#f9cdd4', sk: 'open', sl: 'bell' }
+  mira: { ...sk('a'), hair: '#8f3563', hs: 'half', eye: '#7a5a3a', lip: '#d8485f', cr: 'tiara', j: '#e2566e', c1: '#fff1ea', c2: '#f3a4b4', c3: '#d9596f', c4: '#f9cdd4', sk: 'open', sl: 'bell' }
 };
 const HIM = {
   samer: { ...sk('b'), hair: '#2b2a4a', hs: 'swept', eye: '#5a72c8', cr: 'band', g: '#dfe6f5', j: '#9fc3ff', c1: '#2f3a78', c2: '#e6ebfb', c3: '#cdd6ee', cape: '#5a4c9c', pants: '#8f9bcf', boot: '#3a3350' },
@@ -199,5 +199,6 @@ Object.assign(A.BG, {
   forestglade: () => grad('#d8f2c0', '#f6fbdc') + T(4, i => P(`M${60 + i * 330} 1000Q${80 + i * 330} 500 ${40 + i * 330} -20H${150 + i * 330}Q${130 + i * 330} 500 ${170 + i * 330} 1000Z`, i % 2 ? '#a97b58' : '#8a5f45', 6)) + P('M-20 -20H1220V200Q1140 290 1060 230Q960 330 860 240Q740 340 640 240Q520 330 420 230Q300 320 200 230Q90 300 -20 200Z', '#5f9f62') + P('M-20 -20H1220V90Q1100 190 980 110Q840 210 700 110Q540 200 400 110Q250 200 120 110Q50 160 -20 110Z', '#82bd72', 5) + P('M-20 960Q400 860 1220 970V1420H-20Z', '#8cc97a') + [[90, 1000], [1110, 1010], [1010, 1120], [190, 1130]].map(([x, y], i) => G(x, y, .62, A.PR.mushroom(j => ['#e8604f', '#f0a03c'][i % 2], {}))).join('') + L('M330 1100l8 -34l8 34M860 1240l8 -34l8 34M420 1330l8 -34l8 34', 4) + T(5, i => C(130 + i * 235, 420 + i * 173 % 330, 13, '#fff3a0', 4)),
   oval: () => grad('#f9d5dc', '#f2b9c8') + `<ellipse cx="600" cy="700" rx="548" ry="650" fill="${isLine() ? '#fff' : '#ffd98a'}" stroke-width="6"/><ellipse cx="600" cy="700" rx="512" ry="614" fill="${isLine() ? '#fff' : '#fff3e0'}" stroke-width="5"/>` + roses([[90, 110, .8], [1110, 110, .8], [90, 1290, .8], [1110, 1290, .8]], ['#ef6a80', '#ffd9a0'])
 });
+A.R = { S, so, so2, ink, clip, DK, LT, eye, MOUTH, beard, shine, CROWN, HAND, HER, HIM, MEN, prop, grad, roses, thin, prince };
 A.PR.balus = () => G(-600, 0, 1, balus(0, '#fff2e2'));
 })();
