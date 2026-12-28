@@ -29,22 +29,23 @@ async function facebook(env, code, back) {
   const g = env.FACEBOOK_GRAPH || WAYS.facebook.graph, t = await (await fetch(`${g}/oauth/access_token?${new URLSearchParams({ client_id: env.FACEBOOK_ID, client_secret: env.FACEBOOK_SECRET, redirect_uri: back, code })}`)).json(); if (!t.access_token) throw Error('fb');
   const me = await (await fetch(`${g}/me?fields=id&access_token=${encodeURIComponent(t.access_token)}`)).json(); if (!/^\d+$/.test(me.id)) throw Error('fb'); return me.id;
 }
-const page = (title, link) => new Response(`<!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${title}</title><body style="font:20px/1.7 sans-serif;text-align:center;padding:12vh 20px;background:#aee6ff"><h1 style="font-size:26px">${title}</h1>${link ? `<p><a href="${link}" style="display:inline-block;padding:12px 28px;border:3px solid #120c10;border-radius:18px;background:#ffc928;color:#120c10;font-weight:700;text-decoration:none">العودة إلى اللعبة<br><small dir="ltr">Back to the game</small></a></p><script>location.href=${JSON.stringify(link)}</script>` : ''}</body></html>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' } });
+const page = (title, link, auto = true) => new Response(`<!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${title}</title><body style="font:20px/1.7 sans-serif;text-align:center;padding:12vh 20px;background:#aee6ff"><h1 style="font-size:26px">${title}</h1>${link ? `<p><a href="${link}" style="display:inline-block;padding:12px 28px;border:3px solid #120c10;border-radius:18px;background:#ffc928;color:#120c10;font-weight:700;text-decoration:none">العودة إلى اللعبة<br><small dir="ltr">Back to the game</small></a></p>${auto ? `<script>location.replace(${JSON.stringify(link)})</script>` : ''}` : ''}</body></html>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' } });
 
 export async function account(req, env, u) {
   const path = u.pathname.slice(5), login = s => env.LOGIN.get(env.LOGIN.idFromName(s)), acct = a => env.ACCOUNT.get(env.ACCOUNT.idFromName(a)), m = req.method;
   if (m === 'OPTIONS') return new Response(null, { status: 204, headers: H });
   if (path === 'ways' && m === 'GET') return out({ ways: Object.keys(WAYS).filter(p => ready(env, p)) });
   if (path === 'start' && m === 'GET') {
-    const p = u.searchParams.get('p'), ch = u.searchParams.get('ch') || ''; if (!ready(env, p) || !HEX.test(ch)) return page('تعذر بدء الدخول'); const w = WAYS[p], s = rand(24), nonce = rand(16); await login(s).open({ p, ch, nonce });
+    const p = u.searchParams.get('p'), ch = u.searchParams.get('ch') || ''; if (!ready(env, p) || !HEX.test(ch)) return page('تعذر بدء الدخول'); const w = WAYS[p], s = rand(24), nonce = rand(16); await login(s).open({ p, ch, nonce, web: u.searchParams.has('web') }); // web: يلعب من المتصفح، فيعود إلى الموقع لا إلى التطبيق
     const q = { client_id: env[w.id], redirect_uri: `${u.origin}/acc/back/${p}`, state: s, response_type: w.type || 'code', ...(w.type ? { response_mode: 'form_post', nonce } : {}), ...(p === 'google' ? { scope: 'openid', prompt: 'select_account' } : {}) };
     return new Response(null, { status: 302, headers: { location: `${w.auth}?${new URLSearchParams(q).toString().replace(/\+/g, '%20')}`, 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' } });
   }
   const back = path.match(/^back\/(google|apple|facebook)$/);
   if (back && (m === 'POST' || m === 'GET')) {
     const p = back[1], q = m === 'POST' ? await req.formData() : u.searchParams, s = q.get('state') || ''; if (!/^[0-9a-f]{48}$/.test(s) || !ready(env, p)) return page('لم يكتمل الدخول');
-    try { const l = await login(s).peek(); if (!l || l.p !== p) throw Error('state'); const sub = WAYS[p].type ? await subject(env, p, q.get('id_token'), l.nonce) : await facebook(env, q.get('code') || '', `${u.origin}/acc/back/${p}`); const c = await login(s).done(await sha(`${p}:${sub}`)); if (!c) throw Error('state'); return page('تم الدخول', `${APP}?s=${s}&c=${c}`); }
-    catch { return page('لم يكتمل الدخول. ارجع إلى اللعبة وحاول مرة أخرى.'); }
+    const l = await login(s).peek(), home = l?.web ? `${u.origin}/` : '';
+    try { if (!l || l.p !== p) throw Error('state'); const sub = WAYS[p].type ? await subject(env, p, q.get('id_token'), l.nonce) : await facebook(env, q.get('code') || '', `${u.origin}/acc/back/${p}`); const c = await login(s).done(await sha(`${p}:${sub}`)); if (!c) throw Error('state'); return page('تم الدخول', `${home ? home + '#login' : APP}?s=${s}&c=${c}`); }
+    catch { return page('لم يكتمل الدخول. ارجع إلى اللعبة وحاول مرة أخرى.', home, false); }
   }
   const body = async () => { const t = await req.text(); if (t.length > MAX) throw Error('big'); return JSON.parse(t); };
   try {

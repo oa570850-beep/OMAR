@@ -23,7 +23,7 @@
 | Apple | Apple Developer ← Identifiers ← Services ID مع Sign in with Apple | عنوان الخادم ثم `/acc/back/apple` | `APPLE_ID` |
 | Facebook | developers.facebook.com ← تطبيق فيه Facebook Login | عنوان الخادم ثم `/acc/back/facebook` | `FACEBOOK_ID` و`FACEBOOK_SECRET` |
 
-المعرّفات توضع في `vars` داخل `wrangler.jsonc`. السر يوضع بالأمر `npx wrangler secret put FACEBOOK_SECRET` ولا يُكتب في أي ملف. في iOS يطلب آبل خيار دخول يحفظ الخصوصية مثل Sign in with Apple إذا ظهر زر Google أو Facebook.
+من يلعب من الموقع يعود بعد الدخول إلى الموقع نفسه، ومن يلعب من التطبيق يعود إلى التطبيق. المعرّفات توضع في `vars` داخل `wrangler.jsonc`. السر يوضع بالأمر `npx wrangler secret put FACEBOOK_SECRET` ولا يُكتب في أي ملف. في iOS يطلب آبل خيار دخول يحفظ الخصوصية مثل Sign in with Apple إذا ظهر زر Google أو Facebook.
 
 ## التجربة
 

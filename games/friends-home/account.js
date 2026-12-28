@@ -32,12 +32,13 @@ function accOut() { clearTimeout(accT); accT = 0; acc = null; accKeep(); if (!$(
 
 // ----- الدخول: يُفتح المتصفح، ثم يعود إلى التطبيق برمز لا ينفع إلا مع السر المحفوظ هنا -----
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+const accWeb = SERVER === location.origin; // من الموقع: الدخول في الصفحة نفسها، ثم العودة إلى ‎/#login?s=…&c=…
 async function accLogin(p) {
   const ver = rndHex(32), ch = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ver)));
-  try { localStorage.setItem(ACC_KEY + '-go', JSON.stringify({ p, ver, at: Date.now() })); } catch { } accView = 'wait'; drawAcc(); window.open(`${SERVER}/acc/start?p=${p}&ch=${ch}`, '_blank');
+  try { localStorage.setItem(ACC_KEY + '-go', JSON.stringify({ p, ver, at: Date.now() })); } catch { } if (accWeb) { store(); location.href = `${SERVER}/acc/start?p=${p}&ch=${ch}&web=1`; return; } accView = 'wait'; drawAcc(); window.open(`${SERVER}/acc/start?p=${p}&ch=${ch}`, '_blank');
 }
 async function accBack(url) { // com.hayawanatlatifa.game://login?s=…&c=…
-  let go; try { go = JSON.parse(localStorage.getItem(ACC_KEY + '-go')); localStorage.removeItem(ACC_KEY + '-go'); } catch { } const q = new URLSearchParams(url.split('?')[1] || ''); if (!url.includes('://login') || !go || Date.now() - go.at > 6e5) return;
+  let go; try { go = JSON.parse(localStorage.getItem(ACC_KEY + '-go')); localStorage.removeItem(ACC_KEY + '-go'); } catch { } const q = new URLSearchParams(url.split('?')[1] || ''); if (!/(:\/\/|#)login\?/.test(url) || !go || Date.now() - go.at > 6e5) return;
   try { const r = await accApi('finish', { method: 'POST', tok: '', body: { s: q.get('s'), c: q.get('c'), ver: go.ver } }); accLinked(go.p, r.tok); } catch { accFail(); }
 }
 function accFail(e) { accView = acc ? 'on' : 'off'; drawAcc(); toast(e?.message === 'none' ? _('لا يوجد تقدّم محفوظ بهذا الرمز.') : _('لم ينجح الربط. تأكد من الإنترنت ثم حاول مرة أخرى.'), 3000); }
@@ -85,4 +86,4 @@ $('aBody').onclick = async e => {
   if (k === 'delYes') { b.disabled = true; try { if (save.pal?.reg && !palUp) throw 0; if (acc) await accApi('me', { method: 'DELETE' }).catch(e => { if (e.status !== 401) throw e; }); accOut(); if (save.pal) palWipe(); store(); accView = 'off'; drawAcc(); toast(_('حُذف حسابك.')); } catch { b.disabled = false; toast(_('انقطع الاتصال. حاول مرة أخرى.')); } }
 };
 document.addEventListener('visibilitychange', () => { if (document.hidden) accUp(); else if (mode === 'off' && !busy) accDown(); });
-if (acc) setTimeout(accDown, 600);
+if (accWeb && location.hash.startsWith('#login?')) { const u = location.href; history.replaceState(null, '', '/'); setTimeout(() => accBack(u), 400); } else if (acc) setTimeout(accDown, 600);
