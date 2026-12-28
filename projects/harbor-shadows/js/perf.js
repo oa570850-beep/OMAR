@@ -13,7 +13,9 @@ const Perf={
   // موعد متراكم: المعدل صحيح ولو لم يكن تردد الشاشة من مضاعفات الحد
   skip(now){const c=this.cap();if(!c)return false;const d=1000/c;if(now<this.nx-1.5&&this.nx-now<=d)return true;this.nx=Math.max(this.nx+d,now-d*.5);if(this.nx>now+d)this.nx=now+d;return false},
   reset(){this.lv=this.min();this.t=this.n=this.bad=this.ok=this.fut=this.prob=this.fb=this.rest=0;this.need=8},
-  set(l){const a=this.scale();this.lv=clamp(l,this.min(),6);if(this.scale()!==a)G.sizePx()},
+  // يبدأ من الدرجة التي ناسبت هذا الجهاز في آخر مباراة، والهاتف الضعيف يبدأ أخف
+  start(){this.reset();if(!S.set.dyn)return;const weak=I.touch&&((navigator.deviceMemory||8)<=3||(navigator.hardwareConcurrency||8)<=4);this.lv=clamp(S.lv===undefined?(weak?3:0):S.lv,this.min(),6)},
+  set(l){const a=this.scale();this.lv=clamp(l,this.min(),6);S.lv=this.lv;if(this.scale()!==a)G.sizePx()},
   // نافذة كل 1.5 ثانية: نافذتان بطيئتان تنزلان درجة، و12 ثانية سلسة ترفعان درجة
   tick(raw){
     if(G.state!=='play'||G.paused||raw>=.25)return;this.t+=raw;this.n++;if(this.t<1.5)return;const f=G.fps=this.n/this.t,w=this.t;this.t=this.n=0;
@@ -22,7 +24,7 @@ const Perf={
     if(f<T*.86){this.ok=0;if(++this.bad>1&&this.lv<6){this.bad=0;
         // خفض لا يغيّر شيئًا يعني أن السبب ليس الرسم (توفير طاقة مثلًا): أعد الجودة وتوقف
         if(this.fb&&f<this.fb*1.04){if(++this.fut>=3){this.set(this.from);this.fut=0;this.fb=0;this.rest=90;return}}else{this.fut=0;this.from=this.lv}
-        if(this.prob>0)this.need=Math.min(64,this.need*2);this.fb=f;this.set(this.lv+1)}}
+        if(this.prob>0)this.need=Math.min(64,this.need*2);this.fb=f;this.set(this.lv+(f<T*.42?2:1))}}
     else{this.bad=0;if(this.fb&&f>=this.fb*1.04){this.fb=0;this.fut=0}if(this.prob>0)this.prob--;if(f>T*.96&&this.lv>this.min()&&++this.ok>=this.need){this.ok=0;this.prob=4;this.fb=0;this.set(this.lv-1)}}
   },
   // تخفيف مظلّلات الإضاءة قبل ترجمتها. للجميع: لا يُحسب ضوء لا يصل. للهاتف: ظل بأربع عيّنات، وقراءة واحدة لخريطة البيئة
@@ -43,6 +45,6 @@ const Perf={
     if(k==='q'){this.preset(S.set.q);Gfx.coats()}
     if(k==='showF')$('fps').hidden=!S.set.showF;
     if(k==='rain'){Neon.drops();return}
-    if(['q','mb','res','sh','rf','dyn'].includes(k)){Gfx.shQ=null;this.reset();G.resize()}
+    if(['q','mb','res','sh','rf','dyn'].includes(k)){Gfx.shQ=null;this.reset();S.lv=this.lv;G.resize()}
   }
 };
