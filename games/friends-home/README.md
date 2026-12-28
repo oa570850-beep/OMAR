@@ -44,7 +44,7 @@
 
 1. `node check.mjs`: يجد النصوص الناقصة والأخطاء في ثوانٍ.
 2. `NODE_PATH=$(npm root -g) node test.mjs`: يجرّب اللعبة بكل اللغات (يحتاج Playwright).
-3. `NODE_PATH=$(npm root -g) node test-online.mjs`: يجرّب السباق بلاعبين وثلاثة وأربعة (شغّل `npm install` مرة في `apps/friends-server`). ومعه `test-talk.mjs`: لوبي بثلاثة لاعبين وميكروفون وهمي، يقيس الصوت الواصل إلى كل واحد.
+3. `NODE_PATH=$(npm root -g) node test-online.mjs`: يجرّب السباق بلاعبين وثلاثة وأربعة (شغّل `npm install` مرة في `apps/friends-server`). ومعه `test-talk.mjs`: لوبي بثلاثة لاعبين وميكروفون وهمي، يقيس الصوت الواصل إلى كل واحد. و`test-place.mjs`: زرا الميكروفون والسماعة لا يغطيان زرًا آخر في كل الشاشات وعلى تسعة مقاسات.
 4. `NODE_PATH=$(npm root -g) node test-levels.mjs`: لاعب آلي يجرّب كل الألعاب على كل الخرائط. مع `--all` يختم كل المراحل، ومع اسم لعبة (`run` مثلًا) يجرّبها وحدها.
 5. لإصدار تحديث للمتجرين اتبع `apps/friends-home/README.md`.
 
