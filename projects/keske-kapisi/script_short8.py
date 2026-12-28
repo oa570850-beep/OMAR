@@ -19,7 +19,7 @@ SCENES = [
   ("mt","mt","Sen de mi oyuncağını sakladın, dede?","sad","C"),
   ("dd","dd","Evet. Altmış yıldır cebimde.","sad","I:horse"),
   ("nr","nr","Mert kalemi alıyor. Yazamıyor ama çizebiliyor.","happy","I:draw"),
-  ("mt","mt","Yeni kural! Dede de oynayabilir.","happy","C"),
+  ("mt","mt","Kural bir! Dede de oynayabilir.","happy","C"),
   ("nr","nr","Altmış yıl sonra dedenin gözünden ilk yaş düşüyor.","sad","C",dict(f="dd")),
   ("hk","hk","Ağlamak serbest, baba.","happy","C"),
   ("dd","dd","Peki, bana da simit var mı?","happy","C"),
