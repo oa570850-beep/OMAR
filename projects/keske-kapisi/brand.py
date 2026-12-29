@@ -140,4 +140,25 @@ def thumb10():
     from inserts import INK as I_
     def kg(k): k.save(); k.translate(850,1650); k.rotate(.10); q=Pen(k,9); q.rr(-190,-170,380,330,14,fill=(.97,.88,.64,1),shade=True); text(k,0,-90,"KURAL 1",66,(.86,.12,.18)); text(k,0,0,"AĞLAMAK",74,I_); text(k,0,84,"YASAK",80,I_); k.restore()
     _dik("kapak_kisa8.png",((.96,.34,.26),(1,.50,.28)),(1,.92,.5),(.20,.08,.40),[(lambda k:character(k,"dd",575,y=2030,d=-1,emo="sad",mouth=.5,t=1,s=2.0),11),(lambda k:character(k,"mt",215,y=1990,d=1,emo="shock",mouth=.4,t=1,s=1.55),9),(kg,9)],((-105,"DEDENİN",150,(1,1,1)),(80,"60 YILLIK",195,(1,.92,.16)),(280,"SIRRI!",235,(1,1,1))))
-dict(i=thumb9,j=thumb10,h=thumb8,g=thumb7,f=thumb6,e=thumb5,d=thumb4,p=profil,a=lambda:(logo(),sheet_()),b=lambda:(banner(),thumb()),c=thumb3)[sys.argv[1]]()
+def thumb11():
+    """uzun 4: Babam Benden Küçük"""
+    from inserts import altin
+    W,H=1280,720; s=cairo.ImageSurface(cairo.FORMAT_RGB24,W*2,H*2); c=cairo.Context(s); c.scale(2,2); p=Pen(c,8)
+    def side(pts,cx,cy,a,b_,n):
+        c.save(); c.new_path(); [c.line_to(*q) for q in pts]; c.close_path(); c.clip(); g=cairo.RadialGradient(cx,cy,30,cx,cy,800); g.add_color_stop_rgb(0,*a); g.add_color_stop_rgb(1,*b_); c.set_source(g); c.paint()
+        for i in range(n): x=TAU*i/n; c.set_source_rgba(1,1,1,.14); c.move_to(cx,cy); c.line_to(cx+math.cos(x)*1500,cy+math.sin(x)*1500); c.line_to(cx+math.cos(x+TAU/n/2)*1500,cy+math.sin(x+TAU/n/2)*1500); c.fill()
+        c.restore()
+    side([(0,0),(700,0),(580,720),(0,720)],300,380,(1,.92,.30),(1,.42,.14),18); side([(700,0),(1280,0),(1280,720),(580,720)],980,400,(.20,.86,.98),(.12,.20,.74),18); p.line([(706,-20),(574,740)],lw=15,col=(1,1,1,1))
+    sticker(c,W,H,lambda k:character(k,"dz",318,y=905,d=1,emo="shock",mouth=1,t=1,s=1.52)); sticker(c,W,H,lambda k:character(k,"kk",960,y=905,d=-1,emo="happy",mouth=1,t=1,s=1.60))
+    c.save(); c.translate(1070,112); c.rotate(.05); p.rr(-168,-76,336,152,34,fill=(.94,.10,.22,1),shade=True,lw=10); text(c,0,4,"10 YAŞ",118,(1,1,1),stroke=6); c.restore()
+    c.save(); c.translate(205,104); c.rotate(-.05); p.smooth([(-180,-58),(-120,-84),(120,-84),(180,-58),(186,40),(120,76),(80,80),(66,134),(20,80),(-120,76),(-186,40)],fill=(1,1,1,1),lw=11,k=.13); text(c,0,-4,"BABA?!",104,(.90,.10,.22)); c.restore()
+    c.save(); c.translate(640,636); c.rotate(-.025); [text(c,0,0,"BABAM BENDEN KÜÇÜK!",118,(1,.92,.16),stroke=q) for q in(19,8)]; c.restore()
+    s.flush(); Image.fromarray(np.ndarray((H*2,W*2,4),np.uint8,s.get_data())[...,2::-1].copy()).resize((W,H),Image.LANCZOS).save(K+"kapak_uzun4.png")
+def thumb12():
+    from inserts import yemek
+    _dik("kapak_kisa9.png",((.88,.18,.32),(.97,.28,.40)),(1,.85,.55),(.22,.08,.42),[(lambda k:character(k,"og",400,y=2010,d=1,emo="sad",mouth=.3,t=1,s=1.95),11),(lambda k:character(k,"cn",845,y=1960,d=-1,emo="shock",mouth=.6,t=1,s=1.45),10),(lambda k:yemek(Pen(k,8),600,1665,(.98,.60,.20),.92,ad="Can"),9)],((-90,"SIFIRCI",235,(1,.92,.16)),(115,"ÖĞRETMENİN",165,(1,1,1)),(290,"GİZLİ KUTUSU!",140,(1,1,1))))
+def thumb13():
+    from inserts import aynac
+    def ay(k): k.save(); k.translate(730,1230); k.rotate(.04); q=Pen(k,9); aynac(k,q,1,lambda:character(k,"ay",0,720,d=-1,t=1,emo="sly",s=1.95),1); k.restore()
+    _dik("kapak_kisa10.png",((.36,.20,.80),(.48,.30,.92)),(.75,.95,1),(.14,.06,.36),[(ay,10),(lambda k:character(k,"dz",300,y=2000,d=1,emo="shock",mouth=1,t=1,s=1.80),11)],((-105,"AYNADAKİ",185,(1,1,1)),(80,"BEN",230,(1,.92,.16)),(270,"DIŞARI ÇIKTI!",146,(1,1,1))))
+dict(k=thumb11,l=thumb12,m=thumb13,i=thumb9,j=thumb10,h=thumb8,g=thumb7,f=thumb6,e=thumb5,d=thumb4,p=profil,a=lambda:(logo(),sheet_()),b=lambda:(banner(),thumb()),c=thumb3)[sys.argv[1]]()

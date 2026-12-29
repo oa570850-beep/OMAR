@@ -59,6 +59,7 @@ def watch(c,W,H,t,p01,h):
 def insert(c,W,H,name,t,p01,mouth=0,emo="neutral"):
     c.save(); e=ease(p01*4)
     if name in("f1","f2","f3","borek","corner","photo","plates","bike","watch1","family","sunset","oldphoto"): insert2(c,W,H,name,t,p01)
+    elif name in INS7: insert7(c,W,H,name,t,p01)
     elif name in INS6: insert6(c,W,H,name,t,p01)
     elif name in INS5: insert5(c,W,H,name,t,p01)
     elif name in INS4: insert4(c,W,H,name,t,p01)
@@ -316,7 +317,7 @@ def konfeti(c,t,n=70):
         x=r.uniform(0,1920)+26*math.sin(t*1.5+j); v=r.uniform(90,170); y=(r.uniform(0,1180)+t*v)%1180-50; c.save(); c.translate(x,y); c.rotate(t*r.uniform(-3,3)+j); c.scale(1,.35+.65*abs(math.sin(t*3+j))); c.set_source_rgba(*BCOL[j%6],.95); c.rectangle(-9,-6,18,12); c.fill(); c.restore()
 def gunkutu(c,W,day,let,t,dt):
     """sol üstte gün sayacı, sağ üstte toplanan harfler"""
-    p=Pen(c,6); s=day if isinstance(day,str) else f"GÜN {day}"; w=250 if len(s)<7 else 280; c.save(); c.translate(56+w/2,82); k=1+.25*max(0,1-dt/.35); c.scale(k,k); c.rotate(-.03); p.rr(-w/2,-42,w,84,28,fill=(1,.34,.46,1) if not isinstance(day,str) else (.20,.76,.46,1),shade=True); text(c,0,3,s,60,(1,1,1),stroke=6); c.restore()
+    p=Pen(c,6); s=day if isinstance(day,str) else f"GÜN {day}"; w=250 if len(s)<7 else 280 if len(s)<9 else 340; c.save(); c.translate(56+w/2,82); k=1+.25*max(0,1-dt/.35); c.scale(k,k); c.rotate(-.03); p.rr(-w/2,-42,w,84,28,fill=(1,.34,.46,1) if not isinstance(day,str) else ((.20,.76,.46,1) if s=='YARIN' else (.98,.46,.12,1)),shade=True); text(c,0,3,s,60,(1,1,1),stroke=6); c.restore()
     if let:
         for j in range(5): tile(p,W-440+j*88,84,let[j] if j<len(let) else " ",.46,0,None if j<len(let) else (.42,.38,.62))
 def solgun(c,g):
@@ -552,3 +553,136 @@ def insert6(c,W,H,name,t,p01):
             else: [kid(p,x+8*math.sin(q*8+x),-60-abs(math.sin(q*8+x))*22,cl,h,.62) for x,cl,h in((-210,(.40,.70,.20),(.86,.62,.26)),(-60,(.10,.60,.56),(.15,.11,.20)))]; p.rr(110,-140,190,280,10,fill=(.55,.80,1,1),lw=11,ink=(.10,.40,.80)); p.ell(266,10,12,12,fill=(1,.80,.2,1),lw=6)
             c.restore()
             if j<2 and a[j+1]>.2: p.line([(-330,y+60),(-360,y+150),(-330,y+235)],lw=12,col=(.28,.28,.36,.9)); p.line([(-362,y+208),(-328,y+238),(-318,y+194)],lw=12,col=(.28,.28,.36,.9))
+
+INS7=("povsinif","sifir","ikikutu","defter","defter2","dolap","nermin","notkutu","simitkutu","ayna","ayna2","ayna3","yuz","brokoli","camel","ikisi","anahtar","yarim","m1","m2","m3","telefon","harita","teneke","tenekeic","elsol","ayaksol","duduk","gunbat","mektupk","mektupk2","kucak","kalp","duvar")
+GOLD=(1,.80,.20)
+def altin(p,x,y,s=1,t=0,r=-.6):
+    """altın anahtar"""
+    c=p.c; c.save(); c.translate(x,y); c.rotate(r); c.scale(s,s); glow(c,0,0,170,(1,.92,.45),.55+.2*math.sin(t*4)); p.line([(-20,0),(150,0)],lw=24,col=(*GOLD,1),out=8); [p.line([(a,0),(a,46)],lw=22,col=(*GOLD,1),out=8) for a in(100,142)]; p.ell(-70,0,62,62,fill=(*GOLD,1),lw=8,shade=True); p.ell(-70,0,28,28,fill=(.45,.22,.40,1),lw=7); c.restore()
+def yemek(p,x,y,col,s=1,open_=0,ic=None,ad=None):
+    """beslenme kutusu"""
+    c=p.c; c.save(); c.translate(x,y); c.scale(s,s)
+    if open_: p.rr(-190,-250*open_,380,250*open_+20,34,fill=(*lite(col,.35),1),shade=True,lw=9)
+    if ic: ic()
+    p.rr(-200,0,400,200,36,fill=(*col,1),shade=True,lw=10); 
+    if not open_: p.rr(-208,-56,416,80,30,fill=(*lite(col,.2),1),shade=True,lw=10); p.rr(-60,-96,120,44,20,lw=16,ink=INK)
+    p.rr(-34,-6,68,42,12,fill=(*BRASS,1),lw=7)
+    if ad is not None: p.rr(-130,70,260,86,12,fill=(*CREAM,1),lw=6); text(c,0,114,ad,58,INK,"Hand")
+    c.restore()
+def aynac(c,p,t,ic,kirik=0):
+    """boy aynası: ic() cam içinde çizilir"""
+    p.rr(-330,-560,660,1120,300,fill=(.98,.72,.24,1),shade=True,lw=12); c.save(); c.new_path(); c.translate(0,0); c.save(); c.scale(270,500); c.arc(0,0,1,0,TAU); c.restore(); c.clip(); grad(c,-270,-500,540,1000,(.62,.86,1),(.30,.44,.86)); ic(); [p.line([(x,-520),(x-260,520)],lw=w_,col=(1,1,1,.20)) for x,w_ in((60,46),(170,20))]
+    if kirik: O=(60,-120); [p.line([O]+[(O[0]+math.cos(a)*r+((j%2)*2-1)*14,O[1]+math.sin(a)*r) for j,r in enumerate((90,200,330,520))],lw=9,col=(1,1,1,.95),out=4) for a in(.4,1.5,2.7,3.7,4.6,5.6)]
+    c.restore(); p.ell(0,0,270,500,lw=11); p.ell(0,-560,46,46,fill=(.98,.36,.42,1),lw=9,shade=True)
+def mektupsayfa(c,p,t,p01,satir,imza=None):
+    k=1+.05*p01; c.scale(k,k); c.rotate(-.025); p.rr(-560,-430,1120,820,12,fill=(.96,.88,.66,1),shade=True,lw=8); [p.line([(-530,-290+j*132),(530,-290+j*132)],lw=3,col=(.60,.46,.30,.45)) for j in range(6)]
+    for j,l in enumerate(satir): a=ease(p01*4.0-j*.95); Y=-340+j*132; c.save(); c.rectangle(-540,Y-80,1080*a,160); c.clip(); text(c,-500,Y,l,100,(.16,.18,.52),"Hand",anchor=0); c.restore()
+    if imza: text(c,255,300,imza,92,(.80,.16,.20),"Hand",alpha=ease(p01*4-2.6))
+def insert7(c,W,H,name,t,p01):
+    p=Pen(c,8); q=math.floor(t*12)/12; e=ease(p01*3.5); b=back(p01*3.2)
+    if name=="povsinif":
+        c.save(); scene_bg(c,W,H,"school",1.75+.10*p01,1040,700,.42); character(c,"dz",1290,GY,d=-1,t=t,emo="shock",seed=2); character(c,"cn",950,GY,d=1,t=t,emo="worry" if p01>.4 else "shock",seed=4); pr=Pen(c,6)
+        for x in(780,1130): pr.rr(x,880,300,34,8,fill=(.86,.58,.32,1),shade=True); [pr.line([(x+a,914),(x+a,1100)],lw=16,col=(.35,.38,.45,1),out=3) for a in(34,266)]
+        c.restore(); p.rr(-30,H-500,W+60,700,20,fill=(.62,.36,.22,1),shade=True); p.rr(-30,H-500,W+60,56,12,fill=(.78,.50,.30,1),lw=8); c.save(); c.translate(W/2,H-260+6*math.sin(q*3)); c.scale(1.3,1.3); hand(p,-290,70,"og",1,.42); p.line([(236,-120),(300,60)],lw=26,col=(.92,.14,.20,1),out=7); hand(p,290,90,"og",-1,-.38); c.restore()
+        o=1-ease((p01-.02)/.26)
+        if o>0: c.set_source_rgb(.05,.02,.10); [(c.new_path(),c.move_to(0,y),c.curve_to(W*.3,y+s*H*.62*o,W*.7,y+s*H*.62*o,W,y),c.close_path(),c.fill()) for y,s in((0,1),(H,-1))]
+    elif name in("sifir","yuz"):
+        z=name=="yuz"; rays(c,W,H,t,*(((.20,.70,.46),(.28,.80,.54)) if z else ((.84,.18,.28),(.94,.28,.34))),16); box(c,W,H,True); c.rotate(-.05); k=1+.06*p01; c.scale(k,k); sheet(p,-420,-500,840,960); text(c,-150,-420,"Deniz" if z else "Can",80,(.20,.24,.60),"Hand"); [p.line([(-360,-330+j*92),(360-(j*67)%190,-330+j*92)],lw=9,col=(.45,.50,.66,.55)) for j in range(8)]
+        c.save(); c.scale(b,b); c.rotate(-.10); text(c,20,40,"100" if z else "0",430 if z else 620,(.10,.62,.30) if z else (.92,.10,.18),stroke=24); c.restore(); text(c,170,370,"Süper!" if z else "Yetersiz!",100,(.10,.62,.30) if z else (.92,.10,.18),"Hand",rot=-.08,alpha=ease(p01*4-1.6))
+    elif name=="ikikutu":
+        table(c,W,H,(.98,.66,.36)); box(c,W,H,True); glow(c,0,0,640,(1,.96,.7),.6); yemek(p,-10,-330*1,(.52,.32,.74),1.15,ad="Nermin"); yemek(p,-10,170+260*(1-b),(.98,.60,.20),1.15,ad="?" if p01>.45 else "")
+    elif name in("defter","defter2"):
+        table(c,W,H,(.50,.32,.52)); box(c,W,H,True); c.rotate(-.02); paper(p); D=("Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Pazartesi","Salı","Çarşamba"); off=-260*p01 if name=="defter" else -262
+        for j,d_ in enumerate(D): Y=-330+j*165+off; p.line([(-466,Y+62),(466,Y+62)],lw=3,col=(.50,.60,.82,.55)); text(c,-330,Y-36,d_,54,(.80,.16,.24),"Hand",anchor=0); text(c,-330,Y+26,"Can yine aç geldi.",78,(.12,.06,.38),"Hand",anchor=0)
+        if name=="defter2": glow(c,0,300,500,(1,.85,.4),.25); hand(p,-430,420,"og",1,.35)
+    elif name=="dolap":
+        fill(c,W,H,(.16,.58,.72),(.08,.38,.58)); box(c,W,H,True); p.rr(-420,-700,840,1300,20,fill=(.98,.76,.34,1),shade=True,lw=11); text(c,0,-600,"KAYIP EŞYA",128,(1,1,1),stroke=10); [p.rr(-380,y,760,24,6,fill=(.80,.52,.24,1),lw=7) for y in(-180,300)]
+        for x,k_ in((-250,CORAL),(-20,TEAL)): p.smooth([(x-80,-190),(x-90,-330),(x,-400),(x+90,-330),(x+80,-190)],fill=(*k_,1),shade=True,k=.12); p.ell(x,-404,24,24,fill=(1,1,1,1),lw=6)
+        p.line([(190,-190),(190,-420),(250,-450)],lw=22,col=(.62,.35,.95,1),out=6); glow(c,0,170,380,(1,.95,.6),.9*e); yemek(p,0,110-20*abs(math.sin(q*5)),(.98,.60,.20),.95); hand(p,-330,420-60*e,"cn",1,.5); hand(p,330,420-60*e,"cn",-1,-.5)
+    elif name=="nermin":
+        table(c,W,H,(.58,.38,.36)); box(c,W,H,True); k=1+.08*p01; c.scale(k,k); c.rotate(.05-.15*(1-e)); p.rr(-400,-480,800,920,14,fill=(.98,.94,.84,1),shade=True); c.save(); c.rectangle(-350,-430,700,700); c.clip(); c.push_group(); grad(c,-350,-430,700,700,(.90,.80,.62),(.70,.58,.44)); character(c,"zy",0,300,d=1,emo="sad",s=1.55,t=1); yemek(p,215,120,(.7,.6,.5),.52,open_=.6); c.set_operator(cairo.OPERATOR_HSL_COLOR); c.set_source_rgba(.80,.60,.36,.88); c.paint(); c.pop_group_to_source(); c.paint(); c.restore(); p.rr(-350,-430,700,700,4,lw=7); text(c,0,355,"Nermin, 2. sınıf",80,(.40,.26,.20),"Baloo"); hand(p,-410,430,"og",1,.35)
+    elif name=="notkutu":
+        rays(c,W,H,t,(1,.72,.28),(1,.80,.40),16); box(c,W,H,True); glow(c,0,0,640,(1,.97,.75),.8)
+        yemek(p,0,60,(.98,.60,.20),1.7,open_=1,ic=lambda:(simit(p,-86,-40,1.25),p.ell(90,-20,74,74,fill=(.92,.20,.22,1),shade=True),p.line([(90,-88),(104,-130)],lw=13,col=(.40,.24,.14,1))))
+        c.save(); c.translate(60,-470+260*(e-1)); c.rotate(-.07); p.rr(-330,-150,660,290,14,fill=(1,.93,.52,1),shade=True); text(c,0,-60,"Afiyet olsun.",100,(.14,.10,.42),"Hand"); text(c,60,60,"Sıfırcı Nermin",82,(.90,.14,.22),"Hand",alpha=ease(p01*4-1.4)); c.restore()
+    elif name=="simitkutu":
+        rays(c,W,H,t,(.20,.68,.84),(.28,.76,.92),16); box(c,W,H,True); glow(c,0,0,640,(1,.97,.75),.8)
+        def ic(): c.save(); c.rectangle(-300,-300,300,400); c.clip(); simit(p,0,-60,1.7); c.restore()
+        yemek(p,0,80,(.24,.72,.46),1.7,open_=1,ic=ic); c.save(); c.translate(130,-330); c.rotate(.08); c.scale(b,b); p.rr(-240,-90,480,180,14,fill=(1,1,1,1),shade=True); text(c,0,0,"Yarısı sizin!",96,(.10,.42,.84),"Hand"); c.restore()
+    elif name in("ayna","ayna2","ayna3"):
+        fill(c,W,H,(.42,.34,.82),(.70,.42,.80)); box(c,W,H,True); k=.95+.06*p01; c.scale(k,k)
+        if name=="ayna": aynac(c,p,t,lambda:character(c,"ay",0,640,d=-1,t=t,emo="sly" if .35<p01<.75 else "neutral",s=1.75)); 
+        elif name=="ayna2": aynac(c,p,t,lambda:character(c,"ay",30,680,d=-1,t=t,emo="angry",mouth=.4,s=1.75),1)
+        else: # gerçek Elif aynanın içinde
+            aynac(c,p,t,lambda:character(c,"el",10+5*math.sin(t*30),800,d=-1,t=t,emo="shock",mouth=.35+.45*abs(math.sin(q*9)),talk=True,s=1.75),1); c.save(); c.translate(-250,-430); u=back(p01*4-.8); c.scale(u,u); text(c,0,0,"İMDAT!",170,(1,.92,.30),stroke=15,rot=-.12); c.restore()
+        if name=="ayna" and p01>.4: c.save(); c.translate(250,-420); u=back((p01-.4)*4); c.scale(u,u); text(c,0,0,"KIRP!",170,(1,.92,.30),stroke=15,rot=.12); c.restore()
+    elif name=="brokoli":
+        rays(c,W,H,t,(.98,.62,.22),(1,.72,.34),16); box(c,W,H,True); glow(c,0,0,620,(1,.97,.7),.7); p.ell(0,250,430,150,fill=(.95,.96,1,1),shade=True,lw=10); p.ell(0,240,330,104,lw=6,ink=(.30,.60,.90)); G=(.22,.62,.26)
+        for x,y,s_ in((-170,170,1),(150,180,.95),(0,-60-24*math.sin(q*6),1.5)):
+            c.save(); c.translate(x,y); c.scale(s_,s_); p.poly([(-28,0),(28,0),(38,100),(-38,100)],fill=(.62,.84,.40,1),shade=True,lw=8); [p.ell(a,b_,52,48,fill=(*G,1),shade=True,lw=8) for a,b_ in((-62,-10),(62,-10),(-34,-62),(34,-62),(0,-18))]; c.restore()
+        p.line([(0,60),(-20,560)],lw=26,col=(.80,.84,.94,1),out=7); hand(p,-20,420,"ay",1,.05); text(c,0,-420,"NYAM!",190,(1,1,1),stroke=16,rot=-.06)
+    elif name in("camel","elsol"):
+        w_="dz" if name=="camel" else "kk"; fill(c,W,H,*(((.30,.52,.92),(.36,.24,.70)) if name=="camel" else ((.62,.56,.86),(.34,.28,.62)))); box(c,W,H,True); glow(c,0,-40,640,(.85,.95,1),.6); c.save(); c.rotate(.04*math.sin(q*9)); c.push_group(); c.save(); c.scale(2.4,2.4); hand(p,0,60,w_,1,0); c.restore(); g_=c.pop_group(); c.set_source(g_); c.paint_with_alpha(1-.62*ease(p01*1.5)); c.restore()
+        r=random.Random(5)
+        if name=="camel": [p.line([(-120,-90+i*56),(-60+i*30,-130+i*56)],lw=14,col=(1,1,1,.9*e)) for i in range(4)]
+        for k_ in range(26): a=r.uniform(0,TAU); R=150+260*((p01*.8+r.random())%1); c.save(); c.translate(math.cos(a)*R,-40+math.sin(a)*R); c.rotate(t+k_); s_=r.uniform(7,18); c.set_source_rgba(.92,.97,1,.85); c.rectangle(-s_,-s_,2*s_,2*s_); c.fill(); c.restore()
+    elif name=="ayaksol":
+        c.save(); scene_bg(c,W,H,"roof",1.8+.1*p01,960,840,.55); solgun(c,.35); c.push_group(); character(c,"kk",960,GY,d=-1,t=t,emo="shock",seed=3); g_=c.pop_group(); a=ease(p01*1.6); m=cairo.LinearGradient(0,GY-190,0,GY-20); m.add_color_stop_rgba(0,1,1,1,1); m.add_color_stop_rgba(1,1,1,1,1-.95*a); c.set_source(g_); c.mask(m); r=random.Random(7)
+        for k_ in range(34): u=(t*.35+r.random())%1; s_=r.uniform(3,8); c.set_source_rgba(.75,1,.80,(1-u)*a); c.rectangle(960+r.uniform(-90,90),GY-30-220*u,s_*2,s_*2); c.fill()
+        c.restore()
+    elif name=="ikisi":
+        c.set_source_rgb(.12,.06,.26); c.paint()
+        for s_,w_,x in((-1,"bb",-430),(1,"kk",430)):
+            c.save(); c.rectangle(0 if s_<0 else W/2,0,W/2,H); c.clip(); rays(c,W,H,t*s_,*(((.10,.40,.76),(.16,.48,.86)) if s_<0 else ((.16,.62,.38),(.24,.72,.46))),16); box(c,W,H); glow(c,x,40,420,(1,1,.8),.5); a=.5+.5*math.sin(t*3.4+(0 if s_<0 else math.pi)); c.push_group(); character(c,w_,x,470,d=-s_,t=t,emo="worry",s=1.28 if w_=="bb" else 1.75); c.pop_group_to_source(); c.paint_with_alpha(.30+.70*a); c.restore()
+        box(c,W,H); p.line([(0,-700),(0,700)],lw=18,col=(1,1,1,1)); c.save(); c.scale(b,b); text(c,0,-60,"?",560,(1,.90,.20),stroke=34); c.restore()
+    elif name=="anahtar":
+        rays(c,W,H,t,(.40,.16,.66),(.50,.24,.78),18); box(c,W,H,True); glow(c,0,-40,620,(1,.90,.45),.6); altin(p,-40,-70,2.0*b,t,-.35+.08*math.sin(q*3)); text(c,0,330,"7 ALTIN ANAHTAR",170,(1,.90,.20),stroke=16,alpha=ease(p01*4-.8))
+        for j in range(7): a=back(p01*5-1.4-j*.35); c.save(); c.translate(-540+j*180,-420); c.scale(a,a); altin(p,0,0,.42,t+j,-.6); c.restore()
+    elif name=="yarim":
+        rays(c,W,H,t,(.24,.22,.62),(.32,.28,.74),16); box(c,W,H,True); g=130*ease(p01*2-.3)
+        for s_,w_ in((-1,"bb"),(1,"kk")):
+            c.save(); c.translate(s_*(90+g),0); c.rectangle(-900 if s_<0 else -90,-700,900+(90 if s_<0 else 90),1500); c.clip(); glow(c,s_*60,0,420,(.6,.8,1) if s_<0 else (.7,1,.6),.6); character(c,w_,s_*170,470,d=-s_,t=t,emo="sad" if s_<0 else "neutral",s=1.35 if s_<0 else 1.95); c.restore()
+        Z=[(math.sin(j*2.4)*26,-560+j*112) for j in range(11)]; p.line(Z,lw=20,col=(1,.92,.40,1),out=9); text(c,-560,-430,"40",190,(1,1,1),stroke=16); text(c,560,-430,"10",190,(1,.90,.20),stroke=16)
+    elif name in("m1","m2","m3"):
+        n=int(name[1])
+        def i1(c,p,t): p.ell(0,0,70,70,fill=(1,.72,.22,1),lw=8); [p.line([(math.cos(a+t)*92,math.sin(a+t)*92),(math.cos(a+t)*120,math.sin(a+t)*120)],lw=12,col=(1,.60,.16,1)) for a in[TAU*j/10 for j in range(10)]]; p.rr(-190,30,380,70,8,fill=(.40,.24,.50,1),lw=7)
+        def i2(c,p,t): [p.line([(s_*170,40),(s_*44,0)],lw=46,col=(*k_,1),out=6) for s_,k_ in((-1,(.90,.92,.98)),(1,(.24,.66,.34)))]; [p.ell(s_*36,0,32,30,fill=(1,1,1,1),lw=7) for s_ in(-1,1)]; text(c,0,-90,"!",130,(.94,.16,.22))
+        def i3(c,p,t): p.ell(-20,-20,82,82,fill=(.75,.92,1,1),lw=13); p.line([(42,42),(110,106)],lw=26,col=(.50,.30,.20,1),out=6); [p.ell(x,-30,9,13,fill=(*INK,1),lw=0) for x in(-46,8)]; p.line([(-46,14),(-20,24),(8,14)],lw=8)
+        plate(c,W,H,t,p01,n,[["İki Kemal","gün batımına kadar"],["Dokunurlarsa","biri silinir"],["Onu kendisi","tanımalı"]][n-1],[i1,i2,i3][n-1],[(.96,.52,.14),(.90,.20,.36),(.12,.56,.80)][n-1])
+    elif name=="telefon":
+        rays(c,W,H,t,(.20,.62,.80),(.28,.72,.88),16); box(c,W,H,True); glow(c,0,0,600,(1,1,.85),.6); c.rotate(-.06+.08*math.sin(q*4)); hand(p,-270,330,"kk",1,.45); hand(p,270,330,"kk",-1,-.45); p.rr(-220,-440,440,850,54,fill=(.14,.14,.22,1),shade=True,lw=11); p.rr(-190,-400,380,770,30,fill=(.30,.60,1,1)); c.save(); p.c.rectangle(-190,-400,380,770); c.clip(); glow(c,0,0,420,(.8,.95,1),.7); character(c,"kk",0,330,d=1,t=t,emo="shock",s=1.5); c.restore(); text(c,-430,-300,"?",260,(1,.92,.30),stroke=18,rot=-.2); text(c,440,-250,"?",200,(1,.92,.30),stroke=16,rot=.2)
+    elif name=="harita":
+        table(c,W,H,(.56,.36,.26)); box(c,W,H,True); k=1+.08*p01; c.scale(k,k); c.rotate(.03); p.poly([(-620,-420),(-200,-440),(240,-414),(626,-434),(610,-60),(632,240),(604,430),(150,412),(-240,434),(-616,414),(-630,60)],fill=(.95,.84,.58,1),shade=True,lw=9); [p.line([(x,-430),(x+8,424)],lw=4,col=(.66,.50,.30,.6)) for x in(-210,214)]; K=(.24,.20,.50,1)
+        p.poly([(-500,-120),(-500,-250),(-400,-330),(-300,-250),(-300,-120)],lw=11,ink=K[:3],fill=(1,1,1,.4)); text(c,-400,-70,"ev",80,K[:3],"Hand"); D=[(-290,-140),(-170,-60),(-190,80),(-40,150),(80,60),(220,90)]; n=max(2,int(1+len(D)*min(1,p01*1.6))); [p.line([(D[j][0]+(D[j+1][0]-D[j][0])*a,D[j][1]+(D[j+1][1]-D[j][1])*a),(D[j][0]+(D[j+1][0]-D[j][0])*(a+.14),D[j][1]+(D[j+1][1]-D[j][1])*(a+.14))],lw=13,col=(.90,.20,.24,1)) for j in range(min(n,len(D))-1) for a in(0,.25,.5,.75)]
+        p.ell(380,-110,120,96,lw=12,ink=K[:3],fill=(.45,.75,.35,.55)); p.line([(380,-14),(380,110)],lw=15,col=K); [p.line([(380+s_*104,-110+j*40),(380+s_*170,-150+j*70)],lw=11,col=K) for s_ in(-1,1) for j in(0,1,2)]; a=back(p01*4-1.8); c.save(); c.translate(300,190); c.scale(a,a); [p.line([(-60*s_,-56),(60*s_,56)],lw=30,col=(.92,.12,.18,1),out=0) for s_ in(-1,1)]; c.restore(); text(c,-330,320,"Gizli! Kemal, 10",84,(.90,.16,.20),"Hand")
+    elif name in("teneke","tenekeic"):
+        rays(c,W,H,t,*(((.98,.60,.24),(1,.70,.34)) if name=="teneke" else ((.18,.66,.62),(.26,.76,.72))),16); box(c,W,H,True); glow(c,0,0,680,(1,.96,.65),.8); T=(.86,.24,.28)
+        if name=="teneke": hand(p,-390,250,"rz",1,.7); hand(p,390,250,"rz",-1,-.7); c.save(); c.translate(0,40*(1-e)); p.rr(-340,-130,680,380,34,fill=(*T,1),shade=True,lw=11); p.rr(-360,-200,720,110,30,fill=(*lite(T,.15),1),shade=True,lw=11); p.ell(0,90,130,100,fill=(*CREAM,1),lw=8); text(c,0,90,"KEMAL",78,INK,"Hand"); [p.ell(x,y,r,r*.6,fill=(.55,.34,.22,.8),lw=0) for x,y,r in((-270,190,40),(250,-150,34),(290,150,26))]; c.restore()
+        else:
+            p.rr(-560,-60,1120,470,40,fill=(*T,1),shade=True,lw=12); p.rr(-510,-20,1020,390,26,fill=(.40,.12,.20,1),lw=8); a=[back(p01*4-j*.8) for j in range(3)]
+            c.save(); c.translate(-340,150); c.scale(a[0],a[0]); p.ell(0,0,108,108,fill=(.30,.70,1,1),shade=True,lw=9); p.smooth([(-60,10),(0,-60),(64,-6),(0,40)],fill=(1,.80,.24,1),lw=0); p.ell(-36,-46,22,15,fill=(1,1,1,.9),lw=0); c.restore()
+            c.save(); c.translate(-10,160); c.scale(a[1],a[1]); duduk_(p,0,0,1.0); c.restore(); c.save(); c.translate(330,140); c.scale(a[2],a[2]); c.rotate(.08); p.rr(-150,-100,300,200,8,fill=(.97,.90,.70,1),shade=True,lw=8); p.line([(-150,-96),(0,20),(150,-96)],lw=8); text(c,0,64,"Büyük Kemal'e",52,(.16,.18,.52),"Hand"); c.restore()
+    elif name=="duduk":
+        rays(c,W,H,t*2,(1,.74,.22),(1,.84,.38),20); box(c,W,H,True); glow(c,0,0,700,(1,1,.8),.8); s_=5*math.sin(t*50); c.save(); c.translate(-260+s_,120); character(c,"bb",0,560,d=1,t=t,emo="shock",mouth=.35,s=1.65); c.restore(); duduk_(p,72+s_,6,.80); u=(q*1.6)%1; [p.line([(330+j*110+u*60,-190-j*34),(366+j*110+u*60,-90),(330+j*110+u*60,10+j*34)],lw=22,col=(1,1,1,1),out=7) for j in range(3)]; c.save(); c.translate(420,260); c.scale(b,b); text(c,0,0,"FİİİT!",250,(.94,.16,.26),stroke=22,rot=-.06,halo=(1,1,1)) if 0 else text(c,0,0,"FİİİT!",250,(1,1,1),stroke=22,rot=-.06); c.restore()
+    elif name=="gunbat":
+        fill(c,W,H,(.42,.14,.50),(1,.48,.24)); box(c,W,H,True); y=60+230*p01; glow(c,0,y,760,(1,.82,.40),.95); p.ell(0,y,230,230,fill=(1,.76,.26,1),lw=0); rnd=random.Random(4); X=-1500
+        while X<1500: w=rnd.uniform(130,240); h=rnd.uniform(60,210); p.rr(X,300-h*.4,w+6,1200,0,fill=(.17,.08,.30,1),lw=0); [p.rr(X+w*.3,340+k*80,26,34,3,fill=(1,.8,.4,1),lw=0) for k in range(2)]; X+=w
+        text(c,0,-380,"SON 5 DAKİKA!",190,(1,1,1),stroke=18)
+    elif name=="mektupk": table(c,W,H,(.60,.36,.30)); box(c,W,H,True); mektupsayfa(c,p,t,p01,("Büyük Kemal,","Umarım ressam","olmuşsundur."))
+    elif name=="mektupk2": table(c,W,H,(.60,.36,.30)); box(c,W,H,True); mektupsayfa(c,p,t,p01,("Olamadıysan üzülme.","Ama ne olur,","beni unutma."),"Kemal, 10 yaş")
+    elif name=="kucak":
+        rays(c,W,H,t*1.5,(1,.72,.24),(1,.82,.40),22); box(c,W,H); u=ease(p01*1.5); glow(c,0,60,500+500*u,(1,1,.85),.95); g=300*(1-ease(p01*2.4)); character(c,"bb",-90-g,520,d=1,t=t,emo="sad" if p01<.4 else "happy",s=1.35); c.push_group(); character(c,"kk",120+g,520,d=-1,t=t,emo="happy",s=1.5); c.pop_group_to_source(); c.paint_with_alpha(1-ease((p01-.45)*2.2)); r=random.Random(3)
+        for k_ in range(70): v=(p01*1.3+r.random())%1; a=ease((p01-.4)*4); X=120+r.uniform(-150,150); c.set_source_rgba(1,.96,.60,a*(1-v)); s_=r.uniform(4,11); c.arc(X+(-200-X)*v,r.uniform(-50,480)*(1-v)+120*v,s_,0,TAU); c.fill()
+        z=ease((p01-.78)*4.5); c.set_source_rgba(1,.98,.88,z); c.paint()
+    elif name=="kalp":
+        rays(c,W,H,t,(.98,.50,.30),(1,.62,.38),18); box(c,W,H); character(c,"bb",0,900,d=1,t=t,emo="happy",s=2.5); y=215; k=1+.07*abs(math.sin(t*3.2)); c.save(); c.translate(-10,y-30); c.scale(k,k); glow(c,0,0,330,(1,.95,.55),.9); p.smooth([(0,150),(-160,10),(-150,-110),(-70,-130),(0,-70),(70,-130),(150,-110),(160,10)],fill=(1,.36,.44,1),shade=True,lw=11,k=.14); c.scale(.62,.62); character(c,"kk",0,20,d=1,t=t,emo="happy",headonly=True); c.restore()
+    elif name=="duvar":
+        fill(c,W,H,(.98,.88,.70),(.94,.78,.58)); box(c,W,H,True); a=[ease(p01*3.6-j*.6) for j in range(5)]
+        c.save(); c.scale(max(.01,a[0]),max(.01,a[0])); p.line([(0,430),(-4,-80)],lw=110,col=(.58,.36,.22,1),out=9); [p.line([(-6,140),(s_*230,-80)],lw=46,col=(.58,.36,.22,1),out=8) for s_ in(-1,1)]; [p.ell(x,y,r,r*.86,fill=(*g_,1),shade=True,lw=9) for x,y,r,g_ in((-280,-160,190,(.30,.70,.36)),(270,-170,200,(.38,.78,.40)),(0,-280,240,(.46,.84,.42)))]; [p.ell(x,y,26,26,fill=(.72,.46,.24,1),lw=6) for x,y in((-330,-140),(-60,-300),(110,-220),(300,-190),(200,-90),(-210,-70))]; c.restore()
+        for j,(x,cl,h,s_) in enumerate(((-640,(.90,.92,.98),(.33,.25,.25),1.15),(-440,(.24,.66,.34),(.36,.25,.22),.85),(430,(1,.72,.12),(.24,.15,.16),.9),(620,(.95,.30,.28),(.58,.20,.12),1.0))):
+            u=a[min(4,j+1)]
+            if u>0: c.save(); c.translate(x,430-280*s_); c.scale(u,u); kid(p,0,0,cl if j else (.16,.42,.80),h,s_); c.restore()
+        hand(p,-300+640*min(1,p01*1.1),330+14*math.sin(t*18),"bb",-1,-.32)
+def duduk_(p,x,y,s=1):
+    """hakem düdüğü"""
+    c=p.c; c.save(); c.translate(x,y); c.scale(s,s); M=(.80,.86,.96); p.poly([(-190,-66),(60,-66),(60,16),(-190,-6)],fill=(*M,1),shade=True,lw=10); p.ell(80,30,112,104,fill=(*M,1),shade=True,lw=10); p.ell(80,34,44,42,fill=(.34,.38,.56,1),lw=8); p.rr(-40,-78,60,34,6,fill=(.34,.38,.56,1),lw=7); p.ell(206,-20,28,28,lw=11); c.restore()

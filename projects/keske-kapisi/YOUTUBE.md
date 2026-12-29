@@ -71,6 +71,9 @@ Ya Yer Değiştirseydin? | Kısa Videolar
 | 19 | طويلة: عيد الميلاد الذي لا ينتهي (نحو 10 دقائق) | `final_long3.mp4` | `kapak_uzun3.png` |
 | 21 | ريلز: الجار الغاضب، الجزء الثاني | `final_short7.mp4` | `kapak_kisa7.png` |
 | 23 | ريلز: الجدّ يعود، الجزء الثاني من الأب الصارم | `final_short8.mp4` | `kapak_kisa8.png` |
+| 26 | ريلز: أقسى معلّمة وصندوقها السري | `final_short9.mp4` | `kapak_kisa9.png` |
+| 28 | ريلز: أنا الذي في المرآة خرج | `final_short10.mp4` | `kapak_kisa10.png` |
+| 31 | طويلة: أبي أصغر مني (نحو 9 دقائق) | `final_long4.mp4` | `kapak_uzun4.png` |
 
 الريلز `final_short2.mp4` يلخّص قصة الحلقة الطويلة نفسها، فاستعمله إعلانًا لها واربطه بها من خانة **الفيديو ذو الصلة**.
 
@@ -280,4 +283,70 @@ Bu evin kırk kuralını o yazmıştı. Ama cebindeki eski kâğıt her şeyi de
 **تعليق مثبّت:**
 ```
 Sen evindeki hangi kuralı silerdin? ✏️
+```
+
+### ريلز المعلّمة: `final_short9.mp4`
+**العنوان:**
+```
+En Sert Öğretmenin Gizli Kutusu! 😢 #shorts
+```
+**الوصف:**
+```
+Bütün okul ona "Sıfırcı" diyordu. Ama çantasında her gün iki beslenme kutusu vardı.
+
+#KeşkeKapısı #animasyon #öğretmen #shorts
+```
+**الوسوم:**
+```
+keşke kapısı, öğretmen, okul, animasyon, çizgi film, duygusal hikaye, türkçe animasyon, iyilik
+```
+**تعليق مثبّت:**
+```
+Sana sessizce iyilik yapan kimdi? 🍎
+```
+
+### ريلز المرآة: `final_short10.mp4`
+**العنوان:**
+```
+Aynadaki Ben Dışarı Çıktı! 😱 #shorts
+```
+**الوصف:**
+```
+Ayna Deniz ödev yapıyor, brokoli yiyor, herkes onu çok seviyor. Peki ya gerçek Deniz?
+
+#KeşkeKapısı #animasyon #ayna #shorts
+```
+**الوسوم:**
+```
+keşke kapısı, ayna, aynadaki ben, animasyon, çizgi film, anne oğul, türkçe animasyon, komik
+```
+**تعليق مثبّت:**
+```
+Son sahnedeki Elif hangi Elif? 🪞
+```
+
+### الحلقة الطويلة الرابعة: `final_long4.mp4`
+**العنوان:**
+```
+Babam Benden Küçük! 😱 | Keşke Kapısı 4. Bölüm
+```
+**الوصف:**
+```
+Mavi kapıdan on yaşında bir çocuk çıktı. Adı Kemal. Yani Deniz'in babası! Güneş batmadan büyük Kemal onu tanımazsa, ikisinden biri sonsuza kadar yok olacak.
+
+🔑 Bu bölümde yedi altın anahtar saklı. Kaçını bulabildin?
+
+@@BOLUM@@
+
+Sen on yaşındaki hâline ne söylerdin? Yorumlara yaz!
+
+#KeşkeKapısı #çizgifilm #animasyon
+```
+**الوسوم:**
+```
+keşke kapısı, babam benden küçük, babamın çocukluğu, çizgi film, animasyon, baba oğul, türkçe animasyon, aile, duygusal hikaye
+```
+**تعليق مثبّت:**
+```
+🔑 Yedi anahtarın kaçını buldun? Dakikasını yaz, bakalım ilk kim hepsini bulacak!
 ```
