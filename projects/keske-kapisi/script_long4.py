@@ -62,7 +62,7 @@ SCENES = [
   ("bb","bb","Oyun mu? Ben oyun oynamayı hiç hatırlamıyorum.","sad","C"),
   ("kk","kk","Hiç mi? Saklambaç da mı yok?","shock","C"),
   ("bb","bb","Sanki çocukluğum bir sabah silinmiş.","sad","C")]),
- dict(ch="Yeni Öğrenci", loc="school", day="8 SAAT", cast=dict(og=(420,1), kk=(820,1), cn=(1180,-1), dz=(1480,-1)), lines=[
+ dict(ch="Yeni Öğrenci", loc="school", day="8 SAAT", cast=dict(og=(340,1), kk=(870,1), cn=(1210,-1), dz=(1500,-1)), lines=[
   ("og","og","Çocuklar, yeni arkadaşınız Kâmil.","happy","W"),
   ("cn","cn","Kazağın çok garip!","sly","C"),
   ("kk","kk","Annem ördü. Sana da örsün mü?","happy","C"),
@@ -143,7 +143,7 @@ SCENES = [
   ("bb","bb","O kazak... Senin üstünde.","shock","C"),
   ("kk","kk","Bu kazağı annem ördü. Kolları biraz uzun.","sad","C"),
   ("bb","bb","Çünkü annem, büyürsün, demişti.","sad","C"),
-  ("bb","bb","Kemal?","shock","C"),
+  ("bb","bb","Sen Kemal'sin! Sen bensin!","shock","C"),
   ("kk","kk","Beni tanıdın!","happy","C")]),
  dict(ch="Mektup", loc="salon", day="5 DAKİKA", gray=.55, cast=dict(bb=(560,1), kk=(960,-1), dz=(1340,-1), el=(1620,-1)), lines=[
   ("el","el","Güneş batıyor! Acele edin!","shock","I:gunbat"),
@@ -173,7 +173,7 @@ SCENES = [
   ("pt","pt","Kemal! Rapor nerede?","angry","W"),
   ("bb","bb","Raporunuz masada. Ben çıkıyorum.","happy","C"),
   ("pt","pt","Nereye? Daha saat beş!","shock","C"),
-  ("bb","bb","Çocuklarla saklambaç oynayacağım.","happy","C")]),
+  ("bb","bb","Eve gidiyorum. Oyun oynayacağız!","happy","C")]),
  dict(loc="roof", cast=dict(dz=(760,1), bb=(1130,-1)), lines=[
   ("dz","dz","Baba, sen şimdi kaç yaşındasın?","neutral","W"),
   ("bb","bb","Kırk yaşındayım. Ama içimde bir çocuk var.","happy","C"),
