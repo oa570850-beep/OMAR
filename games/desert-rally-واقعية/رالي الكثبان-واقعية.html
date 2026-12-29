@@ -734,8 +734,7 @@ const roadMat=pbr('road',{roughness:.55,metalness:0},{uniforms:{tA:T2('asphalt_0
       totalEmissiveRadiance+=mix(bl/ws*mix(.05,.34,g),sh*mix(.14,.62,g),gPud)*(1.-.6*step(.02,gMark.r));
     }
     totalEmissiveRadiance+=on(6.)*uMap.y*(gMark*.12+diffuseColor.rgb*.12);
-    float ld=(fract(rs/uLS+.5)-.5)*uLS;
-    totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.7,.42)*on(6.)*3.4*exp(-(ld*ld+(al-10.2)*(al-10.2))/20.);
+    totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.7,.42)*on(6.)*uMap.y*1.15*exp(-(al-10.2)*(al-10.2)/34.); // ضوء متساوٍ على طول الشارع بلا بقع دائرية
     vec2 rel=vW.xz-uCar.xy;vec2 cl=vec2(rel.x*uCar.w-rel.y*uCar.z,rel.x*uCar.z+rel.y*uCar.w);
     float ug=length(max(abs(cl)-vec2(.7,1.9),0.));totalEmissiveRadiance+=uGlow*on(10.)*uMap.y*.3*(.16+diffuseColor.rgb*3.)*exp(-ug*ug*1.5);`}});
 const road=ribbon([[-19,0],[-12.5,0],[-8.5,0],[0,0],[8.5,0],[12.5,0],[19,0]],roadMat);
@@ -1055,7 +1054,7 @@ function signLights(dt){if(signs.length<5)return;
   // كل ضوء يخفت تمامًا قبل أن ينتقل إلى لوحة أخرى، ثم يشتدّ من الصفر، فلا تحدث قفزة
   for(const l of slots)if(l.userData.q&&!top.includes(l.userData.q)&&l.intensity<1)l.userData.q=null;
   for(const q of top)if(!slots.some(l=>l.userData.q===q)){const l=slots.find(l=>!l.userData.q);if(l){l.userData.q=q;l.intensity=0;l.color.copy(q.c);l.position.lerpVectors(q.p,new V3(me.x,q.p.y,me.z),.32)}}
-  for(const l of slots){const q=l.userData.q,goal=q&&stage>=6&&map.flags[1]&&top.includes(q)?30*smooth(0,1,(lim-q.d)/(lim*.3)):0;l.intensity=mix(l.intensity,goal,1-Math.exp(-11*dt))}}
+  for(const l of slots){const q=l.userData.q,goal=q&&stage>=6&&map.flags[1]&&top.includes(q)?0*smooth(0,1,(lim-q.d)/(lim*.3)):0;l.intensity=mix(l.intensity,goal,1-Math.exp(-11*dt))}}
 
 /* ---------- السيارة ---------- */
 // منحنى أملس لا يتجاوز نقاطه، فتبقى خطوط الهيكل مشدودة
@@ -1570,7 +1569,7 @@ function setStage(n){
   dayLight.intensity=SUN?SUN[1]:0;beam.intensity=lit?420:0;
   const fog=new THREE.Color(...(night||map.sun?map.fog:map.sky[3]));scene.fog.color.copy(fog);U.uFogC.value.copy(fog);scene.fog.density=U.uFogD.value=(n>=10?.0042:.0022)*map.dens;
   lamps.forEach(m=>m.color.setScalar(lit?1.7:night?.08:.8));
-  rain.visible=n>=8&&!!(map.flags[3]||map.snow);spray.visible=n>=8;for(const m of[...halo,...cones])m.visible=n>=10&&!!lit;for(const c of fleet)if(c.mesh)c.mesh.userData.shadow.visible=n>=4;
+  rain.visible=n>=8&&!!(map.flags[3]||map.snow);spray.visible=false;for(const m of halo)m.visible=n>=10&&!!lit;for(const m of cones)m.visible=false;for(const c of fleet)if(c.mesh)c.mesh.userData.shadow.visible=n>=4;
   if($('stage')){$('stage').value=n;$('stagename').textContent=`${n}. ${STAGES[n-1]}`}redraw=true}
 
 /* ---------- الكاميرا والعرض ---------- */
