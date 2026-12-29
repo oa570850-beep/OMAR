@@ -103,15 +103,16 @@ const match = i => i >= 0 && G.num[i] === G.sel && !G.done[i];
 function tap(l) { const p = world(l); if (small()) { if (hit(p) >= 0) { flyTo(center(p[0], p[1], 27), 260); on.first(); } return; } const k = near(l); if (k >= 0 && G.num[k] < 255 && !G.done[k] && !fill(k, ...p)) { flash = { i: k, t: performance.now() }; draw(); } }
 cv.addEventListener('pointerdown', e => { if (!G || G.replay) return; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (_) {} const l = loc(e); if (fly && pts.size === 0) { view = fly.b; fly = null; } clearTimeout(lp);
   if (e.isPrimary) pts.clear(); pts.set(e.pointerId, l); const i = hit(world(l)), now = G.type === 'px' && !small() && match(i) && e.button !== 1; if (now) fill(i, ...world(l));
-  if (pts.size === 2) { const [d, c] = two(), one = mode === 'pan' && !st.mv ? st.l : null; mode = 'pinch'; st = { d, c, v: { ...view }, taps: [one, now ? null : l] }; return; } if (pts.size > 2) { if (!now && mode === 'pinch' && st.taps) st.taps.push(l); return; }
-  st = { l, v: { ...view }, last: l }; mode = now ? 'paint' : 'pan'; if (!now) lp = setTimeout(() => { const k = hit(world(l)); if (mode === 'pan' && !st.mv && k >= 0 && G.num[k] < 255 && !G.done[k] && !small()) { mode = 'held'; on.pick(G.num[k]); } }, 500); });
+  if (pts.size === 2) { const [d, c] = two(), one = mode === 'pan' && !st.mv && !st.f ? st.l : null; mode = 'pinch'; st = { d, c, v: { ...view }, taps: [one, now ? null : l] }; return; } if (pts.size > 2) { if (!now && mode === 'pinch' && st.taps) st.taps.push(l); return; }
+  st = { l, v: { ...view }, last: l, f: now }; mode = now && G.type !== 'px' ? 'paint' : 'pan'; // في المربعات: ضغطة = مربع واحد، والسحب يحرّك اللوحة
+  if (!now) lp = setTimeout(() => { const k = hit(world(l)); if (mode === 'pan' && !st.mv && k >= 0 && G.num[k] < 255 && !G.done[k] && !small()) { mode = 'held'; on.pick(G.num[k]); } }, 500); });
 cv.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; const l = loc(e); pts.set(e.pointerId, l);
   if (mode === 'pinch') { if (pts.size < 2) return; const [d, c] = two(); if (st.taps) { if (Math.abs(d - st.d) < 10 && Math.hypot(c[0] - st.c[0], c[1] - st.c[1]) < 10) return; st.taps = null; } const s = Math.max(fitS * .8, Math.min(maxS(), st.v.s * d / st.d)), k = s / st.v.s; view = { s, x: c[0] - (st.c[0] - st.v.x) * k, y: c[1] - (st.c[1] - st.v.y) * k }; hold(); on.view(zoomed()); draw(); return; }
   if (mode === 'pan') { if (!st.mv && Math.hypot(l[0] - st.l[0], l[1] - st.l[1]) < 11) return; st.mv = true; clearTimeout(lp); view.x = st.v.x + l[0] - st.l[0]; view.y = st.v.y + l[1] - st.l[1]; hold(); draw(); return; }
   if (mode === 'paint') { const ev = e.getCoalescedEvents ? e.getCoalescedEvents() : []; for (const c of ev.length ? ev : [e]) { const q = loc(c), n = Math.max(1, Math.ceil(Math.hypot(q[0] - st.last[0], q[1] - st.last[1]) / (view.s * .4))); for (let i = 1; i <= n; i++) { const k = hit(world([st.last[0] + (q[0] - st.last[0]) * i / n, st.last[1] + (q[1] - st.last[1]) * i / n])); if (k >= 0) fill(k); } st.last = q; } } });
 const up = e => { if (!pts.delete(e.pointerId)) return; clearTimeout(lp); const ok = e.type === 'pointerup';
   if (mode === 'pinch') { if (st.taps && ok) { const t = st.taps; st.taps = []; for (const l of t) if (l) tap(l); } if (!pts.size) mode = null; return; }
-  if (mode === 'pan' && !st.mv && ok) tap(st.l); mode = null; };
+  if (mode === 'pan' && !st.mv && !st.f && ok) tap(st.l); mode = null; };
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 cv.addEventListener('wheel', e => { if (!G || G.replay) return; e.preventDefault(); fly = null; zoomAt(view.s * Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0016)), ...loc(e)); }, { passive: false });
 const ro = new ResizeObserver(resize); ro.observe(cv);

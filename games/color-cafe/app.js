@@ -11,10 +11,10 @@ const put = async v => { mem.set(v.k, v); try { await tx('readwrite', s => s.put
 
 /* ---- المكتبة ---- */
 const at = { v: 'lib', cat: 'all', k: null };
-const LIVE = PICS.filter(p => !p.old), bt = l => l.map(b => [b.id, b.t]), tabs = [CATS[0], ...bt(PAINT), ...CATS.slice(1), ...bt(BOOKS.filter(b => !OLD.includes(b.id)))]; $('tabs').innerHTML = tabs.map(([k, n]) => `<button data-c="${k}">${n}</button>`).join('');
+const LIVE = PICS.filter(p => !p.old), bt = l => l.map(b => [b.id, b.t]), tabs = [CATS[0], ...bt(PAINT), ['px', 'مربعات'], ['ln', 'رسومات']]; $('tabs').innerHTML = tabs.map(([k, n]) => `<button data-c="${k}">${n}</button>`).join('');
 for (const [k, i] of [['daily', 'cal'], ['lib', 'lib'], ['mine', 'heart']]) document.querySelector(`[data-n=${k}] span`).innerHTML = ic(i);
-// ترتيب «الكل»: خليط ثابت من الأنواع الثلاثة
-const mixAll = (() => { const royal = p => !!p.src, mix = l => { const q = ['easy', 'px', 'ln'].map(c => l.filter(p => p.cat === c)), gcd = (a, b) => b ? gcd(b, a % b) : a, r = q.map(a => { let s = 25; while (a.length && gcd(s, a.length) > 1) s++; return a.map((_, i) => a[i * s % a.length]); }), o = []; for (let i = 0; i < Math.max(...r.map(a => a.length)); i++) for (const a of r) if (a[i]) o.push(a[i]); return o; }, R = PICS.filter(p => royal(p) && p.type === 'ln'), X = PICS.filter(p => royal(p) && p.type === 'px'); return [...R, ...mix([...LIVE.filter(p => !royal(p)), ...X])]; })();
+// ترتيب «الكل»: الأقسام متداخلة، وكل رسمة بجانبها نسخة المربعات
+const mixAll = (() => { const q = PAINT.map(b => LIVE.filter(p => p.b === b.id)), r = q.map(a => a.length), o = [], at = q.map(() => 0), n = LIVE.length; while (o.length < n) { let b = 0; for (let i = 1; i < q.length; i++) if (at[i] / r[i] < at[b] / r[b]) b = i; o.push(...q[b].slice(at[b], at[b] + 2)); at[b] += 2; } return o; })();
 const day = (n = 0) => { const d = new Date(); d.setDate(d.getDate() - n); return { d, i: Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) }; }, dailyPic = i => mixAll[(i * 37) % mixAll.length];
 const thumb = p => { const m = mem.get(p.k); return m ? m.th : p.type === 'px' ? Play.thumbPx(p.k) : p.src ? p.src + '-t.webp' : Art.url(p.d, false, 360, 420); };
 const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); const i = e.target.querySelector('img'); i.onload = () => i.classList.add('on'); i.src = thumb(by[e.target.dataset.k]); }), { root: $('scr'), rootMargin: '300px' });
