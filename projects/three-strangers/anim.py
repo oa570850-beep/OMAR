@@ -373,7 +373,7 @@ def stare(cv, t, d):
         u = pop(t, 0.5 + 0.4 * k)
         if u > 0.1:
             text(cv, 560 + 90 * (k - 1), 250 - 20 * k, "!", 90 * u, color=YEL, stroke=8, stroke_color=INK_)
-    chip(cv, 560, 990, "مايكل", t, 0.6, w=150)
+    chip(cv, 210, 470, "مايكل", t, 0.6, w=150)
 
 
 @scene(rays((30, 170, 160), (16, 80, 110), WHITE))
@@ -445,7 +445,7 @@ def david_reads(cv, t, d):
     bro(cv, 500, t, DC, h=660, face=1, who="D", mouth="o", brows="raised",
         arms=((10, -20), (30, 0)) if not Dg.speaking("D", t) else None)
     newspaper_(cv, 1280, 560, 0.85, t)
-    chip(cv, 500, 990, "ديفيد", t, 0.5, w=150)
+    chip(cv, 170, 470, "ديفيد", t, 0.5, w=150)
     if t > d * 0.55:
         big(cv, 500, 220, "هذا أنا؟", 110, t, d * 0.55)
 
@@ -610,7 +610,7 @@ def home_(cv, x, w_, c, roof, lbl, t, t0):
     cv.poly([(x - 260, top), (x, top - 180 * u), (x + 260, top)], fill=roof, w=8)
     for dx in (-130, 50):
         cv.rect(x + dx, top + 60 * u, x + dx + 80, top + 140 * u, fill=(255, 236, 170), w=5)
-    chip(cv, x, FL + 100, lbl, t, t0 + 0.3, w=190)
+    chip(cv, x, FL + 60, lbl, t, t0 + 0.3, w=190)
 
 
 @scene(rays((60, 70, 200), (30, 30, 100), WHITE))
@@ -691,8 +691,8 @@ def you(cv, t, d):
     chip(cv, 420, 540, "أتكلّم", t, 0.6, c=GRN, size=90, w=250, col=WHITE)
     chip(cv, 1500, 540, "أسكت", t, 1.2, c=RED, size=90, w=250, col=WHITE)
     big(cv, 960, 220, "لو كنتَ الباحث؟", 110, t)
-    cv.rrect(560, 930, 1360, 1010, 40, fill=WHITE, w=6)
-    text(cv, 960, 970, "اكتب جوابك في التعليقات", 40, color=INK_)
+    cv.rrect(560, 850, 1360, 930, 40, fill=WHITE, w=6)
+    text(cv, 960, 890, "اكتب جوابك في التعليقات", 40, color=INK_)
 
 
 @scene(office_bg)
@@ -745,7 +745,7 @@ def split_cards(cv, t, d):
         x = 960 + dx * (130 + 440 * u)
         cv.rrect(x - 180, 330, x + 180, 900, 30, fill=(250, 246, 232), w=9)
         kid(cv, x, t, c, h=360, gy=830)
-        chip(cv, x, 970, ("بيت ١", "بيت ٢", "بيت ٣")[i], t, d * 0.55, w=140, size=48)
+        chip(cv, x, 945, ("بيت ١", "بيت ٢", "بيت ٣")[i], t, d * 0.55, w=140, size=48)
     if t > d * 0.3:
         big(cv, 960, 210, "تفريق", 120, t, d * 0.3)
 
