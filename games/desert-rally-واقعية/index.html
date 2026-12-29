@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>رالي الكثبان واقعية</title>
-<meta name="claude:search" content="رالي الكثبان واقعية: لعبة سباق سيارات ثلاثية الأبعاد بمظهر واقعي. سماء وغيوم حقيقية، أسفلت ورمال وثلج وطوب من صور، أربع خرائط: مدينة ليلية وكورنيش غروب ووادي كثبان وممر ثلج. مراحل وتحديات وعملات وسيارات وصواريخ وصواعق. Realistic 3D arcade car racing game in Arabic, like a kart racer with power-ups.">
+<meta name="claude:search" content="رالي الكثبان واقعية: لعبة سباق سيارات ثلاثية الأبعاد بمظهر واقعي. سماء وغيوم حقيقية، أسفلت ورمال وثلج وطوب من صور، أربع خرائط: مدينة وكورنيش في ضوء الصباح ووادي كثبان وممر ثلج. مراحل وتحديات وعملات وسيارات وصواريخ وصواعق. Realistic 3D arcade car racing game in Arabic, like a kart racer with power-ups.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Lalezar&display=swap">
 <style>
@@ -37,9 +37,9 @@ legend{padding:0;margin-bottom:6px;font-weight:800}
 .keys dt{font-weight:800;color:var(--cream)}.keys dd{margin:0}
 @container (max-width:700px) and (orientation:portrait){.panel{inset-block:auto 0;width:100%;max-height:72%;padding:18px 18px 22px;gap:12px;border-radius:20px 20px 0 0}.panel h1{font-size:40px}}
 
-#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 6px #1c2d3fb0}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 3px #12243ae6,0 2px 10px #12243ab0}
 #hud>*{position:absolute}
-#hud::before{content:'';position:absolute;inset:-60px -60px auto;height:190px;background:linear-gradient(#0f1a26a6,#0f1a2600)}
+#hud::before{content:'';position:absolute;inset:-60px -60px auto;height:190px;background:linear-gradient(#17344d59,#17344d00)}
 #stats{top:14px;right:16px;display:flex;gap:18px;align-items:flex-start}
 #stats span{display:block;font-size:14px}
 #stats .big{font-size:34px;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
@@ -248,16 +248,16 @@ const LAPS=[2,3,5];
 /* ---------- الخرائط ---------- */
 // flags: ليل، أضواء، بلل، مطر — sky: أفق الليل وسمته ووهجه، ثم أفق النهار وسمته
 const MAPS=[
- {id:'city',name:'المدينة القديمة',price:0,seed:7,card:['#2b3158','#c98aa6'],flags:[1,1,0,0],env:[1,1],sky:[[.034,.026,.058],[.008,.011,.03],[1,.42,.14],[.62,.66,.7],[.86,.9,.95]],fog:[.024,.02,.044],dens:.75,sil:[.052,.043,.088],far:'towers',look:{k:.2,tint:[.72,.86,1.12],az:.598,gnd:[.05,.05,.055],glow:.55,face:.5,ex:1.4},
+ {id:'city',name:'المدينة القديمة',price:0,seed:7,card:['#3f78a3','#e9d3ac'],flags:[0,0,0,0],env:[1,1],sky:[[.034,.026,.058],[.008,.011,.03],[1,.42,.14],[.62,.66,.7],[.86,.9,.95]],fog:[.024,.02,.044],dens:.75,sil:[.052,.043,.088],far:'towers',look:{k:.85,tint:[.93,1,1.12],az:.5996,gnd:[.24,.22,.2],glow:0,ex:1.3},shade:['#ffe4b8',7.5,[.36,.8,-.6]],
   floor:'#1b1a1f',side:[.33,.17,.085,1],spray:[.3,.33,.4],grip:1,build:()=>true,back:()=>true,lamps:1,strings:1,trees:'street',
   pts:[[0,-120],[0,40],[8,200],[90,305],[212,292],[245,185],[172,92],[188,-22],[300,-72],[398,10],[478,-85],[415,-232],[275,-262],[172,-215],[92,-318],[14,-300]]},
- {id:'corniche',name:'كورنيش الغروب',price:300,seed:21,card:['#80546a','#f0b98f'],flags:[1,1,0,0],env:[.5,2.4],sky:[[.62,.24,.13],[.03,.06,.17],[1.7,.62,.2],[.66,.72,.78],[.55,.72,.9]],fog:[.2,.105,.1],dens:.42,sil:[.2,.1,.12],far:'few',look:{k:.4,tint:[1.06,.93,.86],az:.612,gnd:[.1,.1,.1],glow:.12,face:0,ex:1.2},shade:['#ffae6b',3.1,[-.5,.17,.85]],
+ {id:'corniche',name:'كورنيش الصباح',price:300,seed:21,card:['#3c86a8','#f1dcb4'],flags:[0,0,0,0],env:[.5,2.4],sky:[[.62,.24,.13],[.03,.06,.17],[1.7,.62,.2],[.66,.72,.78],[.55,.72,.9]],fog:[.2,.105,.1],dens:.42,sil:[.2,.1,.12],far:'few',look:{k:.85,tint:[.9,1,1.14],az:.612,gnd:[.24,.22,.2],glow:0,ex:1.3},shade:['#ffe4b8',7.5,[-.8,.72,-.35]],
   floor:'#0a2a3a',sea:1,side:[.52,.3,.15,1],spray:[.4,.32,.34],grip:1,build:s=>s<0,back:s=>s<0,lamps:1,strings:0,trees:'coast',
   pts:[[0,-150],[0,60],[25,215],[110,310],[240,330],[360,285],[412,165],[352,60],[362,-60],[450,-160],[402,-282],[260,-318],[125,-300],[30,-262]]},
- {id:'desert',name:'وادي الكثبان',price:600,seed:33,card:['#b98560','#eed8b0'],flags:[0,0,0,0],env:[0,0],sky:[[0,0,0],[0,0,0],[0,0,0],[.96,.62,.36],[.78,.62,.36]],fog:[.9,.52,.28],dens:.24,sil:[.62,.2,.09],far:'mesas',look:{k:.52,tint:[1.04,.98,.92],az:.597,gnd:[.42,.27,.16],glow:0,ex:1.12},sun:['#ffd3a0',6.2,[.8,.29,-.3]],
+ {id:'desert',name:'وادي الكثبان',price:600,seed:33,card:['#b98560','#eed8b0'],flags:[0,0,0,0],env:[0,0],sky:[[0,0,0],[0,0,0],[0,0,0],[.96,.62,.36],[.78,.62,.36]],fog:[.9,.52,.28],dens:.24,sil:[.62,.2,.09],far:'mesas',look:{k:.8,tint:[.95,1,1.08],az:.597,gnd:[.42,.27,.16],glow:0,ex:1.25},sun:['#ffe4b8',6.8,[.8,.55,-.3]],
   floor:'#d5762f',land:['#cf6a26','#f2a255'],side:[.62,.225,.06,1],spray:[.62,.42,.26],grip:.94,build:()=>false,back:()=>false,lamps:0,strings:0,trees:'oasis',
   pts:[[0,-160],[0,40],[-30,180],[40,300],[170,320],[232,222],[330,190],[440,250],[530,170],[500,30],[385,-8],[330,-110],[420,-222],[350,-322],[205,-292],[128,-200],[50,-272]]},
- {id:'snow',name:'ممر الثلج',price:1000,seed:52,card:['#48698a','#d3e4ee'],flags:[1,1,0,0],snow:1,env:[.4,3.4],sky:[[.12,.17,.25],[.012,.03,.075],[.2,.55,.5],[.7,.76,.84],[.55,.68,.85]],fog:[.075,.1,.15],dens:.55,sil:[.14,.19,.28],far:'peaks',look:{k:.36,tint:[.84,.95,1.12],az:.252,gnd:[.55,.58,.62],glow:.16,face:.3,ex:1.3},
+ {id:'snow',name:'ممر الثلج',price:1000,seed:52,card:['#48698a','#d3e4ee'],flags:[0,0,0,0],snow:1,env:[.4,3.4],sky:[[.12,.17,.25],[.012,.03,.075],[.2,.55,.5],[.7,.76,.84],[.55,.68,.85]],fog:[.075,.1,.15],dens:.55,sil:[.14,.19,.28],far:'peaks',look:{k:.42,tint:[1.05,1,.97],az:.5972,gnd:[.55,.58,.62],glow:0,ex:1.08},shade:['#ffeccd',5.6,[.4,.8,-.6]],
   floor:'#a9bcd2',land:['#7f98b8','#e6eef8'],side:[.42,.48,.58,.92],spray:[.55,.6,.7],grip:.7,build:(s,f)=>f<.13||f>.94,back:()=>false,lamps:1,strings:1,trees:'pines',
   pts:[[0,-120],[0,40],[40,162],[150,190],[182,292],[292,312],[352,222],[282,130],[302,40],[412,20],[442,-92],[350,-152],[232,-112],[140,-165],[112,-272],[22,-252]]}];
 
@@ -600,7 +600,7 @@ function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;
 const SKY=`
 uniform sampler2D tSky;uniform vec3 uTint,uGnd,uHzA;uniform float uGl;
 vec3 skyColor(vec3 d,float full){ // صورة سماء حقيقية مضغوطة بمنحنى يحفظ سطوع الغيوم والشمس
-  vec3 v=texture2D(tSky,vec2(.5-atan(d.x,d.z)/6.28318,1.-acos(clamp(d.y,-1.,1.))/(.55*3.14159))).rgb;v=min(v*v,vec3(.93));vec3 c=1.2*v/(1.-v)*uTint;
+  vec3 v=texture2D(tSky,vec2(.5-atan(d.x,d.z)/6.28318,1.-acos(clamp(d.y,-1.,1.))/(.55*3.14159))).rgb;v=min(v*v,vec3(.93));vec3 c=1.2*v/(1.-v);float sl=dot(c,vec3(.3,.5,.2));c=max(mix(vec3(sl),c,${map.snow?'1.15':'1.5'}),0.)*uTint*mix(.72,1.,smoothstep(.5,2.2,sl)); // زرقة أعمق والغيوم بيضاء
   c=mix(texture2D(tHz,vec2(.5-atan(d.x,d.z)/6.28318,.5)).rgb,c,smoothstep(.0,.07,d.y));
   if(full>.5){c+=vec3(1.,.66,.4)*uGl*smoothstep(-.02,.04,d.y)*smoothstep(.45,.05,d.y);c=mix(uGnd*(uHzA+vec3(1.,.66,.4)*uGl*.6),c,smoothstep(-.03,.01,d.y));}
   return c;}`;
@@ -703,7 +703,7 @@ const roadMat=pbr('road',{roughness:.55,metalness:0},{uniforms:{tA:T2('asphalt_0
     vec2 rel=vW.xz-uCar.xy;vec2 cl=vec2(rel.x*uCar.w-rel.y*uCar.z,rel.x*uCar.z+rel.y*uCar.w);
     float ug=length(max(abs(cl)-vec2(.7,1.9),0.));totalEmissiveRadiance+=uGlow*on(10.)*uMap.y*.3*(.16+diffuseColor.rgb*3.)*exp(-ug*ug*1.5);`}});
 const road=ribbon([[-19,0],[-12.5,0],[-8.5,0],[0,0],[8.5,0],[12.5,0],[19,0]],roadMat);
-const plainMat=map.sea?pbr('sea',{color:'#06222c',roughness:.12,metalness:0},{at:{normal_fragment_maps:'float sd=length(vW-cameraPosition);vec2 sq=vW.xz;vec2 sw=(texture2D(tN,sq*.045+uT*.014).rg+texture2D(tN,rot2(sq)*.021-uT*.01).rg-1.)*.5*exp(-sd*.006)+(texture2D(tN,sq*.006+uT*.0028).rg+texture2D(tN,rot2(sq)*.0035-uT*.002).rg-1.)*.42*exp(-sd*.0045);normal=normalize((viewMatrix*vec4(normalize(vec3(sw.x,1.,sw.y)),0.)).xyz);',roughnessmap_fragment:'roughnessFactor=mix(.12,.42,smoothstep(40.,700.,length(vW-cameraPosition)));',emissivemap_fragment:'float sf=1.-max(dot(normalize(cameraPosition-vW),vec3(0.,1.,0.)),0.);totalEmissiveRadiance+=vec3(.012,.05,.05)*(1.-sf)+vec3(.5)*uHzB*smoothstep(.61,.7,texture2D(tN,sq*.05+uT*.01).b*.6+texture2D(tN,sq*.011-uT*.004).a*.5)*exp(-sd*.008);'},uniforms:{uHzB:{value:HZA[1]}},fp:'uniform float uHzB;'}):pbr('plain',{color:map.floor,roughness:.9});
+const plainMat=map.sea?pbr('sea',{color:'#07485c',roughness:.12,metalness:0},{at:{normal_fragment_maps:'float sd=length(vW-cameraPosition);vec2 sq=vW.xz;vec2 sw=(texture2D(tN,sq*.045+uT*.014).rg+texture2D(tN,rot2(sq)*.021-uT*.01).rg-1.)*.5*exp(-sd*.006)+(texture2D(tN,sq*.006+uT*.0028).rg+texture2D(tN,rot2(sq)*.0035-uT*.002).rg-1.)*.42*exp(-sd*.0045);normal=normalize((viewMatrix*vec4(normalize(vec3(sw.x,1.,sw.y)),0.)).xyz);',roughnessmap_fragment:'roughnessFactor=mix(.12,.42,smoothstep(40.,700.,length(vW-cameraPosition)));',emissivemap_fragment:'float sf=1.-max(dot(normalize(cameraPosition-vW),vec3(0.,1.,0.)),0.);totalEmissiveRadiance+=vec3(.01,.1,.13)*(1.-sf*.8)+vec3(.5)*uHzB*smoothstep(.61,.7,texture2D(tN,sq*.05+uT*.01).b*.6+texture2D(tN,sq*.011-uT*.004).a*.5)*exp(-sd*.008);'},uniforms:{uHzB:{value:HZA[1]}},fp:'uniform float uHzB;'}):pbr('plain',{color:map.floor,roughness:.9});
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(5000,5000).rotateX(-Math.PI/2),plainMat);floor.position.y=-.12;plainMat.depthWrite=false;floor.renderOrder=-1;scene.add(floor); // خلفية بلا عمق حتى لا تغطي الطريق
 const wallMat=pbr('barrier',{roughness:.7,side:THREE.DoubleSide},{vp:'attribute vec2 aR;varying vec2 vR;',vm:'vR=aR;',uniforms:{tC:T2('concrete_wall_006_d'),tCn:T2('concrete_wall_006_n')},fp:'uniform sampler2D tC,tCn;varying vec2 vR;',at:{map_fragment:`vec2 bu=vec2(vR.y*.36,vW.y*.42);vec3 bt=texture2D(tC,bu).rgb/vec3(.107,.081,.058),bn=texture2D(tCn,bu).rgb;bt=mix(bt,vec3(dot(bt,vec3(.333))),.65);vec4 bl=texture2D(tN,vR.yy*vec2(.031,.07)+vW.y*.02);
       vec3 bc=vec3(.3,.29,.27)*pow(bt,vec3(.8));float bp=step(.5,fract(vR.y/13.)),chip=smoothstep(.42,.6,bt.g*.35+bl.b*.45); // دهان متقشّر فوق خرسانة
@@ -835,7 +835,7 @@ const facade=pbr('facade',{roughness:.85,metalness:0},{uniforms:{tB:T2('red_bric
             rm=room(p,d,shop?vec2(cw,4.1):vec2(cw,3.3),shop?5.5:3.6,r,shop,far);
             if(!shop&&fract(r*5.7)>.55){float x=(p.x+d.x/d.z*.22)/cw,open=.14*step(.8,fract(r*13.));if(x<.36+open*.3||x>.64-open*.3||fract(r*29.)>.7)rm=mix(vec3(.5,.42,.36),hue(fract(r*61.))*.5+.2,.5)*(.55+.2*sin(x*70.)*(1.-far));}
           }
-          gE=rm*(lit?mix(day*.22+.012,shop?.85:.42,nite)*lc:vec3(mix(.05,.012,on(5.))));
+          gE=rm*(lit?mix(day*.9+.02,shop?.85:.42,nite)*lc:vec3(mix(.05,.012,on(5.))));
           col=vec3(.012);gR=.04;gNt=vec3(0.,0.,1.);
         }
         if(frame>0.){col=mix(col,vec3(.05,.05,.055),frame);gE*=1.-frame;gR=mix(gR,.5,frame);}
@@ -957,7 +957,7 @@ const far=new THREE.Mesh((()=>{const q=[],R0=(a,r)=>[CX+Math.cos(a)*r,CZ+Math.si
   if(map.far==='towers')towers(150);else if(map.far==='few')towers(34);
   return q.length?merge(q):new THREE.BufferGeometry()})(),shader('varying vec3 vQ,vN2;void main(){vQ=position;vN2=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',`varying vec3 vQ,vN2;void main(){vec3 v=vQ-cameraPosition;float d=length(v);vec3 n=normalize(vN2),h=hzCol(v);float u=abs(n.x)>abs(n.z)?vQ.z:vQ.x;vec2 g=vec2(u/3.4,vQ.y/3.6),id=floor(g),f=fract(g);
     vec3 c=h*.16*(.7+.5*max(dot(n,normalize(vec3(.4,.3,.8))),0.));float w=step(.18,f.x)*step(f.x,.82)*step(.25,f.y)*step(f.y,.8),r=h1(id+floor(n.xz*3.)),fl=step(.72,h1(vec2(id.y,floor(u/40.))));
-    float aw=smoothstep(.9,.35,fwidth(g.x));if(abs(n.y)<.5)c+=mix(vec3(1.,.72,.42),vec3(.75,.88,1.),step(.7,fract(r*19.)))*mix(.09,w*step(.62-.25*fl,r)*(.25+fract(r*7.)*.6),aw);
+    float aw=smoothstep(.9,.35,fwidth(g.x));if(abs(n.y)<.5)c=h*(.55+.45*max(dot(n,normalize(vec3(-.3,.4,-.8))),0.))*(1.-.5*mix(.35,w,aw)*(.7+.3*r));
     gl_FragColor=vec4(mix(c,h,.25+.45*smoothstep(350.,1300.,d)),1.);}`));far.visible=map.far==='towers'||map.far==='few';scene.add(far);
 if(map.far==='mesas'||map.far==='peaks'){ // طبقتان من جبال حقيقية التضاريس، والأبعد أبهت
   const desert=map.far==='mesas',A=touch?300:440,B=touch?46:64,R0=desert?560:640,R1=2100,pos=[],idx=[];
@@ -1504,8 +1504,8 @@ const fxDown=fx(DOWN+'uniform sampler2D t;uniform vec2 e;void main(){gl_FragColo
 const fxUp=fx('uniform sampler2D t,b;uniform vec2 e;void main(){vec3 s=texture2D(t,vU).rgb*4.;for(int i=0;i<4;i++){float a=float(i)*1.5708;vec2 d=vec2(cos(a),sin(a));s+=texture2D(t,vU+d*e).rgb*2.+texture2D(t,vU+(d+vec2(-d.y,d.x))*e).rgb;}gl_FragColor=vec4(s/16.*.85+texture2D(b,vU).rgb,1.);}',{t:null,b:null,e:new THREE.Vector2()});
 const fxFinal=fx(`uniform sampler2D t,b;uniform float hdr,ex,sd;
   vec3 aces(vec3 c){c=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777)*c;c=(c*(c+.0245786)-.000090537)/(c*(.983729*c+.4329510)+.238081);return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*c,0.,1.);}
-  void main(){vec3 c=texture2D(t,vU).rgb;vec2 vq=vU-.5;if(hdr>.5)c=aces((c+texture2D(b,vU).rgb*.075)*(1.-.62*dot(vq,vq))*ex);else c=clamp(c,0.,1.);
-  float lm=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(lm),c,.96);c+=vec3(-.004,.0,.007)*(1.-lm)*(1.-lm)+vec3(.012,.004,-.008)*lm;c=max(c,0.);c=mix(c*12.92,1.055*pow(max(c,vec3(1e-5)),vec3(1./2.4))-.055,step(.0031308,c));c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233))+sd)*43758.5453)-.5)*.022;c+=(fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))))-.5)/255.;gl_FragColor=vec4(c,1.);}`,{t:null,b:null,hdr:1,ex:LOOK.ex,sd:0});
+  void main(){vec3 c=texture2D(t,vU).rgb;vec2 vq=vU-.5;if(hdr>.5)c=aces((c+texture2D(b,vU).rgb*.075)*(1.-.34*dot(vq,vq))*ex);else c=clamp(c,0.,1.);
+  float lm=dot(c,vec3(.2126,.7152,.0722));c=max(mix(vec3(lm),c,1.06),0.);c+=vec3(-.004,.0,.007)*(1.-lm)*(1.-lm)+vec3(.012,.004,-.008)*lm;c=max(c,0.);c=mix(c*12.92,1.055*pow(max(c,vec3(1e-5)),vec3(1./2.4))-.055,step(.0031308,c));c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233))+sd)*43758.5453)-.5)*.022;c+=(fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))))-.5)/255.;gl_FragColor=vec4(c,1.);}`,{t:null,b:null,hdr:1,ex:LOOK.ex,sd:0});
 const mirCam=new THREE.PerspectiveCamera(),prevVP=new THREE.Matrix4(),curVP=new THREE.Matrix4(),bias=new THREE.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1);let havePrev=false;
 function draw(dt){
   cam.updateMatrixWorld();sunFollow();
