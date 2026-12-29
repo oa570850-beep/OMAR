@@ -6,7 +6,7 @@ const PADS = ['gp', 'snow']; // ألعاب بالعرض فيها أزرار ير
 // ===== الصوت =====
 let ac, woke = 0; // woke آخر محاولة تشغيل: أول صوت بعد أول لمسة لا يضيع
 function audio() {
-  try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') { woke = performance.now(); ac.resume().catch(() => { }); } soundLoad(); } catch { }
+  soundMode(true); try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') { woke = performance.now(); ac.resume().catch(() => { }); } soundLoad(); } catch { }
 }
 function tone(f0, f1, t, type = 'sine', vol = .13, wait = 0) {
   vol *= save.set.vol ?? 1; if (!save.sound || !ac || ac.state !== 'running' && performance.now() - woke > 400) return;

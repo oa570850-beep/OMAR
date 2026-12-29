@@ -73,7 +73,7 @@ $('cMenu').onclick = e => { const k = e.target.closest('button')?.dataset.m, c =
 // ----- الصوت: ضغطة تبدأ التسجيل، ثم «أرسل» أو «ألغِ». الحد ١٥ ثانية -----
 async function voxStart() {
   if (chat.rec) return; const c = chat.c, p = palOf(c); if (!palUp || !p?.on) return toast(_('صديقك غير متصل الآن.')); const type = window.MediaRecorder && VOX_TYPES.find(t => MediaRecorder.isTypeSupported(t)); let s;
-  try { if (!type) throw 0; s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } }); } catch { return toast(_('لم نستطع تشغيل الميكروفون. اسمح به من إعدادات المتصفح أو الهاتف.'), 3600); }
+  try { if (!type) throw 0; sound.mic = true; soundMode(); s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } }); } catch { return toast(_('لم نستطع تشغيل الميكروفون. اسمح به من إعدادات المتصفح أو الهاتف.'), 3600); } finally { sound.mic = false; }
   if (chat.c !== c || chat.rec) return s.getTracks().forEach(t => t.stop()); const parts = [], r = new MediaRecorder(s, { mimeType: type, audioBitsPerSecond: 24000 }), t0 = Date.now(), me = chat.rec = { r, s, send: false };
   r.ondataavailable = e => { if (e.data.size) parts.push(e.data); }; r.onstop = async () => {
     s.getTracks().forEach(t => t.stop()); clearInterval(me.tick); if (chat.rec === me) { chat.rec = null; drawBar(); } if (!me.send || chat.c !== c || Date.now() - t0 < 500) return; const b = new Blob(parts, { type: type.split(';')[0] }), f = new FileReader();

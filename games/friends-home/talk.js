@@ -66,7 +66,7 @@ function talkSend(c, f) { // لا نرسل السكوت: الحد يتبع ضج�
 }
 async function talkMic(on) {
   if (!on) { const c = talk.cap; talk.cap = null; talk.mic = false; if (c) { c.s.getTracks().forEach(t => t.stop()); for (const x of c.nodes) x.disconnect(); if (c.nodes[2]?.port) c.nodes[2].port.onmessage = null; } return talkDraw(); }
-  if (talk.mic || talk.busy) return; talk.busy = true; audio(); let c; try { c = await talkCap(); } catch { toast(_('لم نستطع تشغيل الميكروفون. اسمح به من إعدادات المتصفح أو الهاتف.'), 3600); } talk.busy = false; if (!c) return;
+  if (talk.mic || talk.busy) return; talk.busy = true; audio(); sound.mic = true; soundMode(); let c; try { c = await talkCap(); } catch { toast(_('لم نستطع تشغيل الميكروفون. اسمح به من إعدادات المتصفح أو الهاتف.'), 3600); } talk.busy = sound.mic = false; if (!c) return;
   talk.cap = c; talk.mic = true; talkTick(); const l = talkOthers(); toast(l.length && !l.some(p => p.f) ? _('لا يسمعك إلا أصدقاؤك. أضف من معك صديقًا أولًا.') : _('الميكروفون يعمل. يسمعك أصدقاؤك الذين معك فقط.'), 2600);
 }
 function talkMicTap() {

@@ -11,6 +11,16 @@ const SND = {
 };
 const LOOPS = { shower: [0.1, 3.88], scrub: [4.26, 3.88], towel: [8.42, 3.88], brush: [12.58, 3.88], street: [16.74, 11.88], park: [28.9, 11.88], wind: [41.06, 11.88], night: [53.22, 11.88] };
 const sound = { fx: null, loop: null, on: false, last: {}, held: {} };
+// الآيفون يعدّ صوت الصفحة رنينًا، فيكتمه زر الصامت. نطلب منه نوع «التشغيل» كما في الأغاني والفيديو، ونوع التسجيل ما دام الميكروفون مفتوحًا، وإلا منعه
+// الأجهزة القديمة بلا audioSession: ملف صامت يدور في الخلفية يؤدي الغرض نفسه
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || /Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
+function soundMode(tap) {
+  const mic = sound.mic || talk.cap || chat.rec, want = mic ? 'play-and-record' : save.sound || performance.now() - talk.hot < 3e4 ? 'playback' : 'ambient', s = navigator.audioSession;
+  if (s) { try { if (s.type !== want) s.type = want; } catch { } return; } if (!IOS) return;
+  if (want !== 'playback' || document.hidden) return sound.mute?.pause(); if (!tap || sound.mute && !sound.mute.paused) return;
+  if (!sound.mute) { const n = 4000, d = new DataView(new ArrayBuffer(44 + n)), w = (o, t) => [...t].forEach((c, i) => d.setUint8(o + i, c.charCodeAt(0))); w(0, 'RIFF'); d.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true); d.setUint32(24, 8000, true); d.setUint32(28, 8000, true); d.setUint16(32, 1, true); d.setUint16(34, 8, true); w(36, 'data'); d.setUint32(40, n, true); for (let i = 0; i < n; i++) d.setUint8(44 + i, 128); sound.mute = new Audio(URL.createObjectURL(new Blob([d], { type: 'audio/wav' }))); sound.mute.loop = true; }
+  sound.mute.play().catch(() => { });
+}
 function soundLoad() { // بعد أول لمسة، حتى لا يبطئ فتح اللعبة
   if (sound.on || !ac) return; sound.on = true;
   const get = async (k, f, n = 0) => { try { const r = await fetch(f); if (!r.ok) throw 0; const b = await r.arrayBuffer(); sound[k] = await new Promise((ok, no) => ac.decodeAudioData(b, ok, no)); } catch { if (n < 2 && !location.protocol.startsWith('file')) setTimeout(() => get(k, f, n + 1), 4000 * (n + 1)); } };
