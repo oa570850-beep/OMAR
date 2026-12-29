@@ -73,7 +73,7 @@ Ya Yer Değiştirseydin? | Kısa Videolar
 | 23 | ريلز: الجدّ يعود، الجزء الثاني من الأب الصارم | `final_short8.mp4` | `kapak_kisa8.png` |
 | 26 | ريلز: أقسى معلّمة وصندوقها السري | `final_short9.mp4` | `kapak_kisa9.png` |
 | 28 | ريلز: أنا الذي في المرآة خرج | `final_short10.mp4` | `kapak_kisa10.png` |
-| 31 | طويلة: أبي أصغر مني (نحو 9 دقائق) | `final_long4.mp4` | `kapak_uzun4.png` |
+| 31 | طويلة: أبي أصغر مني (نحو 8 دقائق) | `final_long4.mp4` | `kapak_uzun4.png` |
 
 الريلز `final_short2.mp4` يلخّص قصة الحلقة الطويلة نفسها، فاستعمله إعلانًا لها واربطه بها من خانة **الفيديو ذو الصلة**.
 
@@ -336,7 +336,16 @@ Mavi kapıdan on yaşında bir çocuk çıktı. Adı Kemal. Yani Deniz'in babas�
 
 🔑 Bu bölümde yedi altın anahtar saklı. Kaçını bulabildin?
 
-@@BOLUM@@
+0:00 Kapıdan Çıkan Çocuk
+0:17 Yukarıda Kim Uyuyor?
+1:23 Babam Benden Küçük
+2:38 Yeni Öğrenci
+3:19 Ceviz Ağacı
+4:09 Teneke Kutu
+5:08 Yanlış Büyüyen Adam
+5:46 Düdük
+6:23 Mektup
+7:09 Doğru Büyümek
 
 Sen on yaşındaki hâline ne söylerdin? Yorumlara yaz!
 
