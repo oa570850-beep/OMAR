@@ -12,7 +12,7 @@ def mix(a,b,t): return tuple(x+(y-x)*t for x,y in zip(a,b))
 def dark(c,k=.25): return mix(c,INK,k)
 def lite(c,k=.25): return mix(c,(1,1,1),k)
 def ease(x): x=max(0,min(1,x)); return x*x*(3-2*x)
-def back(x): x=max(0,min(1,x))-1; return 1+2.4*x**3+1.4*x*x # hafif taşıp oturan giriş
+def back(x): x=max(0,min(1,x))-1; return max(1e-3,1+2.4*x**3+1.4*x*x) # hafif taşıp oturan giriş
 def boing(dt,a): return a*math.exp(-6.5*dt)*math.sin(dt*20) if dt>0 else 0 # sönümlü yay
 
 # ---------- metin ----------
