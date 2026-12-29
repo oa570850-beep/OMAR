@@ -28,7 +28,7 @@ SCENES = [
   ("kk","kk","Sonunda! Otuz yıldır bacaklarım uyuştu!","happy","W"),
   ("dz","dz","Baba?","shock","C"),
   ("kk","kk","Baba mı? Ben on yaşındayım! Sen kimsin?","shock","C"),
-  ("dz","dz","Ben Deniz. Senin... şey... komşunum.","worry","C")]),
+  ("dz","dz","Benim adım Deniz. Ben komşunuzum.","worry","C")]),
  dict(ch="Babam Benden Küçük", loc="yatak", day="10 SAAT", gk=(1240,250), cast=dict(dz=(520,1), kk=(880,1), ps=(1330,-1)), lines=[
   ("kk","kk","Bu cam da ne? Televizyon mu?","shock","I:telefon"),
   ("dz","dz","O bir telefon.","neutral","C"),
@@ -64,8 +64,8 @@ SCENES = [
   ("bb","bb","Sanki çocukluğum bir sabah silinmiş.","sad","C")]),
  dict(ch="Yeni Öğrenci", loc="school", day="8 SAAT", cast=dict(og=(340,1), kk=(870,1), cn=(1210,-1), dz=(1500,-1)), lines=[
   ("og","og","Çocuklar, yeni arkadaşınız Kâmil.","happy","W"),
-  ("cn","cn","Kazağın çok garip!","sly","C"),
-  ("kk","kk","Annem ördü. Sana da örsün mü?","happy","C"),
+  ("cn","cn","Bu kazak çok komik!","sly","C"),
+  ("kk","kk","Annemin hediyesi! Çok sıcak tutuyor.","happy","C"),
   ("og","og","Kâmil, büyüyünce ne olacaksın?","neutral","C"),
   ("kk","kk","Ressam! Ya da kaptan. Ya da ikisi birden!","happy","C"),
   ("cn","cn","Teneffüste telefonla oynayalım mı?","happy","C"),
@@ -100,11 +100,11 @@ SCENES = [
   ("kk","kk","Bir misket, bir düdük, bir de mektup!","happy","I:tenekeic"),
   ("el","el","Mektup kime yazılmış?","neutral","C"),
   ("kk","kk","Büyük Kemal'e. Yani ona.","neutral","C"),
-  ("dz","dz","Ne yazdın peki?","worry","C"),
-  ("kk","kk","Unuttum. Otuz yıl oldu!","sly","C"),
+  ("dz","dz","Mektupta ne yazıyor?","worry","C"),
+  ("kk","kk","Hatırlamıyorum. Çok zaman geçti!","sly","C"),
   ("el","el","Açmayalım. Bu mektubu sadece babam açmalı.","neutral","C"),
   ("kk","kk","Elim! Elimin içinden seni görüyorum!","shock","I:elsol"),
-  ("dz","dz","Siliniyorsun! Hemen babama gidiyoruz!","shock","C")]),
+  ("dz","dz","Kayboluyorsun! Hemen babama gidelim!","shock","C")]),
  dict(loc="office", day="4 SAAT", gray=.2, gk=(1210,330), cast=dict(pt=(300,1), bb=(720,1), kk=(1140,-1), dz=(1450,-1)), lines=[
   ("pt","pt","Kemal! Bu çocukların burada ne işi var?","angry","W"),
   ("kk","kk","Bana neden bağırıyorsun amca?","angry","C"),
@@ -141,10 +141,10 @@ SCENES = [
   ("dz","dz","Çaldı! Babam düdüğü çaldı!","shock","I:duduk"),
   ("bb","bb","Bu ses... Saklambaç. Ceviz ağacı. Yeşil bir kazak.","shock","C"),
   ("bb","bb","O kazak... Senin üstünde.","shock","C"),
-  ("kk","kk","Bu kazağı annem ördü. Kolları biraz uzun.","sad","C"),
+  ("kk","kk","Annemin hediyesi. Kolları biraz uzun.","sad","C"),
   ("bb","bb","Çünkü annem, büyürsün, demişti.","sad","C"),
-  ("bb","bb","Sen Kemal'sin! Sen bensin!","shock","C"),
-  ("kk","kk","Beni tanıdın!","happy","C")]),
+  ("bb","bb","Sen benim çocukluğumsun!","shock","C"),
+  ("kk","kk","Evet! Sonunda beni buldun!","happy","C")]),
  dict(ch="Mektup", loc="salon", day="5 DAKİKA", gray=.55, cast=dict(bb=(560,1), kk=(960,-1), dz=(1340,-1), el=(1620,-1)), lines=[
   ("el","el","Güneş batıyor! Acele edin!","shock","I:gunbat"),
   ("bb","bb","Bu mektup bana mı yazılmış?","worry","W"),
@@ -172,8 +172,8 @@ SCENES = [
  dict(loc="office", cast=dict(pt=(520,1), bb=(1040,-1)), lines=[
   ("pt","pt","Kemal! Rapor nerede?","angry","W"),
   ("bb","bb","Raporunuz masada. Ben çıkıyorum.","happy","C"),
-  ("pt","pt","Nereye? Daha saat beş!","shock","C"),
-  ("bb","bb","Eve gidiyorum. Oyun oynayacağız!","happy","C")]),
+  ("pt","pt","Nereye gidiyorsun? Daha erken!","shock","C"),
+  ("bb","bb","Oyun oynamaya! Hoşça kalın!","happy","C")]),
  dict(loc="roof", cast=dict(dz=(760,1), bb=(1130,-1)), lines=[
   ("dz","dz","Baba, sen şimdi kaç yaşındasın?","neutral","W"),
   ("bb","bb","Kırk yaşındayım. Ama içimde bir çocuk var.","happy","C"),
@@ -186,9 +186,9 @@ SCENES = [
   ("tk","tk","Ama dün gece biri içeri girdi.","sly","C"),
   ("dz","dz","Kim girdi?","shock","C"),
   ("tk","tk","On iki yaşında bir çocuk. Adı Deniz.","neutral","I:doorfar"),
-  ("dz","dz","Ama ben buradayım!","shock","C"),
+  ("dz","dz","Olamaz! Deniz benim!","shock","C"),
   ("tk","tk","Emin misin?","sly","W",dict(vanish=1))]),
  dict(loc="parti", end=1, cast=dict(el=(780,1), dz=(1130,-1)), lines=[
-  ("dz","dz","Yedi altın anahtarın kaçını buldun? Yorumlara yaz!","happy","M"),
+  ("dz","dz","Yedi altın anahtarı da buldun mu? Yorumlara yaz!","happy","M"),
   ("el","el","Abone ol! Bir dahaki kapıyı birlikte açalım!","happy","M")]),
 ]
