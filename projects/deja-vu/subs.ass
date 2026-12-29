@@ -1,0 +1,58 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Noto Kufi Arabic,58,&H00181414,&H00181414,&H0028C4FF,&H64000000,1,0,0,0,100,100,0,0,3,16,0,8,60,60,230,1
+Style: Chapter,Noto Kufi Arabic,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,1
+Style: Cap,Noto Kufi Arabic,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,1,9,5,2,70,70,520,1
+Style: ChapterBox,Noto Kufi Arabic,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 3,0:00:02.00,0:00:03.78,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}تدخل مكانا لأول
+Dialogue: 3,0:00:03.80,0:00:05.30,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}مرة في حياتك
+Dialogue: 3,0:00:05.32,0:00:07.01,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}وفجأة تشعر أنك
+Dialogue: 3,0:00:07.03,0:00:08.44,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}كنت هنا وأن
+Dialogue: 3,0:00:08.46,0:00:10.18,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}كل شيء يتكرر
+Dialogue: 1,0:00:10.53,0:00:18.50,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}ديجا فو
+Dialogue: 3,0:00:10.48,0:00:12.04,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}هذا الإحساس اسمه
+Dialogue: 3,0:00:12.06,0:00:13.46,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ديجا فو ومعناه
+Dialogue: 3,0:00:13.48,0:00:15.43,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}بالفرنسية: سبقت رؤيته
+Dialogue: 3,0:00:15.45,0:00:17.09,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ومعظم الناس جربوه
+Dialogue: 3,0:00:17.11,0:00:18.65,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}مرة على الأقل
+Dialogue: 1,0:00:19.00,0:00:24.75,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}ترتيبٌ متشابه
+Dialogue: 3,0:00:18.95,0:00:20.87,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}أحد التفسيرات: المكان
+Dialogue: 3,0:00:20.89,0:00:22.27,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}الجديد يشبه في
+Dialogue: 3,0:00:22.29,0:00:23.98,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ترتيبه مكانا قديما
+Dialogue: 3,0:00:24.00,0:00:24.90,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}نسيته
+Dialogue: 1,0:00:25.25,0:00:31.70,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}أُلفةٌ بلا ذكرى
+Dialogue: 3,0:00:25.20,0:00:26.95,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}فيلتقط دماغك الشبه
+Dialogue: 3,0:00:26.97,0:00:28.73,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ويمنحك شعور الألفة
+Dialogue: 3,0:00:28.75,0:00:30.02,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}لكنه لا يعثر
+Dialogue: 3,0:00:30.04,0:00:31.85,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}على الذكرى نفسها
+Dialogue: 1,0:00:32.20,0:00:38.31,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}تجربةٌ افتراضية
+Dialogue: 3,0:00:32.15,0:00:33.46,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}وقد وجدت تجارب
+Dialogue: 3,0:00:33.48,0:00:35.22,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}بالواقع الافتراضي أن
+Dialogue: 3,0:00:35.24,0:00:36.77,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}تشابه ترتيب الغرف
+Dialogue: 3,0:00:36.79,0:00:38.46,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}يزيد هذا الإحساس
+Dialogue: 1,0:00:38.81,0:00:44.37,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}دماغك يدقّق
+Dialogue: 3,0:00:38.76,0:00:40.54,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}والمطمئن أنك تنتبه
+Dialogue: 3,0:00:40.56,0:00:41.93,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}إلى أن الشعور
+Dialogue: 3,0:00:41.95,0:00:43.65,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}خاطئ فدماغك يراجع
+Dialogue: 3,0:00:43.67,0:00:44.52,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}نفسه
+Dialogue: 1,0:00:44.87,0:00:51.52,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}متى تراجع الطبيب؟
+Dialogue: 3,0:00:44.82,0:00:46.11,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}لكن إن تكرر
+Dialogue: 3,0:00:46.13,0:00:47.69,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}كثيرا أو صاحبه
+Dialogue: 3,0:00:47.71,0:00:49.09,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}تشوش أو غياب
+Dialogue: 3,0:00:49.11,0:00:50.66,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}عن الوعي فراجع
+Dialogue: 3,0:00:50.68,0:00:51.67,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}طبيبا
+Dialogue: 3,0:00:51.97,0:00:53.41,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}واكتب لي في
+Dialogue: 3,0:00:53.43,0:00:55.66,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}التعليقات: متى شعرت
+Dialogue: 3,0:00:55.68,0:00:57.35,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}به آخر مرة؟
+Dialogue: 3,0:00:57.65,0:00:59.26,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ولا تنسوا متابعة
+Dialogue: 3,0:00:59.28,0:01:01.60,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}القناة لتدعمونا ونستمر
