@@ -18,5 +18,5 @@ ffmpeg -framerate 24 -i frames/%05d.jpg -i audio/mix.wav -c:v libx264 -crf 17 -p
 ```
 
 ## المصادر
-- الأصوات: Chatterbox (MIT). كل الشخصيات بنبرة الراوي (`narrator.wav`) مع رفع خفيف في `timeline.py`، و`recast.py` يُدخل التسجيلات المختارة.
+- الأصوات: Chatterbox (MIT). سراج بنبرة الراوي، والنجمة وليلى بصوت نسائي هادئ مرجعه `ljspeech` (عيّنة من Piper، بياناتها في الملكية العامة). `recast.py` يُدخل التسجيلات المختارة.
 - المؤثرات: `daily-common/sfx_lib` (CC0) مع أصوات مولّدة بالبرمجة. الخط: Baloo Bhaijaan 2 (OFL).
