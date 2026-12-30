@@ -3,7 +3,7 @@ import json, os, re, subprocess, sys, tempfile
 import numpy as np
 D = os.path.dirname(os.path.abspath(__file__)); SR = 48000; FPS = 24
 dlg = json.load(open(f"{D}/dialogue.json", encoding="utf-8")); LJ = f"{D}/audio/lines.json"; have = os.path.exists(LJ)
-PITCH = {"سراج": 1.22, "النجمة": 1.38, "ليلى": 1.2}
+PITCH = {"سراج": 1.07, "النجمة": 1.14, "ليلى": 1.12}  # رفع خفيف فقط: الأصوات كلها بنبرة الراوي المريحة
 LEAD = [0.7, 0.35, 0.8, 0.7, 0.45, 0.35, 2.7, 0.6]; TAIL = [1.0, 0.35, 0.45, 0.35, 0.7, 0.7, 0.8, 2.6]; GAP = 0.35
 def pcm(a, *f):
     r = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", a, *f, "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True); return np.frombuffer(r.stdout, np.float32).copy()
