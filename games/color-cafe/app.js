@@ -10,8 +10,11 @@ const tx = async (m, f) => { const d = await dbP; if (!d) throw 0; return new Pr
 const put = async v => { mem.set(v.k, v); try { await tx('readwrite', s => s.put(v)); } catch (e) { if (!warned) { warned = true; tip('تعذّر الحفظ على هذا الجهاز'); } } };
 
 /* ---- المكتبة ---- */
-const at = { v: 'lib', cat: 'all', k: null };
-const LIVE = PICS.filter(p => !p.old), bt = l => l.map(b => [b.id, b.t]), tabs = [CATS[0], ...bt(PAINT), ['px', 'مربعات'], ['ln', 'رسومات']]; $('tabs').innerHTML = tabs.map(([k, n]) => `<button data-c="${k}">${n}</button>`).join('');
+const at = { v: 'lib', cat: 'all', f: 'all', k: null, y: 0 };
+const inBook = () => LIVE.filter(p => p.b === at.cat && (at.f === 'all' || p.type === at.f));
+const LIVE = PICS.filter(p => !p.old), BK = Object.fromEntries(PAINT.map(b => [b.id, b])), KIND = [['all', 'الكل'], ['ln', 'رسومات'], ['px', 'مربعات']];
+// الرئيسية رفّ كتب، وكل كتاب يفتح صفحته الخاصة
+const shelf = () => { $('books').innerHTML = PAINT.map(b => { const d = LIVE.filter(p => p.b === b.id && mem.has(p.k) && mem.get(p.k).done).length; return `<button data-c="${b.id}"><img alt="" src="paint/cover-${b.id}.webp"><b>${b.t}</b><small>${b.p.length} ${b.p.length > 10 ? 'رسمة' : 'رسومات'}${d ? `، أكملت ${d}` : ''}</small></button>`; }).join(''); };
 for (const [k, i] of [['daily', 'cal'], ['lib', 'lib'], ['mine', 'heart']]) document.querySelector(`[data-n=${k}] span`).innerHTML = ic(i);
 // ترتيب «الكل»: الأقسام متداخلة، وكل رسمة بجانبها نسخة المربعات
 const mixAll = (() => { const q = PAINT.map(b => LIVE.filter(p => p.b === b.id)), r = q.map(a => a.length), o = [], at = q.map(() => 0), n = LIVE.length; while (o.length < n) { let b = 0; for (let i = 1; i < q.length; i++) if (at[i] / r[i] < at[b] / r[b]) b = i; o.push(...q[b].slice(at[b], at[b] + 2)); at[b] += 2; } return o; })();
@@ -22,19 +25,23 @@ const card = (p, tag) => { const m = mem.get(p.k); return `<button class="c" dat
 let list = [], shown = 0; const more = () => { const h = document.createElement('div'); h.innerHTML = list.slice(shown, shown + 36).map(([p, t]) => card(p, t)).join(''); shown += 36; for (const c of [...h.children]) { $('grid').append(c); io.observe(c); } };
 const mo = new IntersectionObserver(e => e[0].isIntersecting && shown < list.length && more(), { root: $('scr'), rootMargin: '600px' }); mo.observe($('more'));
 function lib(v = at.v, cat = at.cat) {
-  at.v = v; at.cat = cat; $('lib').hidden = false; $('play').hidden = true; for (const b of document.querySelectorAll('[data-n]')) b.setAttribute('aria-pressed', b.dataset.n === v); for (const b of $('tabs').children) b.setAttribute('aria-pressed', b.dataset.c === cat); $('tabs').hidden = $('ban').hidden = v !== 'lib';
-  if (v === 'lib') { list = (cat === 'all' ? mixAll : LIVE.filter(p => p.cat === cat || p.b === cat)).map(p => [p]); banner(); }
+  if (!BK[cat]) cat = 'all'; const book = v === 'lib' && cat !== 'all', home = v === 'lib' && !book;
+  at.v = v; at.cat = cat; $('lib').hidden = false; $('play').hidden = true; for (const b of document.querySelectorAll('[data-n]')) b.setAttribute('aria-pressed', b.dataset.n === v); $('ban').hidden = $('books').hidden = !home; $('tabs').hidden = !book; $('grid').hidden = home;
+  if (home) { list = []; shelf(); banner(); }
+  if (book) { $('tabs').innerHTML = `<button id="bk" aria-label="العودة إلى الكتب">${ic('back')}</button><h2>${BK[cat].t}</h2><span>${KIND.map(([k, n]) => `<button data-f="${k}" aria-pressed="${k === at.f}">${n}</button>`).join('')}</span>`; list = inBook().map(p => [p]); }
   if (v === 'daily') list = Array.from({ length: 30 }, (_, n) => { const { d, i } = day(n); return [dailyPic(i), n ? d.toLocaleDateString('ar', { day: 'numeric', month: 'long', numberingSystem: 'latn' }) : 'اليوم']; });
   if (v === 'mine') list = [...mem.values()].sort((a, b) => b.t - a.t).filter(m => by[m.k]).map(m => [by[m.k]]);
-  $('none').hidden = list.length > 0; $('none').textContent = 'لم تبدأ أي لوحة بعد. اختر واحدة من المكتبة وستجدها هنا.'; $('grid').textContent = ''; shown = 0; more();
+  $('none').hidden = home || list.length > 0; $('none').textContent = 'لم تبدأ أي لوحة بعد. افتح أحد الكتب واختر واحدة، وستجدها هنا.'; $('grid').textContent = ''; shown = 0; more();
 }
 function banner() {
   const go = [...mem.values()].filter(m => !m.done && by[m.k]).sort((a, b) => b.t - a.t)[0], fresh = mixAll.filter(p => !mem.has(p.k)), items = [go && [by[go.k], 'أكمل لوحتك'], [dailyPic(day().i), 'لوحة اليوم'], fresh.length && [fresh[day().i * 7 % fresh.length], 'قد يعجبك'], fresh.length && [fresh[day().i * 11 % fresh.length], 'جرّب هذه']].filter(Boolean);
   $('ban').innerHTML = items.map(([p, t]) => `<article data-k="${p.k}"><img alt="" ${p.type === 'px' ? 'class="px"' : ''} src="${thumb(p)}"><div><b>${t}</b><button class="go" aria-label="فتح ${p.t}">فتح</button></div></article>`).join('');
 }
 $('scr').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) tapPic(b.dataset.k); });
-$('tabs').onclick = e => { const b = e.target.closest('button'); if (b) { const y = $('scr').scrollTop; lib('lib', b.dataset.c); $('scr').scrollTop = Math.min(y, $('tabs').offsetTop); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } };
-document.querySelector('#lib nav').onclick = e => { const b = e.target.closest('button'); if (b) { lib(b.dataset.n); $('scr').scrollTop = 0; } };
+$('books').onclick = e => { const b = e.target.closest('button'); if (b) { at.f = 'all'; at.h = $('scr').scrollTop; lib('lib', b.dataset.c); $('scr').scrollTop = 0; } };
+const shut = () => { lib('lib', 'all'); $('scr').scrollTop = at.h || 0; };
+$('tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'bk') return shut(); at.f = b.dataset.f; lib(); $('scr').scrollTop = 0; };
+document.querySelector('#lib nav').onclick = e => { const b = e.target.closest('button'); if (b) { lib(b.dataset.n, 'all'); $('scr').scrollTop = 0; } };
 let ask; function tapPic(k) { const m = mem.get(k); if (!m) return start(k); ask = k; $('aI').src = m.th; $('aI').className = by[k].type === 'px' ? 'px' : ''; $('aT').textContent = by[k].t; $('aGo').textContent = m.done ? 'مشاهدة' : 'متابعة'; $('ask').hidden = false; }
 $('aGo').onclick = () => { $('ask').hidden = true; start(ask); }; $('aNew').onclick = async () => { $('ask').hidden = true; mem.delete(ask); try { await tx('readwrite', s => s.delete(ask)); } catch (e) {} start(ask); }; $('ask').onclick = e => { if (e.target === $('ask')) $('ask').hidden = true; };
 
@@ -43,7 +50,7 @@ let tt; const tip = (t, ms = 2600) => { $('tip').textContent = t; $('tip').class
 const ink = h => { const [r, g, b] = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); return r * .3 + g * .59 + b * .11 > 150 ? '#2b1b24' : '#fff'; };
 let seq = 0, saveT, skipper = null;
 async function start(k) {
-  const my = ++seq, p = by[k], m = mem.get(k); at.k = k; $('lib').hidden = true; $('play').hidden = false; $('end').hidden = true; $('set').hidden = true; $('load').hidden = false; $('pal').textContent = ''; $('hn').textContent = S.hints; $('hint').hidden = false; $('prog').firstChild.style.width = 0; skipper = null;
+  const my = ++seq, p = by[k], m = mem.get(k); if (!$('lib').hidden) at.y = $('scr').scrollTop; at.k = k; $('lib').hidden = true; $('play').hidden = false; $('end').hidden = true; $('set').hidden = true; $('load').hidden = false; $('pal').textContent = ''; $('hn').textContent = S.hints; $('hint').hidden = false; $('prog').firstChild.style.width = 0; skipper = null;
   await new Promise(r => setTimeout(r, 30)); const g = await Play.open(p, m && m.o); if (my !== seq) return Play.g === g && at.k !== k ? Play.close() : 0; $('load').hidden = true;
   $('pal').innerHTML = g.pal.map((c, i) => g.left[i] ? `<button data-i="${i}" aria-label="اللون ${i + 1}" style="--c:#${c};--t:${ink(c)}">${i + 1}</button>` : '').join(''); prog(); if (g.fillN === g.total) return finish(); pick(+$('pal').firstChild.dataset.i);
   if (!S.seen[p.type]) tip(p.type === 'px' ? 'اضغط اللوحة لتقترب، ثم لوّن المربعات الرمادية' : 'اختر رقمًا، ثم اضغط المساحات الرمادية', 5200);
@@ -58,13 +65,13 @@ Play.on.fill = (i, n) => { const g = Play.g, t = performance.now(); run = t - la
   clearTimeout(saveT); saveT = setTimeout(save, 500); };
 Play.on.pick = n => { pick(n); snd(5, .06); }; Play.on.view = z => { $('fit').hidden = !z || !!(Play.g && Play.g.replay); }; Play.on.done = () => { if (!Play.g.replay) finish(true); };
 async function save() { clearTimeout(saveT); saveT = null; const g = Play.g; if (!g || !g.fillN || g.replay) return; await put({ k: at.k, o: [...g.order], pr: g.fillN / g.total, done: g.fillN === g.total, t: Date.now(), th: g.type === 'px' ? Play.shot(g.W).toDataURL() : Play.shot(360).toDataURL('image/jpeg', .85) }); }
-async function leave() { seq++; if (saveT) await save(); Play.close(); lib(); }
+async function leave() { seq++; if (saveT) await save(); Play.close(); lib(); while (shown < list.length && $('scr').scrollHeight < at.y + $('scr').clientHeight) more(); $('scr').scrollTop = at.y; }
 $('back').onclick = leave; $('hm').onclick = leave; $('fit').onclick = Play.fit;
 $('hint').onclick = () => { if (!S.hints) return tip('أكمل لونًا كاملًا لتحصل على تلميح'); if (Play.hint()) { S.hints--; keep(); $('hn').textContent = S.hints; } };
 async function finish(now) { if (now) { await save(); chord(true); } $('hint').hidden = $('fit').hidden = true; $('tip').classList.remove('on'); $('et').textContent = by[at.k].t; show(); }
 function show() { $('end').hidden = false; $('ed').hidden = true; $('skip').hidden = false; skipper = Play.replay(150, () => { $('skip').hidden = true; $('ed').hidden = false; Play.draw(); }); }
 $('skip').innerHTML = ic('skip'); $('skip').setAttribute('aria-label', 'تخطّي العرض'); $('skip').onclick = () => skipper && skipper(); $('rp').onclick = show;
-$('nx').onclick = () => { const c = by[at.k], l = (at.v === 'lib' && at.cat !== 'all' ? LIVE.filter(p => p.cat === at.cat || p.b === at.cat) : mixAll), i = l.indexOf(c); for (let n = 1; n <= l.length; n++) { const p = l[(i + n) % l.length]; if (!mem.has(p.k)) return start(p.k); } leave(); };
+$('nx').onclick = () => { const c = by[at.k], l = at.v === 'lib' && at.cat !== 'all' ? inBook() : mixAll, i = l.indexOf(c); for (let n = 1; n <= l.length; n++) { const p = l[(i + n) % l.length]; if (!mem.has(p.k)) return start(p.k); } leave(); };
 let dl = null; if (window.claude && claude.use) claude.use('downloads').then(d => { dl = d; $('sv').hidden = !d; }).catch(() => {});
 $('sv').onclick = () => Play.shot(Play.g.type === 'px' ? Play.g.W * 20 : 2400).toBlob(async b => { try { await dl.save({ filename: `coloring-${at.k}.png`, data: b }); } catch (e) { tip('لم تُحفظ الصورة'); } }, 'image/png');
 addEventListener('visibilitychange', () => { if (document.hidden && saveT) save(); });
@@ -84,8 +91,8 @@ $('gear').innerHTML = ic('gear'); $('back').innerHTML = ic('back'); $('fit').inn
 $('gear').onclick = e => { e.stopPropagation(); const h = $('set').hidden; $('set').hidden = !h; $('gear').setAttribute('aria-expanded', h); }; document.addEventListener('click', e => { if (!e.target.closest('#set')) { $('set').hidden = true; $('gear').setAttribute('aria-expanded', false); } });
 $('oSnd').checked = S.snd; $('oMus').checked = S.mus; $('oSnd').onchange = e => { S.snd = e.target.checked; keep(); }; $('oMus').onchange = e => music(e.target.checked);
 if (S.dark != null) document.documentElement.dataset.theme = S.dark ? 'dark' : 'light'; $('oDark').checked = S.dark ?? (document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches); $('oDark').onchange = e => { S.dark = e.target.checked; keep(); document.documentElement.dataset.theme = S.dark ? 'dark' : 'light'; };
-addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('ask').hidden) $('ask').hidden = true; else if (!$('play').hidden) leave(); } });
-const hot = window.claude && claude.hot; if (hot) hot.snapshot(() => ({ v: at.v, cat: at.cat, k: $('play').hidden ? null : at.k }));
-const boot = d => { if (d && d.v) { at.v = d.v; at.cat = d.cat || 'all'; } lib(); if (d && d.k && by[d.k]) start(d.k); };
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('ask').hidden) $('ask').hidden = true; else if (!$('play').hidden) leave(); else if (!$('tabs').hidden) shut(); } });
+const hot = window.claude && claude.hot; if (hot) hot.snapshot(() => ({ v: at.v, cat: at.cat, f: at.f, k: $('play').hidden ? null : at.k }));
+const boot = d => { if (d && d.v) { at.v = d.v; at.cat = d.cat || 'all'; at.f = d.f || 'all'; } lib(); if (d && d.k && by[d.k]) start(d.k); };
 tx('readonly', s => s.getAll()).then(a => a.forEach(v => mem.set(v.k, v))).catch(() => {}).then(() => hot && hot.ready ? hot.ready(boot) : boot(hot && hot.data));
 }

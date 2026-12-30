@@ -3,6 +3,11 @@ const Play = (() => {
 const cv = document.getElementById('cv'), cx = cv.getContext('2d'), mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 let G = null, view = { s: 1, x: 0, y: 0 }, fitS = 1, dpr = 1, dirty = false, anim = [], pulse = null, flash = null, fly = null;
 const on = { fill() {}, done() {}, view() {}, pick() {}, first() {} };
+// خريطة أرقام اللوحة المرسومة: تأتي من ملف flats/N.js عند فتح اللوحة فقط
+const flatSrc = async k => {
+  if (!FLATS[k]) await new Promise((ok, no) => { const e = document.createElement('script'); e.onload = ok; e.onerror = () => { e.remove(); no(new Error('flat ' + k)); }; e.src = 'flats/' + FLAT_AT[k] + '.js'; document.head.append(e); });
+  return 'data:image/png;base64,' + FLATS[k];
+};
 const img = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
 const rgb = h => [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16));
 function pixels(k) { const [w, p, s] = PIX[k], n = s.length, num = new Uint8Array(n); for (let i = 0; i < n; i++) { const c = s.charCodeAt(i); num[i] = c > 92 ? c - 36 : c - 35; } return { w, h: n / w, num, pal: p.match(/.{6}/g) }; }
@@ -17,7 +22,7 @@ async function open(pic, order) {
 }
 function openPx(pic) { const p = pixels(pic.k), g = { ...p, W: p.w, H: p.h, n: p.num.length, paint: mk(p.w, p.h), hl: mk(p.w * 4, p.h * 4) }; g.px = g.paint.getContext('2d'); return g; }
 async function openLn(pic) {
-  const W = Art.W, H = Art.H, [a, b, f] = await Promise.all((pic.src ? ['-l.webp', '-c.webp', '-f.png'].map(e => pic.src + e) : [Art.url(pic.d, false, W * 2, H * 2), Art.url(pic.d, true, W, H), Art.url(pic.d, 'flat', W, H)]).map(img));
+  const W = Art.W, H = Art.H, [a, b, f] = await Promise.all((pic.src ? [pic.src + '-l.webp', pic.src + '-c.webp', await flatSrc(pic.src.slice(6))] : [Art.url(pic.d, false, W * 2, H * 2), Art.url(pic.d, true, W, H), Art.url(pic.d, 'flat', W, H)]).map(img));
   const lines = mk(W * 2, H * 2), lx = lines.getContext('2d', { willReadFrequently: true }); lx.drawImage(a, 0, 0, W * 2, H * 2); const d = lx.getImageData(0, 0, W * 2, H * 2), q = d.data;
   for (let i = 0; i < q.length; i += 4) { q[i + 3] = Math.max(0, Math.min(255, (255 - q[i + 1]) * 1.14)); q[i] = 43; q[i + 1] = 27; q[i + 2] = 36; } lx.putImageData(d, 0, 0);
   const s = mk(W, H).getContext('2d', { willReadFrequently: true }); s.drawImage(lines, 0, 0, W, H); const sd = s.getImageData(0, 0, W, H).data, al = new Uint8Array(W * H); for (let i = 0; i < al.length; i++) al[i] = sd[i * 4 + 3];
