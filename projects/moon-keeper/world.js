@@ -264,3 +264,5 @@ function caption(t) { const c = TL.caps.find((c) => t >= c.t0 && t < c.t1); if (
 function title(t) { const a = TL.title, k = seg(t, a, a + 0.8, 'power3.out'); if (t < a) return; g.save(); g.globalAlpha = k; g.direction = 'rtl'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '800 170px BB'; g.shadowColor = 'rgba(255,170,60,.55)'; g.shadowBlur = 50; g.fillStyle = '#ffe9bd'; g.fillText('حارس القمر', W / 2, 1640 + (1 - k) * 40); g.restore(); }
 window.api = { init, frame, out };
 window.ready = true;
+// أجزاء العالم متاحة لصور ثابتة (صورة القناة)
+window.kit = { THREE, gl, A, siraj, star, small3, poseSiraj, warmA, keyA, hemA, rimA, bulb, smoke, moonA, moonHalo, lampM, lampP, halo, mesh, sph, lathe, clay, V };
