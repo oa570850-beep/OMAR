@@ -1,0 +1,52 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Noto Kufi Arabic,58,&H00181414,&H00181414,&H0028C4FF,&H64000000,1,0,0,0,100,100,0,0,3,16,0,8,60,60,230,1
+Style: Chapter,Noto Kufi Arabic,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,1
+Style: Cap,Noto Kufi Arabic,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,1,9,5,2,70,70,520,1
+Style: ChapterBox,Noto Kufi Arabic,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 3,0:00:02.00,0:00:03.49,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}تطيل البقاء في
+Dialogue: 3,0:00:03.51,0:00:04.92,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}الماء ثم تنظر
+Dialogue: 3,0:00:04.94,0:00:06.34,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}إلى يديك فتجد
+Dialogue: 3,0:00:06.36,0:00:08.58,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}أصابعك مجعدة كالزبيب
+Dialogue: 1,0:00:08.93,0:00:14.67,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}ليس انتفاخًا
+Dialogue: 3,0:00:08.88,0:00:10.27,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}يظن كثيرون أن
+Dialogue: 3,0:00:10.29,0:00:11.94,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}الجلد يشرب الماء
+Dialogue: 3,0:00:11.96,0:00:13.43,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}فينتفخ لكن هذه
+Dialogue: 3,0:00:13.45,0:00:14.82,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ليست القصة
+Dialogue: 1,0:00:15.17,0:00:20.98,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}أمرٌ من الأعصاب
+Dialogue: 3,0:00:15.12,0:00:16.63,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}جهازك العصبي هو
+Dialogue: 3,0:00:16.65,0:00:18.17,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}من يفعلها: يأمر
+Dialogue: 3,0:00:18.19,0:00:19.86,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}الأوعية تحت الجلد
+Dialogue: 3,0:00:19.88,0:00:21.13,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}بأن تنقبض
+Dialogue: 1,0:00:21.48,0:00:26.23,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}ينكمش فيتجعّد
+Dialogue: 3,0:00:21.43,0:00:22.84,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}فيقل حجم ما
+Dialogue: 3,0:00:22.86,0:00:24.74,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}تحت الجلد فينكمش
+Dialogue: 3,0:00:24.76,0:00:26.38,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}سطحه ويتجعد
+Dialogue: 1,0:00:26.73,0:00:31.80,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}الدليل
+Dialogue: 3,0:00:26.68,0:00:28.25,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}والدليل: من تتلف
+Dialogue: 3,0:00:28.27,0:00:29.75,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}أعصاب أصابعه قد
+Dialogue: 3,0:00:29.77,0:00:31.10,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}لا تتجعد عنده
+Dialogue: 3,0:00:31.12,0:00:31.95,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}أصلا
+Dialogue: 1,0:00:32.30,0:00:42.22,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}قبضةٌ أقوى
+Dialogue: 3,0:00:32.25,0:00:33.94,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ولماذا يفعل جسمك
+Dialogue: 3,0:00:33.96,0:00:35.31,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}هذا؟ ترى بعض
+Dialogue: 3,0:00:35.33,0:00:37.10,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}الدراسات أنه يحسن
+Dialogue: 3,0:00:37.12,0:00:38.90,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}قبضتك على الأشياء
+Dialogue: 3,0:00:38.92,0:00:40.78,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}المبللة مثل أخاديد
+Dialogue: 3,0:00:40.80,0:00:42.37,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}إطار السيارة
+Dialogue: 3,0:00:42.67,0:00:43.53,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}واكتب لي في
+Dialogue: 3,0:00:43.55,0:00:44.76,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}التعليقات: هل كنت
+Dialogue: 3,0:00:44.78,0:00:45.76,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}تظن أنه الماء
+Dialogue: 3,0:00:45.78,0:00:46.45,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}فقط؟
+Dialogue: 3,0:00:46.75,0:00:48.39,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ولا تنسوا متابعة
+Dialogue: 3,0:00:48.41,0:00:50.77,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}القناة لتدعمونا ونستمر
