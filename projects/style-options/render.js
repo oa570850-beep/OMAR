@@ -1,5 +1,6 @@
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), R = path.join(__dirname, '../..');
+const set = +(process.argv[2] || 1);
 const s = http.createServer((q, r) => fs.readFile(path.join(R, q.url), (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': /js$/.test(q.url) ? 'text/javascript' : /html$/.test(q.url) ? 'text/html' : 'application/octet-stream' }); r.end(b); })).listen(0, async () => {
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 1080, height: 1500 }, deviceScaleFactor: 1.5 }); p.on('console', (m) => m.type() === 'error' && console.log(m.text())); p.on('pageerror', (e) => console.log('ERR', e.message));
-  await p.goto(`http://localhost:${s.address().port}/projects/style-options/index.html`); await p.waitForFunction('window.three', null, { timeout: 50000 }); await p.evaluate(() => document.fonts.ready);
-  for (let i = 1; i < 5; i++) await p.locator('#s' + i).screenshot({ path: path.join(__dirname, `options_${i}.png`) }); await b.close(); s.close(); });
+  await p.goto(`http://localhost:${s.address().port}/projects/style-options/${set === 2 ? 'index2' : 'index'}.html`); await p.waitForFunction('window.three', null, { timeout: 50000 }); await p.evaluate(() => document.fonts.ready);
+  await p.evaluate(() => window.after); for (let i = set * 4 - 3; i <= set * 4; i++) await p.locator('#s' + i).screenshot({ path: path.join(__dirname, `options_${i}.png`) }); await b.close(); s.close(); });
