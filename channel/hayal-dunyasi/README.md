@@ -1,0 +1,57 @@
+# قناة «Hayal Dünyası» (عالم الخيال): قصص خيالية مشوّقة بالتركية، بشخصيات من الصلصال
+
+النصوص داخل المربعات بالتركية، جاهزة للنسخ واللصق.
+
+## الهوية
+| الحقل | القيمة |
+|---|---|
+| الاسم | `Hayal Dünyası` |
+| المعرّف (جرّب بالترتيب، فالاسم شائع) | `@HayalDunyasiMasal` ثم `@HayalDunyasi.Hikaye` ثم `@HayalDunyasiKil` |
+| الصورة | `avatar.png` (800×800) |
+| الغلاف | `banner.jpg` (2560×1440، والاسم داخل المنطقة الآمنة) |
+| البلد / اللغة / الفئة | Türkiye / Türkçe / Film ve Animasyon |
+
+**وصف القناة:**
+```
+🌙 Hayal Dünyası'na hoş geldin!
+
+Burada Ay'ın bir bekçisi var, yıldızlar konuşuyor ve her kapının ardında bir sır saklanıyor. Kilden yapılmış minik bir dünyada, heyecan dolu fantastik hikâyeler anlatıyoruz.
+
+✨ Gizemli dünyalar
+🗝️ Sır dolu maceralar
+🎭 Şaşırtan sonlar
+
+Her hikâye yaklaşık bir dakika.
+🔔 Yeni hikâyeyi kaçırmamak için abone ol!
+```
+**الكلمات المفتاحية:**
+```
+hayal dünyası, fantastik hikayeler, masal, kısa hikaye, animasyon, kil animasyon, 3d animasyon, gizemli hikayeler, macera, türkçe masal
+```
+
+## الفيديو الأول: `projects/ay-bekcisi/final.mp4`
+**العنوان:** `Bir gece Ay söndü… Sonra ne oldu? 🌙 #shorts`
+
+**الوصف:**
+```
+Sakin bir gecede Ay birdenbire söndü. Ay'ın minik bekçisi Siraç, gökyüzünü yeniden aydınlatacak ışığı bulabilecek mi?
+
+Ay'daki karanlık lekelerin sırrını sonuna kadar izleyenler öğrenecek ✨
+Sen ışığını kime verirdin? Yorumlara yaz! 👇
+
+🔔 Yeni hikâyeler için abone ol: Hayal Dünyası
+
+#masal #animasyon #fantastik #hikaye #ay
+```
+**الوسوم:** `masal, fantastik hikaye, ay bekçisi, animasyon, kil animasyon, kısa film, türkçe masal, hayal dünyası`
+
+## إنشاء القناة (مرة واحدة، بحسابك في جوجل)
+1. افتح `youtube.com/channel_switcher` ثم **Create a channel** (قناة منفصلة عن قنواتك الأخرى)، واكتب الاسم.
+2. YouTube Studio ← التخصيص: الصورة والغلاف والوصف والمعرّف.
+3. الإعدادات ← القناة: البلد والكلمات المفتاحية.
+4. سؤال «هل المحتوى موجّه للأطفال؟»: أجب عنه بصدق لكل فيديو. إن كان جمهورك الأساسي الأطفال فاختر «نعم»، ويترتب على ذلك إيقاف التعليقات والإعلانات المخصّصة.
+
+## النشر التلقائي المجاني (Zernio)
+أول حسابين متصلين مجانيان بلا بطاقة، والمنشورات بلا حد (بحسب صفحة الأسعار، ديسمبر 2026).
+1. سجّل في `zernio.com` واربط قناة «Hayal Dünyası» وحدها.
+2. أنشئ مفتاح API، وأدخله في النموذج الآمن الذي يظهر في الجلسة (لا تلصقه في المحادثة).

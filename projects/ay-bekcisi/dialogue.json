@@ -1,0 +1,15 @@
+{
+ "title": "Ay Bekçisi",
+ "lang": "tr",
+ "voices": {"Anlatıcı": "narrator", "Siraç": "narrator", "Yıldız": "ljspeech", "Leyla": "ljspeech"},
+ "scenes": [
+  [["Anlatıcı", "Sakin bir gecede… Ay söndü!"]],
+  [["Anlatıcı", "Ay'ın küçük bir bekçisi vardı. Adı Siraç'tı."], ["Siraç", "Eyvah! Lamba patlamış!"]],
+  [["Siraç", "Yıldız, bana ışığını ödünç verir misin?"], ["Yıldız", "Benim ışığım çok küçük. Koca Ay'a yetmez."]],
+  [["Anlatıcı", "Siraç üzgün üzgün oturdu… Sonra uzaktan bir ses duydu."]],
+  [["Leyla", "Siraç! Fenerimin ışığını al!"]],
+  [["Anlatıcı", "Önce bir ev ışıldadı, sonra bir ev daha… Sonra bütün şehir!"]],
+  [["Siraç", "Gökyüzüne bakın! Ay geri geldi!"]],
+  [["Anlatıcı", "Ay'daki karanlık lekeler, boş bırakılmış yerlerdir… Senin ışığın için."]]
+ ]
+}
