@@ -30,7 +30,7 @@ for l in lines:
     w = l["text"].replace("…", "… ").split(); ch = []; cur = []
     for k, q in enumerate(w):
         cur.append(q)
-        if len(cur) == 3 or q[-1] in "،…!؟." or (len(cur) == 2 and len(strip(" ".join(cur))) > 10 and len(w) - k - 1 != 1): ch.append(cur); cur = []
+        if len(cur) == 3 or q[-1] in "،,…!؟?." or (len(cur) == 2 and len(strip(" ".join(cur))) > 10 and len(w) - k - 1 != 1): ch.append(cur); cur = []
     if cur: ch.append(cur)
     P = '،,…!؟?.'
     for a, b in zip(ch, ch[1:]):  # لا كلمة وحيدة في آخر الجملة
