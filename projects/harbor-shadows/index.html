@@ -42,14 +42,20 @@
   <button class="tb" id="bAds" data-b="ads" data-i="ads" aria-label="تصويب"></button><button class="tb" id="bJump" data-b="jump" data-i="jump" aria-label="قفز"></button>
   <button class="tb" id="bCr" data-b="crouch" data-i="crouch" aria-label="نصف جلسة"></button><button class="tb" id="bPr" data-b="prone" data-i="prone" aria-label="انبطاح"></button><button class="tb" id="bRel" data-b="reload" data-i="reload" aria-label="تلقيم"></button>
   <button class="tb" id="bNade" data-b="nade" data-i="nade" aria-label="قنبلة"><em id="nd"></em></button>
-  <button class="tb" id="bMel" data-b="melee" data-i="knife" aria-label="سكين"></button><button class="tb" id="bLnL" data-b="leanL" data-i="leanL" aria-label="ميل إلى اليسار"></button><button class="tb" id="bLnR" data-b="leanR" data-i="leanR" aria-label="ميل إلى اليمين"></button><div id="fps" dir="rtl" hidden></div>
+  <button class="tb" id="bMel" data-b="melee" data-i="knife" aria-label="سكين"></button><button class="tb" id="bRun2" data-b="run" data-i="run" aria-label="ركض مستمر"></button><button class="tb" id="bSwap" data-b="swap" data-i="swap" aria-label="تبديل السلاح"></button><button class="tb" id="bLnL" data-b="leanL" data-i="leanL" aria-label="ميل إلى اليسار"></button><button class="tb" id="bLnR" data-b="leanR" data-i="leanR" aria-label="ميل إلى اليمين"></button><div id="fps" dir="rtl" hidden></div>
   <div id="dead" dir="rtl" hidden><b id="dby"></b><span id="dtm"></span></div><div id="board" dir="rtl" hidden></div>
   <div id="intro" dir="rtl" hidden><div><h2></h2><p></p><p></p></div></div><div id="lost" dir="rtl" hidden><b></b><span>العودة إلى آخر نقطة حفظ</span></div>
 </div>
 
-<div id="edit" dir="rtl" hidden><p>اسحب أي زر إلى مكانه. الزر المحدد: <b id="edn"></b></p><label><span>حجمه</span><input id="eds" type="range" min="0.6" max="1.7" step="0.05"></label><label><span>وضوح الأزرار</span><input id="edo" type="range" min="0.3" max="1" step="0.05"></label><div><button id="edh"></button><button id="edr">الترتيب الأصلي</button><button id="edl">لليد اليسرى</button><button id="edx">إلغاء</button><button id="edk" class="on">حفظ</button></div></div>
+<i id="egx" class="eg" hidden></i><i id="egy" class="eg" hidden></i>
+<div id="ttl" dir="rtl"></div>
+<div id="edit" dir="rtl" hidden><div id="edg"><button id="edp" aria-label="الزر السابق">‹</button><p><b id="edn"></b><small id="edw"></small></p><button id="edq" aria-label="الزر التالي">›</button></div>
+<div><button id="edm" aria-expanded="false">خيارات</button><button id="edu">تراجع</button><button id="edx">إلغاء</button><button id="edk" class="on">حفظ</button></div>
+<div class="r3 mo"><label><span>الحجم</span><input id="eds" type="range" min="0.5" max="1.8" step="0.05"></label><label><span>وضوح الزر</span><input id="edb" type="range" min="0.2" max="1" step="0.05"></label><label><span>وضوح الكل</span><input id="edo" type="range" min="0.3" max="1" step="0.05"></label></div>
+<div class="mo"><button id="edh"></button><button id="ed1">إرجاع هذا الزر</button><span>ترتيبي</span><button data-slot="0">1</button><button data-slot="1">2</button><button data-slot="2">3</button></div>
+<div class="mo"><button data-pre="orig">الأصلي</button><button data-pre="two">إبهامان</button><button data-pre="small">أزرار أصغر</button><button data-pre="left">لليد اليسرى</button></div></div>
 <div id="ups" class="ov" hidden><div><h2 id="upt"></h2><p>اختر ترقية قبل الموجة التالية</p><div id="upl" class="modes"></div></div></div>
-<div id="pause" class="ov" hidden><div><h2>الإيقاف والإعدادات</h2><p id="pobj"></p><div id="pset"></div><div class="btns"><button id="resume" class="go">متابعة</button><button id="quit" class="alt">القائمة الرئيسية</button></div></div></div>
+<div id="pause" class="ov" hidden><div><h2>الإيقاف والإعدادات</h2><p id="pobj"></p><button id="pmv" class="alt mv">تغيير أماكن الأزرار</button><div id="pset"></div><div class="btns"><button id="resume" class="go">متابعة</button><button id="quit" class="alt">القائمة الرئيسية</button></div></div></div>
 <div id="end" hidden><div><h2 id="et"></h2><p id="es"></p><div id="en" class="nums"></div><div id="ex"></div><div id="eb"></div><div class="btns"><button id="again" class="go">مباراة أخرى</button><button id="home" class="alt">القائمة الرئيسية</button></div></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -65,6 +71,7 @@
 <script src="js/models.js"></script>
 <script src="js/world.js"></script>
 <script src="js/machines.js"></script>
+<script src="js/feel.js"></script>
 <script src="js/game.js"></script>
 <script src="js/campaign.js"></script>
 <script src="js/pad.js"></script>

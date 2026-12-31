@@ -99,10 +99,10 @@ class Mesher{
 }
 // ——— الأسلحة: الفوهة نحو ‎-Z والأصل عند المقبض ———
 const GunCache={};
-function buildGun(id,att={},camo=0x3b4448){
-  const key=[id,att.sight,att.muzzle,att.mag,att.grip,camo].join(); 
+function buildGun(id,att={},camo=0x3b4448,split=false){
+  const key=[id,att.sight,att.muzzle,att.mag,att.grip,camo,split].join(); 
   if(!GunCache[key]){
-    const m=new Mesher(), D=0x1d2224, D2=0x2b3235, M=0x596367, g='gun', C=camo;
+    const m=new Mesher(), Q=split?new Mesher():m, D=0x1d2224, D2=0x2b3235, M=0x596367, g='gun', C=camo;
     const P={ // طول الجسم، طول الواقي، طول السبطانة ونصف قطرها، الأخمص
       saqr:[.26,.24,.17,.011,.24],wamid:[.22,.1,.09,.011,.17],sayl:[.32,.2,.26,.014,.25],nab:[.28,.3,.2,.011,.26],
       mada:[.32,.26,.42,.015,.29],raad:[.24,.26,.22,.015,.25],shazya:[.17,0,.02,.01,0],isar:[.2,0,.05,.01,0],mitraqa:[.17,0,.1,.013,0],zair:[.28,.22,.2,.013,.25],hubub:[.3,.2,.14,.011,.2],nahl:[.24,.06,.05,.012,.13],qaws:[.24,.2,.03,.008,.24]}[id];
@@ -112,6 +112,7 @@ function buildGun(id,att={},camo=0x3b4448){
       m.cb(0,.055,-.1,.022,.03,.14,C,g).limb([0,.06,-.14],[0,.06,-.255],.0125,.0125,M,g).cb(0,.038,-.18,.016,.018,.13,D,g).limb([0,.045,-.095],[0,.045,-.03],.027,.027,M,g,6).cb(0,.05,-.01,.022,.05,.05,C,g).cb(0,.082,.012,.008,.022,.014,D,g,-.4).cb(0,-.012,.018,.027,.13,.045,0x6b4a33,g,.3).cb(0,-.002,-.045,.006,.006,.05,D,g).cb(0,.012,-.068,.006,.03,.006,D,g).cb(0,.076,-.1,.012,.01,.26,D,g); top=.08;
     }else if(pis){
       m.cb(0,.055,-.045,.03,.034,.19,C,g).cb(0,.03,-.045,.026,.02,.175,D,g).cb(0,-.03,.03,.027,.1,.045,D2,g,.22).limb([0,.055,-.13],[0,.055,id==='isar'?-.2:-.155],r,r,M,g); if(id==='isar') m.cb(0,-.11,.05,.022,.1,.034,D,g,.22).cb(0,.028,-.1,.03,.03,.09,D2,g);
+      Q.cb(0,-.045,.033,.02,.1,.032,D,g,.22).cb(0,-.09,.043,.029,.012,.047,D,g,.22);
       for(let i=0;i<4;i++) m.cb(0,.055,.02+i*.008,.032,.028,.003,D,g); m.cb(0,.0,-.045,.006,.006,.05,D,g).cb(0,.015,-.07,.006,.03,.006,D,g); top=.074;
     }else{
       m.cb(0,.05,f+bl/2,.046,.066,bl,C,g).cb(0,.025,f+bl/2,.04,.03,bl*.9,D2,g);
@@ -124,16 +125,16 @@ function buildGun(id,att={},camo=0x3b4448){
       m.cb(0,-.035,.035,.032,.11,.045,D2,g,.3).cb(0,-.005,-.03,.008,.006,.07,D,g).cb(0,.012,-.02,.006,.024,.006,M,g);
       const s0=f+bl; m.limb([0,.055,s0],[0,.05,s0+st*.7],.013,.013,D,g).cb(0,.032,s0+st*.72,.034,.085,st*.45,C,g).cb(0,.022,s0+st*.97,.036,.115,.022,D,g);
       const e=att.mag==='ext'?1.4:1, mz=f+.05;
-      if(id==='sayl') m.cb(0,-.05,mz+.02,.085,.11*e,.12,D2,g).cb(.0,.04,mz,.06,.02,.05,0xb8893a,g);
+      if(id==='sayl') Q.cb(0,-.05,mz+.02,.085,.11*e,.12,D2,g).cb(.0,.04,mz,.06,.02,.05,0xb8893a,g);
       else if(id==='raad') m.limb([0,.022,f],[0,.022,f-hl-br*.7*e],.014,.014,D,g).cb(0,.02,f-hl*.55,.05,.04,.13,D2,g);
-      else if(id==='mada') m.cb(0,-.01,mz+.03,.034,.06*e,.08,D,g).limb([.02,.05,.03],[.075,.03,.045],.006,.006,M,g).ball(.08,.028,.046,.012,.012,.012,D,g);
+      else if(id==='mada'){Q.cb(0,-.01,mz+.03,.034,.06*e,.08,D,g);m.limb([.02,.05,.03],[.075,.03,.045],.006,.006,M,g).ball(.08,.028,.046,.012,.012,.012,D,g)}
       else if(id==='qaws'){ // ذراعا القوس والوتر والسهم
         for(const x of[-1,1]) m.limb([0,.05,f-hl+.02],[x*.13,.05,f-hl-.01],.013,.01,C,g).limb([x*.13,.05,f-hl-.01],[x*.21,.05,f-hl+.07],.01,.006,C,g).limb([x*.21,.05,f-hl+.07],[0,.082,f+.03],.0018,.0018,0xf0e6d2,g,5).ball(x*.21,.05,f-hl+.07,.013,.02,.013,D,g);
         m.limb([0,.087,f+.03],[0,.087,f-hl-.05],.004,.004,0xb8733a,g,6).limb([0,.087,f-hl-.05],[0,.087,f-hl-.085],.008,.001,M,g,6); for(const x of[-1,1]) m.cb(x*.008,.09,f+.03,.012,.002,.04,0xff6a45,g); top=.1; }
-      else if(id==='nahl') m.cb(0,.118,mz-.06,.03,.028,.2*e,D2,g).cb(0,.118,mz-.06,.032,.012,.16*e,0xb8893a,g);
-      else if(id==='hubub') m.cb(0,-.045*e,.11,.028,.12*e,.06,D,g,-.12);
-      else if(id==='zair'){ m.cb(0,-.03,mz+.02,.028,.08,.06,D,g,-.2).cb(0,-.09*e,mz-.012,.028,.09*e,.058,D,g,-.5).cb(0,.095,f-hl*.5,.014,.014,hl*.8,M,g).cb(0,.03,f-hl*.5,.044,.03,hl*.9,0x7a5234,g); }
-      else m.cb(0,-.05*e,mz+.02,.026,.14*e,.055,D,g,id==='wamid'?0:-.2).cb(0,-.05-.055*e,mz+.02-(id==='wamid'?0:.018),.03,.014,.06,att.mag==='fast'?0xc4472b:D2,g,id==='wamid'?0:-.2);
+      else if(id==='nahl') Q.cb(0,.118,mz-.06,.03,.028,.2*e,D2,g).cb(0,.118,mz-.06,.032,.012,.16*e,0xb8893a,g);
+      else if(id==='hubub') Q.cb(0,-.045*e,.11,.028,.12*e,.06,D,g,-.12);
+      else if(id==='zair'){ Q.cb(0,-.03,mz+.02,.028,.08,.06,D,g,-.2).cb(0,-.09*e,mz-.012,.028,.09*e,.058,D,g,-.5);m.cb(0,.095,f-hl*.5,.014,.014,hl*.8,M,g).cb(0,.03,f-hl*.5,.044,.03,hl*.9,0x7a5234,g); }
+      else Q.cb(0,-.05*e,mz+.02,.026,.14*e,.055,D,g,id==='wamid'?0:-.2).cb(0,-.05-.055*e,mz+.02-(id==='wamid'?0:.018),.03,.014,.06,att.mag==='fast'?0xc4472b:D2,g,id==='wamid'?0:-.2);
       if(att.grip==='firm') m.cb(0,-.02,f-hl*.6,.026,.1,.032,D,g); if(att.grip==='lite') m.cb(0,-.005,f-hl*.55,.024,.045,.1,D,g,.5);
       if(id==='mada'||id==='sayl') for(const x of[-1,1]) m.limb([x*.015,.03,f-hl*.9],[x*.05,.0,f-hl*.9+.16],.005,.004,D,g);
     }
@@ -150,14 +151,14 @@ function buildGun(id,att={},camo=0x3b4448){
       m.limb([0,sy,sz+L],[0,sy,sz-L],.017,.017,D,g,16).limb([0,sy,sz-L*.7],[0,sy,sz-L*1.35],.019,.027,D,g,16).limb([0,sy,sz+L*.8],[0,sy,sz+L*1.25],.018,.022,D,g,16);
       for(const z of[-.4,.4]) m.cb(0,sy-.024,sz+z*L,.022,.03,.018,D2,g); m.limb([0,sy,sz],[0,sy+.032,sz],.01,.01,D2,g).ball(0,sy,sz-L*1.33,.024,.024,.003,0x5fb7c4,'glow');
     }
-    GunCache[key]={g:m.build(),muzzle:end,sightY:sy,hand:pis?null:f-hl*.55};
+    GunCache[key]={g:m.build(),muzzle:end,sightY:sy,hand:pis?null:f-hl*.55,mag:split&&!['raad','qaws','mitraqa'].includes(id)?Q.build():null,magZ:pis?.03:f+.07};
   }
-  const c=GunCache[key]; return {obj:c.g.clone(),muzzle:c.muzzle,sightY:c.sightY,hand:c.hand};
+  const c=GunCache[key],o=c.g.clone(),M=c.mag&&c.mag.clone();if(M)o.add(M);return {obj:o,muzzle:c.muzzle,sightY:c.sightY,hand:c.hand,mag:M,magZ:c.magZ};
 }
 // سلاح بيد اللاعب من منظور الشخص الأول
 function buildView(id,att,camo,op){
   if(Sol.gltf){ // ذراعان حقيقيتان مستخرجتان من الجندي
-    const gun=buildGun(id,att,camo),g=new THREE.Group(),p=gun.hand===null,L=Sol.arm(p?'pistolLeft':'rifleLeft',op),R=Sol.arm(p?'pistolRight':'rifleRight',op);if(!p)L.position.set(0,.004,gun.hand+.138);g.add(gun.obj,L,R);return Object.assign(gun,{obj:g});
+    const gun=buildGun(id,att,camo,true),g=new THREE.Group(),p=gun.hand===null,L=Sol.arm(p?'pistolLeft':'rifleLeft',op),R=Sol.arm(p?'pistolRight':'rifleRight',op);if(!p)L.position.set(0,.004,gun.hand+.138);g.add(gun.obj,L,R);return Object.assign(gun,{obj:g,left:L});
   }
   const gun=buildGun(id,att,camo), a=new Mesher(), sl=op.cloth, gl=op.vest, h=gun.hand;
   const hand=(x,y,z,s)=>{a.ball(x,y,z,.034,.042,.044,gl,'plain',12);for(let i=0;i<4;i++)a.limb([x+s*.03,y+.022-i*.017,z-.022],[x-s*.012,y+.026-i*.017,z-.042],.0095,.008,gl)};

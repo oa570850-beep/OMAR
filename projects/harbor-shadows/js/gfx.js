@@ -73,10 +73,10 @@ const Gfx={
           float j=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5)-.5,w=1.;vec3 s=c.rgb;for(int i=0;i<8;i++){vec4 e=texture2D(a,u+v*((float(i)+.5+j)/8.-.5));if(e.a>.7){s+=min(e.rgb,vec3(6.));w+=1.;}}gl_FragColor=vec4(s/w,1.);}`,{a:null,d:null,m:new THREE.Matrix4(),k:1,px:new THREE.Vector2()}),
         br:M(`uniform sampler2D a;uniform vec2 px;uniform float th;void main(){vec3 c=vec3(0.);for(int i=0;i<2;i++)for(int j=0;j<2;j++)c+=min(texture2D(a,u+(vec2(float(i),float(j))*2.-1.)*px).rgb,vec3(12.));c*=.25;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(th,th*2.2,l),1.);}`,{a:null,px:new THREE.Vector2(),th:1}),
         bl:M(`uniform sampler2D a;uniform vec2 dr;void main(){vec3 c=texture2D(a,u).rgb*.204;c+=(texture2D(a,u+dr*1.41).rgb+texture2D(a,u-dr*1.41).rgb)*.304;c+=(texture2D(a,u+dr*3.29).rgb+texture2D(a,u-dr*3.29).rgb)*.094;gl_FragColor=vec4(c,1.);}`,{a:null,dr:new THREE.Vector2()}),
-        fin:M(`uniform sampler2D a,b,c;uniform float t,night,hurt;uniform vec2 px;vec3 aces(vec3 x){x*=.62;return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
+        fin:M(`uniform sampler2D a,b,c;uniform float t,night,hurt,sup;uniform vec2 px;vec3 aces(vec3 x){x*=.62;return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
           void main(){vec3 k=texture2D(a,u).rgb;k+=texture2D(b,u).rgb*.42+texture2D(c,u).rgb*.36;k*=mix(1.12,1.5,night);k=aces(k);float l=dot(k,vec3(.2126,.7152,.0722));
           k=mix(vec3(l),k,.76);k=mix(k,k*vec3(.90,1.0,1.07),(1.-smoothstep(0.,.45,l))*.75);k=mix(k,k*vec3(1.05,1.0,.93),smoothstep(.35,1.,l)*.7);k=pow(k,vec3(1./2.2));k=mix(k,k*k*(3.-2.*k),.32);
-          vec2 v=u-.5;k*=1.-dot(v,v)*.62;k+=(fract(sin(dot(u*vec2(917.,613.)+t,vec2(12.9898,78.233)))*43758.5)-.5)*.022;k=mix(k,vec3(dot(k,vec3(.33))),hurt*.8);gl_FragColor=vec4(k,dot(k,vec3(.299,.587,.114)));}`,{a:null,b:null,c:null,t:0,night:0,hurt:0,px:new THREE.Vector2()}),
+          vec2 v=u-.5;k*=1.-dot(v,v)*(.62+sup*1.5);k=mix(k,vec3(dot(k,vec3(.33))),sup*smoothstep(.02,.3,dot(v,v))*.7);k+=(fract(sin(dot(u*vec2(917.,613.)+t,vec2(12.9898,78.233)))*43758.5)-.5)*.022;k=mix(k,vec3(dot(k,vec3(.33))),hurt*.8);gl_FragColor=vec4(k,dot(k,vec3(.299,.587,.114)));}`,{a:null,b:null,c:null,t:0,night:0,hurt:0,sup:0,px:new THREE.Vector2()}),
         fx:M(`uniform sampler2D a;uniform vec2 px;void main(){vec4 m=texture2D(a,u);float n=texture2D(a,u+vec2(0.,px.y)).a,s=texture2D(a,u-vec2(0.,px.y)).a,e=texture2D(a,u+vec2(px.x,0.)).a,w=texture2D(a,u-vec2(px.x,0.)).a;float lo=min(m.a,min(min(n,s),min(e,w))),hi=max(m.a,max(max(n,s),max(e,w)));
           if(hi-lo<max(.04,hi*.1)){vec3 sh=m.rgb*1.6-.15*(texture2D(a,u+vec2(px.x,0.)).rgb+texture2D(a,u-vec2(px.x,0.)).rgb+texture2D(a,u+vec2(0.,px.y)).rgb+texture2D(a,u-vec2(0.,px.y)).rgb);gl_FragColor=vec4(sh,1.);return;}
           float a1=texture2D(a,u+vec2(-px.x,px.y)).a,a2=texture2D(a,u+px).a,a3=texture2D(a,u-px).a,a4=texture2D(a,u+vec2(px.x,-px.y)).a;vec2 d=vec2(-((a1+a2)-(a3+a4)),((a1+a3)-(a2+a4)));float r=max((a1+a2+a3+a4)*.03125,.0078);d=clamp(d/(min(abs(d.x),abs(d.y))+r),-8.,8.)*px;
@@ -106,7 +106,7 @@ const Gfx={
     r.setRenderTarget(src);r.clearDepth();if(G.hold.visible)r.render(G.vs,G.vc);
     this.pass(m.br,t.b1,{a:src.texture,px:[1/w,1/h],th:G.map.theme.night?.95:1.15});this.pass(m.bl,t.b2,{a:t.b1.texture,dr:[4/w,0]});this.pass(m.bl,t.b1,{a:t.b2.texture,dr:[0,4/h]});
     this.pass(m.bl,t.b3,{a:t.b1.texture,dr:[16/w,0]});this.pass(m.bl,t.b4,{a:t.b3.texture,dr:[0,16/h]});
-    this.pass(m.fin,t.out,{a:src.texture,b:t.b1.texture,c:t.b4.texture,t:(G.time%7)*.37,night:G.map.theme.night?1:0,hurt:G.state==='play'&&!G.me.alive?1:0});this.pass(m.fx,null,{a:t.out.texture,px:[1/w,1/h]});
+    this.pass(m.fin,t.out,{a:src.texture,b:t.b1.texture,c:t.b4.texture,t:(G.time%7)*.37,night:G.map.theme.night?1:0,hurt:G.state==='play'&&!G.me.alive?1:0,sup:G.state==='play'?Feel.sup:0});this.pass(m.fx,null,{a:t.out.texture,px:[1/w,1/h]});
   }
 };
 // ——— الجنود الواقعيون (شبكة وهيكل وحركات من assets/soldier.js) ———
@@ -156,7 +156,7 @@ await new Promise((ok,no)=>{const t=document.createElement('script');t.src='asse
     s.last.copy(r);s.acc+=dt;s.sk++;
     // جندي بعيد خارج مجال النظر لا تُحسب عظامه ولا يُرسم
     const see=this.seen(r,d);if(s.inner.visible!==see)s.inner.visible=see;if(!see)return;s.inner.hold=false;const far=d>45||c.y-r.y>30||G.state==='play'&&(-(r.x-c.x)*Math.sin(G.look.yaw)-(r.z-c.z)*Math.cos(G.look.yaw))<-3;if(far&&s.sk%3){s.inner.hold=true;return}s.mx.update(s.acc);s.acc=0;
-    if(!o.dead&&(o.aim||crouch)){const b=s.bones.Spine1,a=(pitch+(crouch?.06:.11));b.parent.updateWorldMatrix(true,false);const pq=b.parent.getWorldQuaternion(this.q1||(this.q1=new THREE.Quaternion())),ax=tmp.set(Math.cos(s.root.rotation.y),0,-Math.sin(s.root.rotation.y)),R=(this.q2||(this.q2=new THREE.Quaternion())).setFromAxisAngle(ax,a),ip=(this.q3||(this.q3=new THREE.Quaternion())).copy(pq).invert();b.quaternion.premultiply(ip.multiply(R).multiply(pq))}
+    if(!o.dead&&(o.aim||crouch||o.fl)){const b=s.bones.Spine1,a=(o.aim||crouch?pitch+(crouch?.06:.11):0)+Math.abs(o.fl||0)*.34;b.parent.updateWorldMatrix(true,false);const pq=b.parent.getWorldQuaternion(this.q1||(this.q1=new THREE.Quaternion())),ax=tmp.set(Math.cos(s.root.rotation.y),0,-Math.sin(s.root.rotation.y)),R=(this.q2||(this.q2=new THREE.Quaternion())).setFromAxisAngle(ax,a),ip=(this.q3||(this.q3=new THREE.Quaternion())).copy(pq).invert();b.quaternion.premultiply(ip.multiply(R).multiply(pq));if(o.fl)b.rotateY(o.fl*.42)}
   },
   seen(r,d){if(G.state!=='play'||d<30||Math.abs(G.look.pitch)>.5)return true;const c=G.cam.position,Y=G.look.yaw,x=r.x-c.x,z=r.z-c.z,f=-x*Math.sin(Y)-z*Math.cos(Y),l=Math.abs(x*Math.cos(Y)-z*Math.sin(Y));return f>0&&l<f*Math.tan(G.cam.fov*.0087266)*G.cam.aspect*1.15+4},
   // العظام المخفية تبقى خارج تحديث المصفوفات

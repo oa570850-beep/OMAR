@@ -30,34 +30,70 @@ const Ctl={
   up(c){
     I.keys[c]=false;const r=ACT.find(r=>this.key(r[0])===c);if(!r)return;const a=r[0],s=S.set;if(a==='fire')I.fire=false;if(a==='ads'&&!s.adsTog)I.ads=false;if(a==='score')$('board').hidden=true;
     if(a==='crouch'){I.cb=false;if(!s.crTog&&G.state==='play'&&G.me&&G.me.crouch&&!G.me.prone)stance(0)}},
-  // ——— محرر أزرار اللمس ———
-  TB:[['bFire','إطلاق'],['bFire2','إطلاق أيسر'],['bAds','تصويب'],['bJump','قفز'],['bCr','نصف جلسة'],['bPr','انبطاح'],['bRel','تلقيم'],['bNade','قنبلة'],['bMel','سكين'],['bLnL','ميل يسارًا'],['bLnR','ميل يمينًا'],['gun','السلاح'],['streaks','المكافآت'],['stick','الحركة والركض'],['life','الصحة'],['bPause','إيقاف مؤقت']],
+  // ——— محرر أزرار اللمس: كل عنصر على الشاشة ينتقل ويتغير حجمه ووضوحه ———
+  TB:[['bFire','إطلاق'],['bFire2','إطلاق أيسر'],['bAds','تصويب'],['stick','الحركة والركض'],['bRun2','ركض منفصل'],['bJump','قفز'],['bCr','نصف جلسة'],['bPr','انبطاح'],['bLnL','ميل يسارًا'],['bLnR','ميل يمينًا'],['bRel','تلقيم'],['bNade','قنبلة'],['bMel','سكين'],['bSwap','تبديل السلاح'],['gun','السلاح والذخيرة'],['streaks','المكافآت والمهارة'],['life','الصحة'],['mm','الخريطة'],['top','النتيجة والوقت'],['bPause','إيقاف مؤقت'],['bSet','الإعدادات']],
+  // أزرار إضافية مخفية حتى يُظهرها اللاعب، وأزرار لا تُخفى كي لا يعلق أحد
+  EX:['bRun2','bSwap'],KEEP:['bFire','stick','bPause'],
+  off(id){const o=S.touch[id];return o&&o.h!==undefined?!!o.h:this.EX.includes(id)},
   layout(){
     document.documentElement.style.setProperty('--op',S.set.btnOp);document.body.classList.toggle('lefty',this.right());
-    for(const[id]of this.TB){const e=$(id),o=S.touch[id],s=e.style;for(const k of['left','top','right','bottom','transform','margin','visibility'])s[k]='';if(!o)continue;
+    for(const[id]of this.TB){const e=$(id),o=S.touch[id]||{},s=e.style;for(const k of['left','top','right','bottom','transform','margin','visibility','opacity'])s[k]='';
       if(o.x!==undefined){s.left=`calc(var(--W)*${o.x})`;s.top=`calc(var(--H)*${o.y})`;s.right=s.bottom='auto';s.margin='0'}
-      s.transform=(o.x!==undefined?'translate(-50%,-50%) ':id==='gun'?'translateX(-50%) ':'')+`scale(${o.s||1})`;if(o.h&&!this.ed)s.visibility='hidden'}},
+      if(o.x!==undefined||o.s)s.transform=(o.x!==undefined?'translate(-50%,-50%) ':id==='gun'||id==='top'?'translateX(-50%) ':'')+`scale(${o.s||1})`;
+      if(o.o)s.opacity=o.o*S.set.btnOp;const h=this.off(id);e.classList.toggle('hid',h);if(h&&!this.ed)s.visibility='hidden'}},
   // مركز المقبض في إطار اللعبة
   home(){const o=S.touch.stick;if(o&&o.x!==undefined)return{x:o.x*G.w,y:o.y*G.h};const e=$('stick');return{x:e.offsetLeft+e.offsetWidth/2,y:e.offsetTop+e.offsetHeight/2}},
   right(){const o=S.touch.stick;return !!o&&o.x>.5},
+  size(){const o=S.touch.stick;return o&&o.s||1},
   rect(e){const r=e.getBoundingClientRect();return G.rot?{x:r.top,y:innerWidth-r.right,w:r.height,h:r.width}:{x:r.left,y:r.top,w:r.width,h:r.height}},
+  // ترتيبات جاهزة: [المركز الأفقي، العمودي، الحجم] كنسبة من الشاشة
+  PRE:{
+    orig:()=>({}),
+    two:()=>({bFire:{x:.8,y:.62,s:1.3},bFire2:{h:1},bAds:{x:.932,y:.44,s:.72},bJump:{x:.93,y:.67,s:.85},bCr:{x:.93,y:.89,s:.85},bPr:{x:.835,y:.9,s:.9},bRel:{x:.75,y:.88,s:1},bNade:{x:.686,y:.7,s:1},bMel:{x:.68,y:.86,s:1},bLnL:{x:.75,y:.36,s:.65},bLnR:{x:.835,y:.34,s:.65}}),
+    small:()=>Object.fromEntries(Ctl.TB.filter(([i])=>/^b/.test(i)&&!Ctl.EX.includes(i)&&!/bPause|bSet/.test(i)).map(([i])=>[i,{s:.72}]).concat([['stick',{s:.85}],['mm',{s:.85}]])),
+    left:()=>null},
+  preset(k){
+    this.push();S.touch=k==='left'?S.touch:this.PRE[k]();this.layout();
+    // صورة معكوسة لما على الشاشة: الحركة يمينًا والإطلاق يسارًا
+    if(k==='left'){const N={};for(const[i]of this.TB){const o=S.touch[i]||{};if(['bPause','bSet','gun','top','life','mm'].includes(i)){if(S.touch[i])N[i]=o;if(i!=='mm'&&i!=='bPause'&&i!=='bSet')continue}const r=this.rect($(i));N[i]=Object.assign({},o,{x:+(1-(r.x+r.w/2)/G.w).toFixed(4),y:+((r.y+r.h/2)/G.h).toFixed(4)})}S.touch=N;this.layout()}
+    this.pick(this.ed.sel)},
+  // ثلاثة ترتيبات محفوظة يتنقل اللاعب بينها
+  slot(i){if(i===(S.li||0))return;S.lays=S.lays||[];S.lays[S.li||0]=S.touch;S.li=i;S.touch=S.lays[i]||{};if(this.ed){this.ed.undo=[];this.layout();this.pick(this.ed.sel)}else{this.layout();save()}},
+  push(){const u=this.ed.undo,j=JSON.stringify(S.touch);if(u[u.length-1]!==j)u.push(j);if(u.length>40)u.shift();$('edu').disabled=false},
+  undo(){const j=this.ed.undo.pop();if(j){S.touch=JSON.parse(j);this.layout();this.pick(this.ed.sel)}},
   edit(from){
-    this.ed={from,sel:'bFire'};const h=$('hud');this.ed.cls=h.className;this.ed.hid=h.hidden;this.ed.old=JSON.stringify(S.touch);h.className='touch edit';h.hidden=false;for(const i of['lobby','pause'])$(i).hidden=true;$('edit').hidden=false;this.layout();this.pick('bFire')},
-  pick(id){this.ed.sel=id;for(const[i]of this.TB)$(i).classList.toggle('sel',i===id);const o=S.touch[id]||{};$('edn').textContent=this.TB.find(t=>t[0]===id)[1];$('eds').value=o.s||1;$('edo').value=S.set.btnOp;$('edh').textContent=o.h?'إظهار':'إخفاء';$('edh').disabled=['bPause','stick','bFire','life'].includes(id);$(id).classList.toggle('hid',!!o.h)},
-  drop(id,x,y){const r=this.rect($(id)),o=S.touch[id]||(S.touch[id]={}),q=6;o.x=+(clamp(x,r.w/2+q,G.w-r.w/2-q)/G.w).toFixed(4);o.y=+(clamp(y,r.h/2+q,G.h-r.h/2-q)/G.h).toFixed(4);this.layout()},
-  close(keep){const d=this.ed;if(!d)return;if(!keep)S.touch=JSON.parse(d.old);this.ed=null;for(const[i]of this.TB)$(i).classList.remove('sel','hid');save();this.layout();$('hud').className=d.cls;$('hud').hidden=d.hid;$('edit').hidden=true;$(d.from).hidden=false},
+    const h=$('hud');this.ed={from,sel:'bFire',undo:[],cls:h.className,hid:h.hidden,old:JSON.stringify([S.touch,S.lays||[],S.li||0,S.set.btnOp])};h.className='touch edit';h.hidden=false;for(const i of['lobby','pause'])$(i).hidden=true;const e=$('edit');e.hidden=false;e.style.left=e.style.top='';this.more(false);if(!$('sc').textContent){$('sl').textContent=$('sr').textContent='0';$('sc').textContent='8:00'}this.layout();this.pick('bFire')},
+  pick(id){this.ed.sel=id;for(const[i]of this.TB)$(i).classList.toggle('sel',i===id);const o=S.touch[id]||{},off=this.off(id);$('edn').textContent=this.TB.find(t=>t[0]===id)[1]+(off?' (مخفي)':'');$('eds').value=o.s||1;$('edb').value=o.o||1;$('edo').value=S.set.btnOp;$('edh').textContent=off?'إظهار':'إخفاء';$('edh').disabled=this.KEEP.includes(id);$('edu').disabled=!this.ed.undo.length;
+    document.querySelectorAll('[data-slot]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.slot===(S.li||0)));this.over()},
+  more(v){$('edit').classList.toggle('open',v);$('edm').setAttribute('aria-expanded',v);$('edm').textContent=v?'طيّ':'خيارات';const e=$('edit');if(v&&e.offsetTop+e.offsetHeight>G.h)e.style.top=Math.max(0,G.h-e.offsetHeight-4)+'px'},
+  // تنبيه إن غطّى الزر زرًا آخر
+  over(){const id=this.ed.sel,a=this.rect($(id)),L=[];for(const[i,n]of this.TB){const e=$(i);let bad=false;if(i!==id&&!this.off(i)&&!this.off(id)){const b=this.rect(e),w=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),h=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);bad=w>0&&h>0&&w*h>.3*Math.min(a.w*a.h,b.w*b.h);if(bad)L.push(n)}e.classList.toggle('ovl',bad)}
+    $('edw').textContent=L.length?'فوق زر آخر: '+L.slice(0,2).join('، '):'اسحب أي زر إلى مكانه. هذا الشريط يُسحب أيضًا'},
+  // المركز يلتصق بمحاذاة الأزرار الأخرى ومنتصف الشاشة
+  snap(id,x,y){let gx=null,gy=null,dx=7,dy=7;const T=[[G.w/2,-99]];for(const[i]of this.TB)if(i!==id&&!this.off(i)){const r=this.rect($(i));T.push([r.x+r.w/2,r.y+r.h/2])}
+    for(const[X,Y]of T){if(Math.abs(X-x)<dx){dx=Math.abs(X-x);gx=X}if(Math.abs(Y-y)<dy){dy=Math.abs(Y-y);gy=Y}}for(const[e,v,p]of[['egx',gx,'left'],['egy',gy,'top']]){$(e).hidden=v===null;if(v!==null)$(e).style[p]=v+'px'}return[gx===null?x:gx,gy===null?y:gy]},
+  drop(id,x,y){const r=this.rect($(id)),o=S.touch[id]||(S.touch[id]={}),q=2;o.x=+(clamp(x,r.w/2+q,G.w-r.w/2-q)/G.w).toFixed(4);o.y=+(clamp(y,r.h/2+q,G.h-r.h/2-q)/G.h).toFixed(4);this.layout()},
+  close(keep){const d=this.ed;if(!d)return;if(!keep)[S.touch,S.lays,S.li,S.set.btnOp]=JSON.parse(d.old);this.ed=null;for(const[i]of this.TB)$(i).classList.remove('sel','ovl');save();this.layout();$('hud').className=d.cls;$('hud').hidden=d.hid;$('edit').hidden=true;$(d.from).hidden=false;if(d.from==='pause')$('pset').innerHTML=UI.p_set()},
   init(){
     const cap=e=>this.keycap(e);for(const t of['keydown','mousedown','wheel'])addEventListener(t,cap,{capture:true,passive:false});
     addEventListener('click',e=>{if(this.eat){this.eat=false;e.preventDefault();e.stopImmediatePropagation()}},true);addEventListener('contextmenu',e=>{if(this.cap||this.eat)e.preventDefault()},true);
-    const h=$('hud');let g=null;
-    h.addEventListener('pointerdown',e=>{if(!this.ed)return;const b=this.TB.map(t=>$(t[0])).find(x=>x.contains(e.target));if(!b)return;e.preventDefault();e.stopPropagation();this.pick(b.id);const r=this.rect(b),c=pt(e);g={id:e.pointerId,b:b.id,dx:r.x+r.w/2-c.x,dy:r.y+r.h/2-c.y,x:c.x,y:c.y,mv:false};try{h.setPointerCapture(e.pointerId)}catch(_){}},true);
-    h.addEventListener('pointermove',e=>{if(!g||e.pointerId!==g.id)return;const c=pt(e);if(!g.mv&&Math.hypot(c.x-g.x,c.y-g.y)<5)return;g.mv=true;this.drop(g.b,c.x+g.dx,c.y+g.dy)},true);
-    for(const t of['pointerup','pointercancel'])h.addEventListener(t,()=>g=null,true);
-    $('eds').addEventListener('input',e=>{const i=this.ed.sel,o=S.touch[i]||(S.touch[i]={});o.s=+e.target.value;this.layout();if(o.x!==undefined)this.drop(i,o.x*G.w,o.y*G.h)});
-    $('edo').addEventListener('input',e=>{S.set.btnOp=+e.target.value;this.layout()});
-    $('edh').onclick=()=>{const i=this.ed.sel,o=S.touch[i]||(S.touch[i]={});o.h=o.h?0:1;this.layout();this.pick(i)};
-    $('edr').onclick=()=>{S.touch={};S.set.btnOp=1;this.layout();this.pick(this.ed.sel)};
-    // صورة معكوسة: الحركة يمينًا والإطلاق يسارًا
-    $('edl').onclick=()=>{S.touch={};this.layout();for(const[i]of this.TB)if(i!=='bPause'&&i!=='gun'){const r=this.rect($(i));S.touch[i]={x:+(1-(r.x+r.w/2)/G.w).toFixed(4),y:+((r.y+r.h/2)/G.h).toFixed(4)}}this.layout();this.pick(this.ed.sel)};
-    $('edk').onclick=()=>this.close(true);$('edx').onclick=()=>this.close(false);this.layout()}
+    const h=$('hud'),E=$('edit');let g=null;const end=()=>{if(g&&g.mv)this.over();g=null;E.classList.remove('drag');$('egx').hidden=$('egy').hidden=true};
+    h.addEventListener('pointerdown',e=>{if(!this.ed)return;e.preventDefault();e.stopPropagation();if(g)return;const c=pt(e);let b=null,bd=1e9;
+      // الأقرب مركزًا يفوز عند التداخل، والزر المحدد أولًا
+      for(const[i]of this.TB){const r=this.rect($(i));if(c.x<r.x||c.y<r.y||c.x>r.x+r.w||c.y>r.y+r.h)continue;const d=Math.hypot(r.x+r.w/2-c.x,r.y+r.h/2-c.y)/(r.w+r.h)*(i===this.ed.sel?.5:1);if(d<bd){bd=d;b=$(i)}}if(!b)return;
+      this.pick(b.id);const r=this.rect(b);g={id:e.pointerId,b:b.id,dx:r.x+r.w/2-c.x,dy:r.y+r.h/2-c.y,x:c.x,y:c.y,mv:false};try{h.setPointerCapture(e.pointerId)}catch(_){}},true);
+    h.addEventListener('pointermove',e=>{if(!g||e.pointerId!==g.id)return;const c=pt(e);if(!g.mv){if(Math.hypot(c.x-g.x,c.y-g.y)<5)return;this.push();E.classList.add('drag')}g.mv=true;this.drop(g.b,...this.snap(g.b,c.x+g.dx,c.y+g.dy))},true);
+    for(const t of['pointerup','pointercancel'])h.addEventListener(t,end,true);
+    // لوحة المحرر نفسها تُسحب من عنوانها
+    let q=null;$('edg').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;e.preventDefault();const c=pt(e),r=this.rect(E);q={x:c.x-r.x-r.w/2,y:c.y-r.y,w:r.w,h:r.h};$('edg').setPointerCapture(e.pointerId)});
+    $('edg').addEventListener('pointermove',e=>{if(!q)return;const c=pt(e);E.style.left=clamp(c.x-q.x,q.w/2,G.w-q.w/2)+'px';E.style.top=clamp(c.y-q.y,0,G.h-q.h)+'px'});for(const t of['pointerup','pointercancel'])$('edg').addEventListener(t,()=>q=null);
+    const O=()=>{const i=this.ed.sel;return S.touch[i]||(S.touch[i]={})};for(const i of['eds','edb'])$(i).addEventListener('pointerdown',()=>this.push());
+    $('eds').addEventListener('input',e=>{const o=O();o.s=+e.target.value;this.layout();if(o.x!==undefined)this.drop(this.ed.sel,o.x*G.w,o.y*G.h);this.over()});
+    $('edb').addEventListener('input',e=>{O().o=+e.target.value;this.layout()});$('edo').addEventListener('input',e=>{S.set.btnOp=+e.target.value;this.layout()});
+    $('edh').onclick=()=>{this.push();const i=this.ed.sel;O().h=this.off(i)?0:1;this.layout();this.pick(i)};
+    $('ed1').onclick=()=>{this.push();delete S.touch[this.ed.sel];this.layout();this.pick(this.ed.sel)};$('edu').onclick=()=>this.undo();$('edm').onclick=()=>this.more(!E.classList.contains('open'));
+    const st=d=>()=>{const i=this.TB.findIndex(t=>t[0]===this.ed.sel);this.pick(this.TB[(i+d+this.TB.length)%this.TB.length][0])};$('edp').onclick=st(-1);$('edq').onclick=st(1);
+    E.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Snd.ui();if(b.dataset.pre)this.preset(b.dataset.pre);if(b.dataset.slot)this.slot(+b.dataset.slot)});
+    $('edk').onclick=()=>this.close(true);$('edx').onclick=()=>this.close(false);this.layout()
+  }
 };

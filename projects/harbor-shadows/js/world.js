@@ -227,14 +227,14 @@ class World{
   }
   // ——— الاستعلامات ———
   ray(ox,oy,oz,dx,dy,dz,max=300){
-    let best=max,hit=null; const ix=1/(dx||1e-9),iy=1/(dy||1e-9),iz=1/(dz||1e-9);
+    let best=max,hit=null,mt=''; const ix=1/(dx||1e-9),iy=1/(dy||1e-9),iz=1/(dz||1e-9);
     for(const b of this.boxes){
       const ax=(b.x0-ox)*ix,bx=(b.x1-ox)*ix,ay=(b.y0-oy)*iy,by=(b.y1-oy)*iy,az=(b.z0-oz)*iz,bz=(b.z1-oz)*iz;
       const nx=ax<bx?ax:bx,ny=ay<by?ay:by,nz=az<bz?az:bz, t0=Math.max(nx,ny,nz), t1=Math.min(ax>bx?ax:bx,ay>by?ay:by,az>bz?az:bz);
-      if(t1>=Math.max(t0,0)&&t0<best&&t0>0){best=t0;hit=t0===nx?[-Math.sign(dx),0,0]:t0===ny?[0,-Math.sign(dy),0]:[0,0,-Math.sign(dz)]}
+      if(t1>=Math.max(t0,0)&&t0<best&&t0>0){best=t0;mt=b.mat;hit=t0===nx?[-Math.sign(dx),0,0]:t0===ny?[0,-Math.sign(dy),0]:[0,0,-Math.sign(dz)]}
     }
-    if(dy<0){const t=-oy/dy;if(t>0&&t<best){best=t;hit=[0,1,0]}}
-    return {t:best,n:hit};
+    if(dy<0){const t=-oy/dy;if(t>0&&t<best){best=t;mt='';hit=[0,1,0]}}
+    return {t:best,n:hit,m:mt};
   }
   clear(a,b){const dx=b.x-a.x,dy=b.y-a.y,dz=b.z-a.z,d=Math.hypot(dx,dy,dz);return d<.1||this.ray(a.x,a.y,a.z,dx/d,dy/d,dz/d,d-.05).n===null}
   floor(x,z,feet,r=.28,step=.55){let y=0;for(const b of this.boxes)if(b.y1>y&&b.y1<=feet+step&&x>b.x0-r&&x<b.x1+r&&z>b.z0-r&&z<b.z1+r)y=b.y1;return y}
