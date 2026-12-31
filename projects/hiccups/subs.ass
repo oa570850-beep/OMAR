@@ -1,0 +1,47 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Noto Kufi Arabic,58,&H00181414,&H00181414,&H0028C4FF,&H64000000,1,0,0,0,100,100,0,0,3,16,0,8,60,60,230,1
+Style: Chapter,Noto Kufi Arabic,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,1
+Style: Cap,Noto Kufi Arabic,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,1,9,5,2,70,70,520,1
+Style: ChapterBox,Noto Kufi Arabic,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 3,0:00:02.00,0:00:03.66,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}تكون جالسا بهدوء
+Dialogue: 3,0:00:03.68,0:00:05.35,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}وفجأة ينتفض صدرك
+Dialogue: 3,0:00:05.37,0:00:06.78,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ويخرج منك صوت
+Dialogue: 3,0:00:06.80,0:00:08.01,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}لم تطلبه
+Dialogue: 1,0:00:08.36,0:00:14.81,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}الحجاب الحاجز
+Dialogue: 3,0:00:08.31,0:00:09.86,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}تحت رئتيك عضلة
+Dialogue: 3,0:00:09.88,0:00:11.86,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}اسمها الحجاب الحاجز
+Dialogue: 3,0:00:11.88,0:00:13.52,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}وهي التي تساعدك
+Dialogue: 3,0:00:13.54,0:00:14.96,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}على التنفس
+Dialogue: 1,0:00:15.31,0:00:19.90,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}تشنّجٌ مفاجئ
+Dialogue: 3,0:00:15.26,0:00:17.01,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}وأحيانا تتشنج فجأة
+Dialogue: 3,0:00:17.03,0:00:18.62,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}فتسحب الهواء إلى
+Dialogue: 3,0:00:18.64,0:00:20.05,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}الداخل بقوة
+Dialogue: 1,0:00:20.40,0:00:25.75,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}البابُ يُغلق
+Dialogue: 3,0:00:20.35,0:00:22.19,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}عندها تنغلق الأحبال
+Dialogue: 3,0:00:22.21,0:00:24.06,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}الصوتية بسرعة فيخرج
+Dialogue: 3,0:00:24.08,0:00:25.90,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ذلك الصوت الشهير
+Dialogue: 1,0:00:26.25,0:00:31.98,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}ما الذي يوقظها؟
+Dialogue: 3,0:00:26.20,0:00:27.98,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ومن أسبابها: الأكل
+Dialogue: 3,0:00:28.00,0:00:30.27,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}بسرعة والمشروبات الغازية
+Dialogue: 3,0:00:30.29,0:00:32.13,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}والانفعال الشديد
+Dialogue: 1,0:00:32.48,0:00:38.29,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}متى تقلق؟
+Dialogue: 3,0:00:32.43,0:00:34.03,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}تزول عادة وحدها
+Dialogue: 3,0:00:34.05,0:00:35.48,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}لكن إن استمرت
+Dialogue: 3,0:00:35.50,0:00:36.94,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}أكثر من يومين
+Dialogue: 3,0:00:36.96,0:00:38.44,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}فراجع طبيبا
+Dialogue: 3,0:00:38.74,0:00:39.77,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}واكتب لي في
+Dialogue: 3,0:00:39.79,0:00:41.30,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}التعليقات: ما أغرب
+Dialogue: 3,0:00:41.32,0:00:43.34,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}طريقة جربتها لإيقافها؟
+Dialogue: 3,0:00:43.64,0:00:45.22,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ولا تنسوا متابعة
+Dialogue: 3,0:00:45.24,0:00:47.51,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}القناة لتدعمونا ونستمر
