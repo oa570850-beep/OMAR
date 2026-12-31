@@ -175,3 +175,4 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{font-weight:600;colo
 .m-camp #hud#hud#hud #streaks,#hud.m-camp#hud#hud #streaks{display:none}
 .touch#hud :is(#bRun2,#bSwap){width:calc(64*var(--u));height:calc(64*var(--u));bottom:calc(var(--B) + 76*var(--u))}.touch#hud #bRun2{left:calc(var(--L) + 150*var(--u))}.touch#hud #bSwap{left:calc(var(--L) + 226*var(--u))}
 .touch#hud .tb.hid:not(#hud.edit .tb){display:none}
+#lobby header{position:relative}#lmv{display:none}.tch #lmv{display:block;position:absolute;left:0;top:calc(100% + 8px);width:auto;min-height:44px;padding:0 18px;z-index:2}

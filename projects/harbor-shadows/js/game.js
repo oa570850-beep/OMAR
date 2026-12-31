@@ -326,7 +326,7 @@ function startMatch(mode=S.mode,ci=0){
   if(mode==='tdm'||mode==='dom'){for(let i=0;i<4;i++)bot(0);for(let i=0;i<5;i++)bot(1)} if(mode==='ffa')for(let i=1;i<8;i++)bot(i); if(br)for(let i=1;i<=24;i++)bot(i);
   if(mode==='dom') G.pts=G.map.points.map((p,i)=>{const n='أبج'[i],g=new THREE.Mesh(new THREE.RingGeometry(3.3,3.6,40).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xf0e3c8,transparent:true,opacity:.85,depthWrite:false}));g.position.set(p.x,G.map.floor(p.x,p.z,0)+.05,p.z);const o={x:p.x,z:p.z,n,own:-1,pr:0,ring:g,mk:{}};for(const[k,c]of[[-1,'#f0e3c8'],[0,'#6fd0d8'],[1,'#ff6a4a']]){const s=marker(n,c,.055);s.position.set(p.x,2.7,p.z);G.scene.add(s);o.mk[k]=s}G.scene.add(g);return o});
   if(cm){UI.play();C.begin(ci)} else if(br) setupBR(); else for(const a of G.actors)spawn(a);
-  if(mode==='siege') nextWave(); Snd.music(false); if(!cm){UI.play();UI.toast(M.d)} Feel.begin();Perf.start();G.sizePx();Gfx.warm();
+  if(mode==='siege') nextWave(); Snd.music(false); if(!cm){UI.play();UI.toast(M.d)} const t0=G.time;if(I.touch&&!S.hint){clearInterval(G.ht);G.ht=setInterval(()=>{if(G.state!=='play'||S.hint)return clearInterval(G.ht);if(G.paused||Feel.fly>0||G.time-t0<5)return;clearInterval(G.ht);S.hint=1;save();UI.toast('لتغيير أماكن الأزرار اضغط زر الترس')},500)} Feel.begin();Perf.start();G.sizePx();Gfx.warm();
 }
 function clearMatch(){
   C.clean();Mach.wipe();for(const a of G.actors.slice())if(a.root)removeActor(a);G.actors=[];for(const n of G.nades)G.scene.remove(n.m);G.nades=[];Q.length=0;G.boss=null;if(G.drone){G.scene.remove(G.drone.o);G.drone=null}

@@ -183,7 +183,7 @@ function bindInput(){
   $('home').onclick=$('quit').onclick=()=>{G.paused=false;$('load').hidden=false;setTimeout(()=>{G.lobby();$('load').hidden=true},40)};
   // لمسة فتحت اللوحة لا تضغط زرًا داخلها: لا تُقبل نقرة لم تبدأ لمستها فوق اللوحة
   {const p=$('pause');let d=false;p.addEventListener('pointerdown',()=>d=true,true);p.addEventListener('click',e=>{if(e.detail&&!d){e.stopPropagation();e.preventDefault()}d=false},true)}
-  $('resume').onclick=()=>UI.pause(false);$('pmv').onclick=()=>{Snd.ui();Ctl.edit('pause')}; $('upl').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b)UI.upick(+b.dataset.u)});
+  $('resume').onclick=()=>UI.pause(false);$('lmv').onclick=()=>{Snd.ui();Ctl.edit('lobby')};$('pmv').onclick=()=>{Snd.ui();Ctl.edit('pause')}; $('upl').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b)UI.upick(+b.dataset.u)});
 }
 {
   document.querySelectorAll('[data-i]').forEach(b=>b.insertAdjacentHTML('afterbegin',b.matches('.tb,#bRun')?sil(b.dataset.i):ico(b.dataset.i)));
