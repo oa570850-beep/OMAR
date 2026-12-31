@@ -1,0 +1,62 @@
+[
+ {
+  "who": "Anlatıcı",
+  "text": "Sakin bir gecede… Ay söndü!",
+  "t0": 0.0,
+  "t1": 2.487
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "Ay'ın küçük bir bekçisi vardı. Adı Siraç'tı.",
+  "t0": 2.887,
+  "t1": 6.926
+ },
+ {
+  "who": "Siraç",
+  "text": "Eyvah! Lamba patlamış!",
+  "t0": 7.326,
+  "t1": 9.19
+ },
+ {
+  "who": "Siraç",
+  "text": "Yıldız, bana ışığını ödünç verir misin?",
+  "t0": 9.59,
+  "t1": 12.405
+ },
+ {
+  "who": "Yıldız",
+  "text": "Benim ışığım çok küçük. Koca Ay'a yetmez.",
+  "t0": 12.805,
+  "t1": 15.922
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "Siraç üzgün üzgün oturdu… Sonra uzaktan bir ses duydu.",
+  "t0": 16.322,
+  "t1": 20.694
+ },
+ {
+  "who": "Leyla",
+  "text": "Siraç! Fenerimin ışığını al!",
+  "t0": 21.094,
+  "t1": 23.165
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "Önce bir ev ışıldadı, sonra bir ev daha… Sonra bütün şehir!",
+  "t0": 23.565,
+  "t1": 28.437
+ },
+ {
+  "who": "Siraç",
+  "text": "Gökyüzüne bakın! Ay geri geldi!",
+  "t0": 28.837,
+  "t1": 31.082
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "Ay'daki karanlık lekeler, boş bırakılmış yerlerdir… Senin ışığın için.",
+  "t0": 31.482,
+  "t1": 36.471
+ }
+]
