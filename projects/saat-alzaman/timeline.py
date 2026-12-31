@@ -4,7 +4,7 @@ import numpy as np
 D = os.path.dirname(os.path.abspath(__file__)); SR = 48000; FPS = 24
 dlg = json.load(open(f"{D}/dialogue.json", encoding="utf-8")); LJ = f"{D}/audio/lines.json"; have = os.path.exists(LJ)
 PITCH = {"ليلى": 1.06, "الشيخ": 0.86, "Leyla": 1.06, "İhtiyar": 0.86}
-LEAD = [0.45, 0.3, 0.55, 0.35, 0.35, 0.8, 0.3, 0.3, 0.55, 0.3, 0.7]; TAIL = [0.8, 1.0, 0.7, 0.9, 0.6, 0.4, 0.35, 0.9, 1.5, 0.8, 2.4]; GAP = 0.32
+LEAD = [0.45, 0.3, 0.55, 0.45, 0.35, 0.35, 0.8, 0.4, 0.45, 0.3, 0.3, 0.55, 0.3, 0.7]; TAIL = [0.8, 1.0, 0.7, 0.8, 0.9, 0.6, 0.4, 0.8, 0.4, 0.35, 0.9, 0.7, 0.8, 2.4]; GAP = 0.4
 def pcm(a, *f):
     r = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", a, *f, "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True); return np.frombuffer(r.stdout, np.float32).copy()
 src = json.load(open(LJ, encoding="utf-8")) if have else None

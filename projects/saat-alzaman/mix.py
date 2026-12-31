@@ -18,6 +18,7 @@ def bell(f, d=1.1): t = tt(d); return (np.sin(2 * np.pi * f * t) + .35 * np.sin(
 def noise(d, lo, hi): n = int(d * SR); F = np.fft.rfft(R.standard_normal(n)); q = np.fft.rfftfreq(n, 1 / SR); F[(q < lo) | (q > hi)] = 0; x = np.fft.irfft(F, n); return x / np.abs(x).max()
 def slide(a, b, d): t = tt(d); f = a * (b / a) ** (t / d); return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / d) ** .6
 def boing(d=.35): t = tt(d); return np.sin(2 * np.pi * (190 * t + 260 * t * t + 6 * np.sin(2 * np.pi * 17 * t) / 17)) * np.exp(-t * 7)
+L0, S0 = L, S; LM = [0, 1, 2, 3, 6, 7, 8, 9, 10, 16, 17, 18, 19, 21, 22]; SM = [0, 1, 2, 4, 5, 6, 9, 10, 11, 12, 13]; L = [L0[i] for i in LM]; S = [S0[i] for i in SM]  # أرقام النسخة القصيرة ← الطويلة
 def tick(hi=1): n = int(.03 * SR); x = R.standard_normal(n) * np.exp(-np.arange(n) / (.0035 * SR)); t = np.arange(n) / SR; return x * .4 + np.sin(2 * np.pi * (2600 if hi else 1900) * t) * np.exp(-t * 220)
 def tap(): t = tt(.25); return np.sin(2 * np.pi * 95 * t) * np.exp(-t * 26) + .5 * noise(.25, 700, 5000) * np.exp(-t * 90)
 P = S[1]["t1"] - .45; RR = L[11]["t1"] + .3; Z = S[10]["t0"] - .35
@@ -37,6 +38,10 @@ c = L[4]["t0"] + (L[4]["t1"] - L[4]["t0"]) * .36; steps(c - .4, S[3]["t1"], .16,
 for q in np.arange(L[5]["t0"] + .7, L[6]["t0"] - .3, .483): put(lib("lever", .2), q, .22)
 steps(S[4]["t0"], L[6]["t0"] - .3, .14, .26); steps(L[6]["t0"] - .3, S[4]["t1"], .34, .55); put(lib("heartbeat", 3), S[4]["t1"] - 2.9, .4)
 s = S[5]; put(lib("whoosh"), s["t0"] + .25, .3); [put(bell(f, 1.6), s["t0"] + .6, .05) for f in (523, 659, 784)]; put(slide(500, 230, .7), L[8]["t0"] - .3, .05)
+q = L0[4]; put(lib("pop"), q["t0"] + .55, .3, .3); put(slide(700, 1500, .5), q["t0"] + .6, .07, .3); put(boing(.3), L0[5]["t0"] + .5, .12, .7); [put(bell(f), L0[5]["t0"] + .55 + i * .08, .04, .7) for i, f in enumerate((1319, 1760, 2093))]
+q = L0[12]; put(lib("sparkle"), q["t0"] - .1, .25); [put(bell(f, 1.8), q["t0"] + i * .16, .05) for i, f in enumerate((659, 784, 988, 1319))]; ticks(q["t0"], q["t1"], .07); put(slide(480, 220, .8), L0[13]["t0"] - .2, .06)
+c = S0[8]["t0"]; put(lib("glass_clink"), c + .1, .4); [put(lib("glass_clink", .3), c + x, .22, .6) for x in (.8, 1.35, 1.75)]; b = RR - c; x = noise(b, 30, 160) * np.linspace(.4, 1, int(b * SR)); put(x, c, .16); ticks(c, RR, .13, .2); put(lib("heartbeat", 3), c + .3, .35); put(lib("glass_clink", .4), S[7]["t0"] + .1, .25)
+put(slide(420, 900, .5), L0[20]["t0"] - .05, .06); put(bell(1568), L0[20]["t0"] + .1, .05)
 s = S[6]; put(bell(1047), L[10]["t0"] - .1, .05); ticks(L[10]["t1"] - .8, L[10]["t1"] + .2, .06, .25)
 s = S[7]; q = RR - L[11]["t0"] - .6; x = noise(q, 300, 3500) * np.linspace(0, 1, int(q * SR)) ** 2; put(x, RR - q, .2); put(slide(160, 900, q) * np.linspace(0, 1, len(tt(q))) ** 2, RR - q, .1); put(lib("whoosh"), L[11]["t0"] - .1, .16)
 put(lib("impact"), RR, .28); put(lib("sparkle"), RR + .03, .4); [put(bell(f, 2.2), RR, .09) for f in (523, 784, 1047, 1568)]; put(slide(60, 1400, .7), RR, .12)
