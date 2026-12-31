@@ -35,7 +35,7 @@ for l in lines:
     for a, b in zip(ch, ch[1:]):  # لا كلمة وحيدة في آخر الجملة
         if len(b) == 1 and len(a) > 1 and a[-1][-1] not in ',…!?.': b.insert(0, a.pop())
     for n in range(len(ch) - 2, -1, -1):  # كلمة وحيدة في الوسط تُضم إلى ما بعدها
-        if len(ch[n]) == 1 and ch[n][0][-1] not in ',…!?.' and len(' '.join(ch[n] + ch[n + 1])) < 26: ch[n + 1] = ch.pop(n) + ch[n]
+        if len(ch[n]) == 1 and ch[n][0][-1] not in ',…!?.' and len(' '.join(ch[n] + ch[n + 1])) < 26: ch[n:n + 2] = [ch[n] + ch[n + 1]]
     x = [strip(" ".join(c)) for c in ch]; tot = sum(len(q) + 2 for q in x); t = l["t0"]; d = l["t1"] - l["t0"]
     for q in x: e = t + d * (len(q) + 2) / tot; caps.append(dict(who=l["who"], x=q, t0=round(t, 3), t1=round(e, 3))); t = e
     caps[-1]["t1"] = round(caps[-1]["t1"] + 0.2, 3)

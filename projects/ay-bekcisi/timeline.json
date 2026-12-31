@@ -1110,20 +1110,20 @@
   },
   {
    "who": "Anlatıcı",
-   "x": "karanlık lekeler",
-   "t0": 41.76,
-   "t1": 42.948
-  },
-  {
-   "who": "Anlatıcı",
    "x": "Ay'daki karanlık lekeler",
-   "t0": 42.948,
-   "t1": 44.664
+   "t0": 41.76,
+   "t1": 43.428
   },
   {
    "who": "Anlatıcı",
    "x": "boş bırakılmış yerlerdir",
-   "t0": 44.664,
+   "t0": 43.428,
+   "t1": 45.097
+  },
+  {
+   "who": "Anlatıcı",
+   "x": "Senin ışığın için.",
+   "t0": 45.097,
    "t1": 46.58
   }
  ],
