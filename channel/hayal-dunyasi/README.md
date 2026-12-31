@@ -7,8 +7,8 @@
 |---|---|
 | الاسم | `Hayal Dünyası` |
 | المعرّف (جرّب بالترتيب، فالاسم شائع) | `@HayalDunyasiMasal` ثم `@HayalDunyasi.Hikaye` ثم `@HayalDunyasiKil` |
-| الصورة | `avatar.png` (800×800) |
-| الغلاف | `banner.jpg` (2560×1440، والاسم داخل المنطقة الآمنة) |
+| الصورة | `avatar.png` (1024×1024، سراج وليلى معًا) |
+| الغلاف | `banner-2.jpg` (برتقالي، يطابق الصورة) أو `banner.jpg` (ليلي) (2560×1440، والاسم داخل المنطقة الآمنة) |
 | البلد / اللغة / الفئة | Türkiye / Türkçe / Film ve Animasyon |
 
 **وصف القناة:**
@@ -44,6 +44,22 @@ Sen ışığını kime verirdin? Yorumlara yaz! 👇
 #masal #animasyon #fantastik #hikaye #ay
 ```
 **الوسوم:** `masal, fantastik hikaye, ay bekçisi, animasyon, kil animasyon, kısa film, türkçe masal, hayal dünyası`
+
+## الفيديو الثاني: `projects/saat-alzaman/final.mp4`
+**العنوان:** `Zamanı durdurdu… Ama biri hâlâ yürüyordu! ⏱️ #shorts`
+
+**الوصف:**
+```
+Leyla, zamanı durduran eski bir saat buldu. Bir düğmeye bastı ve herkes dondu… Bir kişi hariç! Ona doğru yürüyen bu gizemli adam kim?
+
+Son saniyeye kadar izle, asıl sürpriz arkasında 👀
+Sence Leyla'nın arkasındaki kimdi? Yorumlara yaz! 👇
+
+🔔 Yeni hikâyeler için abone ol: Hayal Dünyası
+
+#masal #fantastik #gizem #animasyon #hikaye
+```
+**الوسوم:** `fantastik hikaye, zamanı durduran saat, gizemli hikaye, masal, animasyon, kil animasyon, 3d animasyon, kısa hikaye, türkçe masal, hayal dünyası`
 
 ## إنشاء القناة (مرة واحدة، بحسابك في جوجل)
 1. افتح `youtube.com/channel_switcher` ثم **Create a channel** (قناة منفصلة عن قنواتك الأخرى)، واكتب الاسم.

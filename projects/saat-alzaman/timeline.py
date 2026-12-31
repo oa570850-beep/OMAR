@@ -3,7 +3,7 @@ import json, os, re, subprocess, sys, tempfile
 import numpy as np
 D = os.path.dirname(os.path.abspath(__file__)); SR = 48000; FPS = 24
 dlg = json.load(open(f"{D}/dialogue.json", encoding="utf-8")); LJ = f"{D}/audio/lines.json"; have = os.path.exists(LJ)
-PITCH = {"ليلى": 1.06, "الشيخ": 0.86}
+PITCH = {"ليلى": 1.06, "الشيخ": 0.86, "Leyla": 1.06, "İhtiyar": 0.86}
 LEAD = [0.45, 0.3, 0.55, 0.35, 0.35, 0.8, 0.3, 0.3, 0.55, 0.3, 0.7]; TAIL = [0.8, 1.0, 0.7, 0.9, 0.6, 0.4, 0.35, 0.9, 1.5, 0.8, 2.4]; GAP = 0.32
 def pcm(a, *f):
     r = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", a, *f, "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True); return np.frombuffer(r.stdout, np.float32).copy()
@@ -24,7 +24,7 @@ for n, sc in enumerate(dlg["scenes"]):
         x = clip(i, l[0], l[1]); d = len(x) / SR; h = SR // FPS; e = np.array([np.sqrt(np.mean(x[a:a + h] ** 2)) for a in range(0, len(x), h)]); pk = np.percentile(e, 92) + 1e-6
         lines.append(dict(who=l[0], text=l[1], t0=round(T, 3), t1=round(T + d, 3), env=[round(float(min(1, v / pk)), 2) for v in e] if have else [abs(np.sin(k)) for k in range(len(e))])); put.append((T, x)); T += d; i += 1
     T += TAIL[n]; shots.append(dict(t0=round(s0, 3), t1=round(T, 3)))
-strip = lambda s: re.sub("[\u064B-\u0652\u0670…]", "", s).strip(" ،")
+strip = lambda s: re.sub("[\u064B-\u0652\u0670…]", "", s).strip(" ،,")
 caps = []
 for l in lines:
     w = l["text"].replace("…", "… ").split(); ch = []; cur = []
@@ -41,7 +41,7 @@ for l in lines:
     for q in x: e = t + d * (len(q) + 2) / tot; caps.append(dict(who=l["who"], x=q, t0=round(t, 3), t1=round(e, 3))); t = e
     caps[-1]["t1"] = round(caps[-1]["t1"] + 0.2, 3)
 
-out = dict(total=round(T, 3), shots=shots, lines=lines, caps=caps, title=round(lines[-1]["t1"] + 0.3, 3))
+out = dict(total=round(T, 3), shots=shots, lines=lines, caps=caps, tr=dlg['title'][0] == 'Z', title=round(lines[-1]["t1"] + 0.3, 3))
 json.dump(out, open(f"{D}/timeline.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 if have:
     v = np.zeros(int(T * SR) + SR, np.float32)

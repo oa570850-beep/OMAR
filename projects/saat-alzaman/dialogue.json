@@ -1,91 +1,91 @@
 {
- "title": "الساعة التي توقف الزمن",
+ "title": "Zamanı Durduran Saat",
  "voices": {
-  "راوي": "narrator",
-  "ليلى": "ljspeech",
-  "الشيخ": "narrator"
+  "Anlatıcı": "narrator",
+  "Leyla": "ljspeech",
+  "İhtiyar": "narrator"
  },
  "scenes": [
   [
    [
-    "راوي",
-    "ليلى وقّفتِ الزمن… بس فيه واحد لِسّا يمشي!"
+    "Anlatıcı",
+    "Leyla zamanı durdurdu… Ama biri hâlâ yürüyordu!"
    ]
   ],
   [
    [
-    "راوي",
-    "كلّ شَي بدأ يومْ لَقَتْ ساعة قديمة."
+    "Anlatıcı",
+    "Her şey, eski bir saat bulmasıyla başladı."
    ],
    [
-    "ليلى",
-    "وِشْ يسوّي هذا الزِّرّ؟"
+    "Leyla",
+    "Bu düğme ne işe yarıyor?"
    ]
   ],
   [
    [
-    "ليلى",
-    "يا سلام! الكلّ تجمّد!"
+    "Leyla",
+    "Vay canına! Herkes dondu!"
    ]
   ],
   [
    [
-    "ليلى",
-    "لحظة… ليشْ هذا الرِّجّال يمشي؟"
+    "Leyla",
+    "Bir dakika… Şu adam neden yürüyor?"
    ]
   ],
   [
    [
-    "راوي",
-    "حاولتْ ليلى مرّة ثانية… بس الساعة ما اشتغلتْ!"
+    "Anlatıcı",
+    "Leyla tekrar denedi… Ama saat çalışmadı!"
    ],
    [
-    "ليلى",
-    "قاعد يقرّب منّي!"
+    "Leyla",
+    "Bana yaklaşıyor!"
    ]
   ],
   [
    [
-    "الشيخ",
-    "أخيرًا! أنتظرِكْ من خمسين سنة."
+    "İhtiyar",
+    "Sonunda! Seni elli yıldır bekliyorum."
    ],
    [
-    "الشيخ",
-    "أنا محبوس في هذا الزمن الواقف."
+    "İhtiyar",
+    "Bu duran zamanın içinde hapsoldum."
    ]
   ],
   [
    [
-    "ليلى",
-    "طيّب، كيف نطلع من هنا؟"
+    "Leyla",
+    "Peki, buradan nasıl çıkarız?"
    ],
    [
-    "الشيخ",
-    "ما أقدر أطلع لحالي. عطيني يدِكْ!"
+    "İhtiyar",
+    "Tek başıma çıkamam. Bana elini ver!"
    ]
   ],
   [
    [
-    "ليلى",
-    "امسِكْ يدي! يلّا نطلع!"
+    "Leyla",
+    "Elimi tut! Hadi gidelim!"
    ]
   ],
   [
    [
-    "راوي",
-    "ورجع الزمن يمشي من جديد."
+    "Anlatıcı",
+    "Ve zaman yeniden akmaya başladı."
    ]
   ],
   [
    [
-    "الشيخ",
-    "مشكورة يا بنتي. بس… مين اللي وراكِ؟"
+    "İhtiyar",
+    "Teşekkürler, küçük kız. Ama… Arkandaki kim?"
    ]
   ],
   [
    [
-    "راوي",
-    "برأيك، مين كان وراها؟ اكتب لنا، واشترك في القناة!"
+    "Anlatıcı",
+    "Sence arkasındaki kimdi? Yorumlara yaz ve abone ol!"
    ]
   ]
  ]
