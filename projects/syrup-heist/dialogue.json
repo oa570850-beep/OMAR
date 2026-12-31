@@ -1,0 +1,17 @@
+{
+ "title": "Şurup Soygunu",
+ "lang": "tr",
+ "voices": {"Anlatıcı": "narrator", "Şef": "kareem", "Tombik": "young", "Müfettiş": "deep", "Polis": "ljspeech", "Siraç": "narrator"},
+ "scenes": [
+  [["Anlatıcı", "Milyonları çaldılar… Hem de şuruptan!"]],
+  [["Anlatıcı", "Kanada'da dev bir depo vardı. İçi akçaağaç şurubu doluydu."]],
+  [["Şef", "Bak! Ne kamera var, ne de alarm."], ["Tombik", "Ama çaldığımızı hemen anlarlar!"], ["Şef", "Hayır! Fıçılara su dolduracağız."]],
+  [["Tombik", "Mmm… Bu şurup çok lezzetli!"], ["Şef", "Yemeyi bırak da çabuk ol!"]],
+  [["Anlatıcı", "Böylece aylar boyunca, binlerce fıçı taşıdılar."]],
+  [["Müfettiş", "Fıçıları sayma zamanı geldi."], ["Müfettiş", "Aa! Bu fıçı bomboş!"]],
+  [["Müfettiş", "Bu şurup değil, bu su!"]],
+  [["Polis", "Kıpırdamayın! Oyun bitti."], ["Tombik", "Hapiste şurup var mı acaba?"]],
+  [["Anlatıcı", "Elebaşı yaklaşık sekiz yıl hapis cezası aldı. Bir de milyonlarca dolar para cezası!"]],
+  [["Siraç", "Sen olsan bu oyunu fark eder miydin? Yorumlara yaz ve kanalı takip et!"]]
+ ]
+}
