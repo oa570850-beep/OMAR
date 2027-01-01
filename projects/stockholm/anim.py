@@ -1051,10 +1051,13 @@ def court(cv, t, d):
 
 @scene(flat((250, 200, 140), (240, 150, 120), (120, 90, 70), (80, 60, 50)))
 def kristin_later(cv, t, d):
-    kri(cv, 620, t, h=640, face=1, who=None, mouth="smile", brows="neutral", glasses=True, gy=FL + 80, arms=((20, 0), (100, 85)))
-    cv.rrect(1260, 700, 1560, 900, 40, fill=(90, 130, 170), w=8)
-    person(cv, 1360, t, TEAL, h=480, face=-1, mouth="smile", sit=True, gy=FL + 100)
-    chip(cv, 960, 220, "معالجةٌ نفسيّة", t, 0.8, w=300)
+    kri(cv, 520, t, h=660, face=1, who=None, mouth="smile", glasses=True, gy=FL + 90, arms=((20, 0), (100, 85)))
+    u = pop(t, 0.7)
+    if u > 0.1:
+        cv.rot_rect(1360, 540, 520 * u, 680 * u, 5, (150, 40, 80), INK_, 12)
+        text(cv, 1360, 400, "مذكّرات", 60 * u, color=WHITE)
+        text(cv, 1360, 540, "صرتُ متلازمة", 66 * u, color=YEL)
+        text(cv, 1360, 640, "ستوكهولم", 80 * u, color=YEL)
 
 
 @scene(dark_bg)
