@@ -1,0 +1,41 @@
+{
+ "voices": {
+  "A": "narrator"
+ },
+ "scenes": [
+  [
+   [
+    "A",
+    "Peki, Ay neden söndü?"
+   ],
+   [
+    "A",
+    "Ay neden birden söndü?"
+   ],
+   [
+    "A",
+    "Herkes dondu, biri hariç!"
+   ],
+   [
+    "A",
+    "Zaman durdu, ama o yürüyor!"
+   ],
+   [
+    "A",
+    "Gölgesi canlandı!"
+   ],
+   [
+    "A",
+    "Kendi gölgesi canlandı!"
+   ],
+   [
+    "A",
+    "O şişeyi sakın açma!"
+   ],
+   [
+    "A",
+    "Bu şişeyi asla açma!"
+   ]
+  ]
+ ]
+}

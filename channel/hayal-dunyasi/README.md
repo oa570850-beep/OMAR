@@ -46,7 +46,7 @@ Sen ışığını kime verirdin? Yorumlara yaz! 👇
 **الوسوم:** `masal, fantastik hikaye, ay bekçisi, animasyon, kil animasyon, kısa film, türkçe masal, hayal dünyası`
 
 ## الفيديو الثاني: `projects/saat-alzaman/final.mp4`
-**العنوان:** `Zamanı durdurdu… Ama biri hâlâ yürüyordu! ⏱️ #shorts`
+**العنوان:** `Bu Saat ZAMANI Durduruyor! 😱 Zamanı Durduran Saat | 1. BÖLÜM #shorts`
 
 **الوصف:**
 ```
@@ -62,64 +62,91 @@ Sence Leyla'nın arkasındaki kimdi? Yorumlara yaz! 👇
 **الوسوم:** `fantastik hikaye, zamanı durduran saat, gizemli hikaye, masal, animasyon, kil animasyon, 3d animasyon, kısa hikaye, türkçe masal, hayal dünyası`
 
 ## الفيديو الثالث: `projects/saat-golge/final.mp4`
-**العنوان:** `Gölgesi onun yerine geçmek istiyor! 😱 Zamanı Durduran Saat 2 #shorts`
-
+**العنوان:**
+```
+Gölgesi CANLANDI, Yerine Geçmek İstiyor! 😱 Zamanı Durduran Saat | 2. BÖLÜM #shorts
+```
 **الوصف:**
 ```
-Leyla arkasını döndü ve karşısında kendisini gördü… Ama bu onun gölgesiydi! Şimdi gölge, Leyla'nın yerine geçmek istiyor.
+🕰️ Zamanı Durduran Saat | 2. BÖLÜM: Gölge
 
-Son saniyeye kadar izle… Peki, ihtiyarın gölgesi nerede? 👀
+Leyla arkasını döndü… Ve karşısında KENDİSİNİ gördü! 😱
+Ama bu Leyla değildi. Bu, onun gölgesiydi!
 
-🔔 Üçüncü bölüm için abone ol: Hayal Dünyası
+⏳ Zaman durdu.
+🖤 Gölge serbest kaldı.
+👧 Şimdi tek bir şey istiyor: Leyla'nın yerine geçmek!
 
-#masal #fantastik #gizem #animasyon #hikaye
+Son saniyeyi sakın kaçırma… Peki, ihtiyarın gölgesi nerede? 👀
+
+▶️ 1. Bölüm kanalda!
+🔔 3. Bölüm için Hayal Dünyası'na abone ol!
+
+#shorts #masal #fantastik
 ```
-**الوسوم:** `gölge, zamanı durduran saat, fantastik hikaye, gizemli hikaye, masal, animasyon, kil animasyon, 3d animasyon, türkçe masal, hayal dünyası`
-
+**الوسوم:**
+```
+zamanı durduran saat, zamanı durduran saat 2, zamanı durduran saat 2. bölüm, 2. bölüm, gölge, canlanan gölge, sihirli saat, zamanı durdurmak, leyla, fantastik hikaye, gizemli hikaye, kısa hikaye, masal, türkçe masal, animasyon, kil animasyon, 3d animasyon, kısa film, shorts, hayal dünyası
+```
 **التعليق المثبّت:**
 ```
-İhtiyarın gölgesi iyi mi, kötü mü? 👀
-🤍 İyi, sadece yalnız
-🖤 Kötü, intikam istiyor
+🕰️ 2. BÖLÜM bitti… Ama son saniyeyi fark ettin mi? 👀 İhtiyarın gölgesi…
 
-Kalbini bırak! 👇 Birinci bölümü izledin mi?
+🤍 İyi biri, sadece yalnız
+🖤 Kötü biri, intikam istiyor
+
+Kalbini bırak! 👇 Cevap 3. Bölümde!
 ```
 
-## الفيديو الطويل الأول: `projects/ruya-saticisi/final.mp4` (أفقي، 5:22)
+## الفيديو الطويل الأول: `projects/ruya-saticisi/final.mp4` (أفقي، 5:24)
 الصورة المصغّرة: `projects/ruya-saticisi/thumbnail.jpg`
 
-**العنوان:** `Rüya Satıcısı: O siyah şişeyi ASLA açma! 🌙 Fantastik Masal`
-
+**العنوان:**
+```
+Bu Dükkân Sadece GECE YARISI Açılır… 🌙 Rüya Satıcısı | Fantastik Masal
+```
 **الوصف:**
 ```
-Mina'nın kardeşi Can üç gündür uyuyor ve uyanmıyor. Yastığının altında parlayan boş bir şişe var… Üzerinde tek bir yazı: Rüya Satıcısı.
+🌙 Saat gece yarısını vurdu… Ve boş sokakta bir dükkân belirdi.
+Burada rüyalar şişelerde satılır. Ama bir şişe var ki, onu ASLA açmamalısın!
 
-Mina, yalnızca gece yarısı görünen gizemli dükkâna gider ve kardeşinin rüyasına girer. Ama güneş doğmadan dönmezse, sonsuza kadar orada kalacak. Peki o siyah şişenin içinde ne var?
+Mina'nın kardeşi Can üç gündür uyuyor. Onu uyandırmanın tek yolu var: rüyasına girmek. Ama güneş doğmadan dönmezse, Mina da sonsuza kadar orada kalacak…
 
-⏱️ Bölümler
+🐋 Bulutların üzerinde uçan dev bir balina
+🏰 Kaybolan oyuncakların gizli ülkesi
+🚪 Karanlığın ortasında tek başına duran siyah bir kapı
+🖤 Ve herkesin korktuğu o şişe…
+
+Sence içinde ne var? Cevap seni çok şaşırtacak! Sonuna kadar izle 👀
+
+⏱️ BÖLÜMLER
 0:00 Giriş
-0:10 Uyanmayan Kardeş
-0:46 Gece Yarısı Dükkânı
-1:32 Bulut Denizi
-2:17 Unutulmuş Oyuncaklar
-3:09 Karanlık Kapı
-3:41 Yasak Şişe
-4:32 Günaydın
+0:12 Uyanmayan Kardeş
+0:48 Gece Yarısı Dükkânı
+1:34 Bulut Denizi
+2:19 Unutulmuş Oyuncaklar
+3:11 Karanlık Kapı
+3:43 Yasak Şişe
+4:34 Günaydın
 
-🔔 Yeni hikâyeler için abone ol: Hayal Dünyası
+💬 Sen hangi rüyayı satın alırdın? Yorumlara yaz!
+🔔 Hayal Dünyası'na abone ol, yeni maceraları kaçırma!
 
 #masal #fantastik #animasyon
 ```
-**الوسوم:** `rüya satıcısı, fantastik masal, türkçe masal, uzun masal, uyku masalı, animasyon masal, gizemli hikaye, kil animasyon, 3d animasyon, macera masalı, rüya, hayal dünyası`
-
+**الوسوم:**
+```
+rüya satıcısı, masal, türkçe masal, fantastik masal, uyku masalı, masal dinle, masal izle, uzun masal, animasyon masal, çizgi film, animasyon film, 3d animasyon, kil animasyon, gizemli hikaye, macera hikayesi, fantastik hikaye, rüya, sihirli dükkan, uçan balina, kardeş hikayesi, hayal dünyası
+```
 **التعليق المثبّت:**
 ```
-Rüya Satıcısı sana bir şişe verseydi, hangi rüyayı isterdin? 🌙
-🐋 Balinanın sırtında uçmak
-🏰 Oyuncaklar ülkesinin kralı olmak
-🖤 Siyah şişeyi açmak
+🌙 Gece yarısı o dükkâna girseydin, hangi şişeyi alırdın?
 
-Cevabını yaz! 👇
+🐋 Bulutların üzerinde uçma rüyası
+👑 Oyuncaklar ülkesinin kralı olma rüyası
+🖤 Yasak siyah şişe (cesaretin var mı?)
+
+Emojini bırak! 👇 En çok hangisi seçilecek?
 ```
 
 ## إنشاء القناة (مرة واحدة، بحسابك في جوجل)
