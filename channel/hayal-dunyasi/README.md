@@ -61,6 +61,30 @@ Sence Leyla'nın arkasındaki kimdi? Yorumlara yaz! 👇
 ```
 **الوسوم:** `fantastik hikaye, zamanı durduran saat, gizemli hikaye, masal, animasyon, kil animasyon, 3d animasyon, kısa hikaye, türkçe masal, hayal dünyası`
 
+## الفيديو الثالث: `projects/saat-golge/final.mp4`
+**العنوان:** `Gölgesi onun yerine geçmek istiyor! 😱 Zamanı Durduran Saat 2 #shorts`
+
+**الوصف:**
+```
+Leyla arkasını döndü ve karşısında kendisini gördü… Ama bu onun gölgesiydi! Şimdi gölge, Leyla'nın yerine geçmek istiyor.
+
+Son saniyeye kadar izle… Peki, ihtiyarın gölgesi nerede? 👀
+
+🔔 Üçüncü bölüm için abone ol: Hayal Dünyası
+
+#masal #fantastik #gizem #animasyon #hikaye
+```
+**الوسوم:** `gölge, zamanı durduran saat, fantastik hikaye, gizemli hikaye, masal, animasyon, kil animasyon, 3d animasyon, türkçe masal, hayal dünyası`
+
+**التعليق المثبّت:**
+```
+İhtiyarın gölgesi iyi mi, kötü mü? 👀
+🤍 İyi, sadece yalnız
+🖤 Kötü, intikam istiyor
+
+Kalbini bırak! 👇 Birinci bölümü izledin mi?
+```
+
 ## إنشاء القناة (مرة واحدة، بحسابك في جوجل)
 1. افتح `youtube.com/channel_switcher` ثم **Create a channel** (قناة منفصلة عن قنواتك الأخرى)، واكتب الاسم.
 2. YouTube Studio ← التخصيص: الصورة والغلاف والوصف والمعرّف.

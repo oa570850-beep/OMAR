@@ -1,0 +1,134 @@
+[
+ {
+  "who": "Anlatıcı",
+  "text": "Leyla arkasını döndü… Karşısında kendisi duruyordu!",
+  "t0": 0.0,
+  "t1": 3.811
+ },
+ {
+  "who": "Leyla",
+  "text": "Sen… Bana çok benziyorsun!",
+  "t0": 4.211,
+  "t1": 6.112
+ },
+ {
+  "who": "Gölge",
+  "text": "Evet. Ben, senin gölgenim!",
+  "t0": 6.512,
+  "t1": 8.197
+ },
+ {
+  "who": "Leyla",
+  "text": "Dede! Beni duyuyor musun?",
+  "t0": 8.597,
+  "t1": 10.414
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "Ama ihtiyar da donmuştu.",
+  "t0": 10.814,
+  "t1": 12.267
+ },
+ {
+  "who": "Gölge",
+  "text": "Yere bak, Leyla. Artık gölgen yok!",
+  "t0": 12.667,
+  "t1": 15.302
+ },
+ {
+  "who": "Leyla",
+  "text": "Gölgem nereye gitti?",
+  "t0": 15.702,
+  "t1": 16.982
+ },
+ {
+  "who": "Gölge",
+  "text": "Düğmeye bastığında, beni karanlıkta bıraktın.",
+  "t0": 17.382,
+  "t1": 20.316
+ },
+ {
+  "who": "Gölge",
+  "text": "Şimdi sıra sende. Artık gölge sen olacaksın!",
+  "t0": 20.716,
+  "t1": 26.234
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "Leyla kaçtı. Ama kimse gölgesinden kaçamaz!",
+  "t0": 26.634,
+  "t1": 30.067
+ },
+ {
+  "who": "Leyla",
+  "text": "Renklerim kayboluyor!",
+  "t0": 30.467,
+  "t1": 31.77
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "Leyla kararıyor, gölge ise renkleniyordu.",
+  "t0": 32.17,
+  "t1": 35.765
+ },
+ {
+  "who": "Leyla",
+  "text": "Bir dakika… Sen ağlıyor musun?",
+  "t0": 36.165,
+  "t1": 38.148
+ },
+ {
+  "who": "Gölge",
+  "text": "Orada tek başımaydım. Çok korktum.",
+  "t0": 38.548,
+  "t1": 40.869
+ },
+ {
+  "who": "Leyla",
+  "text": "Özür dilerim. Seni bir daha asla bırakmam!",
+  "t0": 41.269,
+  "t1": 43.764
+ },
+ {
+  "who": "Gölge",
+  "text": "Söz mü?",
+  "t0": 44.164,
+  "t1": 46.252
+ },
+ {
+  "who": "Leyla",
+  "text": "Söz veriyorum!",
+  "t0": 46.652,
+  "t1": 49.326
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "Ve gölge, sonunda evine döndü.",
+  "t0": 49.726,
+  "t1": 52.073
+ },
+ {
+  "who": "Leyla",
+  "text": "Dede, bak! Gölgem geri geldi!",
+  "t0": 52.473,
+  "t1": 54.583
+ },
+ {
+  "who": "İhtiyar",
+  "text": "Aferin sana, cesur kız!",
+  "t0": 54.983,
+  "t1": 57.219
+ },
+ {
+  "who": "Leyla",
+  "text": "Dede! Peki, senin gölgen nerede?",
+  "t0": 57.619,
+  "t1": 62.326
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "Onun gölgesi, elli yıldır yalnızdı… Üçüncü bölüm için abone ol!",
+  "t0": 62.726,
+  "t1": 66.958
+ }
+]
