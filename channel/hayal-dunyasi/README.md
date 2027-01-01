@@ -44,6 +44,15 @@ Sen ışığını kime verirdin? Yorumlara yaz! 👇
 #masal #animasyon #fantastik #hikaye #ay
 ```
 **الوسوم:** `masal, fantastik hikaye, ay bekçisi, animasyon, kil animasyon, kısa film, türkçe masal, hayal dünyası`
+**التعليق المثبّت:**
+```
+🌙 Ay'ın ışığı sönseydi, sen ışığını ona verir miydin?
+
+💛 Evet, hemen!
+🤔 Önce biraz düşünürüm
+
+Kalbini bırak! 👇
+```
 
 ## الفيديو الثاني: `projects/saat-alzaman/final.mp4`
 **العنوان:** `Bu Saat ZAMANI Durduruyor! 😱 Zamanı Durduran Saat | 1. BÖLÜM #shorts`
@@ -60,6 +69,16 @@ Sence Leyla'nın arkasındaki kimdi? Yorumlara yaz! 👇
 #masal #fantastik #gizem #animasyon #hikaye
 ```
 **الوسوم:** `fantastik hikaye, zamanı durduran saat, gizemli hikaye, masal, animasyon, kil animasyon, 3d animasyon, kısa hikaye, türkçe masal, hayal dünyası`
+**التعليق المثبّت:**
+```
+👀 Leyla'nın arkasındaki kimdi?
+
+🖤 Kendi gölgesi
+👻 Bir hayalet
+🕰️ Zamanın bekçisi
+
+Emojini bırak! 👇 Cevap 2. Bölümde!
+```
 
 ## الفيديو الثالث: `projects/saat-golge/final.mp4`
 **العنوان:**
