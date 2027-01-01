@@ -1,0 +1,47 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Noto Kufi Arabic,58,&H00181414,&H00181414,&H0028C4FF,&H64000000,1,0,0,0,100,100,0,0,3,16,0,8,60,60,230,1
+Style: Chapter,Noto Kufi Arabic,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,1
+Style: Cap,Noto Kufi Arabic,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,1,9,5,2,70,70,520,1
+Style: ChapterBox,Noto Kufi Arabic,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 3,0:00:01.50,0:00:03.15,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}تهب نسمة باردة
+Dialogue: 3,0:00:03.17,0:00:04.64,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}أو تسمع لحنا
+Dialogue: 3,0:00:04.66,0:00:06.59,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}يهزك فيمتلئ ذراعك
+Dialogue: 3,0:00:06.61,0:00:08.20,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}بحبوب صغيرة
+Dialogue: 1,0:00:08.55,0:00:13.36,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}عضلةٌ صغيرة
+Dialogue: 3,0:00:08.50,0:00:09.86,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}عند جذر كل
+Dialogue: 3,0:00:09.88,0:00:11.53,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}شعرة على جلدك
+Dialogue: 3,0:00:11.55,0:00:13.51,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}عضلة دقيقة جدا
+Dialogue: 1,0:00:13.86,0:00:19.32,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}تنتصب الشعرة
+Dialogue: 3,0:00:13.81,0:00:15.45,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}حين تنقبض تشد
+Dialogue: 3,0:00:15.47,0:00:17.79,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}الشعرة فتنتصب ويرتفع
+Dialogue: 3,0:00:17.81,0:00:19.47,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}الجلد حولها
+Dialogue: 1,0:00:19.82,0:00:23.87,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}فروٌ أدفأ
+Dialogue: 3,0:00:19.77,0:00:21.27,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}عند الحيوانات ذات
+Dialogue: 3,0:00:21.29,0:00:22.57,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}الفرو يحبس هذا
+Dialogue: 3,0:00:22.59,0:00:24.02,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}الهواء الدافئ
+Dialogue: 1,0:00:24.37,0:00:28.78,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}أبدو أكبر
+Dialogue: 3,0:00:24.32,0:00:26.01,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ويجعلها تبدو أكبر
+Dialogue: 3,0:00:26.03,0:00:27.56,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}حين تخاف كالقطة
+Dialogue: 3,0:00:27.58,0:00:28.93,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}أمام خصمها
+Dialogue: 1,0:00:29.28,0:00:35.05,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}ذكرى قديمة
+Dialogue: 3,0:00:29.23,0:00:30.50,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}أما نحن فقد
+Dialogue: 3,0:00:30.52,0:00:32.05,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}قل شعرنا فبقيت
+Dialogue: 3,0:00:32.07,0:00:33.60,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}الحركة ولم تعد
+Dialogue: 3,0:00:33.62,0:00:35.20,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}تدفئنا كثيرا
+Dialogue: 3,0:00:35.50,0:00:36.46,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}واكتب لي في
+Dialogue: 3,0:00:36.48,0:00:37.97,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}التعليقات: ما الشيء
+Dialogue: 3,0:00:37.99,0:00:39.28,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}الذي يجعلك تقشعر
+Dialogue: 3,0:00:39.30,0:00:40.15,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}دائما؟
+Dialogue: 3,0:00:40.45,0:00:42.00,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ولا تنسوا متابعة
+Dialogue: 3,0:00:42.02,0:00:44.25,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}القناة لتدعمونا ونستمر
