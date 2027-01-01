@@ -2,5 +2,5 @@
  "ay-bekcisi": {"Siraç": ["am_liam", 1.55, 1.07], "Yıldız": ["bf_isabella", 1, 1], "Leyla": ["girl3", 1, 1]},
  "saat-alzaman": {"Leyla": ["girl3", 1, 1], "İhtiyar": ["am_santa", 0.95, 0.98]},
  "saat-golge": {"Leyla": ["girl3", 1, 1], "Gölge": ["girl3", 0.88, 0.96, "aecho=0.9:0.6:55|105:0.18|0.1"], "İhtiyar": ["am_santa", 0.95, 0.98]},
- "ruya-saticisi": {"Mina": ["girl1", 1, 1], "Can": ["am_liam", 1.58, 1.07], "Çocuk": ["am_liam", 1.4, 1.04], "Nine": ["bf_lily", 0.88, 0.95], "Satıcı": ["bm_george", 1, 1], "Balina": ["bm_lewis", 0.9, 0.95, "aecho=0.9:0.7:110:0.1"], "Robot": ["am_onyx", 1.2, 1.1, "tremolo=f=32:d=0.35"]}
+ "ruya-saticisi": {"Mina": ["girl1", 1, 1], "Can": ["am_liam", 1.58, 1.07], "Çocuk": ["am_liam", 1.62, 1.09], "Nine": ["bf_lily", 0.88, 0.95], "Satıcı": ["bm_george", 1, 1], "Balina": ["bm_lewis", 0.9, 0.95, "aecho=0.9:0.7:110:0.1"], "Robot": ["am_onyx", 1.2, 1.1, "tremolo=f=32:d=0.35"]}
 }
