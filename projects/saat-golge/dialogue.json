@@ -1,0 +1,127 @@
+{
+ "title": "Zamanı Durduran Saat 2: Gölge",
+ "voices": {
+  "Anlatıcı": "narrator",
+  "Leyla": "ljspeech",
+  "Gölge": "ljspeech",
+  "İhtiyar": "narrator"
+ },
+ "scenes": [
+  [
+   [
+    "Anlatıcı",
+    "Leyla arkasını döndü… Karşısında kendisi duruyordu!"
+   ]
+  ],
+  [
+   [
+    "Leyla",
+    "Sen… Bana çok benziyorsun!"
+   ],
+   [
+    "Gölge",
+    "Ben senin gölgenim."
+   ]
+  ],
+  [
+   [
+    "Leyla",
+    "Dede! Beni duyuyor musun?"
+   ],
+   [
+    "Anlatıcı",
+    "Ama ihtiyar da donmuştu."
+   ]
+  ],
+  [
+   [
+    "Gölge",
+    "Yere bak, Leyla. Artık gölgen yok!"
+   ],
+   [
+    "Leyla",
+    "Gölgem nereye gitti?"
+   ]
+  ],
+  [
+   [
+    "Gölge",
+    "Düğmeye bastığında, beni karanlıkta bıraktın."
+   ]
+  ],
+  [
+   [
+    "Gölge",
+    "Şimdi sıra sende. Gölge sen olacaksın!"
+   ]
+  ],
+  [
+   [
+    "Anlatıcı",
+    "Leyla kaçtı. Ama kimse gölgesinden kaçamaz!"
+   ]
+  ],
+  [
+   [
+    "Leyla",
+    "Renklerim kayboluyor!"
+   ],
+   [
+    "Anlatıcı",
+    "Leyla kararıyor, gölge ise renkleniyordu."
+   ]
+  ],
+  [
+   [
+    "Leyla",
+    "Bir dakika… Sen ağlıyor musun?"
+   ],
+   [
+    "Gölge",
+    "Orada tek başımaydım. Çok korktum."
+   ]
+  ],
+  [
+   [
+    "Leyla",
+    "Özür dilerim. Seni bir daha asla bırakmam!"
+   ],
+   [
+    "Gölge",
+    "Söz mü?"
+   ],
+   [
+    "Leyla",
+    "Söz veriyorum!"
+   ]
+  ],
+  [
+   [
+    "Anlatıcı",
+    "Ve gölge, sonunda evine döndü."
+   ]
+  ],
+  [
+   [
+    "Leyla",
+    "Bak dede! Gölgem geri geldi!"
+   ],
+   [
+    "İhtiyar",
+    "Aferin sana, cesur kız!"
+   ]
+  ],
+  [
+   [
+    "Leyla",
+    "Ama dede… Senin gölgen nerede?"
+   ]
+  ],
+  [
+   [
+    "Anlatıcı",
+    "Onun gölgesi, elli yıldır yalnızdı… Üçüncü bölüm için abone ol!"
+   ]
+  ]
+ ]
+}
