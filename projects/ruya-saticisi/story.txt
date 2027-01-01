@@ -5,7 +5,7 @@ Anlatıcı: Ama bir şişe var ki… Onu asla açmamalısın!
 Anlatıcı: Mina, küçük bir kasabada, kardeşi Can ve ninesiyle yaşıyordu.
 Mina: Can, uyan artık! Kahvaltı hazır.
 Anlatıcı: Ama Can uyanmadı.
-Mina: Nine! Can üç gündür uyuyor!
+Mina: Nineciğim! Can üç gündür uyuyor!
 Nine: Yastığının altına bak, kızım.
 Anlatıcı: Yastığın altında, parlayan boş bir şişe vardı.
 Mina: Üzerinde bir yazı var. Rüya Satıcısı!
@@ -45,7 +45,7 @@ Robot: Ben de unuttum. Geçebilirsin!
 Mina: Kardeşim Can'ı gördün mü?
 Robot: Can mı? O bizim kralımız!
 Can: Hoş geldin! Bak, benim kocaman bir şatom var!
-Mina: Can, eve gitmeliyiz. Ninem çok üzgün.
+Mina: Can, artık eve gidelim. Ninem seni çok özledi.
 Can: Nine mi? O kim?
 Anlatıcı: Can, evini unutmaya başlamıştı.
 Mina: Beni de mi unuttun?

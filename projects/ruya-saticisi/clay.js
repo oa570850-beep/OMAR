@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import gsap from 'gsap';
 
-const W = 1080, H = 1920;
+const W = 1920, H = 1080;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const E = {}; const ez = (n) => (E[n] ||= gsap.parseEase(n));
@@ -53,7 +53,7 @@ function face(p, { r, z, brow = 0.2, eye = 0.075, gap = 0.17, y = 0, cheek = 0xf
   const smile = mesh(new THREE.TorusGeometry(0.06, 0.012, 8, 20, Math.PI), INK, f, 0, -0.12, 0.0); smile.castShadow = false;
   // mood: 1 سعيد، -1 حزين
   f.set = (t, talk, mood = 1, look = 0, seed = 0) => {
-    const bl = ((t + seed) % 2.9) < 0.13 ? 0.08 : 1;
+    const bl = f.closed || ((t + seed) % 2.9) < 0.13 ? 0.08 : 1;
     eyes.forEach((e) => { e.scale.y = bl; e.position.x = Math.sign(e.position.x) * gap + look * 0.03; });
     mouth.visible = talk > 0.12; smile.visible = !mouth.visible;
     mouth.scale.set(0.75 + talk * 0.35, 0.25 + talk * 0.95, 0.25);
