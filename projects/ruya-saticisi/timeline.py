@@ -3,8 +3,9 @@ import json, os, re, subprocess, sys, tempfile
 import numpy as np
 D = os.path.dirname(os.path.abspath(__file__)); SR = 48000; FPS = 24
 dlg = json.load(open(f"{D}/dialogue.json", encoding="utf-8")); LJ = f"{D}/audio/lines.json"; have = os.path.exists(LJ)
-PITCH = {"Mina": 1.06, "Can": 1.2, "Çocuk": 1.13, "Nine": .88, "Satıcı": .94, "Balina": .76, "Robot": 1.14}
-FX = {"Balina": ",aecho=0.9:0.6:80|150:0.25|0.15", "Robot": ",tremolo=f=32:d=0.35"}
+PITCH = {"Mina": 1.06, "Can": 1.16, "Çocuk": 1.07, "Nine": .88, "Satıcı": .94, "Balina": .88, "Robot": 1.14}
+LP = {43: 1.1, 72: 1.03, 61: 1.02, 65: 1.0}  # طبقة خاصة لجمل معينة لتبقى واضحة
+FX = {"Balina": ",aecho=0.9:0.7:110:0.1", "Robot": ",tremolo=f=32:d=0.35"}
 LEAD = [.6, 2.6, 2.8, 2.8, 2.8, 2.4, 1.6, 2.2]; TAIL = [1.3, 1.0, 2.2, 1.2, .9, .9, 2.6, 4.2]; GAP = .42
 PRE = {1: .6, 7: .7, 12: .2, 13: 1.4, 20: .7, 22: .5, 23: .5, 25: .6, 26: 1.6, 33: 1.6, 34: 1.2, 38: .8, 41: 1.2, 44: .6, 47: .5, 48: .7, 49: .8, 52: 1.3, 53: .7, 55: 1.1, 60: 1.0, 65: 1.0, 69: .7, 71: 1.0, 73: .6, 76: 1.0, 77: .5, 78: .9, 81: 1.0, 82: 1.0}  # صمت إضافي قبل الجملة للحركة
 def pcm(a, *f): return np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", a, *f, "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).copy()
@@ -24,7 +25,7 @@ def clip(i, who, text):
     x = squeeze(full[int(src[i]["t0"] * SR):int(src[i]["t1"] * SR)])
     if who in PITCH:
         with tempfile.TemporaryDirectory() as t:
-            x.tofile(t + "/a.f32"); r = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", t + "/a.f32", "-af", f"rubberband=pitch={PITCH[who]}:formant=shifted{FX.get(who, '')}", "-f", "f32le", "-"], capture_output=True, check=True); x = np.frombuffer(r.stdout, np.float32).copy()
+            x.tofile(t + "/a.f32"); r = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", t + "/a.f32", "-af", f"rubberband=pitch={LP.get(i, PITCH[who])}:formant=shifted{FX.get(who, '')}", "-f", "f32le", "-"], capture_output=True, check=True); x = np.frombuffer(r.stdout, np.float32).copy()
     return x * .09 / (np.sqrt(np.mean(x ** 2)) + 1e-9)
 T = 0; i = 0; lines = []; chs = []; put = []
 for n, sc in enumerate(dlg["scenes"]):

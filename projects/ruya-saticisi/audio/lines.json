@@ -1,0 +1,500 @@
+[
+ {
+  "who": "Anlatıcı",
+  "text": "Bu dükkânda rüyalar şişelerde satılır.",
+  "t0": 0.0,
+  "t1": 2.978
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "Ama bir şişe var ki… Onu asla açmamalısın!",
+  "t0": 3.378,
+  "t1": 6.71
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "Mina, küçük bir kasabada, kardeşi Can ve ninesiyle yaşıyordu.",
+  "t0": 7.11,
+  "t1": 11.828
+ },
+ {
+  "who": "Mina",
+  "text": "Can, uyan artık! Kahvaltı hazır.",
+  "t0": 12.228,
+  "t1": 14.715
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "Ama Can uyanmadı.",
+  "t0": 15.115,
+  "t1": 16.488
+ },
+ {
+  "who": "Mina",
+  "text": "Nineciğim! Can üç gündür uyuyor!",
+  "t0": 16.888,
+  "t1": 19.317
+ },
+ {
+  "who": "Nine",
+  "text": "Yastığının altına bak, kızım.",
+  "t0": 19.717,
+  "t1": 21.588
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "Yastığın altında, parlayan boş bir şişe vardı.",
+  "t0": 21.988,
+  "t1": 25.248
+ },
+ {
+  "who": "Mina",
+  "text": "Üzerinde bir yazı var. Rüya Satıcısı!",
+  "t0": 25.648,
+  "t1": 30.493
+ },
+ {
+  "who": "Nine",
+  "text": "Demek geri döndü… O dükkân yalnızca gece yarısı görünür.",
+  "t0": 30.893,
+  "t1": 35.215
+ },
+ {
+  "who": "Mina",
+  "text": "O zaman gece yarısı oraya gideceğim!",
+  "t0": 35.615,
+  "t1": 37.77
+ },
+ {
+  "who": "Nine",
+  "text": "Al bu kırmızı ipi. Bir ucu hep bende kalacak.",
+  "t0": 38.17,
+  "t1": 41.359
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "Saat on ikiyi vurdu. Boş sokakta bir dükkân belirdi!",
+  "t0": 41.759,
+  "t1": 45.857
+ },
+ {
+  "who": "Satıcı",
+  "text": "Hoş geldin, Mina. Seni bekliyordum.",
+  "t0": 46.257,
+  "t1": 48.733
+ },
+ {
+  "who": "Mina",
+  "text": "Adımı nereden biliyorsun?",
+  "t0": 49.133,
+  "t1": 50.65
+ },
+ {
+  "who": "Satıcı",
+  "text": "Her gece rüyalarında dolaşıyorum.",
+  "t0": 51.05,
+  "t1": 53.073
+ },
+ {
+  "who": "Mina",
+  "text": "Kardeşim uyanmıyor. Ona ne yaptın?",
+  "t0": 53.473,
+  "t1": 55.806
+ },
+ {
+  "who": "Satıcı",
+  "text": "Can benden en güzel rüyayı aldı. O kadar güzeldi ki, geri dönmek istemedi.",
+  "t0": 56.206,
+  "t1": 61.571
+ },
+ {
+  "who": "Mina",
+  "text": "Onu geri getireceğim!",
+  "t0": 61.971,
+  "t1": 64.811
+ },
+ {
+  "who": "Satıcı",
+  "text": "Bunun için rüyasına girmelisin. Ama güneş doğmadan dönmezsen, sen de orada kalırsın.",
+  "t0": 65.211,
+  "t1": 72.049
+ },
+ {
+  "who": "Mina",
+  "text": "Peki, şu siyah şişe ne?",
+  "t0": 72.449,
+  "t1": 74.125
+ },
+ {
+  "who": "Satıcı",
+  "text": "Ona sakın dokunma!",
+  "t0": 74.525,
+  "t1": 75.986
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "Satıcının elleri titriyordu.",
+  "t0": 76.386,
+  "t1": 79.495
+ },
+ {
+  "who": "Satıcı",
+  "text": "Şimdi… Gözlerini kapat.",
+  "t0": 79.895,
+  "t1": 81.913
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "Mina gözlerini açtığında, bulutların üzerindeydi.",
+  "t0": 82.313,
+  "t1": 85.945
+ },
+ {
+  "who": "Mina",
+  "text": "Vay canına! Balıklar uçuyor!",
+  "t0": 86.345,
+  "t1": 88.442
+ },
+ {
+  "who": "Balina",
+  "text": "Beni kim uyandırdı?",
+  "t0": 88.842,
+  "t1": 91.499
+ },
+ {
+  "who": "Mina",
+  "text": "Affedersin, koca balina. Kardeşimi arıyorum.",
+  "t0": 91.899,
+  "t1": 95.548
+ },
+ {
+  "who": "Balina",
+  "text": "Mavi pijamalı bir çocuk mu? Dün sırtımda uyudu.",
+  "t0": 95.948,
+  "t1": 99.511
+ },
+ {
+  "who": "Mina",
+  "text": "Evet, o Can! Nereye gitti?",
+  "t0": 99.911,
+  "t1": 101.771
+ },
+ {
+  "who": "Balina",
+  "text": "Oyuncaklar ülkesine. Seni götürürüm. Ama önce bana bir sır ver.",
+  "t0": 102.171,
+  "t1": 106.365
+ },
+ {
+  "who": "Mina",
+  "text": "Bir sır mı? Şey… Ben karanlıktan korkuyorum.",
+  "t0": 106.765,
+  "t1": 109.896
+ },
+ {
+  "who": "Balina",
+  "text": "Bu çok cesur bir sır. Atla sırtıma!",
+  "t0": 110.296,
+  "t1": 113.071
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "Balina, yıldızların arasından süzüldü.",
+  "t0": 113.471,
+  "t1": 116.079
+ },
+ {
+  "who": "Mina",
+  "text": "Uçuyorum!",
+  "t0": 116.479,
+  "t1": 118.468
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "Bu ülkede, kaybolan bütün oyuncaklar yaşıyordu.",
+  "t0": 118.868,
+  "t1": 123.624
+ },
+ {
+  "who": "Robot",
+  "text": "Dur! Şifreyi söyle!",
+  "t0": 124.024,
+  "t1": 126.515
+ },
+ {
+  "who": "Mina",
+  "text": "Ama ben şifreyi bilmiyorum.",
+  "t0": 126.915,
+  "t1": 128.34
+ },
+ {
+  "who": "Robot",
+  "text": "Ben de unuttum. Geçebilirsin!",
+  "t0": 128.74,
+  "t1": 130.943
+ },
+ {
+  "who": "Mina",
+  "text": "Kardeşim Can'ı gördün mü?",
+  "t0": 131.343,
+  "t1": 132.84
+ },
+ {
+  "who": "Robot",
+  "text": "Can mı? O bizim kralımız!",
+  "t0": 133.24,
+  "t1": 135.445
+ },
+ {
+  "who": "Can",
+  "text": "Hoş geldin! Bak, benim kocaman bir şatom var!",
+  "t0": 135.845,
+  "t1": 138.708
+ },
+ {
+  "who": "Mina",
+  "text": "Can, artık eve gidelim. Ninem seni çok özledi.",
+  "t0": 139.108,
+  "t1": 142.589
+ },
+ {
+  "who": "Can",
+  "text": "Nine mi? O kim?",
+  "t0": 142.989,
+  "t1": 144.594
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "Can, evini unutmaya başlamıştı.",
+  "t0": 144.994,
+  "t1": 147.555
+ },
+ {
+  "who": "Mina",
+  "text": "Beni de mi unuttun?",
+  "t0": 147.955,
+  "t1": 149.069
+ },
+ {
+  "who": "Can",
+  "text": "Bilmiyorum… Sesin çok tanıdık.",
+  "t0": 149.469,
+  "t1": 153.774
+ },
+ {
+  "who": "Mina",
+  "text": "Her gece sana bir masal anlatırdım. Hani, Ay'ın küçük bekçisi vardı.",
+  "t0": 154.174,
+  "t1": 158.132
+ },
+ {
+  "who": "Can",
+  "text": "Ay Bekçisi! Mina! Hatırladım!",
+  "t0": 158.532,
+  "t1": 162.0
+ },
+ {
+  "who": "Robot",
+  "text": "Kralım! Gökyüzü kararıyor!",
+  "t0": 162.4,
+  "t1": 164.482
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "Güneş doğmak üzereydi. Rüya parça parça siliniyordu!",
+  "t0": 164.882,
+  "t1": 168.967
+ },
+ {
+  "who": "Mina",
+  "text": "Koş, Can! Kırmızı ipi takip et!",
+  "t0": 169.367,
+  "t1": 171.539
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "Ama ip kopmuştu.",
+  "t0": 171.939,
+  "t1": 173.606
+ },
+ {
+  "who": "Can",
+  "text": "Mina, çok korkuyorum.",
+  "t0": 174.006,
+  "t1": 177.648
+ },
+ {
+  "who": "Mina",
+  "text": "Ben de korkuyorum. Ama elimi sakın bırakma.",
+  "t0": 178.048,
+  "t1": 182.071
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "Karanlığın ortasında, siyah bir kapı duruyordu.",
+  "t0": 182.471,
+  "t1": 185.682
+ },
+ {
+  "who": "Mina",
+  "text": "Kapıda o siyah şişe var!",
+  "t0": 186.082,
+  "t1": 189.801
+ },
+ {
+  "who": "Can",
+  "text": "Ya içeride bir canavar varsa?",
+  "t0": 190.201,
+  "t1": 191.97
+ },
+ {
+  "who": "Mina",
+  "text": "O zaman ona da bir sır veririm.",
+  "t0": 192.37,
+  "t1": 195.976
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "Kapının ardında canavar yoktu. Küçük bir çocuk uyuyordu.",
+  "t0": 196.376,
+  "t1": 200.636
+ },
+ {
+  "who": "Mina",
+  "text": "Merhaba… Sen kimsin?",
+  "t0": 201.036,
+  "t1": 202.217
+ },
+ {
+  "who": "Çocuk",
+  "text": "Ben, rüya dükkânının sahibiyim.",
+  "t0": 202.617,
+  "t1": 204.971
+ },
+ {
+  "who": "Can",
+  "text": "Ama satıcı yaşlı bir adam!",
+  "t0": 205.371,
+  "t1": 208.921
+ },
+ {
+  "who": "Çocuk",
+  "text": "Ben yüz yıl önce uyudum. O adam, benim rüyam.",
+  "t0": 209.321,
+  "t1": 212.217
+ },
+ {
+  "who": "Mina",
+  "text": "Yani sen uyanırsan, satıcı kaybolacak!",
+  "t0": 212.617,
+  "t1": 215.229
+ },
+ {
+  "who": "Satıcı",
+  "text": "Lütfen… Beni yok etmeyin.",
+  "t0": 215.629,
+  "t1": 217.481
+ },
+ {
+  "who": "Mina",
+  "text": "Rüyalar uyanınca yok olmaz. Onları hatırlarız.",
+  "t0": 217.881,
+  "t1": 222.672
+ },
+ {
+  "who": "Satıcı",
+  "text": "Beni de hatırlar mısınız?",
+  "t0": 223.072,
+  "t1": 224.487
+ },
+ {
+  "who": "Can",
+  "text": "Ben hatırlarım! En güzel rüyayı bana sen verdin.",
+  "t0": 224.887,
+  "t1": 228.953
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "Satıcı, yüz yıldır ilk kez gülümsedi.",
+  "t0": 229.353,
+  "t1": 232.48
+ },
+ {
+  "who": "Satıcı",
+  "text": "Öyleyse şişeyi açın. Günaydın, çocuklar!",
+  "t0": 232.88,
+  "t1": 236.449
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "Mina siyah şişeyi açtı. İçinden karanlık değil… Sabah çıktı!",
+  "t0": 236.849,
+  "t1": 241.216
+ },
+ {
+  "who": "Can",
+  "text": "Mina? Ben çok acıktım!",
+  "t0": 241.616,
+  "t1": 243.978
+ },
+ {
+  "who": "Nine",
+  "text": "Can! Yavrum benim!",
+  "t0": 244.378,
+  "t1": 245.692
+ },
+ {
+  "who": "Mina",
+  "text": "Nine, ben ipi kaybettim.",
+  "t0": 246.092,
+  "t1": 249.933
+ },
+ {
+  "who": "Nine",
+  "text": "Kaybetmedin, kızım. Bak, hâlâ bileğinde.",
+  "t0": 250.333,
+  "t1": 255.019
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "Rüya dükkânı bir daha hiç görünmedi.",
+  "t0": 255.419,
+  "t1": 257.854
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "Ama o sabah, kasabaya yeni bir çocuk geldi.",
+  "t0": 258.254,
+  "t1": 261.47
+ },
+ {
+  "who": "Çocuk",
+  "text": "Merhaba. Ben çok uyudum. Benimle oynar mısınız?",
+  "t0": 261.87,
+  "t1": 265.03
+ },
+ {
+  "who": "Mina",
+  "text": "Tabii ki! Ama önce bize bir sır ver.",
+  "t0": 265.43,
+  "t1": 267.842
+ },
+ {
+  "who": "Çocuk",
+  "text": "Ben artık rüya satmıyorum. Hediye ediyorum!",
+  "t0": 268.242,
+  "t1": 270.645
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "O gece, bütün kasaba aynı güzel rüyayı gördü.",
+  "t0": 271.045,
+  "t1": 275.644
+ },
+ {
+  "who": "Anlatıcı",
+  "text": "Peki sen, bu gece hangi rüyayı görmek isterdin? Yorumlara yaz ve Hayal Dünyası'na abone ol!",
+  "t0": 276.044,
+  "t1": 283.446
+ }
+]
