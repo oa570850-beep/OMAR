@@ -12,7 +12,7 @@ const mix = (a, b, k) => a + (b - a) * k;
 function rng(s) { return () => ((s = Math.imul(s ^ (s >>> 15), 1 | s) + 0x6d2b79f5 | 0), ((s ^ (s >>> 14)) >>> 0) / 4294967296); }
 
 // ---------- المحرّك ----------
-const gl = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+const gl = new THREE.WebGLRenderer({ antialias: true, alpha: !!window.POSTER, preserveDrawingBuffer: true });
 gl.setSize(W, H, false);
 gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap;
 gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.15;
