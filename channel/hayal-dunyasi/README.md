@@ -85,6 +85,43 @@ Son saniyeye kadar izle… Peki, ihtiyarın gölgesi nerede? 👀
 Kalbini bırak! 👇 Birinci bölümü izledin mi?
 ```
 
+## الفيديو الطويل الأول: `projects/ruya-saticisi/final.mp4` (أفقي، 5:22)
+الصورة المصغّرة: `projects/ruya-saticisi/thumbnail.jpg`
+
+**العنوان:** `Rüya Satıcısı: O siyah şişeyi ASLA açma! 🌙 Fantastik Masal`
+
+**الوصف:**
+```
+Mina'nın kardeşi Can üç gündür uyuyor ve uyanmıyor. Yastığının altında parlayan boş bir şişe var… Üzerinde tek bir yazı: Rüya Satıcısı.
+
+Mina, yalnızca gece yarısı görünen gizemli dükkâna gider ve kardeşinin rüyasına girer. Ama güneş doğmadan dönmezse, sonsuza kadar orada kalacak. Peki o siyah şişenin içinde ne var?
+
+⏱️ Bölümler
+0:00 Giriş
+0:10 Uyanmayan Kardeş
+0:46 Gece Yarısı Dükkânı
+1:32 Bulut Denizi
+2:17 Unutulmuş Oyuncaklar
+3:09 Karanlık Kapı
+3:41 Yasak Şişe
+4:32 Günaydın
+
+🔔 Yeni hikâyeler için abone ol: Hayal Dünyası
+
+#masal #fantastik #animasyon
+```
+**الوسوم:** `rüya satıcısı, fantastik masal, türkçe masal, uzun masal, uyku masalı, animasyon masal, gizemli hikaye, kil animasyon, 3d animasyon, macera masalı, rüya, hayal dünyası`
+
+**التعليق المثبّت:**
+```
+Rüya Satıcısı sana bir şişe verseydi, hangi rüyayı isterdin? 🌙
+🐋 Balinanın sırtında uçmak
+🏰 Oyuncaklar ülkesinin kralı olmak
+🖤 Siyah şişeyi açmak
+
+Cevabını yaz! 👇
+```
+
 ## إنشاء القناة (مرة واحدة، بحسابك في جوجل)
 1. افتح `youtube.com/channel_switcher` ثم **Create a channel** (قناة منفصلة عن قنواتك الأخرى)، واكتب الاسم.
 2. YouTube Studio ← التخصيص: الصورة والغلاف والوصف والمعرّف.
