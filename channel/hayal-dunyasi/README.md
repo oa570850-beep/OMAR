@@ -178,3 +178,35 @@ Emojini bırak! 👇 En çok hangisi seçilecek?
 أول حسابين متصلين مجانيان بلا بطاقة، والمنشورات بلا حد (بحسب صفحة الأسعار، ديسمبر 2026).
 1. سجّل في `zernio.com` واربط قناة «Hayal Dünyası» وحدها.
 2. أنشئ مفتاح API، وأدخله في النموذج الآمن الذي يظهر في الجلسة (لا تلصقه في المحادثة).
+
+## Fırıncı Kahraman (uzun video)
+
+**Başlık:** 500 Kiloluk Un Çuvalı 😱 Ninemin Büyük Sırrı! | Fırıncı Kahraman
+
+**Açıklama:**
+
+```
+Küçük Defne yıllarca ninesinin un çuvallarını taşıdı. Bir gün çuvalı tarttı... ve kantar PATLADI! 💥
+
+Çuvalda ne var? Ninesi ondan neyi saklıyor? Ve dağın içinde kim uyanıyor?
+
+Oklavalı bir kahraman, dev gibi aç bir yaratık ve dünyanın en hızlı kedisi Susam... Sonunu sakın kaçırma, son sahnede büyük bir sürpriz var! 🐱
+
+⏱️ Bölümler
+0:00 Giriş
+0:21 Tuhaf Fırın
+1:54 Garip Olaylar
+3:17 Gizli Oda
+4:46 Dev Uyanıyor
+5:59 Kahraman Defne
+7:34 En Büyük Ekmek
+8:57 Yeni Çırak
+
+🔔 Yeni hikâyeler için Hayal Dünyası'na abone ol!
+
+#çizgifilm #masal #hikaye
+```
+
+**Anahtar kelimeler:** çizgi film, türkçe çizgi film, masal, türkçe masal, çizgi film hikaye, hikaye, animasyon, kahraman kız, süper kahraman, süper nine, fırıncı kahraman, dev masalı, macera çizgi film, komik çizgi film, uzun çizgi film, kedi çizgi film, hayal dünyası
+
+**Sabit yorum:** 🐱 Sence kedi Susam'ın sırrı ne? En iyi tahmini yeni bölümde kullanabiliriz! 👇 Haritadaki altı devden hangisi önce uyansın? 🔴

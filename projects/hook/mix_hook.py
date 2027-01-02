@@ -4,6 +4,7 @@ import numpy as np
 D = os.path.dirname(os.path.abspath(__file__)); SR = 48000; N = 2 * SR; LIB = D + "/../daily-common/sfx_lib/"; R = np.random.default_rng(3)
 def load(p, ch=1): return np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", p, "-ar", str(SR), "-ac", str(ch), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).copy()
 for P, C in json.load(open(D + "/hooks.json", encoding="utf-8")).items():
+    if sys.argv[1:] and P not in sys.argv[1:]: continue
     o = np.zeros((N, 2)); tt = lambda d: np.arange(int(d * SR)) / SR
     def put(x, t, g, pan=.5):
         i = max(0, int(t * SR)); x = x[:max(0, N - i)]; o[i:i + len(x), 0] += x * g * np.sqrt(1 - pan) * 1.41; o[i:i + len(x), 1] += x * g * np.sqrt(pan) * 1.41
