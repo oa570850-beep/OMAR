@@ -39,6 +39,16 @@ const Perf={
       vec2 ts=1./shadowMapSize,uv=shadowCoord.xy*shadowMapSize-.5,f=fract(uv);uv=(floor(uv)+.5)*ts;float z=shadowCoord.z;
       shadow=mix(mix(texture2DCompare(shadowMap,uv,z),texture2DCompare(shadowMap,uv+vec2(ts.x,0.),z),f.x),mix(texture2DCompare(shadowMap,uv+vec2(0.,ts.y),z),texture2DCompare(shadowMap,uv+ts,z),f.x),f.y);
     #elif defined( SHADOWMAP_TYPE_VSM )`);
+    // الضوء المحيط من المعاملات الكروية (Gfx.probe)، وانعكاس الأسطح الخشنة منها أيضًا
+    rep('lights_fragment_begin','irradiance += getLightProbeIrradiance( lightProbe, geometry );','');
+    rep('lights_fragment_maps','iblIrradiance += getLightProbeIndirectIrradiance( geometry, maxMipLevel );','iblIrradiance += envMapIntensity * max( shGetIrradianceAt( inverseTransformDirection( geometry.normal, viewMatrix ), lightProbe ), vec3( 0.0 ) );');
+    rep('lights_fragment_maps','radiance += getLightProbeIndirectRadiance( geometry.viewDir, geometry.normal, material.specularRoughness, maxMipLevel );',`if ( material.specularRoughness > 0.72 ) {
+      vec3 rR = normalize( mix( reflect( - geometry.viewDir, geometry.normal ), geometry.normal, material.specularRoughness * material.specularRoughness ) );
+      radiance += envMapIntensity * RECIPROCAL_PI * max( shGetIrradianceAt( inverseTransformDirection( rR, viewMatrix ), lightProbe ), vec3( 0.0 ) );
+    } else radiance += getLightProbeIndirectRadiance( geometry.viewDir, geometry.normal, material.specularRoughness, maxMipLevel );`);
+    // ميل السطح الدقيق يتلاشى بعد 22 مترًا ولا يُقرأ بعد 34
+    rep('normal_fragment_maps','vec3 mapN = texture2D( normalMap, vUv ).xyz * 2.0 - 1.0;\n\tmapN.xy *= normalScale;','float nmF = smoothstep( 34.0, 22.0, length( vViewPosition ) ); vec3 mapN = vec3( 0.0, 0.0, 1.0 ); if ( nmF > 0.0 ) { mapN = texture2D( normalMap, vUv ).xyz * 2.0 - 1.0; mapN.xy *= normalScale * nmF; }');
+    rep('normal_fragment_maps','normal = perturbNormal2Arb(','if ( nmF > 0.0 ) normal = perturbNormal2Arb(');
     rep('cube_uv_reflection_fragment','float mipF = fract( mip );','mip = floor( mip + 0.5 ); float mipF = 0.0;')
   },
   // حزمة الجودة العامة تضبط الخيارات المفصّلة، ويمكن تغيير كل خيار بعدها وحده

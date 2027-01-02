@@ -2,7 +2,7 @@
 // ليل النيون: نتوءات دقيقة، غرف خلف النوافذ، ظلال تلامس، لافتات وأضواء، أرض مبللة عاكسة، مطر على كرت الشاشة، هالات ومخاريط ضوء
 const Neon={
   // قيم مشتركة بين كل الخامات: ضجيج، انعكاس، بلل، سقوف
-  U:{nz:{value:null},rf:{value:null},rm:{value:new THREE.Matrix4()},rk:{value:0},wet:{value:0},tm:{value:0},rt:{value:null},rb:{value:new THREE.Vector2(1,1)},nt:{value:0},du:{value:new THREE.Color(.3,.24,.17)},gi:{value:null},sh:{value:null},gb:{value:new THREE.Vector2(1,1)},sd:{value:new THREE.Vector3(0,1,0)},sc:{value:new THREE.Color(1,1,1)},dm:{value:0},rd:{value:new THREE.Vector2(0,0)}},
+  U:{nz:{value:null},rf:{value:null},rm:{value:new THREE.Matrix4()},rk:{value:0},wet:{value:0},tm:{value:0},rt:{value:null},rb:{value:new THREE.Vector2(1,1)},nt:{value:0},du:{value:new THREE.Color(.3,.24,.17)},gi:{value:null},sh:{value:null},gb:{value:new THREE.Vector2(1,1)},sd:{value:new THREE.Vector3(0,1,0)},sc:{value:new THREE.Color(1,1,1)},dm:{value:0},rd:{value:new THREE.Vector2(0,0)},sa:{value:new THREE.Vector2(0,0)}},
   mats:[],
   // ——— صورة الضجيج المتكررة: حبيبات (ر)، بقع واسعة (خ)، ميل السطح (ز، ش) ———
   noise(){
@@ -12,9 +12,9 @@ const Neon={
     const t=new THREE.DataTexture(d,n,n,THREE.RGBAFormat);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=I.touch?1:8;t.needsUpdate=true;return t},
   black(){const t=new THREE.DataTexture(new Uint8Array([0,0,0,255]),1,1,THREE.RGBAFormat);t.needsUpdate=true;return t},
   HEAD:`uniform sampler2D nz,rf,rt;uniform mat4 rm;uniform vec2 rb;uniform float rk,wet,tm,nt;uniform vec3 du;varying vec3 vP,vG;varying vec2 vU;
-    uniform sampler2D gi,sh;uniform vec2 gb;uniform vec3 sd,sc;uniform float dm;uniform vec2 rd;vec2 nG2(){return vP.xz/gb*.5+.5;}
+    uniform sampler2D gi,sh;uniform vec2 gb;uniform vec3 sd,sc;uniform float dm;uniform vec2 rd,sa;vec2 nG2(){return vP.xz/gb*.5+.5;}
     // ظل المباني البعيدة المخبوز، ثم ضوء مرتد دافئ قرب الرصيف يبهت إلى ظل بارد أعلاه
-    float nSun(){vec2 q=nG2();if(abs(q.x-.5)>.5||abs(q.y-.5)>.5)return 1.;float H=texture2D(sh,q).r*32.-1.;return smoothstep(-.35,.35,vP.y-H);}
+    float nSun(){if(abs(vP.x)<sa.x&&abs(vP.z)<sa.y)return 1.;vec2 q=nG2();if(abs(q.x-.5)>.5||abs(q.y-.5)>.5)return 1.;float H=texture2D(sh,q).r*32.-1.;return smoothstep(-.35,.35,vP.y-H);}
     void nGI(inout vec3 ir){vec2 q=nG2();vec2 e=smoothstep(.5,.46,abs(q-.5));float in_=e.x*e.y;if(in_<=0.)return;vec4 g=texture2D(gi,q);float y=max(vP.y,0.),op=mix(g.a,1.,smoothstep(2.6,5.5,y)),f=exp(-y*.42)*(1.-max(vG.y,0.)*.55);ir*=mix(1.,mix(.42,1.05,op),in_);ir+=g.rgb*1.7*f*mix(1.35,.55,g.a)*in_*(1.-op*.35);}
     vec2 nH(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.xx+q.yz)*q.zy);}
     float nOpen(vec2 p){return 1.-texture2D(rt,p/rb*.5+.5).r;}

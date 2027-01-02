@@ -197,12 +197,19 @@ class World{
   // ——— السماء والإضاءة والبحر ———
   sky(t){
     const g=this.group, d=this.L.dir.clone(), u=h=>({value:lin(h)});
-    const sm=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{a:u(t.top),b:u(t.hor),c:u(t.low),s:u(t.sun),d:{value:d},n:{value:0},e:{value:lin(0xff9a55)},t:{value:0},mk:{value:t.dust||t.rain?0:1}},
-      vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    // الهاتف: ضجيج الغيوم والجبال من صورة جاهزة بقراءة واحدة بدل أربع عمليات جيب
+    const nt=I.touch;if(nt&&!World.nq){const N=256,q=new Uint8Array(N*N);let r=90210;for(let i=0;i<q.length;i++)q[i]=(r=r*16807%2147483647)/2147483647*256;const x=World.nq=new THREE.DataTexture(q,N,N,THREE.LuminanceFormat);x.wrapS=x.wrapT=THREE.RepeatWrapping;x.magFilter=x.minFilter=THREE.LinearFilter;x.unpackAlignment=1;x.needsUpdate=true}
+    const sm=new THREE.ShaderMaterial({side:THREE.BackSide,defines:nt?{NT:1}:{},depthWrite:false,fog:false,uniforms:{a:u(t.top),b:u(t.hor),c:u(t.low),s:u(t.sun),d:{value:d},n:{value:0},e:{value:lin(0xff9a55)},t:{value:0},mk:{value:t.dust||t.rain?0:1},nq:{value:nt?World.nq:null}},
+      vertexShader:'varying vec3 v;void main(){v=position;gl_Position=(projectionMatrix*modelViewMatrix*vec4(position,1.)).xyww;}',
       fragmentShader:`varying vec3 v;uniform vec3 a,b,c,s,d,e;uniform float n,t,mk;
       float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
+      #ifdef NT
+      uniform sampler2D nq;float ns(vec2 p){vec2 i=floor(p),f=p-i;return texture2D(nq,(i+f*f*(3.-2.*f)+.5)/256.).r;}
+      float n1(float x){return ns(vec2(x,5.));}
+      #else
       float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
       float n1(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h(vec2(i,5.)),h(vec2(i+1.,5.)),f);}
+      #endif
       // قمم متكررة حول الأفق كله بلا فاصل
       float pk(float q,float k,float o){float x=(q/6.28319+.5)*k,w=smoothstep(.94,1.,x/k);return mix(n1(x+o),n1(x-k+o),w)*.6+mix(n1(x*3.+o),n1((x-k)*3.+o),w)*.28+mix(n1(x*9.+o),n1((x-k)*9.+o),w)*.12;}
       void main(){vec3 r=normalize(v);float y=max(r.y,0.);vec3 k=mix(b,a,pow(clamp(y*1.7,0.,1.),.62));k=mix(c,k,smoothstep(-.02,.12,r.y));
@@ -221,7 +228,7 @@ class World{
       #include <tonemapping_fragment>
       #include <encodings_fragment>
       }`});
-    this.dome=new THREE.Mesh(new THREE.SphereGeometry(420,32,20),sm); this.dome.renderOrder=-1; this.dome.frustumCulled=false; g.add(this.dome);
+    this.dome=new THREE.Mesh(new THREE.SphereGeometry(420,32,20),sm); this.dome.renderOrder=9;/* بعد المباني: لا تُلوَّن سماء محجوبة */ this.dome.frustumCulled=false; g.add(this.dome);
     const sun=this.sun=new THREE.DirectionalLight(0xffffff,1), R=Math.hypot(this.X,this.Z)+4; sun.position.copy(d).multiplyScalar(R+40); sun.castShadow=true; const c=sun.shadow.camera;
     c.left=c.bottom=-R; c.right=c.top=R; c.near=1; c.far=R*2+90; g.add(sun,sun.target);
     g.add(this.hemi=new THREE.HemisphereLight(0xffffff,0xffffff,1));
