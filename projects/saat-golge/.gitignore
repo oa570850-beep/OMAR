@@ -2,3 +2,4 @@ node_modules/
 frames*/
 test/
 render.log
+audio/*_ar.wav
