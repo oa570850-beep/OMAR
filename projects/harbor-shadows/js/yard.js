@@ -16,7 +16,7 @@ const Yard={
     const q=this.T={W,s:20,v:0,a:0,g:new THREE.Group(),ch:new THREE.Group(),lod:-1,roll:0,pit:0,rv:0,pv:0,ro:0,o:{},w:[],y:[0,0,0,0,0,0],yv:[0,0,0,0,0,0],tr:[],ti:0,pd:1e9,pn:6,br:0};
     q.L=[0,1,2].map(l=>{const g=this.body(l).build(true);g.visible=false;q.ch.add(g);return g});q.g.add(q.ch);
     // العجلات: محور توجيه منفصل فوق كل عجلة أمامية، والدوران حول محورها هي
-    const m=new Mesher(),R=this.R;m.limb([0,0,-.17],[0,0,.17],R,R,0x1d1d1d,'rubber',20).limb([0,0,.168],[0,0,.185],.3,.28,0xa8acad,'steel',14);for(let i=0;i<5;i++)m.cb(Math.cos(i*1.257)*.17,Math.sin(i*1.257)*.17,.19,.09,.09,.03,0x2b3235,'plain');const src=m.build(true);
+    const m=new Mesher(),R=this.R;m.limb([0,0,-.17],[0,0,.17],R,R,0x1d1d1d,'rubber',20).limb([0,0,.168],[0,0,.185],.3,.28,0x8a8d8e,'rubber',14);for(let i=0;i<5;i++)m.cb(Math.cos(i*1.257)*.17,Math.sin(i*1.257)*.17,.19,.09,.09,.03,0x2b3235,'rubber');const src=m.build(true);
     for(let i=0;i<6;i++){const ax=i>>1,s=i%2?1:-1,pv=new THREE.Group(),wh=src.clone();pv.position.set(this.AX[ax],R,s*this.TW);if(s<0)wh.rotation.y=Math.PI;const sp=new THREE.Group();sp.add(wh);pv.add(sp);q.g.add(pv);q.w.push({pv,sp,s,ax})}
     q.tail=new THREE.MeshBasicMaterial({color:0xffffff});q.tl=new THREE.Mesh(new THREE.BoxGeometry(.05,.16,1),q.tail);for(const s of[-1,1]){const t=new THREE.Mesh(new THREE.BoxGeometry(.06,.16,.34),q.tail);t.position.set(-3.66,1.05,s*.95);q.ch.add(t)}
     // ضوءا المقدمة: بقعة ملقاة على الأرض بطول 45 مترًا وحواف ناعمة، لا تدخل الساحة
@@ -24,7 +24,7 @@ const Yard={
       fragmentShader:'varying vec3 w;varying vec2 p;uniform float k;uniform vec2 b;void main(){if(abs(w.x)<b.x&&abs(w.z)<b.y)discard;float a=0.;for(int i=0;i<2;i++){float z=p.y-(float(i)*1.64-.82),h=.35+p.x*.16;a+=exp(-z*z/(h*h)*1.6);}float d=p.x/45.;gl_FragColor=vec4(vec3(1.,.92,.74)*a*k*5.*smoothstep(0.,.05,d)*pow(1.-d,1.7),1.);}'}));q.hl.position.set(3.4,.035,0);q.hl.renderOrder=4;q.g.add(q.hl);
       q.bm=[-1,1].map(s=>{const b=new THREE.Mesh(Mach.cone(),Mach.beam(1));b.rotation.set(0,Math.PI,-.045);b.position.set(3.3,1.28,s*.82);q.ch.add(b);return b})}
     // مسبار بيئة صغير: وجه واحد كل إطار بعد قطع مسافة، والشاحنة مخفية أثناء الالتقاط
-    if(S.set.q>1&&!I.touch){q.rt=new THREE.WebGLCubeRenderTarget(32,{type:THREE.HalfFloatType,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter});q.cc=new THREE.CubeCamera(.5,300,q.rt);q.cc.children.forEach(c=>c.layers.set(2));for(const o of[W.dome,W.sun,W.hemi])o.layers.enable(2);for(const o of W.group.children)o.traverse(m=>{if(m.isMesh&&!m.isInstancedMesh&&m.material.isMeshStandardMaterial&&m.geometry.attributes.position.count>3000&&m.layers.mask&1)m.layers.enable(2)})}
+    if(S.set.q>1&&!I.touch){q.rt=new THREE.WebGLCubeRenderTarget(32,{format:THREE.RGBAFormat,type:THREE.HalfFloatType,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter});q.cc=new THREE.CubeCamera(.5,300,q.rt);q.cc.children.forEach(c=>c.layers.set(2));for(const o of[W.dome,W.sun,W.hemi])o.layers.enable(2);for(const o of W.group.children)o.traverse(m=>{if(m.isMesh&&!m.isInstancedMesh&&m.material.isMeshStandardMaterial&&m.geometry.attributes.position.count>3000&&m.layers.mask&1)m.layers.enable(2)})}
     W.group.add(q.g);this.drive(q,.01)},
   drive(q,dt){
     const L=q.W.lane,o=L.at(q.s,q.o),nx=q.n||(q.n={});L.at(q.s+7+q.v*q.v/5.2,nx);const wet=Neon.U.wet.value>0,to=nx.k||o.k?5.9:11.5,a=clamp((to-q.v)*1.6,-3.4,1.7),a0=q.a;q.a=lerp(q.a,a,1-Math.exp(-8*dt));q.v=Math.max(0,q.v+q.a*dt);const ds=q.v*dt;q.s+=ds;L.at(q.s,o);

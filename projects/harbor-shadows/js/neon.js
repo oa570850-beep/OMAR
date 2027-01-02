@@ -31,7 +31,13 @@ const Neon={
       #endif
       normal=normalize(mix(normal,geometryNormal,max(nPud,nO*.55))+(viewMatrix*vec4(nV.x,0.,nV.y,0.)).xyz);roughnessFactor=mix(roughnessFactor*(.9+n1.r*.2),mix(.4+(1.-nF)*.12,.07,nPud),nO);
       // بقع رطبة: قناع واحد واسع للون والخشونة معًا
-      float nM=smoothstep(.55,.7,texture2D(nz,vP.xz*.023+.61).g+(n1.g-.5)*.12)*dm*nG;diffuseColor.rgb*=1.-nM*.4;roughnessFactor=mix(roughnessFactor,.34,nM);
+      
+      #ifdef LT
+      float nDmp=n2.r;
+      #else
+      float nDmp=texture2D(nz,vP.xz*.023+.61).g;
+      #endif
+      float nM=smoothstep(.55,.7,nDmp+(n1.g-.5)*.12)*dm*nG;diffuseColor.rgb*=1.-nM*.4;roughnessFactor=mix(roughnessFactor,.34,nM);
       #ifdef SOIL
       // الصخر يظهر على المنحدر، والحصى على كتف الطريق ويتلاشى خلال متر
       float nS=smoothstep(.9,.72,vG.y+(n2.g-.5)*.16);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.72,.6,.52),nS);
@@ -41,7 +47,13 @@ const Neon={
       vec2 nV=(n1.ba*2.-1.)*nF*.13;vec3 nW=nA.y>.5?vec3(nV.x,0.,nV.y):nA.x>.5?vec3(0.,nV.y,nV.x):vec3(nV.x,nV.y,0.);
       diffuseColor.rgb*=mix(1.,.86+n1.r*.28,nF)*(.88+n2.g*.24);float nU=smoothstep(.75,.95,vG.y);
       float nK=smoothstep(.4,.0,vP.y-(n2.g-.45)*.35-(n1.r-.5)*.16)*(1.-nU)*step(-.2,vP.y);diffuseColor.rgb=mix(diffuseColor.rgb,du*(.7+n1.r*.6),nK*.62);
-      float nM=smoothstep(.55,.7,texture2D(nz,vP.xz*.023+.61).g+(n1.g-.5)*.12)*dm*nU;diffuseColor.rgb*=1.-nM*.4;
+      
+      #ifdef LT
+      float nDmp=n2.r;
+      #else
+      float nDmp=texture2D(nz,vP.xz*.023+.61).g;
+      #endif
+      float nM=smoothstep(.55,.7,nDmp+(n1.g-.5)*.12)*dm*nU;diffuseColor.rgb*=1.-nM*.4;
       float nO=wet*nU*nOpen(vP.xz)*step(vP.y,2.5);
       normal=normalize(normal+(viewMatrix*vec4(nW*(1.-nO*.6),0.)).xyz);diffuseColor.rgb*=1.-nO*.45-wet*(1.-nU)*.12;roughnessFactor=mix(roughnessFactor,.18+n2.g*.3,nO)*(1.-wet*(1.-nU)*.2);roughnessFactor=mix(roughnessFactor,.34,nM);`,
     3:`float nD=length(vViewPosition);vec4 n1=texture2D(nz,(vP.xz+vP.y)*.8);roughnessFactor=clamp(roughnessFactor*(.82+n1.r*.36),.05,1.);
@@ -66,7 +78,7 @@ const Neon={
   // عيّنة الأرض بمقياسين يمزجهما ضجيج واسع، وإسقاط ثلاثي المحاور على المنحدرات الصخرية
   MAP:k=>`#ifdef USE_MAP
     {vec4 tA=texture2D(map,vUv);
-    #ifndef LQ
+    #if !defined(LQ)&&!defined(LT)
     ${k===6?'':'tA=mix(tA,texture2D(map,mat2(.8,.6,-.6,.8)*vUv*.43+.17),smoothstep(.36,.64,texture2D(nz,vP.xz*.019).g));'}
     #ifdef TRI
     vec3 tw=pow(abs(vG),vec3(4.));tw/=tw.x+tw.y+tw.z;vec3 tp=vP/TRI;tA=texture2D(map,tp.zy)*tw.x+${k===6?'texture2D(map,tp.xz)':'tA'}*tw.y+texture2D(map,tp.xy)*tw.z;
@@ -111,7 +123,7 @@ const Neon={
     m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);const q=S.set.q,ud=m.userData,pom=ud.pom&&q>0&&!I.touch;if(ud.orm)s.uniforms.orm={value:ud.orm};s.defines=s.defines||{};
       s.vertexShader='varying vec3 vP,vG;varying vec2 vU;\n'+s.vertexShader.replace('#include <fog_vertex>','#include <fog_vertex>\n\n#ifdef USE_INSTANCING\nmat4 nI=modelMatrix*instanceMatrix;\n#else\nmat4 nI=modelMatrix;\n#endif\nvP=(nI*vec4(transformed,1.)).xyz;vG=normalize(mat3(nI)*objectNormal);vU=uv;');
       if(k===7)s.vertexShader='uniform float tm;\n'+s.vertexShader.replace('#include <begin_vertex>',x=>x+'\n#ifndef USE_INSTANCING\n{float e=uv.y*uv.y;transformed.x+=sin(tm*1.7+position.x*.5+position.z*.3)*.07*e;transformed.y+=sin(tm*2.3+position.z*.7)*.04*e;}\n#endif');
-      let f=(q?'':'#define LQ\n')+(ud.orm&&q?'#define ORM\nuniform sampler2D orm;\n':'')+(ud.soil?'#define SOIL\n':'')+(ud.tri?`#define TRI ${ud.tri.toFixed(2)}\n`:'')+`#define TAPS ${q>1?7:4}\n#define DROP ${drop.toFixed(1)}\n`+this.HEAD+s.fragmentShader;
+      const lt=I.touch&&q<2;let f=(q?'':'#define LQ\n')+(lt?'#define LT\n':'')+(ud.orm&&!lt&&q?'#define ORM\nuniform sampler2D orm;\n':'')+(ud.soil?'#define SOIL\n':'')+(ud.tri?`#define TRI ${ud.tri.toFixed(2)}\n`:'')+`#define TAPS ${q>1?7:4}\n#define DROP ${drop.toFixed(1)}\n`+this.HEAD+s.fragmentShader;
       f=f.replace(k===5?'#include <emissivemap_fragment>':'#include <clearcoat_normal_fragment_maps>',x=>x+'\n'+(k===5?this.ROOM:'float nAO=1.;\n#ifdef ORM\n{vec3 o=texture2D(orm,vUv).rgb;nAO=o.r;roughnessFactor=o.g;metalnessFactor=o.b;}\n#endif\n'+this.BODY[k])+'\n');
       if(k===1||k===6)f=f.replace('#include <map_fragment>',()=>this.MAP(k));if(pom)f=f.replace('#include <uv_pars_fragment>','#include <uv_pars_fragment>\nvec2 nUv;\n#define vUv nUv').replace('#include <clipping_planes_fragment>','nUv=vU;\n'+this.POM);
       if(k===1&&q)f=f.replace('#include <tonemapping_fragment>',x=>this.REFL+x);f=f.replace('#include <lights_fragment_begin>',()=>{const C=THREE.ShaderChunk.lights_fragment_begin,a='getDirectionalDirectLightIrradiance( directionalLight, geometry, directLight );';if(!C.includes(a))console.error('sun chunk');return C.replace(a,a+'\ndirectLight.color*=nSun();')}).replace('#include <lights_fragment_maps>','#include <lights_fragment_maps>\nnGI(irradiance);'+(k===5?'':'irradiance*=nAO;'));s.fragmentShader=f};
