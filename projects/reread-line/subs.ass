@@ -14,38 +14,4 @@ Style: ChapterBox,Noto Kufi Arabic,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H0000000
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 3,0:00:01.50,0:00:03.29,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}عيناك تتحركان على
-Dialogue: 3,0:00:03.31,0:00:05.36,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}الكلمات وتقلب الصفحة
-Dialogue: 3,0:00:05.38,0:00:06.75,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ثم تكتشف أنك
-Dialogue: 3,0:00:06.77,0:00:08.43,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}لم تفهم شيئا!
-Dialogue: 1,0:00:08.78,0:00:14.20,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}عقلك سافر
-Dialogue: 3,0:00:08.73,0:00:10.29,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}السبب أن عينيك
-Dialogue: 3,0:00:10.31,0:00:12.03,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}تقرآن بينما عقلك
-Dialogue: 3,0:00:12.05,0:00:13.52,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}سافر إلى مكان
-Dialogue: 3,0:00:13.54,0:00:14.35,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}آخر
-Dialogue: 1,0:00:14.70,0:00:19.87,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}أفكارٌ تسرقك
-Dialogue: 3,0:00:14.65,0:00:15.86,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}رسالة لم ترد
-Dialogue: 3,0:00:15.88,0:00:17.17,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}عليها أو موعد
-Dialogue: 3,0:00:17.19,0:00:18.18,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}غدا أو ما
-Dialogue: 3,0:00:18.20,0:00:20.02,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ستأكله على العشاء
-Dialogue: 1,0:00:20.37,0:00:26.70,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}شرود الذهن
-Dialogue: 3,0:00:20.32,0:00:21.88,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}يسمي العلماء هذا
-Dialogue: 3,0:00:21.90,0:00:23.31,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}شرود الذهن وهو
-Dialogue: 3,0:00:23.33,0:00:24.73,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}يحدث لنا جميعا
-Dialogue: 3,0:00:24.75,0:00:26.08,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}مرات كثيرة كل
-Dialogue: 3,0:00:26.10,0:00:26.85,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}يوم
-Dialogue: 1,0:00:27.20,0:00:31.91,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}التعب والهاتف
-Dialogue: 3,0:00:27.15,0:00:28.70,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ويزيد حين تكون
-Dialogue: 3,0:00:28.72,0:00:30.09,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}متعبا أو حين
-Dialogue: 3,0:00:30.11,0:00:32.06,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}يكون هاتفك بقربك
-Dialogue: 1,0:00:32.41,0:00:37.97,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}فكرةٌ بكلمة
-Dialogue: 3,0:00:32.36,0:00:33.66,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}جرب هذا: بعد
-Dialogue: 3,0:00:33.68,0:00:34.99,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}كل فقرة أغمض
-Dialogue: 3,0:00:35.01,0:00:36.65,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}عينيك وقل فكرتها
-Dialogue: 3,0:00:36.67,0:00:38.12,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}بكلمة واحدة
-Dialogue: 3,0:00:38.42,0:00:39.95,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}اكتب في التعليقات:
-Dialogue: 3,0:00:39.97,0:00:41.00,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}كم مرة أعدت
-Dialogue: 3,0:00:41.02,0:00:42.70,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}قراءة هذا السؤال؟
-Dialogue: 3,0:00:43.00,0:00:44.95,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}وتابع القناة فغدا
-Dialogue: 3,0:00:44.97,0:00:46.26,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}سر جديد من
-Dialogue: 3,0:00:46.28,0:00:47.80,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}أسرار عقلك
+

@@ -5,6 +5,7 @@ DIR = os.path.dirname(os.path.abspath(__file__))
 
 TITLE = "لماذا تقرأ السطر نفسه ثلاث مرّات؟"
 LANG = "ar"
+NO_TEXT = True   # no writing on screen, voice and sound effects only
 VOICES = {"NARRATOR": ("narrator_ref.wav", 1.0, 1.0, "")}
 COLORS = {"NARRATOR": "FFFFFF"}
 NAMES = {"NARRATOR": "NARRATOR"}

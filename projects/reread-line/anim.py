@@ -392,6 +392,48 @@ SCENES = {
     "follow": (follow_scene_bg, follow_scene_act),
 }
 VIG = {k: 0.35 for k in SCENES}
+
+# ---------- no writing on screen: pictures only ----------
+def text(cv, x, y, s, size, **kw):
+    pass
+
+
+def card(cv, x, y, s, **kw):
+    pass
+
+
+LIBM.text = text
+
+
+def follow_btn(cv, x, y, t, s=1.0):
+    k = s * (1 + 0.05 * math.sin(t * 2 * math.pi * 1.2))
+    cv.rrect(x - 170 * k, y - 62 * k, x + 170 * k, y + 62 * k, 60 * k, fill=(240, 45, 80), w=6)
+    cv.line([(x - 34 * k, y), (x + 34 * k, y)], w=20 * k, c=(255, 255, 255))
+    cv.line([(x, y - 34 * k), (x, y + 34 * k)], w=20 * k, c=(255, 255, 255))
+
+
+def thoughts_act(cv, t, d):
+    sami(cv, 540, 1850, 850, 0, t, rest="flat", look=(0, -1))
+    for k, (x, y) in enumerate(((290, 500), (780, 700), (320, 940))):
+        if t < 0.2 + d * 0.28 * k:
+            continue
+        y += 16 * math.sin(t * 3 + k)
+        cv.circle(x, y, 150, fill=(250, 248, 240), w=8)
+        if k == 0:   # unanswered message
+            cv.rect(x - 95, y - 60, x + 95, y + 65, fill=(90, 180, 255), w=8)
+            cv.line([(x - 95, y - 60), (x, y + 15), (x + 95, y - 60)], w=8)
+        elif k == 1:   # tomorrow's appointment
+            cv.rect(x - 80, y - 70, x + 80, y + 80, fill=(255, 255, 255), w=8)
+            cv.rect(x - 80, y - 70, x + 80, y - 25, fill=(220, 60, 70), w=8)
+            cv.circle(x + 25, y + 30, 24, fill=(220, 60, 70), w=5)
+        else:   # dinner
+            cv.circle(x, y, 80, fill=(225, 232, 240), w=8)
+            cv.circle(x, y, 46, fill=(240, 170, 60), w=5)
+            cv.line([(x - 115, y - 70), (x - 115, y + 70)], w=12)
+            cv.line([(x + 115, y - 70), (x + 115, y + 70)], w=12)
+
+
+SCENES["thoughts"] = (SCENES["thoughts"][0], thoughts_act)
 def scene_canvas(key):
     bgf, act = SCENES[key]
     cv = Canvas()

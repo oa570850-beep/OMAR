@@ -182,8 +182,10 @@ def make_hook():
     sfx = os.path.join(DIR, "audio", "hook_sfx.wav")
     sh(["python3", os.path.join(DIR, "hook_sfx.py")], env=dict(os.environ, HOOK_DUR=str(dur)))
     ass = os.path.join(DIR, "hook.ass")
-    open(ass, "w", encoding="utf-8").write(HOOK_ASS.format(d=dur, t2=min(1.0, dur * 0.35),
-                                                          a=rtl(M.HOOK_BIG[0]), b=rtl(M.HOOK_BIG[1])))
+    h = HOOK_ASS.format(d=dur, t2=min(1.0, dur * 0.35), a=rtl(M.HOOK_BIG[0]), b=rtl(M.HOOK_BIG[1]))
+    if getattr(M, "NO_TEXT", False):   # pictures and sound only
+        h = h.split("Dialogue:")[0]
+    open(ass, "w", encoding="utf-8").write(h)
     N = int(dur * FPS)
     z = f"if(lt(on,8),1.45-0.4*on/8,1.05+0.06*(on-8)/{N - 8})"
     shake = "34*sin(on*2.3)*exp(-on/9)"
@@ -328,6 +330,10 @@ def main():
     hook = make_hook()
     total = sum(durs) + hook
     ass = build_ass(ch, titles, names, durs, narr, offset=hook)
+    import make_script as M1
+    if getattr(M1, "NO_TEXT", False):
+        a_ = open(ass, encoding="utf-8").read().split("\n")
+        open(ass, "w", encoding="utf-8").write("\n".join(x for x in a_ if not x.startswith("Dialogue:")) + "\n")
     lst = os.path.join(DIR, "scenes", "list.txt")
     open(lst, "w").write(("file 'hook_v.mp4'\n" if hook else "") +
                          "".join(f"file 'scene_{n:02d}.mp4'\n" for n in range(1, N + 1)))
