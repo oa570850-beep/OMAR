@@ -33,14 +33,17 @@ const Ctl={
   // ——— محرر أزرار اللمس: كل عنصر على الشاشة ينتقل ويتغير حجمه ووضوحه ———
   TB:[['bFire','إطلاق'],['bFire2','إطلاق أيسر'],['bAds','تصويب'],['stick','الحركة والركض'],['bRun2','ركض منفصل'],['bJump','قفز'],['bCr','نصف جلسة'],['bPr','انبطاح'],['bLnL','ميل يسارًا'],['bLnR','ميل يمينًا'],['bRel','تلقيم'],['bNade','قنبلة'],['bMel','سكين'],['bSwap','تبديل السلاح'],['gun','السلاح والذخيرة'],['streaks','المكافآت والمهارة'],['life','الصحة'],['mm','الخريطة'],['top','النتيجة والوقت'],['bPause','إيقاف مؤقت'],['bSet','الإعدادات']],
   // أزرار إضافية مخفية حتى يُظهرها اللاعب، وأزرار لا تُخفى كي لا يعلق أحد
-  EX:['bRun2','bSwap'],KEEP:['bFire','stick','bPause'],
+  EX:['bRun2','bSwap'],PAIR:{bFire:'bFire2',bFire2:'bFire',bPause:'bSet',bSet:'bPause'},
+  // يُزال أي زر إلا مقبض الحركة، وآخر زر إطلاق، وآخر زر يفتح الإعدادات
+  can(id){const p=this.PAIR[id];return id!=='stick'&&(!p||!this.off(p))},
+  seen(id){return id&&!this.off(id)?id:this.TB.find(([i])=>!this.off(i))[0]},
   off(id){const o=S.touch[id];return o&&o.h!==undefined?!!o.h:this.EX.includes(id)},
   layout(){
     document.documentElement.style.setProperty('--op',S.set.btnOp);document.body.classList.toggle('lefty',this.right());
     for(const[id]of this.TB){const e=$(id),o=S.touch[id]||{},s=e.style;for(const k of['left','top','right','bottom','transform','margin','visibility','opacity'])s[k]='';
       if(o.x!==undefined){s.left=`calc(var(--W)*${o.x})`;s.top=`calc(var(--H)*${o.y})`;s.right=s.bottom='auto';s.margin='0'}
       if(o.x!==undefined||o.s)s.transform=(o.x!==undefined?'translate(-50%,-50%) ':id==='gun'||id==='top'?'translateX(-50%) ':'')+`scale(${o.s||1})`;
-      if(o.o)s.opacity=o.o*S.set.btnOp;const h=this.off(id);e.classList.toggle('hid',h);if(h&&!this.ed)s.visibility='hidden'}},
+      if(o.o)s.opacity=o.o*S.set.btnOp;const h=this.off(id);e.classList.toggle('hid',h);if(h)s.visibility='hidden'}},
   // مركز المقبض في إطار اللعبة
   home(){const o=S.touch.stick;if(o&&o.x!==undefined)return{x:o.x*G.w,y:o.y*G.h};const e=$('stick');return{x:e.offsetLeft+e.offsetWidth/2,y:e.offsetTop+e.offsetHeight/2}},
   right(){const o=S.touch.stick;return !!o&&o.x>.5},
@@ -60,15 +63,20 @@ const Ctl={
   // ثلاثة ترتيبات محفوظة يتنقل اللاعب بينها
   slot(i){if(i===(S.li||0))return;S.lays=S.lays||[];S.lays[S.li||0]=S.touch;S.li=i;S.touch=S.lays[i]||{};if(this.ed){this.ed.undo=[];this.layout();this.pick(this.ed.sel)}else{this.layout();save()}},
   push(){const u=this.ed.undo,j=JSON.stringify(S.touch);if(u[u.length-1]!==j)u.push(j);if(u.length>40)u.shift();$('edu').disabled=false},
-  undo(){const j=this.ed.undo.pop();if(j){S.touch=JSON.parse(j);this.layout();this.pick(this.ed.sel)}},
+  undo(){const j=this.ed.undo.pop();if(j){const h=this.TB.filter(([i])=>this.off(i));S.touch=JSON.parse(j);this.layout();const b=h.find(([i])=>!this.off(i));this.pick(b?b[0]:this.ed.sel)}},
+  remove(){const i=this.ed.sel;if(!this.can(i))return;this.push();(S.touch[i]||(S.touch[i]={})).h=1;this.layout();this.pick(i);
+    // لا يبقى زر محدد، كي لا تزيل ضغطة مزدوجة زرًا آخر
+    $(this.ed.sel).classList.remove('sel');for(const[q]of this.TB)$(q).classList.remove('ovl');$('edn').textContent='اختر زرًا';for(const q of['edh','eds','edb','ed1'])$(q).disabled=true;$('edw').textContent='أُزيل «'+this.TB.find(t=>t[0]===i)[1]+'». لإعادته: تراجع، أو خيارات'},
+  add(i){this.push();(S.touch[i]||(S.touch[i]={})).h=0;this.layout();this.pick(i)},
   edit(from){
     const h=$('hud');this.ed={from,sel:'bFire',undo:[],cls:h.className,hid:h.hidden,old:JSON.stringify([S.touch,S.lays||[],S.li||0,S.set.btnOp])};h.className='touch edit';h.hidden=false;for(const i of['lobby','pause'])$(i).hidden=true;const e=$('edit');e.hidden=false;e.style.left=e.style.top='';this.more(false);if(!$('gn').textContent){$('gn').textContent='صقر-7';$('am').textContent='30';$('rs').textContent='120'}if(!$('sc').textContent){$('sl').textContent=$('sr').textContent='0';$('sc').textContent='8:00'}this.layout();this.pick('bFire')},
-  pick(id){this.ed.sel=id;for(const[i]of this.TB)$(i).classList.toggle('sel',i===id);const o=S.touch[id]||{},off=this.off(id);$('edn').textContent=this.TB.find(t=>t[0]===id)[1]+(off?' (مخفي)':'');$('eds').value=o.s||1;$('edb').value=o.o||1;$('edo').value=S.set.btnOp;$('edh').textContent=off?'إظهار':'إخفاء';$('edh').disabled=this.KEEP.includes(id);$('edu').disabled=!this.ed.undo.length;
-    document.querySelectorAll('[data-slot]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.slot===(S.li||0)));this.over()},
-  more(v){$('edit').classList.toggle('open',v);$('edm').setAttribute('aria-expanded',v);$('edm').textContent=v?'طيّ':'خيارات';const e=$('edit');if(v&&e.offsetTop+e.offsetHeight>G.h)e.style.top=Math.max(0,G.h-e.offsetHeight-4)+'px'},
+  pick(id){id=this.seen(id);this.ed.sel=id;for(const[i]of this.TB)$(i).classList.toggle('sel',i===id);const o=S.touch[id]||{},R=this.TB.filter(([i])=>this.off(i));$('edn').textContent=this.TB.find(t=>t[0]===id)[1];$('edr').hidden=!R.length;$('edl').innerHTML=R.map(([i,n])=>`<button data-add="${i}" aria-label="إضافة ${n}">+ ${n}</button>`).join('');$('eds').value=o.s||1;$('edb').value=o.o||1;$('edo').value=S.set.btnOp;$('edh').disabled=!this.can(id);for(const q of['eds','edb','ed1'])$(q).disabled=false;$('edu').disabled=!this.ed.undo.length;
+    document.querySelectorAll('[data-slot]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.slot===(S.li||0)));this.over();this.fit()},
+  fit(){const e=$('edit');if(e.classList.contains('open')&&e.offsetTop+e.offsetHeight>G.h)e.style.top=Math.max(0,G.h-e.offsetHeight-4)+'px'},
+  more(v){$('edit').classList.toggle('open',v);$('edm').setAttribute('aria-expanded',v);$('edm').textContent=v?'طيّ':'خيارات';this.fit()},
   // تنبيه إن غطّى الزر زرًا آخر
   over(){const id=this.ed.sel,a=this.rect($(id)),L=[];for(const[i,n]of this.TB){const e=$(i);let bad=false;if(i!==id&&!this.off(i)&&!this.off(id)){const b=this.rect(e),w=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),h=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);bad=w>0&&h>0&&w*h>.3*Math.min(a.w*a.h,b.w*b.h);if(bad)L.push(n)}e.classList.toggle('ovl',bad)}
-    $('edw').textContent=L.length?'فوق زر آخر: '+L.slice(0,2).join('، '):'اسحب أي زر إلى مكانه. هذا الشريط يُسحب أيضًا'},
+    $('edw').textContent=L.length?'فوق زر آخر: '+L.slice(0,2).join('، '):this.can(id)?'اسحب أي زر إلى مكانه. هذا الشريط يُسحب أيضًا':id==='stick'?'مقبض الحركة لا يُزال':'لا يُزال قبل إعادة الزر الآخر المماثل له'},
   // المركز يلتصق بمحاذاة الأزرار الأخرى ومنتصف الشاشة
   snap(id,x,y){let gx=null,gy=null,dx=7,dy=7;const T=[[G.w/2,-99]];for(const[i]of this.TB)if(i!==id&&!this.off(i)){const r=this.rect($(i));T.push([r.x+r.w/2,r.y+r.h/2])}
     for(const[X,Y]of T){if(Math.abs(X-x)<dx){dx=Math.abs(X-x);gx=X}if(Math.abs(Y-y)<dy){dy=Math.abs(Y-y);gy=Y}}for(const[e,v,p]of[['egx',gx,'left'],['egy',gy,'top']]){$(e).hidden=v===null;if(v!==null)$(e).style[p]=v+'px'}return[gx===null?x:gx,gy===null?y:gy]},
@@ -80,7 +88,7 @@ const Ctl={
     const h=$('hud'),E=$('edit');let g=null;const end=()=>{if(g&&g.mv)this.over();g=null;E.classList.remove('drag');$('egx').hidden=$('egy').hidden=true};
     h.addEventListener('pointerdown',e=>{if(!this.ed)return;e.preventDefault();e.stopPropagation();if(g)return;const c=pt(e);let b=null,bd=1e9;
       // الأقرب مركزًا يفوز عند التداخل، والزر المحدد أولًا
-      for(const[i]of this.TB){const r=this.rect($(i));if(c.x<r.x||c.y<r.y||c.x>r.x+r.w||c.y>r.y+r.h)continue;const d=Math.hypot(r.x+r.w/2-c.x,r.y+r.h/2-c.y)/(r.w+r.h)*(i===this.ed.sel?.5:1);if(d<bd){bd=d;b=$(i)}}if(!b)return;
+      for(const[i]of this.TB){if(this.off(i))continue;const r=this.rect($(i));if(c.x<r.x||c.y<r.y||c.x>r.x+r.w||c.y>r.y+r.h)continue;const d=Math.hypot(r.x+r.w/2-c.x,r.y+r.h/2-c.y)/(r.w+r.h)*(i===this.ed.sel?.5:1);if(d<bd){bd=d;b=$(i)}}if(!b)return;
       this.pick(b.id);const r=this.rect(b);g={id:e.pointerId,b:b.id,dx:r.x+r.w/2-c.x,dy:r.y+r.h/2-c.y,x:c.x,y:c.y,mv:false};try{h.setPointerCapture(e.pointerId)}catch(_){}},true);
     h.addEventListener('pointermove',e=>{if(!g||e.pointerId!==g.id)return;const c=pt(e);if(!g.mv){if(Math.hypot(c.x-g.x,c.y-g.y)<5)return;this.push();E.classList.add('drag')}g.mv=true;this.drop(g.b,...this.snap(g.b,c.x+g.dx,c.y+g.dy))},true);
     for(const t of['pointerup','pointercancel'])h.addEventListener(t,end,true);
@@ -90,10 +98,10 @@ const Ctl={
     const O=()=>{const i=this.ed.sel;return S.touch[i]||(S.touch[i]={})};for(const i of['eds','edb'])$(i).addEventListener('pointerdown',()=>this.push());
     $('eds').addEventListener('input',e=>{const o=O();o.s=+e.target.value;this.layout();if(o.x!==undefined)this.drop(this.ed.sel,o.x*G.w,o.y*G.h);this.over()});
     $('edb').addEventListener('input',e=>{O().o=+e.target.value;this.layout()});$('edo').addEventListener('input',e=>{S.set.btnOp=+e.target.value;this.layout()});
-    $('edh').onclick=()=>{this.push();const i=this.ed.sel;O().h=this.off(i)?0:1;this.layout();this.pick(i)};
-    $('ed1').onclick=()=>{this.push();delete S.touch[this.ed.sel];this.layout();this.pick(this.ed.sel)};$('edu').onclick=()=>this.undo();$('edm').onclick=()=>this.more(!E.classList.contains('open'));
-    const st=d=>()=>{const i=this.TB.findIndex(t=>t[0]===this.ed.sel);this.pick(this.TB[(i+d+this.TB.length)%this.TB.length][0])};$('edp').onclick=st(-1);$('edq').onclick=st(1);
-    E.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Snd.ui();if(b.dataset.pre)this.preset(b.dataset.pre);if(b.dataset.slot)this.slot(+b.dataset.slot)});
+    $('edh').onclick=()=>this.remove();
+    $('ed1').onclick=()=>{this.push();const i=this.ed.sel;delete S.touch[i];if(this.EX.includes(i))S.touch[i]={h:0};this.layout();this.pick(this.ed.sel)};$('edu').onclick=()=>this.undo();$('edm').onclick=()=>this.more(!E.classList.contains('open'));
+    const st=d=>()=>{const L=this.TB.filter(([i])=>!this.off(i)),i=L.findIndex(t=>t[0]===this.ed.sel);this.pick(L[(i+d+L.length)%L.length][0])};$('edp').onclick=st(-1);$('edq').onclick=st(1);
+    E.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Snd.ui();if(b.dataset.pre)this.preset(b.dataset.pre);if(b.dataset.slot)this.slot(+b.dataset.slot);if(b.dataset.add)this.add(b.dataset.add)});
     $('edk').onclick=()=>this.close(true);$('edx').onclick=()=>this.close(false);this.layout()
   }
 };
