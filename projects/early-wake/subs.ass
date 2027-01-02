@@ -1,0 +1,49 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Noto Kufi Arabic,58,&H00181414,&H00181414,&H0028C4FF,&H64000000,1,0,0,0,100,100,0,0,3,16,0,8,60,60,230,1
+Style: Chapter,Noto Kufi Arabic,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,6,5,80,80,0,1
+Style: Cap,Noto Kufi Arabic,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,0,0,1,9,5,2,70,70,520,1
+Style: ChapterBox,Noto Kufi Arabic,76,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,8,80,80,46,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 3,0:00:01.80,0:00:03.20,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}تفتح عينيك فجأة
+Dialogue: 3,0:00:03.22,0:00:04.69,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}وتنظر إلى الساعة
+Dialogue: 3,0:00:04.71,0:00:06.04,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}فإذا المنبه لم
+Dialogue: 3,0:00:06.06,0:00:07.16,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}يرن بعد!
+Dialogue: 1,0:00:07.51,0:00:12.22,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}ساعةٌ في دماغك
+Dialogue: 3,0:00:07.46,0:00:09.04,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}داخل دماغك ساعة
+Dialogue: 3,0:00:09.06,0:00:10.72,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}خفية تعد الساعات
+Dialogue: 3,0:00:10.74,0:00:12.37,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}حتى وأنت نائم
+Dialogue: 1,0:00:12.72,0:00:18.62,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}يستعدّ قبل الموعد
+Dialogue: 3,0:00:12.67,0:00:14.55,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}فإذا اعتدت موعدا
+Dialogue: 3,0:00:14.57,0:00:16.27,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ثابتا بدأ جسمك
+Dialogue: 3,0:00:16.29,0:00:18.77,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}يستعد للاستيقاظ قبله
+Dialogue: 1,0:00:19.12,0:00:24.39,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}نومٌ أخفّ
+Dialogue: 3,0:00:19.07,0:00:21.38,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ترتفع هرمونات تنبهك
+Dialogue: 3,0:00:21.40,0:00:23.21,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}فيصير نومك أخف
+Dialogue: 3,0:00:23.23,0:00:24.54,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ثم تصحو
+Dialogue: 1,0:00:24.89,0:00:31.92,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}مجرّد التوقّع!
+Dialogue: 3,0:00:24.84,0:00:26.31,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}وفي تجربة علمية
+Dialogue: 3,0:00:26.33,0:00:28.18,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}ارتفعت هذه الهرمونات
+Dialogue: 3,0:00:28.20,0:00:29.82,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}لمجرد أن النائمين
+Dialogue: 3,0:00:29.84,0:00:32.07,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}توقعوا الاستيقاظ مبكرا
+Dialogue: 1,0:00:32.42,0:00:39.53,Title,,0,0,0,,{\fad(250,200)\fscx80\fscy80\t(0,250,\fscx100\fscy100)}متى تقلق؟
+Dialogue: 3,0:00:32.37,0:00:33.58,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}أما إن كنت
+Dialogue: 3,0:00:33.60,0:00:35.07,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}تصحو مبكرا كل
+Dialogue: 3,0:00:35.09,0:00:36.48,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}يوم قلقا ولا
+Dialogue: 3,0:00:36.50,0:00:38.06,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}تعود إلى النوم
+Dialogue: 3,0:00:38.08,0:00:39.68,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}فاستشر طبيبا
+Dialogue: 3,0:00:39.98,0:00:41.43,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}اكتب في التعليقات:
+Dialogue: 3,0:00:41.45,0:00:42.57,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}هل تسبق منبهك
+Dialogue: 3,0:00:42.59,0:00:44.14,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}أم يوقظك بصعوبة؟
+Dialogue: 3,0:00:44.44,0:00:46.34,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}وتابع القناة فغدا
+Dialogue: 3,0:00:46.36,0:00:47.63,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}سر جديد من
+Dialogue: 3,0:00:47.65,0:00:49.13,Cap,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)\c&HFFFFFF&}أسرار عقلك
