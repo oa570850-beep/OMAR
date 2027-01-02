@@ -348,7 +348,7 @@ def brain_shape(cv, x, y, t, s=1.0):
 def brain_act(cv, t, d):
     brain_shape(cv, 540, 900, t)
     clockface(cv, 540, 900, 190, t * 90)
-    card(cv, 540, 1420, "ساعةٌ خفيّة", size=100, w=360, h=120, color=(110, 50, 160), u=pop(t, d * 0.3))
+    card(cv, 540, 1640, "ساعةٌ خفيّة", size=100, w=360, h=120, color=(110, 50, 160), u=pop(t, d * 0.3))
 
 
 def curve_act(cv, t, d):
@@ -358,7 +358,7 @@ def curve_act(cv, t, d):
     cv.line(pts, w=22, c=(240, 130, 40))
     for y in range(540, 1300, 60):
         cv.line([(880, y), (880, y + 30)], w=8, c=(190, 50, 70))
-    text(cv, 800, 1390, "موعد الصحو", 60, color=(255, 255, 255), stroke=6, stroke_color=(35, 25, 22))
+    text(cv, 800, 440, "موعد الصحو", 60, color=(255, 255, 255), stroke=6, stroke_color=(35, 25, 22))
     sami(cv, 320, 1880, 480, 1, t, rest="smile")
 
 

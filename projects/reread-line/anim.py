@@ -354,7 +354,7 @@ def brain_act(cv, t, d):
     for k in range(6):
         a = t * 1.5 + k * math.pi / 3
         cv.circle(540 + 420 * math.cos(a), 880 + 330 * math.sin(a), 30, fill=(255, 220, 90), w=5)
-    card(cv, 540, 1420, "شرود الذهن", size=100, w=380, h=120, color=(110, 50, 160), u=pop(t, 0.5))
+    card(cv, 540, 1640, "شرود الذهن", size=100, w=380, h=120, color=(110, 50, 160), u=pop(t, 0.5))
 
 
 def phone_act(cv, t, d):
