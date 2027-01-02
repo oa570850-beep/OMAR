@@ -1,0 +1,11 @@
+scenes/
+audio/takes/
+audio/ch*.wav
+audio/sfx.wav
+audio/hook_sfx.wav
+audio/whoosh.wav
+__pycache__/
+audio/ch*.wav
+audio/cuts*.json
+audio/lines.json
+audio/intro.wav
