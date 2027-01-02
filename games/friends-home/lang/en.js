@@ -710,4 +710,5 @@ LANG.en = {
 "كم يساوي {0} × {1}؟": "What is {0} × {1}?",
 "محاولات كثيرة. انتظر دقيقة.": "Too many tries. Wait a minute.",
 "الجواب غير صحيح.": "That's not right.",
+"ربط الحساب لمن عمره ١٣ سنة فما فوق. تقدّمك محفوظ على هذا الجهاز.": "Account linking is for ages 13 and up. Your progress is saved on this device.",
 };

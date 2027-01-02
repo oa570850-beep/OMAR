@@ -710,4 +710,5 @@ LANG.tr = {
 "كم يساوي {0} × {1}؟": "{0} × {1} kaç eder?",
 "محاولات كثيرة. انتظر دقيقة.": "Çok fazla deneme. Bir dakika bekle.",
 "الجواب غير صحيح.": "Cevap yanlış.",
+"ربط الحساب لمن عمره ١٣ سنة فما فوق. تقدّمك محفوظ على هذا الجهاز.": "Hesap bağlama 13 yaş ve üzeri içindir. İlerlemen bu cihazda kayıtlı.",
 };

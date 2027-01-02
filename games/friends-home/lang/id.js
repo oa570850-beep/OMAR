@@ -710,4 +710,5 @@ LANG.id = {
 "كم يساوي {0} × {1}؟": "Berapa {0} × {1}?",
 "محاولات كثيرة. انتظر دقيقة.": "Terlalu banyak percobaan. Tunggu satu menit.",
 "الجواب غير صحيح.": "Jawabannya salah.",
+"ربط الحساب لمن عمره ١٣ سنة فما فوق. تقدّمك محفوظ على هذا الجهاز.": "Menautkan akun hanya untuk usia 13 tahun ke atas. Kemajuanmu tersimpan di perangkat ini.",
 };

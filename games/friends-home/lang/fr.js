@@ -710,4 +710,5 @@ LANG.fr = {
 "كم يساوي {0} × {1}؟": "Combien font {0} × {1} ?",
 "محاولات كثيرة. انتظر دقيقة.": "Trop d'essais. Attends une minute.",
 "الجواب غير صحيح.": "Ce n'est pas la bonne réponse.",
+"ربط الحساب لمن عمره ١٣ سنة فما فوق. تقدّمك محفوظ على هذا الجهاز.": "Lier un compte est réservé aux 13 ans et plus. Ta progression est enregistrée sur cet appareil.",
 };

@@ -710,4 +710,5 @@ LANG.es = {
 "كم يساوي {0} × {1}؟": "¿Cuánto es {0} × {1}?",
 "محاولات كثيرة. انتظر دقيقة.": "Demasiados intentos. Espera un minuto.",
 "الجواب غير صحيح.": "La respuesta no es correcta.",
+"ربط الحساب لمن عمره ١٣ سنة فما فوق. تقدّمك محفوظ على هذا الجهاز.": "Vincular una cuenta es para mayores de 13 años. Tu progreso está guardado en este dispositivo.",
 };

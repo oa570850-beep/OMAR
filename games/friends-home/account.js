@@ -1,9 +1,11 @@
 // ===== الحساب: ربط اللعبة بحساب غوغل أو آبل أو فيسبوك، أو برمز استرجاع بلا حساب، فيعود كل شيء بعد حذف اللعبة =====
+// لمن كتب أن عمره ١٣ سنة فما فوق (accOk): تقدّم من هو أصغر يبقى على جهازه ولا يُرفع. ومن ربط من قبل يبقى له الخروج والحذف
 // يحتاج إلى الخادم (HOST في online.js). لا يُطلب اسم اللاعب ولا بريده، ويُحفظ في الخادم التقدّم وحده
 // acc: {p: الطريقة، tok: مفتاح الدخول، rev: رقم آخر نسخة، at: وقتها، code: رمز الاسترجاع، dirty: تغيّر لم يُرفع بعد}
 const ACC_KEY = 'friends-home-acc', ACC_NAME = { google: 'Google', apple: 'Apple', facebook: 'Facebook' };
 let acc = null, accView = '', accT = 0, accWays = null, accCloud = null, accBusy = false;
 try { acc = JSON.parse(localStorage.getItem(ACC_KEY)); if (!acc?.tok) acc = null; } catch { }
+const accOk = () => meTeen(), accNo = () => _('ربط الحساب لمن عمره ١٣ سنة فما فوق. تقدّمك محفوظ على هذا الجهاز.');
 const accKeep = () => { try { if (acc) localStorage.setItem(ACC_KEY, JSON.stringify(acc)); else localStorage.removeItem(ACC_KEY); } catch { } };
 const accApi = async (path, { method = 'GET', body, tok = acc?.tok } = {}) => {
   const r = await fetch(`${SERVER}/acc/${path}`, { method, headers: { ...(tok ? { authorization: 'Bearer ' + tok } : {}), ...(body ? { 'content-type': 'application/json' } : {}) }, body: body && JSON.stringify(body) });
@@ -15,14 +17,14 @@ const isEmpty = d => !Object.keys(d?.pets || {}).length && !Object.keys(d?.lv ||
 // ----- الرفع: بعد كل تغيير بثوانٍ، وعند الخروج من التطبيق -----
 function accTouch() { if (!acc) return; if (!acc.dirty) { acc.dirty = true; accKeep(); } accT ||= setTimeout(accUp, 8000); }
 async function accUp(force) {
-  clearTimeout(accT); accT = 0; if (!acc || !SERVER || accBusy || (!acc.dirty && !force)) return true; const a = acc; accBusy = true; a.dirty = false;
+  clearTimeout(accT); accT = 0; if (!acc || !accOk() || !SERVER || accBusy || (!acc.dirty && !force)) return true; const a = acc; accBusy = true; a.dirty = false;
   try { const r = await accApi('save', { method: 'PUT', body: { rev: a.rev || 0, data: save } }); a.rev = r.rev; a.at = r.at; accKeep(); return true; }
   catch (e) { a.dirty = true; if (e.status === 401) accOut(); else if (e.status === 409) accAsk(e.body); else accT = setTimeout(accUp, 60000); accKeep(); return false; } // ٤٠٩: لُعب على جهاز آخر بعد آخر رفع
   finally { accBusy = false; if (!$('acc').hidden && accView === 'on') drawAcc(); }
 }
 // ----- النزول: عند الربط وعند فتح اللعبة -----
 async function accDown(linking) {
-  if (!acc || !SERVER) return; let c; try { c = await accApi('save'); } catch (e) { if (e.status === 401) accOut(); return; }
+  if (!acc || !accOk() || !SERVER) return; let c; try { c = await accApi('save'); } catch (e) { if (e.status === 401) accOut(); return; }
   if (!c.data) { acc.rev = c.rev || 0; return accUp(true); } if (!linking && c.rev === acc.rev) { if (acc.dirty) accUp(); return; }
   if (isEmpty(save) || (!linking && !acc.dirty)) return accTake(c); accAsk(c);
 }
@@ -34,11 +36,12 @@ function accOut() { clearTimeout(accT); accT = 0; acc = null; accKeep(); if (!$(
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 const accWeb = SERVER === location.origin; // من الموقع: الدخول في الصفحة نفسها، ثم العودة إلى ‎/#login?s=…&c=…
 async function accLogin(p) {
+  if (!accOk()) return;
   const ver = rndHex(32), ch = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ver)));
   try { localStorage.setItem(ACC_KEY + '-go', JSON.stringify({ p, ver, at: Date.now() })); } catch { } if (accWeb) { store(); location.href = `${SERVER}/acc/start?p=${p}&ch=${ch}&web=1`; return; } accView = 'wait'; drawAcc(); window.open(`${SERVER}/acc/start?p=${p}&ch=${ch}`, '_blank');
 }
 async function accBack(url) { // com.hayawanatlatifa.game://login?s=…&c=…
-  let go; try { go = JSON.parse(localStorage.getItem(ACC_KEY + '-go')); localStorage.removeItem(ACC_KEY + '-go'); } catch { } const q = new URLSearchParams(url.split('?')[1] || ''); if (!/(:\/\/|#)login\?/.test(url) || !go || Date.now() - go.at > 6e5) return;
+  let go; try { go = JSON.parse(localStorage.getItem(ACC_KEY + '-go')); localStorage.removeItem(ACC_KEY + '-go'); } catch { } const q = new URLSearchParams(url.split('?')[1] || ''); if (!/(:\/\/|#)login\?/.test(url) || !go || Date.now() - go.at > 6e5 || !accOk()) return;
   try { const r = await accApi('finish', { method: 'POST', tok: '', body: { s: q.get('s'), c: q.get('c'), ver: go.ver } }); accLinked(go.p, r.tok); } catch { accFail(); }
 }
 function accFail(e) { accView = acc ? 'on' : 'off'; drawAcc(); toast(e?.message === 'none' ? _('لا يوجد تقدّم محفوظ بهذا الرمز.') : _('لم ينجح الربط. تأكد من الإنترنت ثم حاول مرة أخرى.'), 3000); }
@@ -54,14 +57,14 @@ const LOGO = {
 const accB = (k, t, c = 'sRow') => `<button class="${c}" data-a="${k}">${t}</button>`;
 function drawAcc() {
   const V = {
-    off: () => `<p>${_('اربط اللعبة بحسابك، فيعود كل شيء إذا حذفتها أو غيّرت هاتفك.')}</p>${SERVER ? '' : `<p class="note">${_('الربط لم يُشغَّل بعد في هذه النسخة.')}</p>`}`
+    off: () => !accOk() ? `<p>${accNo()}</p>` : `<p>${_('اربط اللعبة بحسابك، فيعود كل شيء إذا حذفتها أو غيّرت هاتفك.')}</p>${SERVER ? '' : `<p class="note">${_('الربط لم يُشغَّل بعد في هذه النسخة.')}</p>`}`
       + Object.keys(ACC_NAME).filter(k => !SERVER || accWays?.includes(k)).map(k => accB(k, `${LOGO[k]}<b>${_('المتابعة بحساب {0}', ACC_NAME[k])}</b>`)).join('') + accB('make', `${LOGO.code}<b>${_('رمز استرجاع بلا حساب')}</b>`) + accB('have', `${setIc('again')}<b>${_('عندي رمز استرجاع')}</b>`),
     wait: () => `<p>${_('أكمل الدخول في المتصفح، ثم ارجع إلى اللعبة.')}</p>` + accB('back', _('رجوع'), 'btn'),
     have: () => `<p>${_('اكتب رمز الاسترجاع:')}</p><input id="aIn" class="aCode" maxlength="24" autocapitalize="characters" autocomplete="off" placeholder="XXXX-XXXX-XXXX-XXXX" aria-label="${_('عندي رمز استرجاع')}">` + accB('use', _('أعد تقدّمي'), 'big') + accB('back', _('رجوع'), 'btn'),
     pick: () => `<h3>${_('وجدنا تقدّمين. أيهما تريد؟')}</h3><p>${_('الآخر سيُحذف.')}</p><button class="sRow aPick" data-a="cloud"><b>${_('المحفوظ في الحساب')}</b><span>${sizeOf(accCloud.data)}</span></button><button class="sRow aPick" data-a="mine"><b>${_('الذي على هذا الجهاز')}</b><span>${sizeOf(save)}</span></button>`,
     done: () => `<div class="aOn aDone"><span class="aTick">${LOGO[acc.p]}</span><h3>${_('تم الربط.')}</h3><p>${_('تقدّمك محفوظ الآن في حسابك. يعود كل شيء إذا حذفت اللعبة أو غيّرت هاتفك.')}</p></div>` + accB('back', _('حسنًا'), 'big'),
     on: () => `<div class="aOn"><span class="aTick">${LOGO[acc.p]}</span><b>${acc.p === 'code' ? _('تقدّمك محفوظ برمز') : _('مرتبط بحساب {0}', ACC_NAME[acc.p])}</b><small>${acc.at ? _('آخر حفظ: {0}', new Date(acc.at).toLocaleString(LOC, { dateStyle: 'medium', timeStyle: 'short' })) : _('جارٍ الاتصال…')}</small></div>`
-      + (acc.code ? `<p>${_('اكتب هذا الرمز على ورقة. تحتاج إليه إذا حذفت اللعبة:')}</p><div class="nCode aCode">${fourBy(acc.code)}</div>` : '') + accB('now', _('احفظ الآن'), 'big') + accB('out', _('تسجيل الخروج'), 'btn') + accB('others', _('أخرج الأجهزة الأخرى'), 'btn') + accB('del', `${setIc('bin')}<b>${_('حذف الحساب')}</b>`, 'sRow warn'),
+      + (acc.code ? `<p>${_('اكتب هذا الرمز على ورقة. تحتاج إليه إذا حذفت اللعبة:')}</p><div class="nCode aCode">${fourBy(acc.code)}</div>` : '') + (accOk() ? accB('now', _('احفظ الآن'), 'big') : `<p>${accNo()}</p>`) + accB('out', _('تسجيل الخروج'), 'btn') + accB('others', _('أخرج الأجهزة الأخرى'), 'btn') + accB('del', `${setIc('bin')}<b>${_('حذف الحساب')}</b>`, 'sRow warn'),
     del: () => `<p>${_('سيُحذف حسابك وما حُفظ فيه، ورمزك وأصدقاؤك. يبقى تقدّمك على هذا الجهاز. هل أنت متأكد؟')}</p>` + accB('back', _('لا، أبقِ كل شيء'), 'big') + accB('delYes', `${setIc('bin')}<b>${_('نعم، احذف الحساب')}</b>`, 'sRow warn'),
     none: () => `<p>${_('لا يوجد حساب لحذفه. لم تربط اللعبة بحساب بعد.')}</p>` + accB('back', _('رجوع'), 'btn'),
   };
@@ -77,6 +80,7 @@ $('aX').onclick = () => { sfx.pop(); $('acc').hidden = true; if (view === 'home'
 $('aBody').onclick = async e => {
   const b = e.target.closest('button'); if (!b) return; const k = b.dataset.a; audio(); sfx.pop();
   if (k === 'back') { accView = acc ? 'on' : 'off'; return drawAcc(); }
+  if (!accOk() && (ACC_NAME[k] || ['make', 'have', 'use', 'cloud', 'mine', 'now'].includes(k))) return toast(accNo(), 2600);
   if (ACC_NAME[k] || k === 'make' || k === 'have') { if (!SERVER) return toast(_('الربط لم يُشغَّل بعد في هذه النسخة.')); if (k === 'have') { accView = 'have'; return drawAcc(); } if (k !== 'make') return accLogin(k); const code = newCode(); try { const r = await accApi('code', { method: 'POST', tok: '', body: { code, make: true } }); return accLinked('code', r.tok, code); } catch (e) { return accFail(e); } }
   if (k === 'use') { const code = $('aIn').value.toUpperCase().replace(/[^A-Z2-9]/g, ''); if (code.length !== 16) return toast(_('الرمز ستة عشر حرفًا ورقمًا.')); try { const r = await accApi('code', { method: 'POST', tok: '', body: { code } }); return accLinked('code', r.tok, code); } catch (e) { return accFail(e); } }
   if (k === 'cloud') { $('acc').hidden = true; accView = 'on'; const c = accCloud; accCloud = null; return accTake(c); }
