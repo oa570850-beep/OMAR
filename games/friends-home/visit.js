@@ -1,6 +1,6 @@
 // ===== زيارة البيوت: يجتمع حتى أربعة أصدقاء في بيت واحد، يمشون ويلعبون بالكرة ويرسلون تعبيرات ويتعانقون =====
 // رسائل البيت: house (كل من فيه وشكله)، at (مشى)، e (تعبير)، act (حركة مع صديق، duo.js)، b (الكرة)، no (أُغلق)
-const EMOTES = ['heart', 'hello', 'laugh', 'dance', 'zzz', 'kiss', 'cry', 'wow'], HOUSE_MAX = 4;
+const EMOTES = ['heart', 'hello', 'laugh', 'dance', 'zzz', 'kiss', 'cry', 'wow', 'star', 'like', 'flower', 'cake'], HOUSE_MAX = 4;
 const EMO = {
   heart: '<path d="M50 84C10 56 14 22 34 22q12 0 16 13 4-13 16-13c20 0 24 34-16 62z" fill="#ff5d73"/>',
   hello: '<path d="M34 86Q22 70 24 50l-6-18q6-8 12 2l5 12-3-26q7-7 12 2l4 22 2-25q8-5 11 3l-1 26 8-18q9-3 9 6l-9 28q-2 20-12 28z" fill="#ffd36b"/>',
@@ -10,6 +10,10 @@ const EMO = {
   kiss: '<circle cx="46" cy="52" r="34" fill="#ffc928"/><path d="M28 46q6 5 12 0" fill="none"/><path d="M54 40v8" fill="none" stroke-width="9"/><path d="M44 58q12 2 3 7q12 3 0 9" fill="none"/><path d="M78 44C62 32 64 18 72 18q5 0 6 6 1-6 6-6c8 0 10 14-6 26z" fill="#ff5d73"/>',
   cry: '<circle cx="50" cy="50" r="34" fill="#ffc928"/><path d="M30 42q6 6 12 0M58 42q6 6 12 0M38 68q12-12 24 0" fill="none"/><path d="M30 52q-9 14 0 18 9-4 0-18zM70 52q-9 14 0 18 9-4 0-18z" fill="#7cd0ff" stroke-width="4"/>',
   wow: '<circle cx="50" cy="50" r="34" fill="#ffc928"/><path d="M36 38v9M64 38v9" fill="none" stroke-width="9"/><ellipse cx="50" cy="67" rx="8" ry="10" fill="#c23b4c"/>',
+  star: '<path d="M50 14l11 24 26 3-19 18 5 26-23-13-23 13 5-26-19-18 26-3z" fill="#ffc928"/>',
+  like: '<path d="M20 46h16v38H20z" fill="#7cd0ff"/><path d="M36 48l14-30q12-2 11 10l-3 14h20q10 2 8 12l-6 24q-2 7-10 7H36z" fill="#ffd36b"/>',
+  flower: '<path d="M50 56v32M50 78q12-14 22-6-6 12-22 6z" fill="#5fc36a"/><circle cx="50" cy="20" r="12" fill="#ff8fb0"/><circle cx="68" cy="34" r="12" fill="#ff8fb0"/><circle cx="61" cy="54" r="12" fill="#ff8fb0"/><circle cx="39" cy="54" r="12" fill="#ff8fb0"/><circle cx="32" cy="34" r="12" fill="#ff8fb0"/><circle cx="50" cy="39" r="11" fill="#ffc928"/>',
+  cake: '<path d="M16 52h68v32H16z" fill="#ffb3c4"/><path d="M16 52q0-12 12-12h44q12 0 12 12-6 12-12 0-6 12-11 0-6 12-11 0-6 12-11 0-6 12-11 0-6 12-12 0z" fill="#fff"/><path d="M50 40V26" fill="none"/><path d="M50 10q9 10 0 16-9-6 0-16z" fill="#ff7a1a"/>',
 };
 let vs = null; // {net, me, host, look, ps: Map, ball, mine, asked}
 let askedVisit = null; // طلبت زيارة هذا الصديق: إذا فتح الباب أدخل مباشرة
@@ -55,6 +59,7 @@ function houseHear(m) {
     if (!first && m.ps.length > old.size) snd('door', .5) || sfx.friend(); drawVisit(); for (const c of v.want.splice(0)) houseInvite(c);
   }
   if (m.t === 'at' && v.ps.has(m.i)) { const p = v.ps.get(m.i); p.x = okPos(m.x, 50); p.y = okPos(m.y, 60); placePet(m.i, true); }
+  if ((m.t === 'e' || m.t === 'act') && !chat.on) return;
   if (m.t === 'e' && v.ps.has(m.i) && EMOTES[m.k]) emote(m.i, EMOTES[m.k]);
   if (m.t === 'act' && v.ps.has(m.i) && v.ps.has(m.to) && ACTS[m.k]) return houseAct(m.i, m.to, ACTS[m.k]);
   if (m.t === 'b') { v.ball = [okPos(m.x, 50), okPos(m.y, 60)]; placeBall(true); }
@@ -87,7 +92,7 @@ function drawGuests() { // صاحب البيت يدعو من هو متصل من 
   const l = vs?.mine && vs.code && vs.ps.size < HOUSE_MAX ? (save.pal?.list || []).filter(p => p.on && p.ok) : []; $('vGuests').hidden = !l.length;
   $('vGuests').innerHTML = l.length ? `<b>${_('ادعُ أصدقاءك:')}</b>` + l.map(p => `<button data-c="${p.c}" ${vs.sent.includes(p.c) ? 'disabled' : ''}>${face(animal(p.a))}<span>${safe(palName(p))}</span></button>`).join('') : '';
 }
-$('vEmos').innerHTML = EMOTES.map((k, i) => `<button data-e="${i}">${wrap(EMO[k])}</button>`).join('');
+$('vEmos').innerHTML = EMOTES.slice(0, 8).map((k, i) => `<button data-e="${i}">${wrap(EMO[k])}</button>`).join('');
 $('vEmos').onclick = e => { const b = e.target.closest('button'), i = +b?.dataset.e; if (!b || !vs?.net || Date.now() - (vs.said || 0) < 350) return; vs.said = Date.now(); audio(); vs.net.say({ t: 'e', k: i }); emote(vs.me, EMOTES[i]); };
 $('vActs').onclick = e => { // مع الصديق الذي لمسته، أو الأقرب إليك
   const b = e.target.closest('button'), v = vs; if (!b || !v?.net || v.duo || !v.ps.has(v.me)) return; audio(); const m = v.ps.get(v.me), to = v.to !== v.me && v.ps.has(v.to) ? v.to : [...v.ps].filter(([i]) => i !== v.me).sort((a, b) => Math.hypot(a[1].x - m.x, a[1].y - m.y) - Math.hypot(b[1].x - m.x, b[1].y - m.y))[0]?.[0]; if (to !== undefined) { sfx.pop(); v.net.say({ t: 'act', k: +b.dataset.act, to }); }
@@ -97,6 +102,6 @@ $('vX').onclick = () => { sfx.pop(); leaveHouse(); talkBack(); };
 $('vPets').onclick = e => { // اللمس على الأرض يمشي، وعلى الكرة يركلها، وعلى صديق يرسل له قلبًا
   const v = vs; if (!v?.net || !v.ps.has(v.me) || Date.now() - (v.last || 0) < 120) return; v.last = Date.now(); audio(); const r = $('vPets').getBoundingClientRect();
   if (e.target.closest('#vBall')) { v.ball = [Math.round(rnd(4, 96)), Math.round(rnd(20, 100))]; v.net.say({ t: 'b', x: v.ball[0], y: v.ball[1] }); return placeBall(true); }
-  const o = e.target.closest('.vPet'); if (o) { const i = [...v.ps.keys()].find(i => String(i) === o.dataset.i); if (i !== v.me) v.to = i; v.net.say({ t: 'e', k: 0 }); return emote(v.me, 'heart'); } if (v.duo?.ids.includes(v.me)) return;
+  const o = e.target.closest('.vPet'); if (o) { const i = [...v.ps.keys()].find(i => String(i) === o.dataset.i); if (i !== v.me) v.to = i; if (!chat.on) return; v.net.say({ t: 'e', k: 0 }); return emote(v.me, 'heart'); } if (v.duo?.ids.includes(v.me)) return;
   const p = v.ps.get(v.me); p.x = okPos(((e.clientX - r.left) / r.width * 100 - 8) / .84, 50); p.y = okPos(100 - ((r.bottom - e.clientY) / r.height * 100 - 21) / .17, 60); v.net.say({ t: 'at', x: p.x, y: p.y }); tone(300, 420, .08, 'sine', .06); placePet(v.me, true);
 };

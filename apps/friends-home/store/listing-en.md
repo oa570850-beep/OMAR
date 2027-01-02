@@ -25,7 +25,8 @@ NINE FUN GAMES
 PLAY WITH FRIENDS
 • 2, 3 or 4 players in one room with a code.
 • Add friends, visit each other's homes, hug and dance.
-• Chat and talk with accepted friends (ages 13 and up).
+• Send ready-made phrases and emojis to accepted friends. No free typing.
+• Voice with accepted friends (ages 13 and up).
 
 ALSO
 • 16 languages.

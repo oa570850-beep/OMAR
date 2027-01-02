@@ -34,4 +34,11 @@ for (const f of readdirSync(at('lang/'))) if (!listed.includes(f.replace('.js', 
 { // الخادم واللعبة يتفقان على عدد المراحل ومدة السباق
   const v = code('../../apps/friends-server/src/index.js'), b = { }; vm.createContext(b); vm.runInContext(code('maps.js') + code('levels.js').split('const lvDone')[0] + v.match(/export (const RULES.*)/)[1] + v.match(/export (const raceTime.*)/)[1] + v.match(/export (const okLevel.*)/)[1] + ';this.r = GAMES.length === RULES.games && MAPS.length === RULES.maps && PER === RULES.perMap && SPAN === RULES.span && [1, 30, 60, 6001, 42960, 48960].every(n => isLv(n) && okLevel(n) && lvOf(n).time === raceTime(n)) && ![0, 961, 6000, 54001].some(n => isLv(n) || okLevel(n))', b); if (!b.r) bad.push('عدد الألعاب أو الخرائط أو مدة السباق في الخادم لا يطابق levels.js');
 }
+{ // العبارات والتعبيرات والحركات: العدد نفسه في الخادم، وفحص الأسماء يعمل
+  const R = vm.runInNewContext(code('../../apps/friends-server/src/index.js').match(/export const RULES = (\{[^}]*\})/)[1].replace(/^/, '(') + ')'), n = (f, re) => (code(f).match(re)[1].match(/'[^']+'/g) || []).length;
+  if (n('chat.js', /const PHRASES = \(\) => \[(.*)\];/) !== R.phrases || !code('chat.js').includes(`p: Array(${R.phrases})`) || n('visit.js', /const EMOTES = \[([^\]]*)\]/) !== R.emotes || n('duo.js', /const ACTS = \[([^\]]*)\]/) !== R.acts) bad.push('عدد العبارات أو التعبيرات أو الحركات في الخادم لا يطابق اللعبة');
+  if (/<(input|textarea)/.test(code('chat.js'))) bad.push('chat.js: لا مكان للكتابة في المحادثة'); await import('./names.js'); const is = (want, l) => { for (const s of l) if (nameBad(s) !== want) bad.push(`names.js: «${s}» نتيجته «${nameBad(s)}» بدل «${want}»`); };
+  is('', ['نجم', 'سما', 'Ali2015', 'Monique', 'Nicole', 'نيكول', 'Dickens', 'Ishita', 'Nazim', 'Cassandra', 'Essex', 'Peacock', 'طاهر', 'كسرى', 'زبيدة', 'Ayşe', 'Сергей', 'さくら', '민지', 'प्रिया']);
+  is('bad', ['fuck', 'F.u.c.k', 'fuuuck', 'sh1t', 'B1tch', 'شَرموط', 'كس امك', 'ابن الكلب', 'OROSPU', 'хуй', 'сука', '씨발', '傻逼', 'मادرचोद'.replace('ادر', 'ादर'), 'مادرچود', 'puta']); is('num', ['0551234567', '05a51b23', '٠٥٥١٢٣٤٥', '۰۵۵۱۲۳', '５５５１２３', 'www.x.com', 'a@b.co']);
+}
 console.log(bad.length ? bad.join('\n') : `سليم: ${files.length} ملفات، ${need.size} نصًا، ${listed.length + 1} لغة`); process.exit(bad.length ? 1 : 0);

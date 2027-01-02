@@ -1,13 +1,14 @@
 // ===== الواجهة الرئيسية: أول ما يراه اللاعب، ومنها يختار أين يذهب. وفي أول مرة يكتب لقبه وعمره =====
 // me0: {n: اللقب، y: سنة الميلاد التقريبية}. يُحفظ على الجهاز وحده ولا يدخل في نسخة الحساب
 // العمر لا يخرج من الجهاز أبدًا. واللقب يراه الأصدقاء المقبولون وحدهم، ولمن عمره ١٣ فما فوق (palMe)
-const ME_KEY = 'friends-home-me', NO_NAME = /[@<>]|https?:|www\.|\.(?:com|net|org)|(?:\p{Nd}[\s-]*){7}/iu, cleanName = s => String(s).replace(/[\p{C}<>]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 14);
+const ME_KEY = 'friends-home-me', cleanName = s => String(s).replace(/[\p{C}<>]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 14);
+const nameSay = n => nameBad(n) === 'bad' ? _('هذا الاسم غير مناسب. اختر اسمًا آخر.') : _('لا تكتب رقم هاتف أو رابطًا في الاسم.'); // الفحص في names.js، ويعيده الخادم
 let me0 = null, mePic = 0;
 try { const m = JSON.parse(localStorage.getItem(ME_KEY)); if (m && cleanName(m.n) && Number.isInteger(m.y)) me0 = { n: cleanName(m.n), y: m.y }; } catch { }
 const meAge = () => me0 ? clamp(new Date().getFullYear() - me0.y, 1, 120) : 0, meTeen = () => meAge() >= 13;
 const meKeep = () => { try { if (me0) localStorage.setItem(ME_KEY, JSON.stringify(me0)); else localStorage.removeItem(ME_KEY); } catch { } };
-const palMe = () => ({ t: 'me', a: palA(), chat: chatOk(), n: meTeen() ? me0.n : '' });
-function meGate() { const a = me0 ? meTeen() ? 't' : 'k' : ''; if (a && chat.age !== a) { chat.age = a; chatKeep(); } } // الكتابة والصوت من ١٣ سنة
+const palMe = () => ({ t: 'me', a: palA(), chat: chatOk(), msg: chat.on, n: meTeen() && !nameBad(me0.n) ? me0.n : '' });
+function meGate() { const a = me0 ? meTeen() ? 't' : 'k' : ''; if (a && chat.age !== a) { chat.age = a; chatKeep(); } } // الصوت من ١٣ سنة
 function meForget() { me0 = null; meKeep(); chat.age = ''; chatKeep(); }
 
 const startUp = () => !$('start').hidden;
@@ -22,7 +23,7 @@ function startPic() { // الخلفية من رسّام الألعاب نفسه
 }
 addEventListener('resize', () => { if (startUp()) { clearTimeout(mePic); mePic = setTimeout(startPic, 120); } });
 $('stForm').onsubmit = e => {
-  e.preventDefault(); audio(); const n = cleanName($('meN').value), a = +digits($('meA').value); if ([...n].length < 2) return toast(_('اكتب اسمًا من حرفين على الأقل.')); if (NO_NAME.test(n)) return toast(_('لا تكتب رقم هاتف أو رابطًا في الاسم.'), 2600); if (!Number.isInteger(a) || a < 2 || a > 120) return toast(_('اكتب عمرك بالأرقام.'));
+  e.preventDefault(); audio(); const n = cleanName($('meN').value), a = +digits($('meA').value); if ([...n].length < 2) return toast(_('اكتب اسمًا من حرفين على الأقل.')); if (nameBad(n)) return toast(nameSay(n), 2600); if (!Number.isInteger(a) || a < 2 || a > 120) return toast(_('اكتب عمرك بالأرقام.'));
   me0 = { n, y: new Date().getFullYear() - a }; meKeep(); meGate(); palNet?.say(palMe()); document.activeElement?.blur(); sfx.friend(); openStart();
 };
 $('stMenu').onclick = e => {
@@ -32,6 +33,6 @@ $('stMenu').onclick = e => {
 $('stLang').onclick = () => openLangs();
 // تغيير اللقب. العمر لا يتغير بعد حفظه، حتى لا يفتح الطفل المحادثة بنفسه
 function openMe() { if (!me0) return openStart(); $('meEd').value = me0.n; $('meDlg').hidden = false; }
-$('meForm').onsubmit = e => { e.preventDefault(); const n = cleanName($('meEd').value); if ([...n].length < 2) return toast(_('اكتب اسمًا من حرفين على الأقل.')); if (NO_NAME.test(n)) return toast(_('لا تكتب رقم هاتف أو رابطًا في الاسم.'), 2600); me0.n = n; meKeep(); palNet?.say(palMe()); sfx.pop(); $('meDlg').hidden = true; if (startUp()) drawStart(); if (!$('sets').hidden) drawSet(); };
+$('meForm').onsubmit = e => { e.preventDefault(); const n = cleanName($('meEd').value); if ([...n].length < 2) return toast(_('اكتب اسمًا من حرفين على الأقل.')); if (nameBad(n)) return toast(nameSay(n), 2600); me0.n = n; meKeep(); palNet?.say(palMe()); sfx.pop(); $('meDlg').hidden = true; if (startUp()) drawStart(); if (!$('sets').hidden) drawSet(); };
 $('meDlg').onclick = e => { if (e.target === $('meDlg')) $('meDlg').hidden = true; };
 meGate();

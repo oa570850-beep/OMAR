@@ -25,7 +25,8 @@ DOKUZ EĞLENCELİ OYUN
 ARKADAŞLARINLA OYNA
 • Bir kodla aynı odada 2, 3 veya 4 oyuncu.
 • Arkadaş ekle, evlerini ziyaret et, sarıl ve dans et.
-• Kabul ettiğin arkadaşlarınla yazış ve konuş (13 yaş ve üzeri).
+• Kabul ettiğin arkadaşlarına hazır cümleler ve emojiler gönder. Serbest yazı yok.
+• Arkadaşlarınla sesli konuş (13 yaş ve üzeri).
 
 AYRICA
 • 16 dil.

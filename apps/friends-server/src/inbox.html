@@ -6,7 +6,7 @@
 const $ = i => document.getElementById(i), WHY = ['كلام مسيء', 'إزعاج', 'طلب رقم أو عنوان أو صورة', 'شيء آخر'], el = (t, x) => { const e = document.createElement(t); e.textContent = x; e.dir = 'auto'; return e; };
 async function load(del) {
   const r = await fetch('/inbox', { method: 'POST', body: JSON.stringify({ key: $('key').value.trim(), del }) }).catch(() => null); if (!r?.ok) return void ($('msg').textContent = r?.status === 403 ? 'المفتاح غير صحيح.' : 'انقطع الاتصال. حاول مرة أخرى.'); const { list } = await r.json(); $('f').hidden = true; $('msg').textContent = list.length ? `العدد: ${list.length}` : 'لا يوجد شيء الآن.';
-  $('list').replaceChildren(...list.map(o => { const a = document.createElement('article'), b = el('button', 'احذف'); b.onclick = () => load(o.id); a.append(el('b', o.k === 'rep' ? `بلاغ: ${WHY[o.why]}` : 'رسالة'), el('p', new Date(o.at).toLocaleString('ar'))); if (o.k === 'rep') a.append(el('p', `رمز المُبلَّغ عنه: ${o.c}، رمز المُبلِّغ: ${o.by}`), ...(o.x || []).map(x => el('p', '« ' + x + ' »'))); else a.append(el('p', o.x), el('p', o.mail || 'بلا بريد')); a.append(b); return a; }));
+  $('list').replaceChildren(...list.map(o => { const a = document.createElement('article'), b = el('button', 'احذف'); b.onclick = () => load(o.id); a.append(el('b', o.k === 'rep' ? `بلاغ: ${WHY[o.why]}` : 'رسالة'), el('p', new Date(o.at).toLocaleString('ar'))); if (o.k === 'rep') a.append(el('p', `رمز المُبلَّغ عنه: ${o.c}، رمز المُبلِّغ: ${o.by}`)); else a.append(el('p', o.x), el('p', o.mail || 'بلا بريد')); a.append(b); return a; }));
 }
 $('f').onsubmit = e => { e.preventDefault(); load(); };
 </script></body></html>

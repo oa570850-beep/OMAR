@@ -39,9 +39,9 @@ function talkMsg(n, m) {
     const old = n.ps.length; n.sig ||= '-'; n.me = m.me; n.host = m.host; n.l = okLv(m.l); n.ps = m.ps.slice(0, 4).map(p => ({ i: int(p.i, 0, 3), a: animal(p.a), at: String(p.at), mic: !!p.mic, ear: !!p.ear, f: !!p.f, c: isPal(p.c) ? p.c : '', n: typeof p.n === 'string' ? cleanName(p.n) : '' }));
     if (n.ch[0] === 'p' && old && n.ps.length > old) snd('door', .4) || sfx.friend(); if (n.ch === 'p' + talk.party) { for (const c of talk.first?.splice(0) || []) lobbyAsk(c); lobbyDraw(); } talkDraw();
   }
-  if (m.t === 'mute') { talkMic(false); toast(_('الكتابة والصوت متوقفان عندك لأيام بسبب بلاغات.'), 3000); }
+  if (m.t === 'mute') { talkMic(false); toast(_('العبارات والصوت متوقفة عندك لأيام بسبب بلاغات.'), 3000); }
   if (n.ch !== 'p' + talk.party) return; const p = n.ps.find(p => p.i === m.i); if (!p) return;
-  if (m.t === 'e' && EMOTES[m.k]) lobbyEmote(m.i, EMOTES[m.k]);
+  if (m.t === 'e' && chat.on && EMOTES[m.k]) lobbyEmote(m.i, EMOTES[m.k]);
   if (m.t === 'go' && /^\d{5}$/.test(m.r)) { // صاحب اللوبي بدأ اللعب، أو أحدنا فتح بيته: ندخل معه. ومن كان في وسط لعبة تصله دعوة
     const k = m.k === 'home' ? 'home' : 'race'; if (mode !== 'off' || busy) return palLater(palOf(p.c) || { c: p.c, a: p.a, n: '' }, m.r, k); lobbyHide(); if (k === 'home') return void enterHouse({ code: m.r }); leaveHouse(); openNet(); connect({ code: m.r });
   }
@@ -70,7 +70,7 @@ async function talkMic(on) {
   talk.cap = c; talk.mic = true; talkTick(); const l = talkOthers(); toast(l.length && !l.some(p => p.f) ? _('لا يسمعك إلا أصدقاؤك. أضف من معك صديقًا أولًا.') : _('الميكروفون يعمل. يسمعك أصدقاؤك الذين معك فقط.'), 2600);
 }
 function talkMicTap() {
-  audio(); if (talk.mic) { sfx.pop(); return talkMic(false); } if (!chat.on && me0 && meTeen()) chatSet(true); if (!chatOk()) return toast(_('التحدث بالصوت لمن عمره ١٣ سنة فما فوق.'), 2600);
+  audio(); if (talk.mic) { sfx.pop(); return talkMic(false); } if (!chat.on) return toast(_('الرسائل متوقفة. يشغّلها شخص بالغ من الإعدادات.'), 2800); if (!chatOk()) return toast(_('التحدث بالصوت لمن عمره ١٣ سنة فما فوق.'), 2600);
   if (!talkWant().length || !talkCan()) { if (mode === 'play') return toast(_('افتح اللوبي واجتمع بأصدقائك لتتحدثوا.'), 2600); return openLobby(); } talkMic(true);
 }
 function talkEarTap() { audio(); const on = save.set.ear === false; save.set.ear = on; store(); if (!on) for (const c in talk.src) talkCutOff(c); sfx.pop(); toast(on ? _('السماعة تعمل.') : _('السماعة مغلقة. لن تسمع أصدقاءك.')); talkTick(); }
