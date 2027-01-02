@@ -16,7 +16,7 @@
   <header>
     <h1>ظلال المرفأ</h1>
     <div class="who"><b id="lv">1</b><div><input id="nm" type="text" maxlength="16" aria-label="اسم اللاعب" autocomplete="off"><span><em id="rk"></em> <small id="xpt"></small></span><i><u id="xpb"></u></i></div></div>
-    <button id="lmv" class="mv">تغيير أماكن الأزرار</button>
+    <button id="lmv" class="mv" data-i="move" aria-label="تغيير أماكن الأزرار" title="تغيير أماكن الأزرار"></button>
   </header>
   <nav id="tabs"><button data-t="camp">الحملة</button><button data-t="play">مباريات حرة</button><button data-t="gun">الترسانة</button><button data-t="op">المقاتل</button><button data-t="quest">السجلّ</button><button data-t="set">الإعدادات</button></nav>
   <section id="panel"></section>
@@ -40,7 +40,7 @@
   <button id="take" data-b="take" dir="rtl" hidden><span></span><kbd data-key="take"></kbd></button>
   <div id="stick"><svg viewBox="0 0 130 238" aria-hidden="true"><g stroke="#f2cf2e" fill="none"><path stroke-width="10" d="M65 5a44 44 0 0 1 28 78Q88 92 97 102a64 64 0 1 1-64 0Q42 92 37 83A44 44 0 0 1 65 5Z" transform="translate(0 4)"/></g><path fill="#0b0d0fd4" d="M65 7a42 42 0 0 1 27 74Q85 92 95 103a62 62 0 1 1-60 0Q45 92 38 81A42 42 0 0 1 65 7Z" transform="translate(0 4)"/><path d="M65 226l5-7H60ZM8 163l7-5v10ZM122 163l-7-5v10Z" fill="#fff"/></svg><button id="bRun" data-b="run" data-i="run" aria-label="ركض مستمر"></button><span dir="rtl">ركض</span><i id="nub"></i></div>
   <button class="tb" id="bFire" data-b="fire" data-i="fire" aria-label="إطلاق"></button><button class="tb" id="bFire2" data-b="fire" data-i="fire" aria-label="إطلاق بالإبهام الأيسر"></button>
-  <button class="tb" id="bAds" data-b="ads" data-i="ads" aria-label="تصويب"></button><button class="tb" id="bJump" data-b="jump" data-i="jump" aria-label="قفز"></button>
+  <button class="tb" id="bAds" data-b="ads" data-i="ads" aria-label="تصويب"></button><button class="tb" id="bJump" data-b="jump" data-i="jump" aria-label="قفز"></button><button class="tb" id="bJump2" data-b="jump" data-i="jump" aria-label="قفز بالإبهام الأيسر"></button>
   <button class="tb" id="bCr" data-b="crouch" data-i="crouch" aria-label="نصف جلسة"></button><button class="tb" id="bPr" data-b="prone" data-i="prone" aria-label="انبطاح"></button><button class="tb" id="bRel" data-b="reload" data-i="reload" aria-label="تلقيم"></button>
   <button class="tb" id="bNade" data-b="nade" data-i="nade" aria-label="قنبلة"><em id="nd"></em></button>
   <button class="tb" id="bMel" data-b="melee" data-i="knife" aria-label="سكين"></button><button class="tb" id="bRun2" data-b="run" data-i="run" aria-label="ركض مستمر"></button><button class="tb" id="bSwap" data-b="swap" data-i="swap" aria-label="تبديل السلاح"></button><button class="tb" id="bLnL" data-b="leanL" data-i="leanL" aria-label="ميل إلى اليسار"></button><button class="tb" id="bLnR" data-b="leanR" data-i="leanR" aria-label="ميل إلى اليمين"></button><div id="fps" dir="rtl" hidden></div>
@@ -51,13 +51,13 @@
 <i id="egx" class="eg" hidden></i><i id="egy" class="eg" hidden></i>
 <div id="ttl" dir="rtl"></div>
 <div id="edit" dir="rtl" hidden><div id="edg"><button id="edp" aria-label="الزر السابق">‹</button><p><b id="edn"></b><small id="edw"></small></p><button id="edq" aria-label="الزر التالي">›</button></div>
-<div><button id="edh">إزالة</button><button id="edm" aria-expanded="false">خيارات</button><button id="edu">تراجع</button><button id="edx">إلغاء</button><button id="edk" class="on">حفظ</button></div>
+<div><button id="edh" data-i="trash" aria-label="إزالة" title="إزالة"></button><button id="edm" aria-expanded="false" data-i="opts" aria-label="خيارات" title="خيارات"></button><button id="edu" data-i="undo" aria-label="تراجع" title="تراجع"></button><button id="edx" data-i="off" aria-label="إلغاء" title="إلغاء"></button><button id="edk" class="on" data-i="on" aria-label="حفظ" title="حفظ"></button></div>
 <div class="r3 mo"><label><span>الحجم</span><input id="eds" type="range" min="0.5" max="1.8" step="0.05"></label><label><span>وضوح الزر</span><input id="edb" type="range" min="0.2" max="1" step="0.05"></label><label><span>وضوح الكل</span><input id="edo" type="range" min="0.3" max="1" step="0.05"></label></div>
 <div class="mo" id="edr"><span>أضف زرًا</span><div id="edl"></div></div>
-<div class="mo"><button id="ed1">إرجاع هذا الزر</button><span>ترتيبي</span><button data-slot="0">1</button><button data-slot="1">2</button><button data-slot="2">3</button></div>
-<div class="mo"><button data-pre="orig">الأصلي</button><button data-pre="two">إبهامان</button><button data-pre="small">أزرار أصغر</button><button data-pre="left">لليد اليسرى</button></div></div>
+<div class="mo"><button id="ed1" data-i="aim1" aria-label="إرجاع هذا الزر إلى أصله" title="إرجاع هذا الزر إلى أصله"></button><span>ترتيبي</span><button data-slot="0" aria-label="ترتيبي 1">1</button><button data-slot="1" aria-label="ترتيبي 2">2</button><button data-slot="2" aria-label="ترتيبي 3">3</button></div>
+<div class="mo"><button data-pre="orig" data-i="cycle" aria-label="الترتيب: الأصلي" title="الأصلي"></button><button data-pre="two" data-i="duo" aria-label="الترتيب: إبهامان" title="إبهامان"></button><button data-pre="small" data-i="small" aria-label="الترتيب: أزرار أصغر" title="أزرار أصغر"></button><button data-pre="left" data-i="mirror" aria-label="الترتيب: لليد اليسرى" title="لليد اليسرى"></button></div></div>
 <div id="ups" class="ov" hidden><div><h2 id="upt"></h2><p>اختر ترقية قبل الموجة التالية</p><div id="upl" class="modes"></div></div></div>
-<div id="pause" class="ov" hidden><div><h2>الإيقاف والإعدادات</h2><p id="pobj"></p><button id="pmv" class="alt mv">تغيير أماكن الأزرار</button><div id="pset"></div><div class="btns"><button id="resume" class="go">متابعة</button><button id="quit" class="alt">القائمة الرئيسية</button></div></div></div>
+<div id="pause" class="ov" hidden><div><h2>الإيقاف والإعدادات</h2><p id="pobj"></p><div id="pset"></div><div class="btns"><button id="resume" class="go" data-i="play" aria-label="متابعة" title="متابعة"></button><button id="pmv" class="alt mv" data-i="move" aria-label="تغيير أماكن الأزرار" title="تغيير أماكن الأزرار"></button><button id="quit" class="alt" data-i="home" aria-label="القائمة الرئيسية" title="القائمة الرئيسية"></button></div></div></div>
 <div id="end" hidden><div><h2 id="et"></h2><p id="es"></p><div id="en" class="nums"></div><div id="ex"></div><div id="eb"></div><div class="btns"><button id="again" class="go">مباراة أخرى</button><button id="home" class="alt">القائمة الرئيسية</button></div></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>

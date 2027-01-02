@@ -174,6 +174,17 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{font-weight:600;colo
 
 .lefty .touch#hud #mm{right:auto;left:var(--L)}.lefty .touch#hud :is(#bPause,#bSet){right:auto;left:calc(var(--L) + 222*var(--u))}.lefty .touch#hud #top{left:calc(50% + 14px)}.lefty .touch#hud :is(#feed,#fps,#obj){left:auto;right:calc(var(--R) + 138*var(--u))}
 .m-camp #hud#hud#hud #streaks,#hud.m-camp#hud#hud #streaks{display:none}
-.touch#hud :is(#bRun2,#bSwap){width:calc(64*var(--u));height:calc(64*var(--u));bottom:calc(var(--B) + 76*var(--u))}.touch#hud #bRun2{left:calc(var(--L) + 150*var(--u))}.touch#hud #bSwap{left:calc(var(--L) + 226*var(--u))}
+.touch#hud :is(#bRun2,#bSwap,#bJump2){width:calc(64*var(--u));height:calc(64*var(--u));bottom:calc(var(--B) + 76*var(--u))}.touch#hud #bJump2{left:calc(var(--L) + 150*var(--u));bottom:calc(var(--B) + 84*var(--u))}.touch#hud #bRun2{left:calc(var(--L) + 150*var(--u));bottom:calc(var(--B) + 156*var(--u))}.touch#hud #bSwap{left:calc(var(--L) + 226*var(--u))}
 .touch#hud .tb.hid:not(#hud.edit .tb){display:none}
 #lobby header{position:relative}#lmv{display:none}.tch #lmv{display:block;position:absolute;left:0;top:calc(100% + 8px);width:auto;min-height:44px;padding:0 18px;z-index:2}
+
+/* أزرار الإعدادات أشكال، والاسم بجوار العنوان */
+#pset button svg,#panel .secs svg,#panel .seg svg,#panel .ib svg,#panel .binds svg,#edit button svg,#pause .btns svg{width:26px;height:26px;flex:none;margin:auto}
+#pause .btns svg{width:30px;height:30px}#pause #resume svg{fill:currentColor}#pause #pmv{width:auto}
+.seg button{font-weight:600}.row .now,.now{color:var(--sea);font-weight:600}.dvn{margin:4px 0 0;font-size:14px}.row h3 i{font:400 13px "IBM Plex Sans Arabic",sans-serif;color:var(--dim);margin-inline-start:8px}
+.secs button{display:flex;align-items:center;justify-content:center;gap:8px}.secs svg{margin:0!important}.secs button:not([aria-pressed=true]) span{display:none}
+.ib{display:flex;align-items:center;justify-content:center;gap:10px}.ib svg{margin:0!important}
+.binds span{display:flex;align-items:center;gap:8px}.binds span svg{margin:0!important}.binds .cap .sil{filter:invert(.9)}
+#edit button small{font-size:12px}#edl button{display:flex;align-items:center;justify-content:center;gap:3px;min-width:44px}#edl .sil{width:30px;height:30px}
+#pause .btns{display:grid;grid-template-columns:2fr 1fr 1fr}body:not(.tch) #pause .btns{grid-template-columns:2fr 1fr}
+#lmv svg{width:28px;height:28px;margin:auto}
