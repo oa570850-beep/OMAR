@@ -70,7 +70,7 @@ const S = Object.assign({name:'القائد', xp:0, op:'rami', skill:'pulse', gu
   set:{sens:1, adsSens:.7, vol:.7, q:1, auto:1, music:1, padInv:0, mb:matchMedia('(prefers-reduced-motion:reduce)').matches?0:1}},
   (()=>{try{return JSON.parse(localStorage.getItem(SAVE_KEY))||{}}catch(e){return {}}})());
 { // خيارات أضيفت لاحقًا: القيم الافتراضية تكمل الحفظ القديم
-  const touch=matchMedia('(pointer:coarse)').matches,q=S.set.q;S.set=Object.assign({sh:q===0||touch&&q<2?1:2,rf:1,rain:q?2:1,res:1,fps:touch?60:0,dyn:1,showF:0,fov:72,tAds:1,tCr:1,tRun:0,adsTog:0,crTog:1,runTog:0,invY:0,stickFix:0,btnOp:1,mb:matchMedia('(prefers-reduced-motion:reduce)').matches?0:1},S.set);
+  const touch=matchMedia('(pointer:coarse)').matches,q=S.set.q;S.set=Object.assign({sh:q===0||touch&&q<2?1:2,rf:1,tod:0,rain:q?2:1,res:1,fps:touch?60:0,dyn:1,showF:0,fov:72,tAds:1,tCr:1,tRun:0,adsTog:0,crTog:1,runTog:0,invY:0,stickFix:0,btnOp:1,mb:matchMedia('(prefers-reduced-motion:reduce)').matches?0:1},S.set);
   for(const k of['keys','pad','touch'])if(!S[k])S[k]={};
 }
 if(S.v<2){S.v=2;S.set.auto=0} // الإطلاق التلقائي متوقف افتراضيًا

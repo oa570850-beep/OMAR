@@ -10,8 +10,8 @@ const Feel={
     const q=this.mesh=new THREE.InstancedMesh(g,m,this.N);q.frustumCulled=false;q.castShadow=false;q.receiveShadow=true;this.O=new THREE.Object3D();this.O.scale.setScalar(0);this.O.updateMatrix();
     for(let i=0;i<this.N;i++){this.sh.push({l:0,p:V3(0,-9,0),v:V3(0,0,0),r:V3(0,0,0),w:V3(0,0,0),s:1});q.setMatrixAt(i,this.O.matrix);q.setColorAt(i,lin(0xd9a441))}G.scene.add(q);
     // غبار عالق في الهواء للأماكن الجافة
-    const n=this.dn=I.touch?70:150,P=this.dp=new Float32Array(n*3);for(let i=0;i<n;i++)P.set([rnd(-9,9),rnd(0,4.5),rnd(-9,9)],i*3);
-    const b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.BufferAttribute(P,3));this.dust=new THREE.Points(b,new THREE.PointsMaterial({size:.022,transparent:true,opacity:.42,color:0xffe6bc,depthWrite:false}));this.dust.frustumCulled=false;G.scene.add(this.dust);
+    const n=this.dn=I.touch?60:150,P=this.dp=new Float32Array(n*3),A=this.da=new Float32Array(n);this.dw=new Float32Array(n);for(let i=0;i<n;i++)P.set([rnd(-9,9),rnd(0,4.5),rnd(-9,9)],i*3);
+    const b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.BufferAttribute(P,3));b.setAttribute('a',new THREE.BufferAttribute(A,1));this.dust=new THREE.Points(b,new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{c:{value:new THREE.Color()},h:{value:400}},vertexShader:'attribute float a;varying float k;uniform float h;void main(){vec4 p=modelViewMatrix*vec4(position,1.);float d=-p.z;k=a*smoothstep(.5,1.4,d)*smoothstep(13.,7.,d);gl_PointSize=clamp(h*.02/max(d,.1),1.5,9.);gl_Position=projectionMatrix*p;}',fragmentShader:'uniform vec3 c;varying float k;void main(){vec2 q=gl_PointCoord*2.-1.;float r=1.-dot(q,q);if(r<=0.||k<.01)discard;gl_FragColor=vec4(c,r*r*k*.6);}'}));this.dust.frustumCulled=false;this.dust.layers.set(1);G.scene.add(this.dust);
   },
   // ظرف فارغ يقفز يمين السلاح ويرتد عن الأرض
   shell(st){
@@ -42,7 +42,8 @@ const Feel={
   slide(t,dt){if(!t.kx&&!t.kz)return;const x=t.pos.x+t.kx*dt,z=t.pos.z+t.kz*dt;if(G.map.free(x,z)){t.pos.x=x;t.pos.z=z}const k=Math.exp(-dt*5);t.kx*=k;t.kz*=k;if(Math.abs(t.kx)+Math.abs(t.kz)<.05)t.kx=t.kz=0},
   // ——— مشهد البداية: تنزل الكاميرا من فوق الساحة إلى عين اللاعب، وأي لمسة تتخطاه ———
   begin(){this.sup=this.heat=this.slow=0;this.fly=['tdm','dom','ffa','siege'].includes(G.mode)?2.4:0;this.f0=this.fly;for(const s of this.sh)s.l=0;document.body.classList.toggle('fly',this.fly>0);
-    if(this.fly){$('ttl').innerHTML=`<b>${MAPS[G.map.id]||''}</b><span>${MODES[G.mode].n}</span>`;const m=G.me;for(const a of G.actors)a.safe=Math.max(a.safe||0,G.time+this.fly+.8);this.go0=V3(m.pos.x+Math.sin(m.yaw)*15,m.pos.y+13,m.pos.z+Math.cos(m.yaw)*15)}},
+    if(this.fly){$('ttl').innerHTML=`<b>${MAPS[G.map.id]||''}</b><span>${MODES[G.mode].n}</span>`;const m=G.me;for(const a of G.actors)a.safe=Math.max(a.safe||0,G.time+this.fly+.8);// شعاع من اللاعب إلى موضع الكاميرا: تقترب قبل أي عائق
+      const o=V3(m.pos.x,m.pos.y+EYE,m.pos.z),q=V3(Math.sin(m.yaw)*15,13-EYE,Math.cos(m.yaw)*15),l=q.length();q.multiplyScalar(1/l);const t=G.map.ray(o.x,o.y,o.z,q.x,q.y,q.z,l).t;this.go0=o.addScaledVector(q,Math.max(.5,Math.min(l,t-.5)))}},
   skip(){this.fly=0;document.body.classList.remove('fly')},
   cine(dt){
     if(this.fly<=0)return false;if(I.fire||I.ads||I.jump||I.mx||I.my||Math.abs(I.lx)+Math.abs(I.ly)>.05){this.skip();return false}
@@ -59,8 +60,13 @@ const Feel={
       any=s.on=true;s.l-=dt;if(!s.st){s.v.y-=9.8*dt;s.p.addScaledVector(s.v,dt);s.r.addScaledVector(s.w,dt);const y=W.floor(s.p.x,s.p.z,s.p.y,0,.05)+.006;if(s.p.y<y){s.p.y=y;if(!s.b)Snd.shellHit(s.p,s.s);s.b++;s.v.y=Math.abs(s.v.y)*.34;s.v.x*=.55;s.v.z*=.55;s.w.multiplyScalar(.5);if(s.b>3){s.st=true;s.r.x=s.r.z=0}}}
       if(s.l<=0)s.st=false;const O=this.O;O.position.copy(s.p);O.rotation.set(s.r.x,s.r.y,s.r.z);O.scale.setScalar(s.s*Math.min(1,s.l*4));O.updateMatrix();this.mesh.setMatrixAt(i,O.matrix)}
     if(any)this.mesh.instanceMatrix.needsUpdate=true;this.mesh.visible=any;
-    const dry=!W.theme.rain&&S.set.q>0;this.dust.visible=dry;if(dry){const c=G.cam.position,P=this.dp,t=G.time;for(let i=0;i<this.dn;i++){const j=i*3;P[j]+=dt*(.22+Math.sin(t*.5+i)*.12);P[j+1]+=dt*Math.sin(t*.7+i*1.7)*.09;P[j+2]+=dt*Math.cos(t*.4+i)*.12;
-        for(const[a,q]of[[0,c.x],[2,c.z]]){if(P[j+a]-q>9)P[j+a]-=18;else if(P[j+a]-q<-9)P[j+a]+=18}if(P[j+1]-c.y>3)P[j+1]-=5;else if(P[j+1]-c.y<-2)P[j+1]+=5}this.dust.geometry.attributes.position.needsUpdate=true}
+    // ذرات الغبار تُرى داخل حزم الضوء وحدها: شمس تدخل بين الظلال، أو مخروط مصباح ليلًا
+    const dry=!W.theme.rain&&S.set.q>0&&!(I.touch&&S.set.q<2);this.dust.visible=dry;if(dry){const c=G.cam.position,P=this.dp,t=G.time,L=W.L,u=this.dust.material.uniforms;u.h.value=G.h*G.pr;u.c.value.copy(L.nt>.5?u.c.value.setRGB(1,.72,.42):L.sun).multiplyScalar(L.nt>.5?1:Math.min(1.4,L.I*.6));
+      for(let i=0;i<this.dn;i++){const j=i*3;P[j]+=dt*(.22+Math.sin(t*.5+i)*.12);P[j+1]+=dt*Math.sin(t*.7+i*1.7)*.09;P[j+2]+=dt*Math.cos(t*.4+i)*.12;
+        for(let q=0;q<2;q++){const a=q?2:0,o=q?c.z:c.x;if(P[j+a]-o>9)P[j+a]-=18;else if(P[j+a]-o<-9)P[j+a]+=18}if(P[j+1]-c.y>3)P[j+1]-=5;else if(P[j+1]-c.y<-2)P[j+1]+=5;
+        if((i+Gfx.fr)%18===0){const x=P[j],y=P[j+1],z=P[j+2];let k=0;if(y>.05){if(L.nt>.5){for(const l of W.lamps||[]){const e=l[1]-y;if(e>0&&Math.hypot(x-l[0],z-l[2])<.2+e*.56)k=1}}else if(L.I>.1&&W.gi){const g=W.gi,a=clamp((x/W.gX*.5+.5)*g.w|0,0,g.w-1),b=clamp((z/W.gZ*.5+.5)*g.h|0,0,g.h-1);if(g.d[(b*g.w+a)*4+3]<215&&Day.lit(W,x,y,z))k=1}}this.dw[i]=k}
+        this.da[i]+=(this.dw[i]-this.da[i])*Math.min(1,dt*5)}
+      const g=this.dust.geometry.attributes;g.position.needsUpdate=g.a.needsUpdate=true}
     if(play&&!G.paused&&m){Snd.life(m.alive?m.hp/m.max:1,dt);if((this.am=(this.am===undefined?5:this.am)-dt)<0){this.am=rnd(5,13);Snd.distant()}}
   },
   // إعادة التلقيم: يخرج المخزن مع اليد اليسرى، يعود مخزن جديد، ثم يُسحب المغلاق

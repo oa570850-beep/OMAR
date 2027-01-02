@@ -112,7 +112,7 @@ const Mach={
     m.box(-3.05,0,-1.25,3.05,2.6,1.25,'metal',hex,0);for(const x of[-3.03,3.03])for(const z of[-1.23,1.23])m.cb(x,1.3,z,.14,2.64,.14,hex,'paint');for(const z of[-1.23,1.23])for(const q of[.06,2.54])m.cb(0,q,z,6.1,.14,.14,hex,'paint');for(const z of[-.75,-.25,.25,.75])m.limb([3.09,.15,z],[3.09,2.5,z],.025,.025,S,'steel',5);for(const z of[-1,1])this.sign(m,'load',[0,.6,z*1.256],2.6,.4,z>0?0:Math.PI);return m},
   cables(){const m=new Mesher();for(const x of[-.85,.85])for(const z of[-.6,.6])m.limb([x,0,z],[x,-1,z],.032,.032,this.DARK,'plain',5);return m},
   // مقطورة تنتظر تحت الرافعة
-  trailer(){const m=new Mesher(),D=this.INK,S=this.STEEL;for(const z of[-.45,.45])m.cb(0,.95,z,7.2,.28,.14,D,'paint');for(const x of[-3,-1,1,3])m.cb(x,1.06,0,.2,.14,2.4,0xa03c26,'paint');for(const x of[-2.7,-1.6])for(const z of[-1,1]){m.limb([x,.48,z-.16],[x,.48,z+.16],.48,.48,0x1a1a1a,'plain',18).limb([x,.48,z*1.17],[x,.48,z*1.19],.24,.24,S,'steel',12)}for(const z of[-.7,.7])m.cb(2.4,.45,z,.14,.9,.14,S,'steel').cb(2.4,.04,z,.4,.06,.3,S,'steel');for(const z of[-1.1,1.1])m.cb(-3.62,.9,z,.05,.16,.3,0xff3a20,'glow');return m},
+  trailer(){const m=new Mesher(),D=this.INK,S=this.STEEL;for(const z of[-.45,.45])m.cb(0,.95,z,7.2,.28,.14,D,'paint');for(const x of[-3,-1,1,3])m.cb(x,1.06,0,.2,.14,2.4,0xa03c26,'paint');for(const x of[-2.7,-1.6])for(const z of[-1,1]){m.limb([x,.48,z-.16],[x,.48,z+.16],.48,.48,0x1a1a1a,'rubber',18).limb([x,.48,z*1.17],[x,.48,z*1.19],.24,.24,S,'steel',12)}for(const z of[-.7,.7])m.cb(2.4,.45,z,.14,.9,.14,S,'steel').cb(2.4,.04,z,.4,.06,.3,S,'steel');for(const z of[-1.1,1.1])m.cb(-3.62,.9,z,.05,.16,.3,0xff3a20,'glow');return m},
   // ——— آلة الحصار: هيكل مدرّع بمفاصل ظاهرة ———
   bot(o){
     if(o.bot===4)return this.walker(o);

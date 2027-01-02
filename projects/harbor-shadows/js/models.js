@@ -13,7 +13,7 @@ const Tex = {
   blot(x,s,n,a){for(let i=0;i<n;i++){const X=Math.random()*s,Y=Math.random()*s,r=s*(.06+Math.random()*.2);for(const ox of[-s,0,s])for(const oy of[-s,0,s]){const g=x.createRadialGradient(X+ox,Y+oy,0,X+ox,Y+oy,r);g.addColorStop(0,`rgba(0,0,0,${a})`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(X+ox-r,Y+oy-r,r*2,r*2)}}}
 };
 const Mats = {
-  tile:{concrete:4,asphalt:7,metal:2.4,crate:1.3,plaster:4,wood:2,sand:8,brick:2,plain:1,grass:8,paint:3,steel:1.5},
+  tile:{concrete:4,asphalt:7,metal:2.4,crate:1.3,plaster:4,wood:2,sand:8,brick:2,rock:5,plain:1,grass:8,paint:3,steel:1.5},
   cache:null,
   get(k){
     if(!this.cache){
@@ -31,7 +31,8 @@ const Mats = {
         // طلاء معدني متآكل: خدوش وسيلان صدأ
         paint:(x,s)=>{base(x,s,'#eeebe5');T.blot(x,s,14,.06);T.grain(x,s,900,.03);const R=Math.random;for(let i=0;i<34;i++){const X=R()*s,Y=R()*s,r=.8+R()*R()*5;for(const dx of[-s,0,s])for(const dy of[-s,0,s]){const g=x.createRadialGradient(X+dx,Y+dy,0,X+dx,Y+dy,r);g.addColorStop(0,'rgba(78,40,22,.75)');g.addColorStop(.55,'rgba(120,66,36,.5)');g.addColorStop(1,'rgba(120,66,36,0)');x.fillStyle=g;x.fillRect(X+dx-r,Y+dy-r,2*r,2*r)}if(i%3===0){const L=14+R()*40,g=x.createLinearGradient(0,Y,0,Y+L);g.addColorStop(0,'rgba(110,60,32,.4)');g.addColorStop(1,'rgba(110,60,32,0)');x.fillStyle=g;x.fillRect(X-1,Y,1.5+R()*2,L)}}x.lineWidth=.5;for(let i=0;i<46;i++){x.strokeStyle=R()<.5?'rgba(60,56,50,.3)':'rgba(255,255,255,.5)';const a=R()*s,b=R()*s;x.beginPath();x.moveTo(a,b);x.lineTo(a+R()*30-15,b+R()*6-3);x.stroke()}},
         steel:(x,s)=>{base(x,s,'#d8d6d2');T.blot(x,s,22,.14);T.grain(x,s,3000,.07);x.fillStyle='rgba(120,74,44,.14)';for(let i=0;i<30;i++)x.fillRect(Math.random()*s,Math.random()*s,Math.random()*22,Math.random()*9)},
-        glass:null,room:null,plain:null};
+        glass:null,room:null,plain:null,leaf:null,rubber:null,
+        rock:(x,s)=>{base(x,s,'#d9d4cb');T.blot(x,s,30,.12);T.grain(x,s,5200,.14);x.strokeStyle='rgba(40,32,26,.3)';for(let i=0;i<16;i++){let a=Math.random()*s,b=Math.random()*s;x.lineWidth=.6+Math.random()*1.4;x.beginPath();x.moveTo(a,b);for(let k=0;k<5;k++){a+=Math.random()*34-17;b+=8+Math.random()*12;x.lineTo(a,b)}x.stroke()}}};
       this.cache={}; for(const n in defs) this.cache[n]=Gfx.material(n,n==='sand'?Gfx.ground([176,166,150],[238,230,214],26):n==='grass'?Gfx.ground([140,146,112],[226,216,178],44,1.3):n==='crate'&&Gfx.img.wood_c?Sol.crate():defs[n]&&T.canvas(defs[n]));
       this.cache.signs=Mach.signs();this.cache.neon=new THREE.MeshBasicMaterial({vertexColors:true,map:Neon.sheet()});
       this.cache.glow=new THREE.MeshBasicMaterial({vertexColors:true});

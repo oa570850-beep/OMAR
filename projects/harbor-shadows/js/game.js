@@ -12,22 +12,24 @@ G.boot=function(){
   Perf.chunks();
   const r=G.r=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:S.set.q===0,powerPreference:'high-performance'});
   r.outputEncoding=THREE.sRGBEncoding; r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=.9; r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap; r.shadowMap.autoUpdate=false; r.autoClear=false;
-  G.scene=new THREE.Scene(); G.scene.autoUpdate=false; G.cam=new THREE.PerspectiveCamera(72,1,.08,900); G.cam.rotation.order='YXZ'; G.cam.layers.enable(1);
+  G.scene=new THREE.Scene(); G.scene.autoUpdate=false; G.cam=new THREE.PerspectiveCamera(72,1,.1,600); G.cam.rotation.order='YXZ'; G.cam.layers.enable(1);
   G.vs=new THREE.Scene(); G.vc=new THREE.PerspectiveCamera(52,1,.01,10); G.vh=new THREE.HemisphereLight(0xffffff,0x444444,1); G.vd=new THREE.DirectionalLight(0xffffff,1.6); G.vd.position.set(-1,2,1.4); G.vs.add(G.vh,G.vd); G.vc.layers.enable(1); G.flash=new THREE.PointLight(0xffb868,0,16,1.8); G.scene.add(G.flash); G.hold=new THREE.Group(); G.vs.add(G.hold);
-  FX.init(); Feel.init(); addEventListener('resize',G.resize); G.resize();
+  Day.start(); FX.init(); Feel.init(); addEventListener('resize',G.resize); G.resize();
 };
 G.resize=function(){
-  const pw=innerWidth,ph=innerHeight,rot=G.rot=I.touch&&ph>pw,w=G.w=rot?ph:pw,h=G.h=rot?pw:ph,q=[.75,1.25,2][S.set.q]; G.pr0=Math.min(devicePixelRatio||1,q); G.pr=G.pr0*S.set.res*Perf.scale(); G.r.setPixelRatio(G.pr); G.r.setSize(w,h,false);
+  const pw=innerWidth,ph=innerHeight,rot=G.rot=I.touch&&ph>pw,w=G.w=rot?ph:pw,h=G.h=rot?pw:ph,q=[.75,1.25,1.5][S.set.q]; G.pr0=Math.min(devicePixelRatio||1,q); G.pr=G.pr0*S.set.res*Perf.scale(); G.r.setPixelRatio(G.pr); G.r.setSize(w,h,false);
   G.cam.aspect=G.vc.aspect=w/h; G.port=w<h; G.vc.fov=G.port?86:52; G.vc.updateProjectionMatrix(); G.cam.updateProjectionMatrix(); Gfx.setup(); if(typeof UI!=="undefined"&&UI.frame) UI.frame();
 };
 G.sizePx=function(){G.pr=G.pr0*S.set.res*Perf.scale();G.r.setPixelRatio(G.pr);Gfx.setup()};
 G.loadMap=function(id){
-  if(G.map&&G.map.id===id) return; if(G.map) G.map.dispose(G.scene);
-  const W=G.map=new World(id); G.scene.add(W.group); G.scene.fog=W.fog; const t=W.theme; G.vh.color=lin(t.amb); G.vh.groundColor=lin(t.gnd); G.vh.intensity=t.night?.45:.5; G.vd.color=lin(t.sun); G.vd.intensity=t.night?1.1:2.1; Gfx.shQ=null; Neon.world(W); Gfx.env(W); Neon.settle();
+  if(G.map&&G.map.id===id&&G.map.tod===(S.set.tod||0)) return; if(G.map) G.map.dispose(G.scene);
+  const W=G.map=new World(id); G.scene.add(W.group); G.scene.fog=W.fog; W.sand=/souk|island/.test(id); Gfx.shQ=null; const fa=W.sea?620:445;if(G.cam.far!==fa){G.cam.far=fa;G.cam.updateProjectionMatrix()} if(Gfx.post&&!!Gfx.post.t.sd!==!!(W.sea&&(!I.touch||S.set.q>1)))Gfx.setup(); Neon.world(W); Day.env(W); Neon.settle();
 };
 
 // ——— المؤثرات ———
 // الظل الدائري القديم يبقى للجودة الخفيفة فقط
+// تفضيل تقليل الحركة في الجهاز
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const FX={
   init(){
     const spot=(st)=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);st.forEach(s=>g.addColorStop(s[0],s[1]));x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)};
@@ -46,7 +48,7 @@ const FX={
     const pts=new THREE.Points(g,new THREE.PointsMaterial({size:.07,vertexColors:true}));pts.frustumCulled=false;s.add(pts);
     this.vf=new THREE.Sprite(new THREE.SpriteMaterial({map:mf,blending:THREE.AdditiveBlending,transparent:true,depthTest:false,depthWrite:false}));this.vf.visible=false;this.vf.material.color.setRGB(2,1.9,1.9);
   },
-  part(p,n,hex,v=3,up=1.5,hot=1){const c=lin(hex).multiplyScalar(hot);for(let k=0;k<n;k++){const i=this.pi=(this.pi+1)%this.n;this.P.set([p.x,p.y,p.z],i*3);this.V.set([rnd(-v,v),rnd(0,v)+up,rnd(-v,v)],i*3);const s=rnd(.6,1.1);this.C.set([c.r*s,c.g*s,c.b*s],i*3);this.L[i]=rnd(.25,.7)}},
+  part(p,n,hex,v=3,up=1.5,hot=1){if(I.touch&&S.set.q<2)n=Math.ceil(n*.5);const c=lin(hex).multiplyScalar(hot);for(let k=0;k<n;k++){const i=this.pi=(this.pi+1)%this.n;this.P.set([p.x,p.y,p.z],i*3);this.V.set([rnd(-v,v),rnd(0,v)+up,rnd(-v,v)],i*3);const s=rnd(.6,1.1);this.C.set([c.r*s,c.g*s,c.b*s],i*3);this.L[i]=rnd(.25,.7)}},
   tracer(a,b){const t=this.tr.find(t=>t.l<=0);if(!t)return;const d=tmp.copy(b).sub(a),L=d.length();if(L<2)return;t.a=a.clone();t.d=d.clone().multiplyScalar(1/L);t.L=L;t.q=0;t.l=1;t.m.position.copy(a);t.m.lookAt(a.x-t.d.x,a.y-t.d.y,a.z-t.d.z);t.m.visible=true},
   puff(p,s0,s1,life,hex,fire,vy=0){const t=this.sp.find(t=>t.l<=0)||this.sp[0];t.m.material.map=fire?t.b:t.a;t.m.material.blending=fire?THREE.AdditiveBlending:THREE.NormalBlending;t.m.material.color=lin(hex);if(fire)t.m.material.color.multiplyScalar(2.2);t.m.material.rotation=rnd(6);t.m.position.copy(p);t.s0=s0;t.s1=s1;t.l=t.T=life;t.vy=vy;t.o=fire?1:.6;t.m.visible=true;t.m.scale.setScalar(s0)},
   impact(p,n,m){Feel.impact(p,n,m)},
@@ -195,8 +197,9 @@ function updPlayer(dt){
   const m=G.me,L=G.look,W=G.map; const g=m.gun,s=g?g.st:null;
   m.skT=Math.max(0,(m.skT||0)-dt);
   if(!m.alive){ // كاميرا الإقصاء
-    const k=G.killer; m.eye=lerp(m.eye,.4,dt*4); if(k&&k.alive){const dx=k.pos.x-m.pos.x,dz=k.pos.z-m.pos.z;L.yaw+=angDiff(Math.atan2(-dx,-dz),L.yaw)*Math.min(1,dt*5);L.pitch=lerp(L.pitch,Math.atan2(k.pos.y+1.2-m.pos.y-.5,Math.hypot(dx,dz)),dt*5)}
-    G.cam.position.set(m.pos.x,m.pos.y+m.eye,m.pos.z);G.cam.rotation.set(L.pitch,L.yaw,lerp(G.cam.rotation.z,.35,dt*4));G.hold.visible=false;
+    const k=G.killer; m.eye=lerp(m.eye,.4,1-Math.exp(-4*dt)); if(k&&k.alive){// تسبق الكاميرا حركة الخصم قليلًا على امتداد سرعته المرشّحة
+      const e=1-Math.exp(-6*dt),kv=G.kv||(G.kv={x:0,z:0,a:null,px:0,pz:0});if(kv.a!==k){kv.a=k;kv.x=kv.z=0;kv.px=k.pos.x;kv.pz=k.pos.z}kv.x=lerp(kv.x,(k.pos.x-kv.px)/dt,e);kv.z=lerp(kv.z,(k.pos.z-kv.pz)/dt,e);kv.px=k.pos.x;kv.pz=k.pos.z;const dx=k.pos.x+clamp(kv.x*.35,-1.2,1.2)-m.pos.x,dz=k.pos.z+clamp(kv.z*.35,-1.2,1.2)-m.pos.z;L.yaw+=angDiff(Math.atan2(-dx,-dz),L.yaw)*e;L.pitch=lerp(L.pitch,Math.atan2(k.pos.y+1.2-m.pos.y-.5,Math.hypot(dx,dz)),e)}
+    G.cam.position.set(m.pos.x,m.pos.y+m.eye,m.pos.z);G.cam.rotation.set(L.pitch,L.yaw,lerp(G.cam.rotation.z,RM?0:.35,1-Math.exp(-4*dt)));G.hold.visible=false;
     if(G.time>m.resp&&['tdm','dom','ffa'].includes(G.mode)) spawn(m); return;
   }
   // النظر مع مساعدة تصويب للمس
@@ -224,10 +227,10 @@ function updPlayer(dt){
   const h=m.prone?.55:m.crouch?1.2:1.8,ox=m.pos.x,oz=m.pos.z; m.pos.x+=m.vel.x*dt;m.pos.z+=m.vel.z*dt;W.push(m.pos,m.pos.y,h);m.pos.x=clamp(m.pos.x,-W.X+.4,W.X-.4);m.pos.z=clamp(m.pos.z,-W.Z+.4,W.Z-.4);
   m.spd=Math.hypot(m.pos.x-ox,m.pos.z-oz)/Math.max(dt,.001);
   const y0=m.pos.y; m.pos.y+=m.vel.y*dt; const fl=W.floor(m.pos.x,m.pos.z,y0);
-  if(m.pos.y<=fl||(!m.air&&y0-fl<.5&&m.vel.y<=0)){if(m.air&&m.vel.y<-3){Snd.step(null,.14);m.dip=.12}const st=fl-y0;if(Math.abs(st)>.05&&!m.air)m.stepOff=(m.stepOff||0)-st;m.pos.y=fl;m.vel.y=0;m.air=false}else m.air=true;
+  if(m.pos.y<=fl||(!m.air&&y0-fl<.5&&m.vel.y<=0)){if(m.air&&m.vel.y<-3){const q=-m.vel.y;Snd.step(null,.14);m.ld=RM?0:clamp((q-3)*.034,.04,.3);m.lt=0;if(q>5)Neon.splash(m.pos,q>8)}const st=fl-y0;if(Math.abs(st)>.05&&!m.air)m.stepOff=(m.stepOff||0)-st;m.pos.y=fl;m.vel.y=0;m.air=false}else m.air=true;
   if(m.vel.y>0) for(const b of W.boxes) if(m.pos.x>b.x0-.25&&m.pos.x<b.x1+.25&&m.pos.z>b.z0-.25&&m.pos.z<b.z1+.25&&b.y0>m.pos.y+1&&b.y0<m.pos.y+h+.05){m.vel.y=0;break}
   if(!m.air&&m.spd>1&&m.slide<=0||0){m.bob=(m.bob||0)+dt*m.spd*1.55;const k=Math.floor(m.bob/Math.PI);if(k!==m.bk){m.bk=k;if(m.sprint)Neon.splash(m.pos);Snd.step(null,m.prone?.012:m.crouch?.025:.07)}}
-  m.stepOff=lerp(m.stepOff||0,0,Math.min(1,dt*12));m.dip=lerp(m.dip||0,0,Math.min(1,dt*9));
+  m.stepOff=lerp(m.stepOff||0,0,Math.min(1,dt*12));if(m.ld>0){m.lt+=dt;const q=m.lt*9;m.dip=m.ld*q*Math.exp(1-q);if(q>7)m.ld=m.dip=0}
   // الميل: تنزاح الكاميرا وحدها، وتقف عند الجدار
   if(m.sprint||m.prone||m.slide>0||m.air){if(I.lean)press[I.lean<0?'leanL':'leanR']()}
   {let q=I.lean||0;const e=eyeOf(m);while(Math.abs(q)>.05&&!W.clear(e,{x:e.x+rx*q*.8,y:e.y,z:e.z+rz*q*.8}))q*=.5;if(Math.abs(q)<=.05)q=0;m.lean=lerp(m.lean||0,q,Math.min(1,dt*10));if(Math.abs(m.lean)<.002)m.lean=0}
@@ -239,9 +242,10 @@ function updPlayer(dt){
   if(m.bq>0) playerFire(true); else if(I.fire||G.autoHit) playerFire(); else{I.semi=false;I.dry=false}
   if(G.time-m.hurtAt>4.5&&m.hp<m.max&&G.mode!=='br') m.hp=Math.min(m.max,m.hp+dt*34);
   // الكاميرا والسلاح الظاهر
-  G.shake=Math.max(0,(G.shake||0)-dt*1.8); const sk=G.shake*G.shake*.06,b=m.bob||0,bk=Math.min(1,m.spd/6)*(1-m.adsP*.85);
-  G.cam.position.set(m.pos.x+rx*m.lean*.55,m.pos.y-Math.abs(m.lean)*.07+m.eye+m.stepOff-m.dip+Math.abs(Math.sin(b))*.035*bk,m.pos.z+rz*m.lean*.55); G.cam.rotation.set(L.pitch+rnd(-sk,sk),L.yaw+rnd(-sk,sk),(m.slide>0?.06:0)-m.lean*.2-I.mx*.012+(m.kr||0)*.006+rnd(-sk,sk));
-  setFov((G.port?S.set.fov+12:S.set.fov)/lerp(1,s.zoom,m.adsP)+(m.spr||0)*8,dt,1);
+  G.shake=Math.max(0,(G.shake||0)-dt*1.8); const sk=G.shake*G.shake*(RM?.015:.06),b=m.bob||0;m.bk2=lerp(m.bk2||0,RM||m.air||m.spd<.4?0:Math.min(1,m.spd/6),1-Math.exp(-8*dt));const bk=m.bk2*(1-m.adsP*.85);
+  G.cam.position.set(m.pos.x+rx*m.lean*.55,m.pos.y-Math.abs(m.lean)*.07+m.eye+m.stepOff-(m.dip||0)+Math.abs(Math.sin(b))*.035*bk,m.pos.z+rz*m.lean*.55); G.cam.rotation.set(L.pitch-(m.dip||0)*.16+rnd(-sk,sk),L.yaw+rnd(-sk,sk),(m.slide>0?.06:0)-m.lean*.2-I.mx*.012+(m.kr||0)*.006+rnd(-sk,sk));
+  // يتسع المجال بنعومة مع السرعة الفعلية
+  {const q=clamp((m.spd-4.2)/3.2,0,1);m.fs=lerp(m.fs||0,RM?0:q*q*(3-2*q),1-Math.exp(-6*dt))}setFov((G.port?S.set.fov+12:S.set.fov)/lerp(1,s.zoom,m.adsP)+m.fs*10*(1-m.adsP),dt,1);
   const v=G.hold,k=m.adsP,e=k*k*(3-2*k),R=Feel.reload(G.view,m.rel>0?1-m.rel/m.relT:0)||{tilt:0,bolt:0},rs=R.tilt*.62,sw=m.swap/.45; m.kick=lerp(m.kick||0,0,Math.min(1,dt*12)); m.kr=lerp(m.kr||0,0,Math.min(1,dt*9)); m.fz=lerp(m.fz||0,clamp(m.vel.y*-.008,-.035,.05)*(m.air?1:0),Math.min(1,dt*8)); m.tl=lerp(m.tl||0,I.mx*(1-m.adsP*.6),Math.min(1,dt*7)); m.spr=lerp(m.spr||0,m.sprint?1:0,Math.min(1,dt*9)); m.lagX=lerp(m.lagX||0,clamp(-ax*2.4,-.05,.05),Math.min(1,dt*10)); m.lagY=lerp(m.lagY||0,clamp(-ay*2.4,-.05,.05),Math.min(1,dt*10));
   const scoped=s.scope&&k>.82; v.visible=!scoped; if(scoped!==m.zoomed){m.zoomed=scoped;UI.scope(scoped)}
   const hx=G.port?.095:.155,big=SECONDARY.includes(g.id)?-.02:0;
@@ -281,7 +285,7 @@ function updBot(a,dt){
       if((m.pos.y>.9||a.look.heavy)&&mel<3&&q.vis&&d<16&&G.time>(q.atk||0)){q.atk=G.time+rnd(1.7,2.6);const e=eyeOf(a);FX.tracer(V3(e.x,e.y-.3,e.z),V3(m.pos.x,m.pos.y+1.2,m.pos.z));Snd.tone({f:900,fe:200,len:.2,v:.3,w:'square'},a.pos);if(Math.random()<.7)damage(m,a.mdmg*.55,a,{w:'شرارة'})}}
     q.lunge=Math.max(0,(q.lunge||0)-dt);
   }else if(vis){
-    const c=chestOf(t),e=eyeOf(a),dx=c.x-e.x,dz=c.z-e.z,d=Math.hypot(dx,dz),wy=Math.atan2(-dx,-dz),df=angDiff(wy,a.yaw);a.yaw+=clamp(df,-dt*7,dt*7);a.pitch=lerp(a.pitch,Math.atan2(c.y-e.y,d),Math.min(1,dt*9));q.see-=dt;q.err=Math.max(.35,q.err-dt*.45);
+    const c=chestOf(t),e=eyeOf(a),dx=c.x-e.x,dz=c.z-e.z,d=Math.hypot(dx,dz),wy=Math.atan2(-dx,-dz),df=angDiff(wy,a.yaw);a.tw=df;a.yaw+=clamp(df,-dt*7,dt*7);a.pitch=lerp(a.pitch,Math.atan2(c.y-e.y,d),Math.min(1,dt*9));q.see-=dt;q.err=Math.max(.35,q.err-dt*.45);
     if(G.time>q.strT){q.strT=G.time+rnd(.5,1.4);q.str=pick([-1,1,-1,1,0]);a.crouch=d>14&&Math.random()<.25;q.fw=d>a.gun.st.rng*1.2?1:d<5?-.5:rnd(-.2,.5)}
     const s=a.gun.st,rx=Math.cos(a.yaw),rz=-Math.sin(a.yaw);mvx=rx*q.str-Math.sin(a.yaw)*q.fw;mvz=rz*q.str-Math.cos(a.yaw)*q.fw;const l=Math.hypot(mvx,mvz)||1;mvx/=l;mvz/=l;sp=(Math.abs(q.str)+Math.abs(q.fw)>.1?2.7:0)*(a.crouch?.4:1);
     if(a.relT>0){a.relT-=dt;if(a.relT<=0)a.ammo=s.mag}
@@ -293,19 +297,19 @@ function updBot(a,dt){
     }
     if(!mate&&d>8&&d<24&&Math.random()<dt*.025*(S.diff+.5)) throwNade(a,V3(dx/d,.35,dz/d).normalize(),d*.62);
   }else{
-    a.crouch=false; if(a.relT>0){a.relT-=dt;if(a.relT<=0)a.ammo=a.gun.st.mag}else if(a.ammo<a.gun.st.mag*.4)a.relT=a.gun.st.rel;
+    a.crouch=false;a.tw=0;if(a.relT>0){a.relT-=dt;if(a.relT<=0)a.ammo=a.gun.st.mag}else if(a.ammo<a.gun.st.mag*.4)a.relT=a.gun.st.rel;
     if(q.i>=q.path.length||G.time>q.re){const cp=G.mode==='camp';q.re=G.time+(cp?rnd(2.5,5):rnd(7,13));q.path=W.path(a.pos,goalFor(a));q.i=0;q.hold=cp?(a.team===0?Math.hypot(a.pos.x-G.me.pos.x,a.pos.z-G.me.pos.z)<6&&G.me.spd<1?G.time+rnd(.6,1.6):0:a.push&&!a.calm?0:G.time+rnd(.8,3.2)):G.mode==='dom'&&Math.random()<.5?G.time+rnd(1,4):0}
-    const n=q.path[q.i];if(n&&G.time>(q.hold||0)){const x=n.x-a.pos.x,z=n.z-a.pos.z,l=Math.hypot(x,z);if(l<.5)q.i++;else{mvx=x/l;mvz=z/l;sp=a.calm?1.5:5}a.yaw+=angDiff(Math.atan2(-mvx,-mvz),a.yaw)*Math.min(1,dt*7)}else if(!n)a.yaw+=Math.sin(G.time*.9+a.d)*dt;a.pitch=lerp(a.pitch,0,Math.min(1,dt*4));
+    const n=q.path[q.i];if(n&&G.time>(q.hold||0)){const x=n.x-a.pos.x,z=n.z-a.pos.z,l=Math.hypot(x,z);if(l<.5)q.i++;else{mvx=x/l;mvz=z/l;sp=a.calm?1.5:5}a.yaw+=clamp(angDiff(Math.atan2(-mvx,-mvz),a.yaw)*Math.min(1,dt*7),-dt*6,dt*6)}else if(!n)a.yaw+=Math.sin(G.time*.9+a.d)*dt;a.pitch=lerp(a.pitch,0,Math.min(1,dt*4));
   }
   if(sp){ // ابتعاد عن الزملاء مع البقاء ضمن الشبكة
-    for(const b of G.actors)if(b!==a&&b.alive){const x=a.pos.x-b.pos.x,z=a.pos.z-b.pos.z,d=x*x+z*z,me=b.me&&a.team===0&&G.mode==='camp';if(d<(me?3.4:.8)&&d>1e-4){const k=me?1.6/Math.sqrt(d):.7;mvx+=x*k;mvz+=z*k}}
+    for(const b of G.actors)if(b!==a&&b.alive){const x=a.pos.x-b.pos.x,z=a.pos.z-b.pos.z,d=x*x+z*z,me=b.me&&a.team===0&&G.mode==='camp';if(d<(me?3.4:1.3)&&d>1e-4){const k=me?1.6/Math.sqrt(d):.8*(1.3-d)/Math.sqrt(d);mvx+=x*k;mvz+=z*k}}
     const x=a.pos.x+mvx*sp*dt,z=a.pos.z+mvz*sp*dt,in0=W.free(a.pos.x,a.pos.z);let mvd=true;if(!in0||W.free(x,z)){a.pos.x=x;a.pos.z=z}else if(W.free(x,a.pos.z))a.pos.x=x;else if(W.free(a.pos.x,z))a.pos.z=z;else{mvd=false;q.strT=0;q.stuck=(q.stuck||0)+dt;if(q.stuck>.5){q.stuck=0;q.re=0;const p=W.pos(W.cell(a.pos.x,a.pos.z));if(in0){a.pos.x=p.x;a.pos.z=p.z}}}
     if(mvd)q.stuck=0; a.spd=lerp(a.spd,mvd?sp:0,Math.min(1,dt*10));
     const k=Math.floor(a.m.ph/Math.PI);if(k!==a.sk0){a.sk0=k;if(mel)Mach.foot(a);else if(sp>3)Neon.splash(a.pos),Snd.step(a.pos,enemyOf(a,G.me)?.16:.06)}
   }else a.spd=lerp(a.spd,0,Math.min(1,dt*10));
   if(G.mode!=='br'&&!mel&&G.time-a.hurtAt>5)a.hp=Math.min(a.max,a.hp+dt*30);
   if(a.flT>0){a.flT-=dt;if(a.flT<=0)a.fl.visible=false}
-  a.pos.y=lerp(a.pos.y,W.floor(a.pos.x,a.pos.z,a.pos.y,.1),Math.min(1,dt*14));a.root.position.copy(a.pos);a.root.rotation.set(0,a.yaw,0);a.sh.position.set(a.pos.x,a.pos.y+.035,a.pos.z);poseSoldier(a.m,a.spd,a.pitch+(q.lunge?-.5:0),a.crouch,dt,false,{aim:!!vis,reload:a.relT>0,lunge:q.lunge||0,fl:(a.fl0||0)*(a.flD||1)});
+  const y0=a.pos.y;a.pos.y=lerp(a.pos.y,W.floor(a.pos.x,a.pos.z,a.pos.y,.1),Math.min(1,dt*14));a.ld=Math.max(0,(a.ld||0)-dt*2.6);{const v=(y0-a.pos.y)/dt;if(v>3&&v<40)a.ld=Math.max(a.ld,Math.min(1,v/10))}a.root.position.copy(a.pos);a.root.rotation.set(0,a.yaw,0);a.sh.position.set(a.pos.x,a.pos.y+.035,a.pos.z);poseSoldier(a.m,a.spd,a.pitch+(q.lunge?-.5:0),a.crouch,dt,false,{aim:!!vis,reload:a.relT>0,lunge:q.lunge||0,fl:(a.fl0||0)*(a.flD||1),tw:a.tw||0,ld:a.ld});
   const show=enemyOf(a,G.me)?(G.time<(G.pulse||0)||G.time<(G.radar||0)&&G.time-a.seen<1.5||G.mode==='camp'&&(C.few||a.sus>.2)):true;a.mk.visible=show;if(show)a.mk.position.set(a.pos.x,a.pos.y+(a.crouch?1.6:2.15)*(a.scale||1),a.pos.z);
 }
 function updDrone(dt){const d=G.drone;if(!d)return;const m=G.me,t=G.time;if(t>d.end||!m.alive){G.scene.remove(d.o);G.drone=null;return}
@@ -413,6 +417,6 @@ G.frame=function(now){
     if(G.op3){G.op3.root.visible=false} if(G.fill)G.fill.visible=false;
     if(dt>0){pollKeys(dt);if(G.state==='play'){updPlayer(dt);updMode(dt)}for(const a of G.actors.slice())if(!a.me&&(G.state==='play'||!a.alive))updBot(a,dt);updNades(dt);updDrone(dt);for(let i=Q.length-1;i>=0;i--)if(Q[i]&&G.time>=Q[i].t){const f=Q[i].f;Q.splice(i,1);f()}UI.hud(dt)} }
   if(G.state==='lobby'&&G.fill)G.fill.visible=true;
-  FX.update(dt); Feel.step(dt); G.map.tick(G.time,dt); Mach.step(dt); Mach.stepRings(dt); Mach.tanks(G.time,dt); Mach.bossBar(); Weather.step(G.time,dt); if(G.map.sea)G.map.sea.material.uniforms.t.value=G.time; G.map.dome.position.copy(G.cam.position);
-  Neon.step(G.time,dt); G.dt=dt?raw:0; G.flash.intensity=Math.max(0,G.flash.intensity-raw*60); Gfx.render();
+  FX.update(dt); Feel.step(dt); G.map.tick(G.time,dt); Mach.step(dt); Yard.step(dt); Mach.stepRings(dt); Mach.tanks(G.time,dt); Mach.bossBar(); Weather.step(G.time,dt); if(G.map.sea)G.map.sea.material.uniforms.t.value=G.time; G.map.dome.position.copy(G.cam.position);
+  Day.step(G.time,dt); Day.expose(G.map,dt); G.map.dome.material.uniforms.t.value=G.time; Neon.step(G.time,dt); G.dt=dt?raw:0; G.flash.intensity=Math.max(0,G.flash.intensity-raw*60); Gfx.render();
 };
