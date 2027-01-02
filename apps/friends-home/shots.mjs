@@ -1,7 +1,7 @@
 // لقطات المتجرين بالمقاسات المطلوبة: node shots.mjs [رمز اللغة]   (العربية في store، وغيرها في store/<اللغة> ولأندرويد فقط)
 import { createRequire } from 'node:module'; import { mkdirSync } from 'node:fs'; import BOT from '../../games/friends-home/bot.mjs'; import { D, draw } from './cover.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright'), root = new URL('./', import.meta.url).pathname, b = await chromium.launch();
-const sizes = { 'android-phone': [360, 640, 3], 'android-tablet': [800, 1280, 2], 'iphone-6.9': [440, 956, 3], 'ipad-13': [1032, 1376, 2] };
+const sizes = { 'android-phone': [360, 640, 3], 'android-tablet': [720, 1280, 2], 'iphone-6.9': [440, 956, 3], 'ipad-13': [1032, 1376, 2] };
 const z = [0, 0, 0, 0, 0], done = [1, 1, 1], ok = { wound: false, cure: done, cuts: [done, done, done, done], mud: z, foam: z, wet: z };
 const S = (cur, pet, pts = 120) => ({ pts, cur, own: {}, pets: { [cur]: pet } });
 // لقطة من لعبة: رقمها والخريطة والمرحلة والحيوان، وكم ثانية يلعب اللاعب الآلي قبل التصوير
