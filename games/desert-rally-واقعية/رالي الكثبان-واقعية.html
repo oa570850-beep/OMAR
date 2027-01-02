@@ -579,13 +579,13 @@ async function loadArt(map){
   await Promise.all(names.flatMap(n=>['d','n',...(ORM.includes(n)?['m']:[]),...(n==='red_brick_03'?['h']:[])].map(async k=>{const id=n+'_'+k;if(TX[id])return;let t;
     try{t=new THREE.Texture(await picture(window.ART?.[id]));t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter}
     catch{artFail++;const c=k==='m'?[255,215,0]:k==='h'?[200,200,200]:k==='d'?MEAN[n].map(v=>255*v**(1/2.2)):[128,128,215];t=new THREE.DataTexture(new Uint8Array([...c,255]),1,1)}
-    t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=Math.min(8,gl?gl.capabilities.getMaxAnisotropy():8);if(k==='d')t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;TX[id]=t})));
+    t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=Math.min(16,gl?gl.capabilities.getMaxAnisotropy():8);if(k==='d')t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;TX[id]=t})));
 }
 function boot(map){
 seed=map.seed;const ctrl=new AbortController(),signal=ctrl.signal;let alive=true;
 /* ---------- المراحل: كل بند من بنود الرسوم يبدأ أثره عند رقمه ---------- */
 const renderer=gl??=new THREE.WebGLRenderer({canvas:$('view'),antialias:false,powerPreference:'high-performance'});
-const RMAX=Math.min(devicePixelRatio||1,touch?1.25:1.5);let ratio=RMAX,calmW=0,needW=4; // الدقة لا تتجاوز 1.5
+const RMAX=Math.min(devicePixelRatio||1,2);let ratio=RMAX,calmW=0,needW=4; // دقة عالية للوضوح، وتنزل بدرجات صغيرة على الجهاز البطيء فقط
 renderer.setPixelRatio(ratio);
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,1,.5,map.far==='mesas'||map.far==='peaks'?2700:1500),V3=THREE.Vector3;
 scene.fog=new THREE.FogExp2('#000',.002);
@@ -1594,9 +1594,10 @@ function holdPow(k){run.held=k;for(const b of[$('slot'),document.querySelector('
   $('slot').hidden=!k}
 function blast(x,z){const m=blasts[blastI++%4];m.position.set(x,1.1,z);m.userData.t=.42;m.visible=true}
 function zap(x,z){const m=zaps[zapI++%8];m.position.set(x,0,z);m.userData.t=.38;m.visible=true}
-function strike(c,why){ // إصابة سيارة: تدور وتبطئ ثم تكمل
+const STALL=5; // ثوانٍ
+function strike(c,why,rocket){ // إصابة سيارة: الصاروخ يشلّ سيارة اللاعب خمس ثوانٍ، والصاعقة تبطئها لحظة
   if(c.done)return;
-  if(c.me){if(run.shield>0){say('الدرع حماك',1);return}if(run.safe>0)return;run.safe=20;run.spun=2;run.slip=.5;run.fast=0;speed(me,me.v*.5);c.twirl=1;shake=.8;say(why,1.2);native?.Haptics?.impact({style:'HEAVY'}).catch(()=>{})}
+  if(c.me){if(run.shield>0){say('الدرع حماك',1);return}if(run.safe>0)return;run.safe=20;run.spun=2;run.slip=.5;run.fast=0;if(rocket){run.stall=STALL;run.stn=0;keys.nitro=false}else speed(me,me.v*.5);c.twirl=1;shake=.8;say(why,1.2);native?.Haptics?.impact({style:'HEAVY'}).catch(()=>{})}
   else{c.stun=1.5;c.fast=0;c.v*=.35;c.twirl=1}
   puff(c,8)}
 function clearAhead(i){toss(i);blast(i.x,i.z)}
@@ -1623,7 +1624,7 @@ function powers(dt){
   powShots=powShots.filter(r=>{r.t-=dt;r.s+=r.v*dt;const a=r.aim;
     if(a)r.lat+=clamp(a.lat-r.lat,-7*dt,7*dt);else r.lat=mix(r.lat,LINE[at(Math.round((((r.s%LEN)+LEN)%LEN)/DS))],1-Math.exp(-2*dt));
     if(a&&powGap(a.s,r.s)<1.6){const p=spot(((r.s%LEN)+LEN)%LEN,r.lat);if(a.off===1)return false;if(Math.abs(a.lat-r.lat)<1.9){blast(p.x,p.z);Snd.play('boom',{v:clamp(1.1-Math.abs(powGap(r.s,me.s))/120,.15,1)});
-        if(a.k){for(const i of ITEMS)if(!i.off&&SOLID[i.k]&&Math.abs(powGap(i.s,a.s))<5&&Math.abs(i.lat-a.lat)<4)clearAhead(i)}else strike(a,'أصابك صاروخ!')}return false}
+        if(a.k){for(const i of ITEMS)if(!i.off&&SOLID[i.k]&&Math.abs(powGap(i.s,a.s))<5&&Math.abs(i.lat-a.lat)<4)clearAhead(i)}else strike(a,'أصابك صاروخ!',true)}return false}
     return r.t>0})}
 function drawPows(now,dt){const cnt={},turn=calm?0:now*.0026;
   for(const p of POWS){if(p.wait>0)continue;const m=powMesh[p.k],n=cnt[p.k]=(cnt[p.k]||0)+1;if(n>32)continue;powE.set(0,p.h+(calm?0:Math.sin(turn+p.s)*.65),p.k==='rocket'?-.45:0);m.setMatrixAt(n-1,powTmp.compose(powP.set(p.x,1.6+(calm?0:Math.sin(now*.003+p.s)*.12),p.z),powQ.setFromEuler(powE),powS.setScalar(1.25)))}
@@ -1698,14 +1699,18 @@ function tune(dt){const fx=Math.sin(me.h),fz=Math.cos(me.h);Snd.frame({mode,me,d
 const cruise=(s,e)=>clamp(128+155*(s*(1+.025*e)-1),120,160)/3.6; // السرعة القصوى بلا نيترو: بين 120 و160 كم/س بحسب السيارة وتطويرها
 const gasOn=()=>keys.gas||touch&&!keys.brake&&(keys.drift||keys.nitro||keys.fire); // إبهام واحد: الانجراف والنيترو يبقيان الدفع
 function drive(dt){
-  const go=!count,want=(keys.right?1:0)-(keys.left?1:0);
+  const dead=run.stall>0;if(dead){run.stall-=dt;const n=Math.ceil(run.stall);if(n!==run.stn&&run.stall<STALL-1){run.stn=n;if(n>0)say(`السيارة معطّلة ${n}`,1.1)}
+    if(Math.random()<dt*14)wisp(me.x+Math.sin(me.h)*1.3,1,me.z+Math.cos(me.h)*1.3,SMOKE);
+    if(run.stall<=0){run.stall=0;run.wake=1.6;say('انطلق!',.9);Snd.play('nitro')}}else if(run.wake>0)run.wake-=dt; // بعد الشلل تستعيد سرعتها بقوة
+  const go=!count&&!dead,want=dead?0:(keys.right?1:0)-(keys.left?1:0);
   const turnIn=dt*(want?want*steer<0?5:2.2:4.5);steer+=clamp(want-steer,-turnIn,turnIn); // المقود يلتف تدريجيًا
   let fx=Math.sin(me.h),fz=Math.cos(me.h),f=me.vx*fx+me.vz*fz,l=me.vx*-fz+me.vz*fx; // l: انزلاق إلى اليمين
-  const off=Math.abs(me.lat)>HALF+1,gas=go&&(gasOn()),slide=keys.drift&&f>12;
+  const off=Math.abs(me.lat)>HALF+1,gas=go&&(gasOn()),slide=go&&keys.drift&&f>12;
   const rush=run.fast>0&&gas;me.boost=go&&f>5&&(rush||keys.nitro&&nitro>0);
   const E=set.up.e,G=set.up.g,[S0,S1,S2,S3]=me.st,hold=mix(map.grip,1,S3*.6),top=(me.boost?1.35:1)*cruise(S0,E)*(off?.55+.3*S3:1),old=f;
-  if(gas||me.boost){if(f<top)f+=(me.boost?24:14)*(1+.05*E)*S1*(1-(Math.max(f,0)/top)**2.2)*dt+.4*dt}
+  if(gas||me.boost){if(f<top)f+=(me.boost?24:14)*(1+.05*E)*S1*(run.wake>0?2.4:1)*(1-(Math.max(f,0)/top)**2.2)*dt+.4*dt}
   if(go&&keys.brake)f-=f>.5?38*dt:(f>-12?12*dt:0);
+  if(dead)f-=Math.sign(f)*Math.min(Math.abs(f),48*dt);
   if(!gas&&!keys.brake)f-=Math.sign(f)*Math.min(Math.abs(f),13*dt);
   if(f>top)f-=(f-top)*(off?2.2:.9)*dt;
   if(slide)f-=5*dt;
@@ -1844,7 +1849,7 @@ function puff(c,n){for(let i=0;i<n;i++){const s=dust[di++%48];s.userData.t=.8;s.
 
 /* ---------- خط الرسم: انعكاس ثم HDR ثم ضبابية السرعة ثم التوهّج ثم ACES ---------- */
 const HF={type:THREE.HalfFloatType},rt=(o={})=>new THREE.WebGLRenderTarget(4,4,{...HF,...o});
-const mainRT=rt({samples:touch?2:4,depthTexture:new THREE.DepthTexture(4,4,THREE.UnsignedIntType)}),mirRT=rt({generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter}),blurRT=rt({depthBuffer:false}),mips=Array.from({length:6},()=>rt({depthBuffer:false})),ups=Array.from({length:5},()=>rt({depthBuffer:false}));
+const mainRT=rt({samples:4,depthTexture:new THREE.DepthTexture(4,4,THREE.UnsignedIntType)}),mirRT=rt({generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter}),blurRT=rt({depthBuffer:false}),mips=Array.from({length:6},()=>rt({depthBuffer:false})),ups=Array.from({length:5},()=>rt({depthBuffer:false}));
 U.tR.value=mirRT.texture;
 const fsCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1),fsGeo=new THREE.BufferGeometry();fsGeo.setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3));
 const fsMesh=new THREE.Mesh(fsGeo),fsScene=new THREE.Scene();fsMesh.frustumCulled=false;fsScene.add(fsMesh);
@@ -1874,7 +1879,7 @@ const fxRay=fx(`uniform sampler2D t;uniform highp sampler2D z;uniform vec2 sun;u
 const fxFinal=fx(`uniform sampler2D t,b,ao,ry;uniform float hdr,ex,sd,fxk,ar,vis;uniform vec2 sun,apx,mpx;uniform vec3 sc;
   vec3 aces(vec3 c){c=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777)*c;c=(c*(c+.0245786)-.000090537)/(c*(.983729*c+.4329510)+.238081);return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*c,0.,1.);}
   void main(){vec3 c=texture2D(t,vU).rgb;vec2 vq=vU-.5;
-  if(fxk>.5){vec3 nb=min((texture2D(t,vU+vec2(mpx.x,0.)).rgb+texture2D(t,vU-vec2(mpx.x,0.)).rgb+texture2D(t,vU+vec2(0.,mpx.y)).rgb+texture2D(t,vU-vec2(0.,mpx.y)).rgb)*.25,vec3(6.));c=max(c+clamp(min(c,vec3(6.))-nb,-.25,.25)*.4,0.); // حدّة خفيفة
+  if(fxk>.5){vec3 nb=min((texture2D(t,vU+vec2(mpx.x,0.)).rgb+texture2D(t,vU-vec2(mpx.x,0.)).rgb+texture2D(t,vU+vec2(0.,mpx.y)).rgb+texture2D(t,vU-vec2(0.,mpx.y)).rgb)*.25,vec3(6.));c=max(c+clamp(min(c,vec3(6.))-nb,-.35,.35)*.8,0.); // حدّة واضحة
     float a=0.;for(int i=0;i<4;i++)a+=texture2D(ao,vU+(vec2(mod(float(i),2.),floor(float(i)/2.))*2.-1.)*apx).r*.25;c*=mix(vec3(1.),vec3(a)+vec3(.05,.03,.0)*(1.-a),smoothstep(6.,1.5,max(c.r,max(c.g,c.b))));
     float rr=texture2D(ry,vU).r;c+=sc*rr*.62;
     if(vis>0.){vec2 g=(sun-.5);for(int i=0;i<4;i++){float f=float(i),k=f<.5?-.35:f<1.5?-.62:f<2.5?-1.05:.45,rd=f<.5?.035:f<1.5?.07:f<2.5?.12:.022;float l=length((vU-.5-g*k)*vec2(ar,1.));c+=sc*mix(vec3(.5,.8,1.),vec3(1.,.6,.4),f*.3)*vis*.035*smoothstep(rd,rd*.8,l)*(.35+.65*smoothstep(rd*.4,rd,l));}}}if(hdr>.5)c+=texture2D(b,vU).rgb*.075;c=aces(c*ex);
@@ -1911,10 +1916,10 @@ function draw(dt){
     renderer.setRenderTarget(mirRT);renderer.render(scene,mirCam);renderer.shadowMap.autoUpdate=au;for(let i=0;i<mirHide.length;i++)mirHide[i].visible=mirWas[i];U.tR.value=mirRT.texture}
   renderer.setRenderTarget(mainRT);renderer.render(scene,cam);
   let src=mainRT.texture;curVP.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);
-  if(stage>=12&&!calm&&mode==='race'&&havePrev&&dt>0){ // الطول منسوب إلى زمن ثابت، فلا يتغيّر مع سرعة الجهاز
-    pass(fxBlur,blurRT,{t:src,z:mainRT.depthTexture,inv:frM.copy(curVP).invert(),prev:prevVP,k:.012/dt});src=blurRT.texture}
+  if(stage>=12&&!calm&&me.boost&&mode==='race'&&havePrev&&dt>0){ // ضبابية خفيفة مع النيترو فقط // الطول منسوب إلى زمن ثابت، فلا يتغيّر مع سرعة الجهاز
+    pass(fxBlur,blurRT,{t:src,z:mainRT.depthTexture,inv:frM.copy(curVP).invert(),prev:prevVP,k:.004/dt});src=blurRT.texture}
   if(mode==='menu'&&stage>=11&&lean<2&&!calm){let d=1e9;const k=CARS[me.id],q=me.mesh.userData.body;for(const s of[-1,1])d=Math.min(d,-tmp.set(s*k.hl[0],k.hl[1],k.z[0]-.1).applyMatrix4(q.matrixWorld).applyMatrix4(cam.matrixWorldInverse).z); // السيارة واقفة: التركيز على أقرب مصباح
-    fxDof.uniforms.nf.value.set(cam.near,cam.far);fxDof.uniforms.px.value.set(1/mainRT.width,1/mainRT.height);pass(fxDof,blurRT,{t:src,z:mainRT.depthTexture,fo:d,mx:mainRT.height*.011});src=blurRT.texture}
+    fxDof.uniforms.nf.value.set(cam.near,cam.far);fxDof.uniforms.px.value.set(1/mainRT.width,1/mainRT.height);pass(fxDof,blurRT,{t:src,z:mainRT.depthTexture,fo:d,mx:mainRT.height*.004});src=blurRT.texture}
   prevVP.copy(curVP);havePrev=mode==='race';adapt(dt);fxFinal.uniforms.ex.value=exNow;
   if(stage>=11){const px=t=>(t.pxv??=new THREE.Vector2()).set(1/t.width,1/t.height);
     pass(fxBright,mips[0],{t:src,e:px(mainRT),th:mix(2.3,.95,nightK)});for(let i=1;i<6;i++)pass(fxDown,mips[i],{t:mips[i-1].texture,e:px(mips[i-1])});
@@ -1931,7 +1936,7 @@ function resizeRT(w,h){w=Math.max(8,Math.round(w*ratio));h=Math.max(8,Math.round
 const STAGES=['خامات واقعية في نهار غائم','خشونة الأسطح','غرف خلف النوافذ','ظلال التلامس','ليل تضيئه صورة البيئة','أضواء المدينة','انعكاس الطريق المبلل','المطر والرذاذ','طلاء لامع وقطرات','ضباب النيون','توهّج ونيترو','ضبابية السرعة'];
 let stage=12,redraw=true;
 function setStage(n){
-  stage=set.stage=n;U.uS.value=n;scene.fog.density=U.uFogD.value=(n>=10?.0042:.0022)*map.dens*(map.flags[3]?1.5:1);light(envCount===0);
+  stage=set.stage=n;U.uS.value=n;scene.fog.density=U.uFogD.value=(n>=10?.003:.0018)*map.dens*(map.flags[3]?1.5:1);light(envCount===0);
   rain.visible=n>=8&&!!(map.flags[3]||map.snow);spray.visible=n>=8&&!!(map.flags[2]||map.snow);for(const m of cones)m.visible=false;for(const c of fleet)if(c.mesh)c.mesh.userData.shadow.visible=n>=4;
   if($('stage')){$('stage').value=n;$('stagename').textContent=`${n}. ${STAGES[n-1]}`}redraw=true}
 
@@ -1994,7 +1999,7 @@ function start(c=null){
   bank();rule=c;havePrev=false;Snd.wake();const free=rule&&['coins','drift','out'].includes(rule.type);
   laps=free?99:rule?rule.laps:set.laps;level=rule?.level??set.level;
   for(const f of fleet)f.mesh.visible=false;if(me.id!==set.car){shown=set.car;paint()}cars=[me,...fleet.slice(1,1+(rule?rule.rivals:5))];if(rule?.boss)cars.push(bossCar(rule.boss));if(bossC)bossC.mesh.visible=!!rule?.boss;for(const f of cars)f.mesh.visible=true;
-  run={mask:0,hp:rule?.hearts||0,inv:0,slip:0,shield:0,magnet:0,box:0,drop:3,dn:0,pick:0,hits:0,drift:0,nitro:0,top:0,pass:0,place:cars.length-1,hitT:0,held:null,fast:0,safe:0,spun:0,out:rule?.every?rule.every+10:20,live:true};COINS.forEach(q=>q.off=0);setItems(rule?.hearts?rule:null);setPows(rule);
+  run={mask:0,hp:rule?.hearts||0,inv:0,slip:0,shield:0,magnet:0,box:0,drop:3,dn:0,pick:0,hits:0,drift:0,nitro:0,top:0,pass:0,stall:0,stn:0,wake:0,place:cars.length-1,hitT:0,held:null,fast:0,safe:0,spun:0,out:rule?.every?rule.every+10:20,live:true};COINS.forEach(q=>q.off=0);setItems(rule?.hearts?rule:null);setPows(rule);
   grid();introSide=me.lat>0?1:-1;mode='race';count=3.6;hist=4;release();show('');$('posbox').hidden=cars.length<2;$('obj').hidden=!rule;document.activeElement?.blur()}
 function pause(){if(me.done||mode!=='race')return;mode='pause';release();$('goal').textContent=rule?rule.text:'';show('paused');$('resume').focus()}
 function resume(){Snd.wake();mode='race';show('');document.activeElement?.blur()}
@@ -2048,7 +2053,7 @@ function frame(now){
     if(!me.done)hud();
     // تخفيف الدقة تلقائيًا على الأجهزة البطيئة
     slow+=dt;if(++frames===90){const av=slow/90;if(av>1/42){calmW=0;if(lean<2){lean++;const S=dayLight.shadow;if(lean===1){S.mapSize.set(touch?768:1024,touch?768:1024);S.map?.dispose();S.map=null}else for(const o of tuftMesh||[])o.visible=false} // الظلال أولًا ثم العشب ثم الدقة بدرجات صغيرة
-        else if(ratio>.6){ratio=Math.max(.6,ratio*.9);if(up1)needW=Math.min(20,needW*2);up1=false;renderer.setPixelRatio(ratio);size()}}
+        else if(ratio>.9){ratio=Math.max(.9,ratio*.9);if(up1)needW=Math.min(20,needW*2);up1=false;renderer.setPixelRatio(ratio);size()}}
       else if(av<1/54&&ratio<RMAX){if(++calmW>=needW){calmW=0;up1=true;ratio=Math.min(RMAX,ratio*1.08);renderer.setPixelRatio(ratio);size()}}else calmW=0; // تعود بعد ثوانٍ من الثبات
       slow=frames=0}}
   if(mode!=='pause'){for(const c of cars)pose(c,mode==='race'?dt:0);
